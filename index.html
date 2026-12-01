@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مُعين · القدرات الكمي</title>
-<meta name="description" content="اعرف أين تخطئ في القدرات الكمي، وتدرّب عليه وحده. ابدأ بتشخيص مجاني وثلاثة دروس تجريبية.">
+<title>مُعين · القدرات العامة</title>
+<meta name="description" content="اعرف أين تخطئ في القدرات العامة، الكمي واللفظي، وتدرّب عليه وحده. ابدأ بتشخيص مجاني وثلاثة دروس تجريبية.">
 <meta name="theme-color" content="#0A2340">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
@@ -309,6 +309,19 @@ ol.st.err li.bad{border-color:var(--bad);background:#FCECEA}ol.st.err li.good{bo
 .plan.best{border:2px solid var(--acc)}.plan h2{margin-top:6px}
 .plan .pr{color:var(--soft);font-size:14px;margin:4px 0 6px}.plan .pr b{font-size:34px;color:var(--navy);line-height:1.2}
 .plan .btn{margin-top:auto}
+/* verbal content (bank-verbal.json) */
+.vp{display:inline-block;font-weight:700;color:var(--navy);background:#F4F7FB;border:1px solid var(--line);border-radius:10px;padding:2px 12px}
+.vopts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 2px}
+.vopts span{border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:#fff;font-weight:500}
+.vopts b{color:var(--teal2);margin-inline-end:8px}
+.vscale{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 12px}
+.vscale span{background:linear-gradient(90deg,#EAF2FA,#FDEBD6);border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:600;color:var(--navy)}
+.vscale span+span::before{content:"←";color:var(--soft);margin-inline-end:6px;font-weight:400}
+.vscale i{font-style:normal;font-size:12.5px;color:var(--soft)}
+.t.vt{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:14.5px}
+.vgl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}.vgl dt{font-weight:700;color:var(--navy)}.vgl dd{margin:0;color:var(--ink)}
+.psg{background:#F8FAFC;border:1px solid var(--line);border-inline-start:4px solid var(--teal2);border-radius:10px;padding:10px 14px;margin-bottom:10px;line-height:1.9}
+.psg p{margin:0 0 6px}.psg p:last-child{margin:0}
 /* lesson PDF viewer */
 .pdfb{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--teal2);border:1.5px solid var(--line);border-radius:20px;padding:4px 12px;background:#fff;flex:none}
 .pdfb svg{width:16px;height:16px}
@@ -476,16 +489,23 @@ let BANK,U,DIAG,TESTS,ST,CHART,NU,DIAG_N,FULL=false;
 const DIAG_MIN=20, SESSION_N=6;
 function setBank(b,full){BANK=b;U=b.units;DIAG=b.diag;TESTS=b.tests;ST=b.strats;CHART=b.chart;NU=U.length;DIAG_N=DIAG.length;FULL=!!full}
 let PUBB=JSON.parse(document.getElementById('bank').textContent);setBank(PUBB,false);
+/* two sections of القدرات: q = الكمي (bank rows public/full), v = اللفظي (rows v_public/v_full) */
+let SEC='q';
+const SECS={q:{name:'الكمي',sec:'quant',pre:'',err:'اكتشف الخطأ',errT:'هذا حل طالب. اضغط الخطوة الخاطئة'},
+            v:{name:'اللفظي',sec:'verbal',pre:'v',err:'اكتشف الفخ',errT:'هذا تفكير طالب. اضغط السطر الذي انحرف فيه'}};
+const SN=()=>SECS[SEC].name;
+const BANKS={q:{pub:PUBB},v:{pub:null}};
 function skeleton(b){return{units:b.units.map(u=>({n:u.n,intro:u.intro||'',goal:u.goal||'',ls:u.ls.map(l=>({t:l.t||'',w:l.w||''}))})),diag:b.diag,tests:b.tests.map(t=>t.map(()=>null)),strats:b.strats.map(x=>({t:x.t,when:x.when})),chart:b.chart,intro0:b.intro0}}
 let fullP=null;
 function loadFull(){if(FULL)return Promise.resolve(true);if(!sb||!UID)return Promise.resolve(false);
   // get_my_bank(): full bank for subscribers, a trial copy (only opened lessons) for everyone else.
   // Falls back to the old 'full' row if the SQL update hasn't been run yet.
-  if(!fullP)fullP=sb.rpc('get_my_bank').then(r=>{
+  const sec=SEC;
+  if(!fullP)fullP=sb.rpc('get_my_bank',{sec}).then(r=>{
       if(r&&r.error&&(r.error.code==='PGRST202'||/get_my_bank/.test(r.error.message||'')))
-        return sb.from('bank').select('data').eq('id','full').maybeSingle().then(x=>{const d=x&&x.data&&x.data.data;return d?{paid:true,trial_left:0,bank:d}:null});
+        return sec!=='q'?null:sb.from('bank').select('data').eq('id','full').maybeSingle().then(x=>{const d=x&&x.data&&x.data.data;return d?{paid:true,trial_left:0,bank:d}:null});
       return r&&r.data})
-    .then(x=>{if(x&&x.bank&&x.bank.units){PAID=!!x.paid;TRIAL_LEFT=x.trial_left|0;setBank(x.bank,true);return true}fullP=null;return false},()=>{fullP=null;return false});
+    .then(x=>{if(sec!==SEC)return false;if(x&&x.bank&&x.bank.units){PAID=!!x.paid;TRIAL_LEFT=x.trial_left|0;setBank(x.bank,true);return true}fullP=null;return false},()=>{fullP=null;return false});
   return fullP}
 function reloadBank(){FULL=false;fullP=null;return loadFull()}
 /* ---------- trial & plans ---------- */
@@ -495,6 +515,15 @@ const PLANS=[{id:'month',t:'شهري',p:30,per:'كل شهر',d:'تجدّده ش�
 const PAY_READY=false; // becomes true once the payment gateway is connected
 const priceLine=()=>PLANS.map(p=>AD(p.p)+' ريالًا '+p.per).join('، أو ');
 function isLocked(u,i){const L=U[u]&&U[u].ls[i];return !!(L&&L.locked)}
+function isSoon(u,i){const L=U[u]&&U[u].ls[i];return !!(L&&L.soon)}
+const whyU=u=>SEC==='v'?(U[u].why||''):WHYU[u];
+async function pubBank(sec){const B=BANKS[sec];if(B.pub)return B.pub;if(!sb)return null;
+  try{const {data}=await sb.from('bank').select('data').eq('id',sec+'_public').maybeSingle();if(data&&data.data&&data.data.units)B.pub=data.data}catch(e){}return B.pub}
+async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec);if(!pub)return false;
+  BANKS[SEC].cur={bank:BANK,full:FULL,paid:PAID,left:TRIAL_LEFT,p:fullP};
+  SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
+  S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
+function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
 const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
@@ -521,26 +550,29 @@ let RECOVERY=false;
 try{if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){RECOVERY=true;setTimeout(()=>go('newpass'),60)}})}catch(e){}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let pushT=null;
-function pushNow(){if(!sb||!UID)return;clearTimeout(pushT);pushT=null;S.uid=UID;S.ts=Date.now();
-  return sb.from('progress').upsert({user_id:UID,state:S,updated_at:new Date().toISOString()}).then(r=>{if(r&&r.error)console.warn('sync',r.error.message)},e=>console.warn('sync',e))}
+function pushNow(){if(!sb||!UID)return;clearTimeout(pushT);pushT=null;ROOT.uid=UID;ROOT.ts=Date.now();
+  return sb.from('progress').upsert({user_id:UID,state:ROOT,updated_at:new Date().toISOString()}).then(r=>{if(r&&r.error)console.warn('sync',r.error.message)},e=>console.warn('sync',e))}
 function pushRemote(){if(!sb||!UID)return;clearTimeout(pushT);pushT=setTimeout(pushNow,800)}
 window.addEventListener('pagehide',()=>{if(pushT)pushNow()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&pushT)pushNow()});
 async function pullRemote(){if(!sb||!UID)return;
   try{const {data}=await sb.from('progress').select('state').eq('user_id',UID).maybeSingle();
     // never let one account inherit another account's local data on a shared device
-    if(S.uid&&S.uid!==UID)S=fresh();
-    const user=S.user;const rs=data&&data.state&&Object.keys(data.state).length?data.state:null;
-    if(rs&&(!S.uid||(rs.ts||0)>=(S.ts||0))){S=Object.assign(fresh(),rs);if(!S.user)S.user=user}
-    S.uid=UID;if(!rs||(S.ts||0)>(rs.ts||0))pushRemote();
-    const p=await sb.from('profiles').select('nickname').eq('id',UID).maybeSingle();if(p.data&&S.user)S.user.name=p.data.nickname;
+    if(ROOT.uid&&ROOT.uid!==UID)resetState();
+    const user=ROOT.user;const rs=data&&data.state&&Object.keys(data.state).length?data.state:null;
+    if(rs&&(!ROOT.uid||(rs.ts||0)>=(ROOT.ts||0))){ROOT=Object.assign(fresh(),rs);if(!ROOT.user)ROOT.user=user;link()}
+    ROOT.uid=UID;if(!rs||(ROOT.ts||0)>(rs.ts||0))pushRemote();
+    const p=await sb.from('profiles').select('nickname').eq('id',UID).maybeSingle();if(p.data&&ROOT.user)ROOT.user.name=p.data.nickname;
     const a=await sb.from('admins').select('user_id').eq('user_id',UID).maybeSingle();IS_ADMIN=!!a.data;
-    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}catch(e){}}
+    try{localStorage.setItem(KEY,JSON.stringify(ROOT))}catch(e){}}catch(e){}}
 
 /* ---------- student state ---------- */
-const KEY='muin_q_v1';let S;
+/* one record per student (ROOT); the verbal section lives in ROOT.v and shares the account fields; S is the active section */
+const KEY='muin_q_v1',SHARED=['user','visits','uid','ts','courses','wait','exam'];let ROOT,S;
 function fresh(){return{user:null,diag:null,exam:null,visits:[],stats:{},mist:[],done:{},studied:{},sdone:{},tdone:{},sessions:0}}
-function load(){try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=fresh()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}pushRemote()}
+function link(){const v=Object.assign(fresh(),ROOT.v||{});SHARED.forEach(k=>{delete v[k];Object.defineProperty(v,k,{get:()=>ROOT[k],set:x=>{ROOT[k]=x},enumerable:false,configurable:true})});ROOT.v=v;S=SEC==='v'?v:ROOT}
+function resetState(){ROOT=fresh();link()}
+function load(){try{ROOT=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){ROOT=fresh()}link()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ROOT))}catch(e){}pushRemote()}
 load();
 function visit(){const t=today();if(!S.visits.includes(t)){S.visits.push(t);save()}
   if(sb&&UID&&visit.last!==t){visit.last=t;sb.from('visits').upsert({user_id:UID,day:iso(new Date())},{onConflict:'user_id,day',ignoreDuplicates:true}).then(()=>{},()=>{})}}
@@ -641,7 +673,7 @@ const WHYU=['الأساس الذي تقوم عليه بقية الوحدات: ت
 // items: {k:'l',u,i} lesson · {k:'s',n} strategy · {k:'t',n} comprehensive test · {k:'d'} diagnostic
 function planItems(){const it=[];let s=0,c=0;
   for(let u=0;u<NU;u++){
-    U[u].ls.forEach((_,i)=>{it.push({k:'l',u,i,w:pathOf(u)===2?.5:1});if(c===0){it.push({k:'s',n:s++,w:.5},{k:'s',n:s++,w:.5})}
+    U[u].ls.forEach((L,i)=>{if(L.soon)return;it.push({k:'l',u,i,w:pathOf(u)===2?.5:1});if(c===0)while(s<2&&s<ST.length)it.push({k:'s',n:s++,w:.5});
       if(++c%7===0&&s<ST.length)it.push({k:'s',n:s++,w:.5})})}
   while(s<ST.length)it.push({k:'s',n:s++,w:.5});
   TESTS.forEach((_,n)=>it.push({k:'t',n,w:1}));
@@ -661,7 +693,7 @@ function buildPlan(){const items=planItems();const {start,days}=planDays();
   return{weeks,start,days,perDay,items}}
 function weekWhy(w){const us=[...new Set(w.filter(x=>x.k==='l').map(x=>x.u))];
   if(!us.length)return'أسبوع الاختبارات الشاملة: تتدرب فيه على ظروف الاختبار الحقيقي، وتحلّل أخطاءك، وتعيد ما ضعفت فيه.';
-  return us.map(u=>`<b>${U[u].n}:</b> ${WHYU[u]}`).join('<br>')}
+  return us.map(u=>`<b>${U[u].n}:</b> ${whyU(u)}`).join('<br>')}
 function curWeek(P){const d=Math.floor((new Date()-P.start)/864e5);const studyIdx=d-Math.floor(d/7);return Math.max(0,Math.min(P.weeks.length-1,Math.floor(studyIdx/6)))}
 function todayTask(P){ // the next unfinished items, the size of one day's load
   const left=P.items.filter(x=>!itemDone(x));const out=[];let w=0;
@@ -678,6 +710,7 @@ function go(r,arg){
   if(!FULL&&!OPEN_ROUTES.includes(r)){
     if(sb&&UID){app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الدروس...</p></section>';loadFull().then(ok=>ok?go(r,arg):needFull(r,arg));return}
     return needFull(r,arg)}
+  if((r==='lesson'||(r==='practice'&&arg&&arg.kind==='lesson'))&&arg&&isSoon(arg.u,arg.i))return toast('هذا الدرس يُضاف قريبًا');
   if(FULL&&!PAID){ // trial: 3 lessons, then the plans page
     if(r==='lesson'&&isLocked(arg.u,arg.i))return go(TRIAL_LEFT>0?'unlock':'pricing',TRIAL_LEFT>0?arg:{why:'trial'});
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
@@ -706,11 +739,11 @@ const IC={home:sv('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M
  out:sv('<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 17l-5-5 5-5M5 12h11"/>'),gear:sv('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12a7 7 0 00.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>'),
  x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),check:sv('<path d="M5 12l5 5 9-10"/>')};
 function closeMenu(){const m=$('#umenu');if(m)m.classList.remove('open')}
-function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}UID=null;IS_ADMIN=false;fullP=null;setBank(PUBB,false);S=fresh();try{localStorage.removeItem(KEY)}catch(e){}go('home')})()}
+function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}UID=null;IS_ADMIN=false;resetBanks();resetState();try{localStorage.removeItem(KEY)}catch(e){}go('home')})()}
 function renderAcct(){const a=$('#acct');if(!a)return;
   if(S.user){const n=S.user.name||'طالب';
     a.innerHTML=`<button class="uchip" id="ub" aria-haspopup="true"><span class="av">${esc(n.trim()[0]||'م')}</span><span class="un">${esc(n)}</span></button>
-    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${S.diag&&S.diag.done?'القدرات · الكمي':'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="courses">${IC.book}دوراتي</button>${S.diag&&S.diag.done?`<button data-go="board">${IC.board}لوحتي</button><button data-go="plan">${IC.plan}خطتي</button>`:''}<button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
+    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${S.diag&&S.diag.done?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="courses">${IC.book}دوراتي</button>${S.diag&&S.diag.done?`<button data-go="board">${IC.board}لوحتي</button><button data-go="plan">${IC.plan}خطتي</button>`:''}<button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout}
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
@@ -743,13 +776,13 @@ function dash(){
   if(!S.user)return go('home');if(!S.diag||!S.diag.done)return go('diagIntro');if(!S.planStart)return go('setup');
   visit();const P=buildPlan();const T=todayTask(P);const st=streakNow();const hr=new Date().getHours();
   const left=S.exam?Math.max(0,Math.ceil((parseD(S.exam)-new Date())/864e5)):null;const total=P.days;
-  const dn=P.items.filter(itemDone).length;const open=S.mist.filter(m=>!m.fixed);const est=Math.round(overall()*100);
+  const dn=P.items.filter(itemDone).length;const open=S.mist.filter(m=>!m.fixed);const est=Math.round(overall()*100);S.mpct=est;
   const nx=T.next[0];const B=badges();const got=B.filter(b=>b[3]).length;const answered=Object.values(S.stats).reduce((a,x)=>a+x.n,0);
   const shownB=[...B.filter(b=>b[3]),...B.filter(b=>!b[3]).slice(0,3)];
   const cref=chalRef();const cDone=S.chal&&S.chal.d===today();
   const nxTitle=nx?(nx.k==='l'?(U[nx.u].ls[nx.i].w||U[nx.u].ls[nx.i].t):itemTitle(nx)):'';
   app.innerHTML=`${CT.notice?`<div class="notice">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
-  <div class="ctx"><span class="ci" style="--cc:#F29A38">${IC.bolt}</span><span>القدرات العامة · <b>الكمي</b></span><button data-go="courses">دوراتي (${AD(myCourses().length)}) ⌄</button></div>
+  <div class="ctx"><span class="ci" style="--cc:#F29A38">${IC.bolt}</span><span>القدرات العامة · <b>${SN()}</b></span><button data-go="courses">دوراتي (${AD(myCourses().length)}) ⌄</button></div>
   <section class="dhero"><div class="dh1"><div class="kick">${hr<12?'صباح الخير':'مساء الخير'}، ${esc(S.user.name)}</div>
      <h1>${st>1?`${AD(st)} أيام متتالية. لا تقطع السلسلة اليوم.`:dn?'أهلًا بعودتك. خطوة اليوم تنتظرك.':'لنبدأ خطتك اليوم.'}</h1>
      <div class="dstats"><span>${IC.fire}<b>${AD(st)}</b> ${st===1?'يوم':'أيام'} متتالية</span><span>${IC.star}<b>${AD(got)}</b> من ${AD(B.length)} إنجازات</span></div></div>
@@ -780,7 +813,7 @@ function dash(){
 const COURSES=[
  {id:'qudurat',t:'القدرات العامة',en:'GAT',c:'#F29A38',ic:'bolt',sub:'يقيس قدرتك على التحليل والاستدلال، لا ما تحفظه.',
   about:'اختبار القدرات العامة من هيئة تقويم التعليم والتدريب، وله قسمان: كمي يقيس التفكير بالأرقام والأشكال، ولفظي يقيس فهم اللغة والعلاقات بين الكلمات.',
-  secs:[{id:'quant',t:'الكمي',d:'الحساب، والكسور، والنسبة، والجبر، والهندسة، والإحصاء، والمقارنة.',live:true},{id:'verbal',t:'اللفظي',d:'استيعاب المقروء، وإكمال الجمل، والتناظر اللفظي، والخطأ السياقي.',live:false}]},
+  secs:[{id:'quant',t:'الكمي',d:'الحساب، والكسور، والنسبة، والجبر، والهندسة، والإحصاء، والمقارنة.',live:true},{id:'verbal',t:'اللفظي',d:'التناظر اللفظي، والمفردة الشاذة، وإكمال الجمل، والخطأ السياقي، واستيعاب المقروء.',live:true}]},
  {id:'tahsili',t:'التحصيلي',en:'SAAT',c:'#2BB5A0',ic:'learn',sub:'يقيس ما حصّلته من مفاهيم المواد العلمية في المرحلة الثانوية.',
   about:'الاختبار التحصيلي من هيئة تقويم التعليم والتدريب، ويغطي المفاهيم الأساسية في مواد المرحلة الثانوية العلمية.',
   secs:[{id:'math',t:'الرياضيات',d:'',live:false},{id:'phys',t:'الفيزياء',d:'',live:false},{id:'chem',t:'الكيمياء',d:'',live:false},{id:'bio',t:'الأحياء',d:'',live:false}]},
@@ -797,29 +830,31 @@ let intent=null;
 function joinWait(c,x){if(!S.user){intent={c:c.id,s:x.id};loginMode='up';toast('أنشئ حسابك أولًا لنبلغك عند الإطلاق');return go('login')}
   S.wait=S.wait||{};S.wait[c.id+'.'+x.id]=true;enroll(c.id+'.'+x.id);toast('سنبلغك عند إطلاق «'+x.t+'»');go('course',{id:c.id})}
 function enroll(k){S.courses=S.courses||[];if(!S.courses.includes(k)){S.courses.push(k);save()}}
-function myCourses(){const ks=new Set([...(S.courses||[]),...Object.keys(S.wait||{}).filter(k=>S.wait[k])]);if(S.diag)ks.add('qudurat.quant');
+function myCourses(){const ks=new Set([...(S.courses||[]),...Object.keys(S.wait||{}).filter(k=>S.wait[k])]);if(ROOT.diag)ks.add('qudurat.quant');if(ROOT.v&&ROOT.v.diag)ks.add('qudurat.verbal');
   return[...ks].map(k=>{const [c,x]=k.split('.');const C=COURSES.find(y=>y.id===c);const X=C&&C.secs.find(y=>y.id===x);return C&&X?{k,C,X}:null}).filter(Boolean)}
-function startSection(c,x){if(c.id==='qudurat'&&x.id==='quant'){enroll('qudurat.quant');if(!S.user)return go(S.diag&&S.diag.done?'result':'diagIntro');return go(S.diag&&S.diag.done?'dash':'diagIntro')}}
+function startSection(c,x){if(c.id!=='qudurat'||!x.live)return;enroll('qudurat.'+x.id);
+  useSec(x.id==='verbal'?'v':'q').then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك ثم حاول مرة أخرى.');
+    if(!S.user)return go(S.diag&&S.diag.done?'result':'diagIntro');go(S.diag&&S.diag.done?'dash':'diagIntro')})}
 function home(){
   if(S.user&&S.diag&&S.diag.done)return go('dash');
   app.innerHTML=`<section class="hero center lhero"><div class="kick">منصة للاستعداد للاختبارات الوطنية</div>
     <h1>استعد لاختبارك <em>بعمق</em>،<br>بخطة تبدأ من مستواك أنت.</h1>
     <p>اختر اختبارك، وابدأ بتشخيص قصير يكشف أين تخطئ، ثم خطة يومية حتى موعد اختبارك.</p>
-    <button class="btn hcta" id="hStart">ابدأ تشخيص القدرات الكمي</button><p class="hnote">التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p></section>
+    <button class="btn hcta" id="hStart">ابدأ تشخيص القدرات</button><p class="hnote">التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p></section>
   <h2 class="mt16 mb8">اختر اختبارك</h2><div class="home2 hcrs">
     <div>${COURSES.filter(liveCount).map(courseCard).join('')}</div>
     <section class="card soon"><span class="lbl">قريبًا على مُعين</span>${COURSES.filter(c=>!liveCount(c)).map(c=>`<button data-c="${c.id}" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><span class="st"><b>${c.t}</b><small>${c.secs.map(x=>x.t).join('، ')}</small></span><span class="cgo">أبلغني ←</span></button>`).join('')}</section></div>
   ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
   <section class="card mt16"><h3 class="mb8">كيف يعمل مُعين؟</h3>${howtoHTML()}</section>
-  <section class="card"><h3 class="mb8">أسئلة شائعة</h3>${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','القسم الكمي من اختبار القدرات متاح كاملًا، واللفظي والتحصيلي وSTEP قريبًا. سجّل في قائمة الانتظار ونبلغك عند الإطلاق.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
-  bindCourses();$('#hStart').onclick=()=>startSection(COURSES[0],COURSES[0].secs[0])}
+  <section class="card"><h3 class="mb8">أسئلة شائعة</h3>${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','القسم الكمي من اختبار القدرات متاح كاملًا، والقسم اللفظي بدأ بالتشخيص والوحدة الأولى وتُضاف وحداته تباعًا. والتحصيلي وSTEP قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
+  bindCourses();$('#hStart').onclick=()=>go('course',{id:'qudurat'})}
 /* ---------- plans page (paywall) ---------- */
 function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats).reduce((x,s)=>x+s.n,0);
   const head=why==='trial'?['أنهيت دروسك التجريبية','اشترك لتكمل خطتك كما هي، من حيث توقفت.']
     :why==='test'?['الاختبارات الشاملة للمشتركين','اشترك لتختبر نفسك بظروف الاختبار الحقيقي.']
     :['الاشتراك في مُعين','ابدأ بالتشخيص، وجرّب '+AD(TRIAL_N)+' دروس كاملة، ثم اختر باقتك.'];
   app.innerHTML=`<button class="muted mb8" data-go="${S.user&&S.diag&&S.diag.done?'dash':'home'}">‹ الرئيسية</button>
-  <section class="hero center"><div class="kick">القدرات العامة · الكمي</div><h1>${head[0]}</h1><p>${head[1]}</p>
+  <section class="hero center"><div class="kick">القدرات العامة · ${SN()}</div><h1>${head[0]}</h1><p>${head[1]}</p>
    ${why==='trial'&&answered?`<div class="facts pfacts"><span>حللت ${AD(answered)} سؤالًا</span><span>درجتك المتوقعة ${AD(Math.round(overall()*100))} من ١٠٠</span></div>`:''}</section>
   <div class="grid2 plans">${PLANS.map(p=>`<section class="card plan${p.best?' best':''}">${p.best?'<span class="chip o">الأنسب لأغلب الطلاب</span>':''}<h2>${p.t}</h2>
     <div class="pr"><b>${AD(p.p)}</b> ريالًا <span>${p.per}</span></div><p class="muted">${p.d}</p>
@@ -846,13 +881,13 @@ function unlock(a){const {u,i}=a;const L=U[u].ls[i];const n=TRIAL_N-TRIAL_LEFT+1
   <button class="btn mt16" id="uok">افتح الدرس</button><button class="btn sec mt8" data-go="pricing">اعرض الباقات</button></section>`;
   $('#ubk').onclick=()=>a.from==='unit'?go('unit',{u}):go('dash');
   $('#uok').onclick=async e=>{const b=e.currentTarget;b.disabled=true;
-    try{const {data,error}=await sb.rpc('unlock_trial_lesson',{lid:u+'.'+i});if(error)throw error;
+    try{const {data,error}=await sb.rpc('unlock_trial_lesson',{lid:SECS[SEC].pre+u+'.'+i});if(error)throw error;
       if(!data||!data.ok)return go('pricing',{why:'trial'});
       await reloadBank();go('lesson',a)}
     catch(err){b.disabled=false;toast('تعذّر فتح الدرس. تحقق من اتصالك ثم حاول مرة أخرى.')}}}
 function myCoursesHTML(){const M=myCourses();if(!M.length)return'';
-  return`<div class="mycs">${M.map(m=>{const live=m.X.live;const p=live?Math.round(overall()*100):0;
-    return`<button class="myc ${live?'lv':''}" style="--cc:${m.C.c}" data-mc="${m.k}"><span class="ci">${IC[m.C.ic]}</span><div><b>${m.C.t} · ${m.X.t}</b><span>${live?(S.diag&&S.diag.done?'إتقانك '+AD(p)+'٪':'لم تبدأ التشخيص'):'قريبًا · سنبلغك عند الإطلاق'}</span>${live&&S.diag&&S.diag.done?`<i class="pg"><i style="width:${p}%"></i></i>`:''}</div><em>${live?'افتح ←':'في الانتظار'}</em></button>`}).join('')}</div>`}
+  return`<div class="mycs">${M.map(m=>{const live=m.X.live;const st=m.X.id==='verbal'?ROOT.v:ROOT;const p=st.mpct||0;
+    return`<button class="myc ${live?'lv':''}" style="--cc:${m.C.c}" data-mc="${m.k}"><span class="ci">${IC[m.C.ic]}</span><div><b>${m.C.t} · ${m.X.t}</b><span>${live?(st.diag&&st.diag.done?'إتقانك '+AD(p)+'٪':'لم تبدأ التشخيص'):'قريبًا · سنبلغك عند الإطلاق'}</span>${live&&st.diag&&st.diag.done?`<i class="pg"><i style="width:${p}%"></i></i>`:''}</div><em>${live?'افتح ←':'في الانتظار'}</em></button>`}).join('')}</div>`}
 function bindMy(){app.querySelectorAll('[data-mc]').forEach(b=>b.onclick=()=>{const [c,x]=b.dataset.mc.split('.');const C=COURSES.find(y=>y.id===c);const X=C.secs.find(y=>y.id===x);X.live?startSection(C,X):go('course',{id:c})})}
 function courses(){if(!S.user)return go('home');
   app.innerHTML=`<h2 class="mb8">دوراتي</h2>${myCoursesHTML()||'<p class="muted mb8">لم تسجّل في أي دورة بعد.</p>'}
@@ -860,9 +895,9 @@ function courses(){if(!S.user)return go('home');
 function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
   app.innerHTML=`<button class="muted mb8" data-go="${S.user?'courses':'home'}">‹ كل الاختبارات</button>
   <section class="chero" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><div><div class="kick">${c.en}</div><h1>${c.t}</h1><p>${c.about}</p></div></section>
-  <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const qd=x.live&&S.diag&&S.diag.done;
+  <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const st=x.id==='verbal'?ROOT.v:ROOT;const qd=x.live&&st.diag&&st.diag.done;
     return`<div class="sec ${x.live?'lv':''}" style="--cc:${c.c}"><div class="sh"><h3>${x.t}</h3><span class="pth ${x.live?'p2':'p1'}">${x.live?'متاح':'قريبًا'}</span></div><p>${x.d}</p>
-     ${x.live?(qd?`<div class="bar mt8"><i style="width:${Math.round(overall()*100)}%"></i></div><p class="muted mt8">إتقانك الحالي ${AD(Math.round(overall()*100))}٪</p>`:`<p class="muted mt8">تشخيص · خطة يومية · ${AD(U.reduce((s,u)=>s+u.ls.length,0))} درسًا · ${AD(TESTS.length)} اختبارات شاملة</p>`):''}
+     ${x.live?(qd?`<div class="bar mt8"><i style="width:${st.mpct||0}%"></i></div><p class="muted mt8">إتقانك الحالي ${AD(st.mpct||0)}٪</p>`:`<p class="muted mt8">تشخيص قصير · خطة يومية · دروس مشروحة · تدريب يعيد عليك أخطاءك</p>`):''}
      <button class="btn ${x.live?'':'sec'} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?startSection(c,x):joinWait(c,x)})}
 
@@ -922,7 +957,7 @@ function login(){
         const m=r.error.message||'';return err(/already registered|already exists/i.test(m)?'هذا البريد مسجّل من قبل. اختر «لدي حساب».':/invalid login/i.test(m)?'البريد أو كلمة المرور غير صحيحة.':/confirm/i.test(m)?'يحتاج البريد إلى تأكيد. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.':'تعذّر الإكمال: '+esc(m))}
       if(!r.data.session)return err('أرسلنا رسالة تأكيد إلى بريدك. افتحها ثم ارجع وسجّل الدخول.');
       UID=r.data.session.user.id;
-      if(up){if(S.uid&&S.uid!==UID)S=fresh();await sb.from('profiles').upsert({id:UID,nickname:nick,guardian_ok:true});S.user={name:nick,via:'email',since:today()};S.uid=UID;save()}
+      if(up){if(ROOT.uid&&ROOT.uid!==UID)resetState();await sb.from('profiles').upsert({id:UID,nickname:nick,guardian_ok:true});S.user={name:nick,via:'email',since:today()};S.uid=UID;save()}
       else{S.user=S.user||{name:'طالب',via:'email',since:today()};await pullRemote()}
       visit();if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
       go(S.diag&&S.diag.done?(S.planStart?'dash':'setup'):'diagIntro')
@@ -970,10 +1005,10 @@ function diagIntro(){
   const at=S.diag?S.diag.ans.filter(a=>a!=null).length:0;
   app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(1)} من ${AD(2)}: التشخيص</span>
     <h2 class="mt8">${S.user?'أهلًا '+esc(S.user.name)+'، ':''}لنعرف من أين نبدأ.</h2>
-    <p class="mt8"><b>لماذا التشخيص؟</b> لأن الخطة لا تكون واحدة لكل الطلاب. من يتقن الكسور لا يحتاج أن يدرسها كاملة، ومن يخطئ في النسبة يحتاج وقتًا أطول فيها. التشخيص يحدد لكل وحدة مسارها.</p>
+    <p class="mt8"><b>لماذا التشخيص؟</b> لأن الخطة لا تكون واحدة لكل الطلاب. ${SEC==='v'?'من يتقن التناظر لا يحتاج أن يدرسه كاملًا، ومن يخطئ في القطعة الطويلة يحتاج وقتًا أطول فيها.':'من يتقن الكسور لا يحتاج أن يدرسها كاملة، ومن يخطئ في النسبة يحتاج وقتًا أطول فيها.'} التشخيص يحدد لكل وحدة مسارها.</p>
     <ul class="sum mt12"><li>${AD(DIAG_N)} سؤالًا: ثلاثة من كل وحدة من الوحدات ${AD(NU)}.</li><li>نحو ${AD(DIAG_MIN)} دقيقة، ولا مؤقت يضغط عليك.</li>
       <li>لن ترى التصحيح أثناء الحل، بل في النهاية مع شرح كل سؤال.</li><li>إن لم تعرف الحل فاضغط «لا أعرف» ولا تخمّن، فالتخمين يخفي موضع ضعفك.</li></ul>
-    <p class="muted">جهّز ورقة وقلمًا، ولا تستعمل الآلة الحاسبة.</p></section>
+    <p class="muted">${SEC==='v'?'اقرأ كل سؤال إلى آخره قبل أن تنظر في الخيارات.':'جهّز ورقة وقلمًا، ولا تستعمل الآلة الحاسبة.'}</p></section>
   <button class="btn" id="st">${at?'أكمل من السؤال '+AD(at+1):'ابدأ التشخيص'}</button>`;
   $('#st').onclick=()=>{if(!S.diag){S.diag={ans:Array(DIAG_N).fill(null),pick:Array(DIAG_N).fill(-1),seed:Date.now()%99991,done:false};save()}go('diag')}}
 function diag(){const D=S.diag;const k=D.ans.findIndex(a=>a==null);if(k<0){D.done=true;save();return go('result')}
@@ -989,13 +1024,13 @@ function fpHTML(mode){
     const dots=mode==='diag'?[0,1,2].map(i=>`<i class="${i<d?'on':''}"></i>`).join(''):[0,1,2,3,4].map(i=>`<i class="${m>i*20+10?'on':''}"></i>`).join('');
     return`<div class="fprow"><span class="nm">${un.n}</span><span class="dots ${(mode==='diag'?d<2:m<50)?'w':''}">${dots}</span><span class="pc">${mode==='diag'?AD(d)+'/'+AD(3):AD(m)+'٪'}</span></div>`}).join('');
   const tot=S.diag.ans.filter(a=>a===1).length;
-  return`<div class="fp"><div class="fph"><b>${S.user?'بصمة '+esc(S.user.name)+' في الكمي':'بصمتك في الكمي'}</b><span>مُعين</span></div>${rows}
+  return`<div class="fp"><div class="fph"><b>${S.user?'بصمة '+esc(S.user.name)+' في '+SN():'بصمتك في '+SN()}</b><span>مُعين</span></div>${rows}
   <div class="fpfoot"><div>صحيح التشخيص<b>${AD(tot)} / ${AD(DIAG_N)}</b></div><div>${mode==='diag'?'أضعف وحدة':'الإتقان الحالي'}<b>${mode==='diag'?U[weakest()].n:AD(Math.round(overall()*100))+'٪'}</b></div></div></div>`}
 function shareCard(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   g.fillStyle='#0A2340';g.fillRect(0,0,W,H);g.strokeStyle='rgba(127,195,234,.08)';g.lineWidth=2;
   for(let x=0;x<W;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
   g.direction='rtl';g.textAlign='right';const F='"IBM Plex Sans Arabic",Tahoma,sans-serif';
-  g.fillStyle='#F29A38';g.font='700 40px '+F;g.fillText('مُعين · القدرات الكمي',W-80,120);g.fillStyle='#fff';g.font='700 64px '+F;g.fillText('بصمتي في الكمي',W-80,215);
+  g.fillStyle='#F29A38';g.font='700 40px '+F;g.fillText('مُعين · القدرات '+SN(),W-80,120);g.fillStyle='#fff';g.font='700 64px '+F;g.fillText('بصمتي في '+SN(),W-80,215);
   U.forEach((un,u)=>{const y=330+u*88,d=diagScore(u)||0;g.fillStyle='#DCE6F0';g.font='500 36px '+F;g.fillText(un.n.split(' ').slice(0,3).join(' '),W-80,y+12);
     for(let i=0;i<3;i++){g.fillStyle=i<d?(d<2?'#F29A38':'#7FC3EA'):'rgba(255,255,255,.12)';g.fillRect(300-i*80-70,y-14,66,28)}});
   g.fillStyle='#fff';g.font='700 56px '+F;g.fillText(AD(S.diag.ans.filter(a=>a===1).length)+' من '+AD(DIAG_N),W-80,1200);
@@ -1009,7 +1044,7 @@ function result(){const D=S.diag;
     return`<div class="mi"><div class="mt"><b>${AD(k+1)}. ${U[q.u].n}</b><span class="pth ${ok?'p2':'p0'}">${ok?'صحيح':D.pick[k]<0?'لا أعرف':'خطأ'}</span></div><div class="mq">${qStem(q)}</div><div class="muted mt8"><b>الحل:</b> ${q.s}</div>${!ok&&q.f?`<div class="mf">الخطأ الشائع: ${q.f}</div>`:''}</div>`}).join('')}</div></details></section>`;
   if($('#sv1'))$('#sv1').onclick=()=>{loginMode='up';go('login')};
   $('#sh').onclick=async()=>{try{const b=await shareCard();const f=new File([b],'muin-fingerprint.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'بصمتي في القدرات الكمي'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'بصمتي في القدرات '+SN()});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='muin-fingerprint.png';a.click();toast('حُفظت البطاقة صورةً')}}catch(e){toast('تعذّرت المشاركة من هذا المتصفح')}}}
 function setup(){
   app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(2)} من ${AD(2)}: موعد اختبارك</span><h2 class="mt8">متى اختبارك؟</h2>
@@ -1034,7 +1069,7 @@ function plan(){
   <p class="muted">أهلًا ${esc(S.user.name)} · ${exDays>=0?'باقي '+AD(exDays)+' يومًا على اختبارك':'مضى موعد اختبارك'}</p>
   <section class="card"><span class="lbl">مهمة اليوم</span>
     ${T.next.length?`<div class="task">${T.next.map((x,n)=>`<button class="${x.k}" data-it="${n}"><b>${x.k==='l'?AD((x.u+1)+'.'+(x.i+1)):x.k==='s'?'أ'+AD(x.n+1):'ش'+AD(x.n+1)}</b><div>${x.k==='l'?(U[x.u].ls[x.i].w||U[x.u].ls[x.i].t):itemTitle(x)}<small>${x.k==='l'?'درس من '+U[x.u].n+' · '+(pathOf(x.u)===2?'مراجعة سريعة ثم تدريب':'شرح ثم تدريب'):x.k==='s'?'أسلوب حل · مثال بطريقتين ثم تدريب':'اختبار شامل · '+AD(TESTS[x.n].length)+' سؤالًا بلا تلميحات'}${hasVid(x.k==='l'?vidKey('lesson',x.u,x.i):x.k==='s'?vidKey('strat',x.n):'-')?' · فيه فيديو':''}</small></div></button>`).join('')}</div>`:'<p class="mt8">أنهيت الخطة كلها. أعد الاختبارات الشاملة، وراجع «أخطائي».</p>'}
-    <details class="idea"><summary>لماذا هذه المهمة اليوم؟</summary><div class="ideabox">${T.next[0]&&T.next[0].k==='l'?`<p>${WHYU[T.next[0].u]}</p><p>مسارك في هذه الوحدة: <b>${PATHN[pathOf(T.next[0].u)]}</b>. ${PATHD[pathOf(T.next[0].u)]}</p>`:T.next[0]&&T.next[0].k==='s'?'<p>أساليب الحل تختصر الوقت في كل الوحدات، فوزّعناها على أسابيع الخطة لتطبّقها في الدروس التالية مباشرة.</p>':'<p>الاختبارات الشاملة تدرّبك على ظروف الاختبار الحقيقي: أسئلة متنوعة، ووقت محدد، وتحليل للأخطاء بعدها.</p>'}</div></details>
+    <details class="idea"><summary>لماذا هذه المهمة اليوم؟</summary><div class="ideabox">${T.next[0]&&T.next[0].k==='l'?`<p>${whyU(T.next[0].u)}</p><p>مسارك في هذه الوحدة: <b>${PATHN[pathOf(T.next[0].u)]}</b>. ${PATHD[pathOf(T.next[0].u)]}</p>`:T.next[0]&&T.next[0].k==='s'?'<p>أساليب الحل تختصر الوقت في كل الوحدات، فوزّعناها على أسابيع الخطة لتطبّقها في الدروس التالية مباشرة.</p>':'<p>الاختبارات الشاملة تدرّبك على ظروف الاختبار الحقيقي: أسئلة متنوعة، ووقت محدد، وتحليل للأخطاء بعدها.</p>'}</div></details>
   </section>
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>خطتك حتى الاختبار</h3><span class="muted">${AD(dn)} من ${AD(total)} مهمة</span></div>
     <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}</p></section>
@@ -1055,9 +1090,9 @@ function streakHTML(){const days=['أحد','اثنين','ثلاثاء','أربع
 function learn(){
   app.innerHTML=`<h2 class="mb8">تعلّم</h2>
   ${videoHTML('intro')?`<section class="card">${videoHTML('intro','مقدمة')}</section>`:''}
-  <section class="card" style="background:var(--navy);color:#fff"><div class="lk" style="color:var(--acc)">قبل الوحدات</div><h2 style="color:#fff">أساليب الحل</h2>
+  ${ST.length?`<section class="card" style="background:var(--navy);color:#fff"><div class="lk" style="color:var(--acc)">قبل الوحدات</div><h2 style="color:#fff">أساليب الحل</h2>
     <p style="color:#C9D6E4;font-size:15px;margin:6px 0 12px">${AD(ST.length)} أسلوبًا تتكرر في مئات الأسئلة: متى تستخدم كل أسلوب، وكيف تفكر فيه، ولماذا يصح، ومثال محلول بطريقتين لترى الوقت الذي يوفّره.</p>
-    <button class="btn" data-go="strats">افتح أساليب الحل</button></section>
+    <button class="btn" data-go="strats">افتح أساليب الحل</button></section>`:''}
   <h3 class="mt16 mb8">الوحدات</h3><div class="grid3">${U.map((un,u)=>`<button class="tile" data-u="${u}"><div class="n">الوحدة ${AD(u+1)} · ${PATHN[pathOf(u)]}</div><h3>${un.n}</h3><p>${AD(un.ls.length)} دروس${un.ls.some((_,i)=>hasVid(vidKey('lesson',u,i)))||hasVid(vidKey('unit',u))?' · <span class="vb">فيها فيديو</span>':''}</p><div class="pg"><i style="width:${unitProg(u)*100}%"></i></div></button>`).join('')}</div>`;
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('unit',{u:+b.dataset.u}))}
 function unit(a){const u=a.u,un=U[u];
@@ -1065,12 +1100,12 @@ function unit(a){const u=a.u,un=U[u];
   <div class="tgrid"><div><section class="card"><div class="lk">الوحدة ${AD(u+1)}</div><h2>${un.n}</h2>
   ${videoHTML(vidKey('unit',u),'مقدمة الوحدة')}<p class="mt8">${un.intro.replace(/:$/,'.')}</p>
   <div class="tip"><b>بعد هذه الوحدة تستطيع</b>${un.goal}</div>
-  <div class="mis mt12"><b>لماذا في هذا الموضع من الخطة؟</b>${WHYU[u]}</div></section></div>
-  <aside><section class="card"><h3 class="mb8">الدروس</h3>${un.ls.map((L,i)=>{const id=u+'.'+i;const m=S.done[id]?'<em class="m">أتقنته</em>':S.studied[id]?'<em class="s">درسته</em>':isLocked(u,i)&&!TRIAL_LEFT?`<em class="lk2" title="للمشتركين">${IC.lock}</em>`:'';
+  <div class="mis mt12"><b>لماذا في هذا الموضع من الخطة؟</b>${whyU(u)}</div></section></div>
+  <aside><section class="card"><h3 class="mb8">الدروس</h3>${un.ls.map((L,i)=>{const id=u+'.'+i;const m=L.soon?'<em class="lk2">قريبًا</em>':S.done[id]?'<em class="m">أتقنته</em>':S.studied[id]?'<em class="s">درسته</em>':isLocked(u,i)&&!TRIAL_LEFT?`<em class="lk2" title="للمشتركين">${IC.lock}</em>`:'';
     return`<button class="ll" style="padding:10px 0" data-l="${i}"><b>${AD((u+1)+'.'+(i+1))}</b><span>${L.w||L.t}${hasVid(vidKey('lesson',u,i))?' <span class="vb">▶</span>':''}</span>${m}</button>`}).join('')}</section>
   <section class="card"><span class="pth p${pathOf(u)}">${PATHN[pathOf(u)]}</span><p class="muted mt8">${PATHD[pathOf(u)]}</p></section></aside></div>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go('lesson',{u,i:+b.dataset.l,from:'unit'}))}
-function strats(){
+function strats(){if(!ST.length){app.innerHTML=`<button class="muted mb8" data-go="learn">‹ تعلّم</button><section class="card center"><h2>الاستراتيجيات</h2><p class="muted mt8">تُضاف استراتيجيات ${SN()} قريبًا.</p></section>`;return}
   app.innerHTML=`<button class="muted mb8" data-go="learn">‹ تعلّم</button><h2 class="mb8">أساليب الحل</h2><p class="mb8">${BANK.intro0}</p>
   <div class="grid2">${ST.map((s,n)=>`<button class="tile" data-s="${n}"><div class="n">الأسلوب ${AD(n+1)}${S.sdone[n]?' · ✓':''}</div><h3>${s.t}</h3><p>${strip(s.when)}</p>${hasVid(vidKey('strat',n))?'<span class="vb">▶ فيه فيديو</span>':''}</button>`).join('')}</div>
   <section class="card mt16"><h3 class="mb8">أي أسلوب أستخدم؟</h3><table class="chartt">${CHART.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></section>`;
@@ -1099,13 +1134,13 @@ function lesson(a){const {u,i}=a;const L=U[u].ls[i];let k=a.k||0;
   if(L.lad){const q=L.lad.q2;C.push({k:'مثال ٢ · بمستوى الاختبار',t:'طريقتان للحل نفسه',h:`<div class="exq2">${q[0]}</div><div class="two"><div><div class="h">الطريق المعتاد <i>${q[3]}</i></div>${ol(q[1])}</div><div class="sht"><div class="h">الطريق المختصر <i>${q[4]}</i></div>${ol(q[2])}</div></div>`});
     const q3=L.lad.q3;C.push({k:'مثال ٣ · مستوى التحدي',t:'كل خطوة ومعها سببها',h:`<div class="exq2">${q3[0]}</div>${ol(q3[1],'rv',1)}<button class="reveal" data-rv>اعرض الخطوة التالية</button>`})}
   C.push({k:'أكمل أنت',t:'أكمل الفراغات على ورقتك',h:`<div class="exq2">${L.fade[0]}</div>${ol(L.fade[1])}<button class="reveal" data-ans>اعرض الإجابة</button><div class="tip hide" id="fans"><b>الإجابة</b>${L.fade[2]}</div>`});
-  if(L.lad){const e=L.lad.err;C.push({k:'اكتشف الخطأ',t:'هذا حل طالب. اضغط الخطوة الخاطئة',h:`<div class="exq2">${e[0]}</div>${ol(e[1],'err')}<div id="efix"></div>`,err:e})}
+  if(L.lad){const e=L.lad.err;C.push({k:SECS[SEC].err,t:SECS[SEC].errT,h:`<div class="exq2">${e[0]}</div>${ol(e[1],'err')}<div id="efix"></div>`,err:e})}
   C.push({k:'الخطأ الشائع',t:'أين يخطئ الطلاب هنا؟',h:`<div class="mis"><b>الخطأ الشائع</b>${L.mis}</div><div class="tip"><b>في الاختبار</b>${L.trick}</div><div class="side">${L.side.map(n=>`<div><b class="t">${n[0]}</b>${n[1]}${n[2]?`<div class="nx">مثال: ${n[2]}</div>`:''}</div>`).join('')}</div>`});
   if(L.exam)C.push({k:'كما يأتي في الاختبار',t:L.exam.intro||'جرّب سؤالًا بصيغة الاختبار',h:`<div id="exq"></div><p class="muted">الوقت المناسب: ${L.exam.time}</p><div id="exw"></div>`,exam:true});
   C.push({k:'الخلاصة',t:'احفظ هذه',h:`<ul class="sum">${L.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`});
   k=Math.min(k,C.length-1);const c=C[k];const last=k===C.length-1;
   const lid=(u+1)+'.'+(i+1);
-  app.innerHTML=`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><span class="qcount">الدرس ${AD(lid)} · ${L.t}</span>${CT.pdfs[lid]?`<button class="pdfb" id="pdfb">${IC.book}ملخص الدرس</button>`:''}</div>
+  app.innerHTML=`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><span class="qcount">الدرس ${AD(lid)} · ${L.t}</span>${CT.pdfs[SECS[SEC].pre+lid]?`<button class="pdfb" id="pdfb">${IC.book}ملخص الدرس</button>`:''}</div>
   <div class="lnav">${C.map((_,n)=>`<i class="${n<k?'done':n===k?'on':''}"></i>`).join('')}</div>
   <section class="card lcard"><div class="lk">${c.k}</div><h2>${c.t}</h2>${c.h}</section>
   <div class="dock"><div class="row">${k?'<button class="btn sec" id="pv">السابق</button>':''}<button class="btn" id="nx">${last?'ابدأ التدريب':'التالي'}</button></div>${last?'':'<button class="skip" id="sk">انتقل إلى التدريب</button>'}</div>`;
@@ -1118,7 +1153,7 @@ function lesson(a){const {u,i}=a;const L=U[u].ls[i];let k=a.k||0;
       app.querySelectorAll('#exq .opt').forEach((x,n)=>{x.disabled=true;if(n===it.ans)x.classList.add('ok');else if(n===p)x.classList.add('no')});
       $('#exw').innerHTML=`<div class="fb ${p===it.ans?'ok':'no'}"><h3>${p===it.ans?'صحيح':'ليست هذه'}</h3>${L.exam.why}</div>`})}
   $('#x').onclick=()=>a.from==='unit'?go('unit',{u}):go('plan');
-  if($('#pdfb'))$('#pdfb').onclick=()=>openPdf(lid,L.t);
+  if($('#pdfb'))$('#pdfb').onclick=()=>openPdf(SECS[SEC].pre+lid,L.t);
   if($('#pv'))$('#pv').onclick=()=>{a.k=k-1;window.scrollTo(0,0);lesson(a)};
   const start=()=>{S.studied[u+'.'+i]=true;save();go('practice',{kind:'lesson',u,i,refs:pickQs(u,i)})};
   $('#nx').onclick=()=>{if(last)return start();a.k=k+1;window.scrollTo(0,0);lesson(a)};
@@ -1137,8 +1172,8 @@ function train(){const open=S.mist.filter(m=>!m.fixed&&getQ(m.ref));const P=buil
   <section class="card"><span class="lbl">تدريب اليوم</span><h3>${nl?(U[nl.u].ls[nl.i].w||U[nl.u].ls[nl.i].t):'درس من اختيارك'}</h3><p class="muted mb8">${AD(SESSION_N)} أسئلة بتلميحات متدرجة، وشرح عند الخطأ.</p><button class="btn" id="td">ابدأ</button></section>
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">أخطائي</span><span class="chip o">${AD(open.length)}</span></div><h3>أعد حل ما أخطأت فيه</h3><p class="muted mb8">السؤال يخرج من القائمة حين تحله صحيحًا.</p><button class="btn dark" id="rm" ${open.length?'':'disabled'}>أعد حل ${AD(Math.min(open.length,SESSION_N))} أسئلة</button></section></div>
   ${open.length?`<section class="card mt12"><h3 class="mb8">قائمة أخطائي</h3><div class="mlist">${open.slice(0,8).map(m=>{const q=getQ(m.ref);const u=unitOf(m.ref);const lo=lessonOf(m.ref);return`<div class="mi"><div class="mt"><span class="chip">${u!=null?U[u].n:m.ref[0]==='s'?'أساليب الحل':'اختبار'}</span><span class="muted">${m.n>1?'تكرر '+AD(m.n)+' مرات':''}</span></div><div class="mq">${qStem(q)}</div>${q.f?`<div class="mf">${q.f}</div>`:''}${lo?`<button class="reveal" data-rl="${lo[0]}.${lo[1]}">راجع شرح الدرس ${AD((lo[0]+1)+'.'+(lo[1]+1))}</button>`:''}</div>`}).join('')}</div></section>`:''}
-  <section class="card mt12"><h3>الاختبارات الشاملة</h3><p class="muted mb8">${AD(TESTS.length)} اختبارات من ${AD(TESTS[0].length)} سؤالًا، بلا تلميحات، ويظهر التصحيح في النهاية مع رقم الدرس الذي تراجعه.</p>
-    <div class="route">${TESTS.map((t,k)=>`<div><span>الاختبار ${AD(k+1)}</span><button class="chip" data-t="${k}">${S['t'+k]!=null?'نتيجتك '+AD(S['t'+k])+' · أعده':'ابدأ'}</button></div>`).join('')}</div></section>`;
+  ${TESTS.length?`<section class="card mt12"><h3>الاختبارات الشاملة</h3><p class="muted mb8">${AD(TESTS.length)} اختبارات من ${AD(TESTS[0].length)} سؤالًا، بلا تلميحات، ويظهر التصحيح في النهاية مع رقم الدرس الذي تراجعه.</p>
+    <div class="route">${TESTS.map((t,k)=>`<div><span>الاختبار ${AD(k+1)}</span><button class="chip" data-t="${k}">${S['t'+k]!=null?'نتيجتك '+AD(S['t'+k])+' · أعده':'ابدأ'}</button></div>`).join('')}</div></section>`:'<section class="card mt12"><h3>الاختبارات الشاملة</h3><p class="muted">تُضاف قريبًا.</p></section>'}`;
   $('#td').onclick=()=>{if(nl)go('practice',{kind:'lesson',u:nl.u,i:nl.i,refs:pickQs(nl.u,nl.i)});else go('learn')};
   $('#rm').onclick=()=>go('practice',{kind:'mist',refs:open.slice(0,SESSION_N).map(m=>m.ref)});
   app.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const [u,i]=b.dataset.rl.split('.').map(Number);go('lesson',{u,i,from:'unit'})});
@@ -1191,7 +1226,7 @@ function board(){if(!S.user||!S.diag||!S.diag.done)return go('home');visit();
   let days='—';if(S.exam){const d=Math.ceil((parseD(S.exam)-new Date())/864e5);days=d>=0?AD(d):'انتهى'}
   app.innerHTML=`<h2 class="mb8">لوحتي</h2>
   <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-    <div class="kpi"><div class="k">الدرجة المتوقعة في الكمي</div><div class="v">${AD(est)}<small>٪ ± ${AD(pm)}</small></div><div class="k">تقدير تقريبي يدق كلما تدربت</div></div>
+    <div class="kpi"><div class="k">الدرجة المتوقعة في ${SN()}</div><div class="v">${AD(est)}<small>٪ ± ${AD(pm)}</small></div><div class="k">تقدير تقريبي يدق كلما تدربت</div></div>
     <div class="kpi"><div class="k">الأيام الباقية</div><div class="v">${days}</div><div class="k">على اختبارك</div></div>
     <div class="kpi"><div class="k">إنجاز الخطة</div><div class="v">${AD(Math.round(dn/P.items.length*100))}<small>٪</small></div><div class="k">${AD(dn)} من ${AD(P.items.length)} مهمة</div></div>
     <div class="kpi"><div class="k">أخطاء مفتوحة</div><div class="v">${AD(open.length)}</div><div class="k">تعود إليك حتى تحلها</div></div></div>
@@ -1199,9 +1234,9 @@ function board(){if(!S.user||!S.diag||!S.diag.done)return go('home');visit();
   <section class="card"><h3>ولي الأمر</h3><p class="muted mb8">أرسل له ملخص الأسبوع برسالة واحدة.</p><button class="btn sec" id="wa">أرسل الملخص عبر واتساب</button></section>
   <section class="card bookline"><div class="bk"></div><div><h3>كتاب «قدرات بعمق»</h3><p class="muted">${CT.store.url?'النسخة الكاملة من الشرح والأمثلة والاختبارات.':'الشرح الكامل لكل درس والاختبارات الشاملة مطبوعة. قريبًا في متجر مُعين.'}</p>${CT.store.url?`<a class="btn mt8" href="${esc(CT.store.url)}" target="_blank" rel="noopener">اشترِ الكتاب${CT.store.price?' · '+esc(CT.store.price):''}</a>`:''}</div></section></aside></div>
   <p class="center mt12"><button class="muted" id="rs" style="text-decoration:underline">إعادة التشخيص من البداية</button> · <button class="muted" data-go="privacy" style="text-decoration:underline">سياسة الخصوصية</button>${sb&&UID?' · <button class="muted" id="lo" style="text-decoration:underline">تسجيل الخروج</button>':''}</p>`;
-  if($('#lo'))$('#lo').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}UID=null;IS_ADMIN=false;fullP=null;setBank(PUBB,false);S=fresh();try{localStorage.removeItem(KEY)}catch(e){}go('home')};
+  if($('#lo'))$('#lo').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}UID=null;IS_ADMIN=false;resetBanks();resetState();try{localStorage.removeItem(KEY)}catch(e){}go('home')};
   $('#wa').onclick=()=>{const wk=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length;
-    const txt=`ملخص ${S.user.name} في القدرات الكمي هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(wk)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا\n• تحتاج تركيزًا: ${U[weakest()].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
+    const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(wk)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا\n• تحتاج تركيزًا: ${U[weakest()].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
   $('#rs').onclick=()=>{if(confirm('ستُحذف نتيجة التشخيص الحالية وتُبنى خطتك من جديد. هل تريد المتابعة؟')){S.diag=null;S.planStart=null;save();go('diagIntro')}}}
 
@@ -1278,7 +1313,8 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
 function start(){if(location.hash==='#admin')return go('admin');go(S.user&&S.diag&&S.diag.done?'dash':'home')}
 (async()=>{
   if(sb){try{const {data}=await sb.from('content').select('data').eq('id',1).maybeSingle();if(data)mergeCT(data.data)}catch(e){}
-    try{const {data}=await sb.from('bank').select('data').eq('id','public').maybeSingle();if(data&&data.data&&data.data.units){PUBB=data.data;if(!FULL)setBank(PUBB,false)}}catch(e){}
+    try{const {data}=await sb.from('bank').select('data').eq('id','public').maybeSingle();if(data&&data.data&&data.data.units){PUBB=BANKS.q.pub=data.data;if(!FULL&&SEC==='q')setBank(PUBB,false)}}catch(e){}
+    try{if(localStorage.getItem('muin_sec')==='v')await useSec('v')}catch(e){}
     try{const {data}=await sb.auth.getSession();if(data&&data.session){UID=data.session.user.id;await pullRemote();await loadFull();visit()}}catch(e){}}
   else{try{const r=await fetch('content.json',{cache:'no-store'});if(r.ok)mergeCT(await r.json())}catch(e){}loadDraft()}
   if(RECOVERY)return go('newpass');start()})();

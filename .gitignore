@@ -2,4 +2,5 @@
 .env.*
 *.pdf
 bank.json
+bank-verbal.json
 .publish-state.json
