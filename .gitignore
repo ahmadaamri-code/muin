@@ -1,0 +1,5 @@
+.env
+.env.*
+*.pdf
+bank.json
+.publish-state.json
