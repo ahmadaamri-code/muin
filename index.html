@@ -44,6 +44,7 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:20px;padding:1px 10px;background:#E4EEF8;color:var(--teal2)}
 .chip.o{background:#FDEBD6;color:#A85A12}
+.chip.hot{background:#FCE4E2;color:#B3362C}
 .lbl{font-size:13px;font-weight:600;color:var(--teal2);margin-bottom:4px;display:block}
 /* home */
 .hero{background:var(--navy);color:#fff;border-radius:22px;padding:30px 22px 24px;position:relative;overflow:hidden;margin-bottom:14px}
@@ -1044,7 +1045,7 @@ function tuBlock(b){switch(b.k){
   case'fig':return tuFig(b.x);
   case'tab':return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}return''}
 function tuQ(q,key,pick){const done=pick!=null,why=Array.isArray(q.why)?q.why:null,ok=pick===q.a;
-  return`<section class="card tq mt12" data-k="${key}"><div class="tqh">${q.pat?`<span class="chip o">${tx(q.pat)}</span>`:''}${q.tag?`<span class="chip">${tx(q.tag)}</span>`:''}${q.lv?`<span class="chip">${TLV[q.lv]||''}</span>`:''}</div>
+  return`<section class="card tq mt12" data-k="${key}"><div class="tqh">${q.pat?`<span class="chip o">${tx(q.pat)}</span>`:''}${q.tag?`<span class="chip">${tx(q.tag)}</span>`:''}${q.lv?`<span class="chip">${TLV[q.lv]||''}</span>`:''}${q.hot?'<span class="chip hot">يتكرر في الاختبار</span>':''}</div>
    ${q.fig?tuFig(q.fig):''}<div class="qtext">${tx(q.q)}</div>
    <div class="opts ${q.o.every(o=>o.length<=14&&!/[^؀-ۿ]{11,}/.test(o))?'g2':''}">${q.o.map((o,n)=>`<button class="opt ${done?(n===q.a?'ok':n===pick?'no':''):''}" data-n="${n}" ${done?'disabled':''}><i>${LET[n]}</i><span>${tx(o)}</span></button>`).join('')}</div>
    ${done?(why?`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة':'ليست هذه، الصحيحة ('+LET[q.a]+')'}</b> تفكير واضع السؤال في كل خيار:</div><ul class="tws">${q.o.map((o,n)=>`<li class="${n===q.a?'y':n===pick?'n':''}"><b>${LET[n]}</b><span>${tx(why[n])}</span></li>`).join('')}</ul>`
@@ -1078,7 +1079,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       else if(s===1)body=d.sum.map((g,i)=>`<section class="card mt12 tu"><span class="lbl">${AD(i+1)} · ${tx(g.h)}</span>${g.b.map(tuBlock).join('')}</section>`).join('');
       else if(s===2)body=`<p class="muted">ثمانية قوالب يتكرر منها السؤال. أجب أولًا، ثم اقرأ لماذا وُضع كل خيار خاطئ: هذا ما يجعلك تميّز الفخ في الاختبار.</p>`+d.ex.map((q,i)=>tuQ(q,'ex:'+i,st.ex[i])).join('');
       else if(s===3)body=`<section class="card"><div class="tmh"><b>تدريب متدرّج · ${AD(prN)} سؤالًا</b><span>${AD(prOk)} من ${AD(prA)}</span></div><div class="bar mt8"><i style="width:${prA*100/prN}%"></i></div>
-         ${prA===prN?`<p class="mt8">${prOk>=12?'ممتاز، أنت جاهز لأسئلة هذا الفصل.':prOk>=9?'جيد، راجع بطاقات الفخاخ ثم أعد أخطاءك.':'راجع الملخص والأنماط ثم أعد أخطاءك.'}</p>`:''}
+         ${prA===prN?`<p class="mt8">${prOk>=prN*.8?'ممتاز، أنت جاهز لأسئلة هذا الفصل.':prOk>=prN*.6?'جيد، راجع بطاقات الفخاخ ثم أعد أخطاءك.':'راجع الملخص والأنماط ثم أعد أخطاءك.'}</p>`:''}
          ${prA>prOk?`<button class="btn sec mt12" id="tre">أعد الأسئلة التي أخطأت فيها (${AD(prA-prOk)})</button>`:''}</section>`+d.pr.map((q,i)=>tuQ(q,'pr:'+i,st.pr[i])).join('');
       else body=`<section class="card"><span class="lbl">بطاقات المراجعة</span><p class="muted mb8">راجعها بعد يوم، ثم بعد أسبوع، ثم ليلة الاختبار.</p><div class="tcards">${d.cards.map(([h,x])=>`<div class="tcard"><h4>${tx(h)}</h4><p>${tx(x)}</p></div>`).join('')}</div></section>
         <section class="card mt12"><span class="lbl">فخاخ الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
