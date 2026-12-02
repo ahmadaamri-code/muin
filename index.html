@@ -655,12 +655,22 @@ function embed(url){url=(url||'').trim();if(!url)return'';
   let m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
   if(m)return`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" title="فيديو"></iframe>`;
   m=url.match(/vimeo\.com\/(\d+)/);if(m)return`<iframe src="https://player.vimeo.com/video/${m[1]}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="فيديو"></iframe>`;
+  m=url.match(/^lv:(\d+\.\d+)$/);if(m)return`<video data-lv="${m[1]}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video>`;/* lesson video in private storage */
   if(/\.(mp4|webm|m4v)(\?|$)/i.test(url))return`<video src="${esc(url)}" controls preload="metadata" playsinline></video>`;
   return null}
 function videoHTML(key,label){const v=CT.videos[key];if(!v||!v.url)return'';const e=embed(v.url);
   if(e===null)return`<a class="btn sec mb8" href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.title||label||'شاهد الفيديو')}</a>`;
   return`<div class="vwrap"><div class="vcap"><i>فيديو</i>${esc(v.title||label||'')}</div><div class="vid">${e}</div></div>`}
 const hasVid=k=>!!(CT.videos[k]&&CT.videos[k].url);
+/* lesson videos from private storage (lesson-videos): a short signed link, only for subscribers or a trial-unlocked lesson */
+async function lvLoad(v){const lid=v.dataset.lv;v.removeAttribute('data-lv');
+  const fail=t=>{const w=v.closest('.vid');if(w)w.outerHTML=`<p class="muted center mt8">${t}</p>`};
+  if(!sb||!UID)return fail('سجّل الدخول لمشاهدة فيديو الدرس.');
+  try{const st=sb.storage.from('lesson-videos');const {data,error}=await st.createSignedUrl(lid+'.mp4',4*3600);if(error||!data)throw error||new Error('nourl');
+    for(const [l,n] of [['ar','العربية'],['en','English']]){const r=await st.createSignedUrl(`${lid}.${l}.vtt`,4*3600);if(r.data){const t=document.createElement('track');t.kind='subtitles';t.srclang=l;t.label=n;t.src=r.data.signedUrl;v.appendChild(t)}}
+    v.src=data.signedUrl}
+  catch(e){fail('فيديو هذا الدرس للمشتركين، أو افتح الدرس ضمن تجربتك.')}}
+new MutationObserver(()=>document.querySelectorAll('video[data-lv]').forEach(lvLoad)).observe(document.documentElement,{childList:true,subtree:true});
 
 /* ---------- questions ---------- */
 // refs: 'u.i.j' lesson · 'd.k' diagnostic · 't.k.j' test · 's.k.j' strategy practice
@@ -966,7 +976,7 @@ function rt(s){if(s.indexOf('√')<0)return s;let o='',i=0;const grp=j=>{const o
     else{const m=s.slice(i).match(/^[−-]?[0-9A-Za-zΑ-ω.]+[⁰-⁹¹²³ⁿ]*/);if(m){r=m[0];i+=r.length;if(/^[A-Za-z]+$/.test(r)&&s[i]==='('){const k=grp(i);if(k>0){r+=s.slice(i,k+1);i=k+1}}}}
     o+=r?`<span class="rad">√<span class="radv">${rt(r)}</span></span>`:'√'}return o}
 const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة'];
-const TLV={1:'تذكّر',2:'فهم وحساب',3:'تحليل',4:'تطبيق'};
+const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
 let TU={};
 async function tuLoad(id){if(TU[id])return TU[id];let d=null;
   if(sb){try{const r=await sb.from('bank').select('data').eq('id','t_'+id).maybeSingle();d=r&&r.data&&r.data.data}catch(e){}}
