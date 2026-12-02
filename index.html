@@ -872,10 +872,10 @@ const COURSES=[
  {id:'step',t:'اختبار STEP',en:'STEP',c:'#8B7CF6',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
   about:'اختبار STEP من هيئة تقويم التعليم والتدريب، ويقيس كفايتك في اللغة الإنجليزية: القراءة، والتراكيب، والاستماع، وتحليل الكتابة.',
   secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]}];
-function liveCount(c){return c.secs.filter(x=>x.live).length}
+function liveCount(c){return c.secs.filter(x=>x.live||x.tah).length}
 function courseCard(c){const l=liveCount(c);
   return`<button class="crs" data-c="${c.id}" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><span class="cen">${c.en}</span><h3>${c.t}</h3><p>${c.sub}</p>
-   <div class="cs">${c.secs.map(x=>`<span class="${x.live?'lv':''}">${x.t}${x.live?'':' · قريبًا'}</span>`).join('')}</div>
+   <div class="cs">${c.secs.map(x=>`<span class="${x.live||x.tah?'lv':''}">${x.t}${x.live||x.tah?'':' · قريبًا'}</span>`).join('')}</div>
    <span class="cgo">${l?'ابدأ الآن ←':'قريبًا · أبلغني ←'}</span></button>`}
 function bindCourses(){app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go('course',{id:b.dataset.c}))}
 let intent=null;
@@ -898,7 +898,7 @@ function home(){
     <section class="card soon"><span class="lbl">قريبًا على مُعين</span>${COURSES.filter(c=>!liveCount(c)).map(c=>`<button data-c="${c.id}" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><span class="st"><b>${c.t}</b><small>${c.secs.map(x=>x.t).join('، ')}</small></span><span class="cgo">أبلغني ←</span></button>`).join('')}</section></div>
   ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
   <section class="card mt16"><h3 class="mb8">كيف يعمل مُعين؟</h3>${howtoHTML()}</section>
-  <section class="card"><h3 class="mb8">أسئلة شائعة</h3>${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','القسم الكمي من اختبار القدرات متاح كاملًا، والقسم اللفظي بدأ بالتشخيص والوحدة الأولى وتُضاف وحداته تباعًا. والتحصيلي وSTEP قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
+  <section class="card"><h3 class="mb8">أسئلة شائعة</h3>${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','القسم الكمي من اختبار القدرات متاح كاملًا، والقسم اللفظي بدأ بالتشخيص والوحدة الأولى وتُضاف وحداته تباعًا. وفي التحصيلي: الكيمياء والأحياء والفيزياء متاحة، والرياضيات قريبًا. واختبار STEP قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
   bindCourses();$('#hStart').onclick=()=>go('course',{id:'qudurat'})}
 /* ---------- plans page (paywall) ---------- */
 function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats).reduce((x,s)=>x+s.n,0);
@@ -948,9 +948,9 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
   app.innerHTML=`<button class="muted mb8" data-go="${S.user?'courses':'home'}">‹ كل الاختبارات</button>
   <section class="chero" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><div><div class="kick">${c.en}</div><h1>${c.t}</h1><p>${c.about}</p></div></section>
   <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const st=x.id==='verbal'?ROOT.v:ROOT;const qd=x.live&&st.diag&&st.diag.done;
-    return`<div class="sec ${x.live?'lv':''}" style="--cc:${c.c}"><div class="sh"><h3>${x.t}</h3><span class="pth ${x.live?'p2':'p1'}">${x.live?'متاح':'قريبًا'}</span></div><p>${x.d}</p>
+    return`<div class="sec ${x.live?'lv':''}" style="--cc:${c.c}"><div class="sh"><h3>${x.t}</h3><span class="pth ${x.live||x.tah?'p2':'p1'}">${x.live||x.tah?'متاح':'قريبًا'}</span></div><p>${x.d}</p>
      ${x.live?(qd?`<div class="bar mt8"><i style="width:${st.mpct||0}%"></i></div><p class="muted mt8">إتقانك الحالي ${AD(st.mpct||0)}٪</p>`:`<p class="muted mt8">تشخيص قصير · خطة يومية · دروس مشروحة · تدريب يعيد عليك أخطاءك</p>`):''}
-     ${x.tah?`<div class="tpil mt8"><span class="pth p2">متاح الآن</span> ${x.tah.t}</div><button class="btn mt12" data-p="${n}">ابدأ ${x.t}</button>`:''}
+     ${x.tah?`<div class="tpil mt8">${x.tah.t}</div><button class="btn mt12" data-p="${n}">ابدأ ${x.t}</button>`:''}
      <button class="btn ${x.live||x.tah?'sec':''} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':x.tah?'أبلغني بالجديد في التحصيلي':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?startSection(c,x):joinWait(c,x)});
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.p];enroll(c.id+'.'+x.id);go('tsubj',{c:c.id,id:x.tah.id})})}
