@@ -3,4 +3,5 @@
 *.pdf
 bank.json
 bank-verbal.json
+tahsili-*.json
 .publish-state.json

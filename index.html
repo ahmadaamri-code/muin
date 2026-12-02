@@ -71,6 +71,42 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .gbtn svg{width:20px;height:20px}
 .note{background:#FFF6EA;border:1px solid #F6D7AE;color:#7A4A12;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-top:12px}
+.lr{white-space:nowrap}
+.tpil{font-size:14px;color:var(--soft);line-height:1.7}
+.tsteps{display:flex;gap:6px;margin:14px 0;overflow-x:auto}
+.tsteps button{flex:1;min-width:62px;min-height:52px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:13px;font-weight:600;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px}
+.tsteps button b{font-size:12px;color:var(--soft)}
+.tsteps button.on{border-color:var(--teal2);color:var(--navy);box-shadow:0 0 0 2px var(--sky)}
+.tsteps button.on b{color:var(--teal2)}
+.tsteps button.dn b{color:var(--ok)}
+.tsteps button.dn b::after{content:' ✓'}
+.tu .tp{line-height:1.9;margin:6px 0}
+.tf{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;text-align:center;font-size:16px;font-weight:600;color:var(--navy);white-space:pre-wrap}
+.tt{overflow-x:auto;margin:8px 0}
+.tt table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+.tt th{background:var(--navy);color:var(--card);font-weight:600;padding:8px;text-align:start}
+.tt th:first-child{border-start-start-radius:10px}.tt th:last-child{border-start-end-radius:10px}
+.tt td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.tmap{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.tmap small{color:var(--soft);font-size:13px}
+.tmh{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;align-items:baseline}
+.tmh span{font-weight:700;color:var(--teal2);flex:none}
+.tmap .bar{display:block;flex:none;margin-bottom:4px}
+.tqh{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tq .qtext{margin-bottom:12px}
+.tw{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.8;border:1.5px solid var(--ok)}
+.tw.n{border-color:var(--bad)}
+.tw b{color:var(--ok)}.tw.n b{color:var(--bad)}
+.tws{list-style:none;padding:0;margin:8px 0 0;font-size:14px;line-height:1.7}
+.tws li{display:flex;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}
+.tws li b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--bg);color:var(--soft)}
+.tws li.y b{background:var(--ok);color:var(--card)}.tws li.n b{background:var(--bad);color:var(--card)}
+.phf{display:block;width:100%;max-width:520px;margin:8px auto}
+.tcards{display:grid;gap:10px}
+@media(min-width:640px){.tcards{grid-template-columns:1fr 1fr}}
+.tcard{background:var(--navy);color:var(--card);border-radius:var(--r);padding:14px 16px}
+.tcard h4{color:var(--sky);margin:0 0 6px;font-size:15px}
+.tcard p{margin:0;font-size:14px;line-height:1.8}
 /* question */
 .qhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .bar{flex:1;height:8px;border-radius:8px;background:#DCE5EF;overflow:hidden}
@@ -524,7 +560,7 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
   SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
   S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
-const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick'];
+const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
@@ -727,16 +763,16 @@ function go(r,arg){
     if(r==='lesson'&&isLocked(arg.u,arg.i))return go(TRIAL_LEFT>0?'unlock':'pricing',TRIAL_LEFT>0?arg:{why:'trial'});
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
   route=r;window.scrollTo(0,0);closeMenu();
-  const inApp=!!(S.user&&S.diag&&S.diag.done&&!['admin','diag','lesson','practice','login','newpass'].includes(r));
+  const inApp=!!(S.user&&S.diag&&S.diag.done&&!['admin','diag','lesson','practice','login','newpass','tunit'].includes(r));
   $('#tabs').classList.toggle('hide',!inApp);document.body.classList.toggle('inapp',inApp);
   renderAcct();renderFoot();
   const tabOf={dash:'dash',plan:'plan',learn:'learn',unit:'learn',lesson:'learn',strat:'learn',strats:'learn',train:'train',practice:'train',board:'board'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
-  $('#foot').classList.toggle('hide',['diag','practice','lesson','login','newpass'].includes(r)||!!(S.user&&S.diag&&S.diag.done&&!['home','course','courses','privacy','quant','howto'].includes(r)));
+  $('#foot').classList.toggle('hide',['diag','practice','lesson','login','newpass','tunit'].includes(r)||!!(S.user&&S.diag&&S.diag.done&&!['home','course','courses','privacy','quant','howto'].includes(r)));
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
-  app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','practice','lesson','result','howto','setup','unlock','nick'].includes(r));
+  app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','practice','lesson','result','howto','setup','unlock','nick','tunit'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
-  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick})[r](arg)}
+  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit})[r](arg)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin')go('admin')});
 
@@ -828,7 +864,7 @@ const COURSES=[
   secs:[{id:'quant',t:'الكمي',d:'الحساب، والكسور، والنسبة، والجبر، والهندسة، والإحصاء، والمقارنة.',live:true},{id:'verbal',t:'اللفظي',d:'التناظر اللفظي، والمفردة الشاذة، وإكمال الجمل، والخطأ السياقي، واستيعاب المقروء.',live:true}]},
  {id:'tahsili',t:'التحصيلي',en:'SAAT',c:'#2BB5A0',ic:'learn',sub:'يقيس ما حصّلته من مفاهيم المواد العلمية في المرحلة الثانوية.',
   about:'الاختبار التحصيلي من هيئة تقويم التعليم والتدريب، ويغطي المفاهيم الأساسية في مواد المرحلة الثانوية العلمية.',
-  secs:[{id:'math',t:'الرياضيات',d:'',live:false},{id:'phys',t:'الفيزياء',d:'',live:false},{id:'chem',t:'الكيمياء',d:'',live:false},{id:'bio',t:'الأحياء',d:'',live:false}]},
+  secs:[{id:'math',t:'الرياضيات',d:'',live:false},{id:'phys',t:'الفيزياء',d:'',live:false},{id:'chem',t:'الكيمياء',d:'',live:false,pilot:{id:'chem',t:'الأحماض والقواعد: خريطة الفصل، وملخص، وتشريح ٨ أنماط، و١٥ سؤالًا متدرجًا.'}},{id:'bio',t:'الأحياء',d:'',live:false}]},
  {id:'step',t:'اختبار STEP',en:'STEP',c:'#8B7CF6',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
   about:'اختبار STEP من هيئة تقويم التعليم والتدريب، ويقيس كفايتك في اللغة الإنجليزية: القراءة، والتراكيب، والاستماع، وتحليل الكتابة.',
   secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]}];
@@ -910,8 +946,73 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
   <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const st=x.id==='verbal'?ROOT.v:ROOT;const qd=x.live&&st.diag&&st.diag.done;
     return`<div class="sec ${x.live?'lv':''}" style="--cc:${c.c}"><div class="sh"><h3>${x.t}</h3><span class="pth ${x.live?'p2':'p1'}">${x.live?'متاح':'قريبًا'}</span></div><p>${x.d}</p>
      ${x.live?(qd?`<div class="bar mt8"><i style="width:${st.mpct||0}%"></i></div><p class="muted mt8">إتقانك الحالي ${AD(st.mpct||0)}٪</p>`:`<p class="muted mt8">تشخيص قصير · خطة يومية · دروس مشروحة · تدريب يعيد عليك أخطاءك</p>`):''}
-     <button class="btn ${x.live?'':'sec'} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
-  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?startSection(c,x):joinWait(c,x)})}
+     ${x.pilot?`<div class="tpil mt8"><span class="pth p2">وحدة تجريبية</span> ${x.pilot.t}</div><button class="btn mt12" data-p="${n}">ابدأ الوحدة التجريبية</button>`:''}
+     <button class="btn ${x.live||x.pilot?'sec':''} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':x.pilot?'أبلغني عند اكتمال المادة':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?startSection(c,x):joinWait(c,x)});
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.p];enroll(c.id+'.'+x.id);go('tunit',{c:c.id,id:x.pilot.id})})}
+
+/* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
+// Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
+const tx=s=>esc(s).replace(/[A-Za-z0-9\[][^؀-ۿ،؛؟←]*[A-Za-z0-9¹²³⁰-⁹ⁿ⁺⁻₀-₉\]]/g,m=>`<bdi class="lr" dir="ltr">${m}</bdi>`);
+const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة'];
+const TLV={1:'تذكّر',2:'فهم وحساب',3:'قراءة شكل',4:'تطبيق'};
+let TU={};
+async function tuLoad(id){if(TU[id])return TU[id];let d=null;
+  if(sb){try{const r=await sb.from('bank').select('data').eq('id','t_'+id).maybeSingle();d=r&&r.data&&r.data.data}catch(e){}}
+  if(!d&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'.json');if(r.ok)d=await r.json()}catch(e){}}
+  return d&&d.sum?(TU[id]=d):null}
+function tuSt(id){ROOT.tunit=ROOT.tunit||{};return ROOT.tunit[id]=ROOT.tunit[id]||{st:0,seen:[0],ex:{},pr:{},br:{}}}
+function phFig(){const X=v=>20+v*320/14,P=[[1,1],[2,5],[3,7],[4,11]];
+  return`<svg class="phf" viewBox="0 0 360 116" dir="ltr" role="img" aria-label="مقياس pH من صفر إلى ١٤ عليه أربع نقاط"><defs><linearGradient id="phg"><stop offset="0" style="stop-color:var(--bad)"/><stop offset=".35" style="stop-color:var(--acc)"/><stop offset=".5" style="stop-color:var(--ok)"/><stop offset=".75" style="stop-color:var(--teal2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs>
+   <rect x="20" y="50" width="320" height="14" rx="7" fill="url(#phg)"/>
+   ${Array.from({length:15},(_,v)=>`<text x="${X(v)}" y="80" text-anchor="middle" font-size="10" style="fill:var(--soft)">${v}</text>`).join('')}
+   ${P.map(([n,v])=>`<line x1="${X(v)}" y1="40" x2="${X(v)}" y2="50" style="stroke:var(--ink)" stroke-width="1.5"/><circle cx="${X(v)}" cy="28" r="12" style="fill:var(--card);stroke:var(--ink)" stroke-width="1.5"/><text x="${X(v)}" y="33" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">${AD(n)}</text>`).join('')}
+   <text x="44" y="104" text-anchor="middle" font-size="12" style="fill:var(--bad)">حمضي</text><text x="${X(7)}" y="104" text-anchor="middle" font-size="12" style="fill:var(--ok)">متعادل</text><text x="316" y="104" text-anchor="middle" font-size="12" style="fill:var(--teal2)">قاعدي</text></svg>`}
+function tuBlock(b){switch(b.k){
+  case'h':return`<h3 class="mt16 mb8">${tx(b.x)}</h3>`;
+  case'p':return`<p class="tp">${tx(b.x)}</p>`;
+  case'tip':return`<div class="note">${tx(b.x)}</div>`;
+  case'f':return`<div class="tf" dir="ltr">${tx(b.x)}</div>`;
+  case'fig':return phFig();
+  case'tab':return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}return''}
+function tuQ(q,key,pick){const done=pick!=null,why=Array.isArray(q.why)?q.why:null,ok=pick===q.a;
+  return`<section class="card tq mt12" data-k="${key}"><div class="tqh">${q.pat?`<span class="chip o">${tx(q.pat)}</span>`:''}${q.tag?`<span class="chip">${tx(q.tag)}</span>`:''}${q.lv?`<span class="chip">${TLV[q.lv]||''}</span>`:''}</div>
+   ${q.fig?phFig():''}<div class="qtext">${tx(q.q)}</div>
+   <div class="opts ${q.o.every(o=>o.length<=14)?'g2':''}">${q.o.map((o,n)=>`<button class="opt ${done?(n===q.a?'ok':n===pick?'no':''):''}" data-n="${n}" ${done?'disabled':''}><i>${LET[n]}</i><span>${tx(o)}</span></button>`).join('')}</div>
+   ${done?(why?`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة':'ليست هذه، الصحيحة ('+LET[q.a]+')'}</b> تفكير واضع السؤال في كل خيار:</div><ul class="tws">${q.o.map((o,n)=>`<li class="${n===q.a?'y':n===pick?'n':''}"><b>${LET[n]}</b><span>${tx(why[n])}</span></li>`).join('')}</ul>`
+     :`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة.':'الصحيحة ('+LET[q.a]+').'}</b> ${tx(q.why)}</div>`):''}</section>`}
+function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
+  if(sb&&!UID)return needFull('tunit',a);
+  app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الوحدة...</p></section>';
+  tuLoad(a.id).then(d=>{if(route!=='tunit')return;
+    if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدة</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tunit(a);return}
+    const st=tuSt(d.id);
+    const draw=keep=>{const y=scrollY,s=st.st;
+      const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
+      let body='';
+      if(s===0)body=`<section class="card"><span class="lbl">أين تتركّز أسئلة هذا الفصل؟</span><p class="muted mb8">نسبة كل موضوع من أسئلة الفصل في اختبارات السنوات الماضية، ومثال على صيغة سؤاله.</p>
+         <ol class="tmap">${d.map.map(([t,p,ex])=>`<li><div class="tmh"><b>${tx(t)}</b><span>${AD(p)}٪</span></div><div class="bar"><i style="width:${p*100/22}%"></i></div><small>${tx(ex)}</small></li>`).join('')}</ol>
+         <div class="note">${tx(d.lose)}</div></section>`;
+      else if(s===1)body=d.sum.map((g,i)=>`<section class="card mt12 tu"><span class="lbl">${AD(i+1)} · ${tx(g.h)}</span>${g.b.map(tuBlock).join('')}</section>`).join('');
+      else if(s===2)body=`<p class="muted">ثمانية قوالب يتكرر منها السؤال. أجب أولًا، ثم اقرأ لماذا وُضع كل خيار خاطئ: هذا ما يجعلك تميّز الفخ في الاختبار.</p>`+d.ex.map((q,i)=>tuQ(q,'ex:'+i,st.ex[i])).join('');
+      else if(s===3)body=`<section class="card"><div class="tmh"><b>تدريب متدرّج · ${AD(prN)} سؤالًا</b><span>${AD(prOk)} من ${AD(prA)}</span></div><div class="bar mt8"><i style="width:${prA*100/prN}%"></i></div>
+         ${prA===prN?`<p class="mt8">${prOk>=12?'ممتاز، أنت جاهز لأسئلة هذا الفصل.':prOk>=9?'جيد، راجع بطاقات الفخاخ ثم أعد أخطاءك.':'راجع الملخص والأنماط ثم أعد أخطاءك.'}</p>`:''}
+         ${prA>prOk?`<button class="btn sec mt12" id="tre">أعد الأسئلة التي أخطأت فيها (${AD(prA-prOk)})</button>`:''}</section>`+d.pr.map((q,i)=>tuQ(q,'pr:'+i,st.pr[i])).join('');
+      else body=`<section class="card"><span class="lbl">بطاقات المراجعة</span><p class="muted mb8">راجعها بعد يوم، ثم بعد أسبوع، ثم ليلة الاختبار.</p><div class="tcards">${d.cards.map(([h,x])=>`<div class="tcard"><h4>${tx(h)}</h4><p>${tx(x)}</p></div>`).join('')}</div></section>
+        <section class="card mt12"><span class="lbl">فخاخ الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+        <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
+      app.innerHTML=`<button class="muted mb8" id="tbk">‹ ${esc(C.t)}</button>
+       <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(d.subj)} · ${tx(d.grade)} · وحدة تجريبية</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p></div></section>
+       <nav class="tsteps">${TSTEPS.map((t,i)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(i+1)}</b>${t}</button>`).join('')}</nav>
+       ${body}
+       <div class="row mt16">${s>0?`<button class="btn sec" data-t="${s-1}">‹ ${TSTEPS[s-1]}</button>`:''}${s<4?`<button class="btn" data-t="${s+1}">التالي: ${TSTEPS[s+1]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`;
+      $('#tbk').onclick=()=>go('course',{id:C.id});
+      app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.st=+b.dataset.t;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
+      app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');st[k][i]=+b.dataset.n;save();draw(true)});
+      const re=$('#tre');if(re)re.onclick=()=>{d.pr.forEach((q,i)=>{if(st.pr[i]!==q.a)delete st.pr[i]});save();draw(true)};
+      const dn=$('#tdone');if(dn)dn.onclick=()=>{st.fin=today();save();toast('أحسنت! عُد لبطاقات المراجعة بعد يوم');go('course',{id:C.id})};
+      window.scrollTo(0,keep?y:0)};
+    draw()})}
 
 /* ---------- landing ---------- */
 function quant(){
