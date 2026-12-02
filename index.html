@@ -524,7 +524,7 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
   SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
   S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
-const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing'];
+const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
@@ -723,9 +723,9 @@ function go(r,arg){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
   $('#foot').classList.toggle('hide',['diag','practice','lesson','login','newpass'].includes(r)||!!(S.user&&S.diag&&S.diag.done&&!['home','course','courses','privacy','quant','howto'].includes(r)));
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
-  app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','practice','lesson','result','howto','setup','unlock'].includes(r));
+  app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','practice','lesson','result','howto','setup','unlock','nick'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
-  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock})[r](arg)}
+  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick})[r](arg)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin')go('admin')});
 
@@ -930,6 +930,28 @@ function howtoHTML(){return`<div class="howto">
 
 /* ---------- login: nickname + email + password (no phone, no real name) ---------- */
 let loginMode='up';
+/* ---------- sign in with Google / Microsoft (Supabase OAuth). Buttons show only for providers enabled in Supabase ---------- */
+const OAUTH=[{id:'google',t:'Google',ic:'<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'},
+             {id:'azure',t:'Microsoft',ic:'<svg viewBox="0 0 23 23"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M12 1h10v10H12z"/><path fill="#00A4EF" d="M1 12h10v10H1z"/><path fill="#FFB900" d="M12 12h10v10H12z"/></svg>'}];
+let OAUTH_ON=null;
+async function oauthOn(){if(OAUTH_ON)return OAUTH_ON;OAUTH_ON={};
+  try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const d=await r.json();OAUTH_ON=d.external||{}}catch(e){}return OAUTH_ON}
+async function oauthStart(id){
+  try{localStorage.setItem('muin_oauth',JSON.stringify({sec:SEC,intent,t:Date.now()}))}catch(e){}
+  const {error}=await sb.auth.signInWithOAuth({provider:id,options:{redirectTo:location.origin+location.pathname,scopes:id==='azure'?'email':undefined}});
+  if(error)toast('تعذّر فتح صفحة الدخول. حاول مرة أخرى.')}
+/* first sign-in with Google/Microsoft: the student picks a nickname (we never store the real name) */
+function nick(){const via=(window.OAUTH_VIA||'google');
+  app.innerHTML=`<section class="card"><h2>أهلًا بك في مُعين</h2><p class="muted mb8">دخلت بحساب ${via==='azure'?'Microsoft':'Google'}. اختر اسمًا مستعارًا يظهر في خطتك، فنحن لا نحفظ اسمك الحقيقي.</p>
+    <label class="lbl" for="nm">اسم مستعار</label><div class="field"><input id="nm" maxlength="30" placeholder="مثال: نجم الكمي"></div>
+    <label class="consent"><input type="checkbox" id="ok" style="margin-top:6px;width:18px;height:18px"><span>عمري ١٨ سنة أو أكثر، أو وليّ أمري موافق على تسجيلي، وقد قرأتُ <a href="#" data-go="privacy" style="color:var(--teal2)">سياسة الخصوصية</a>.</span></label>
+    <button class="btn" id="go">متابعة</button><div id="er"></div></section>`;
+  $('#go').onclick=async()=>{const n=$('#nm').value.trim();const err=t=>{$('#er').innerHTML=`<div class="note">${t}</div>`};
+    if(n.length<2)return err('اكتب اسمًا مستعارًا من حرفين على الأقل.');if(!$('#ok').checked)return err('ضع علامة على خانة الموافقة.');
+    $('#go').disabled=true;try{await sb.from('profiles').upsert({id:UID,nickname:n,guardian_ok:true})}catch(e){}
+    ROOT.user={name:n,via,since:today()};ROOT.uid=UID;save();visit();afterSignIn()}}
+function afterSignIn(){if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
+  go(S.diag&&S.diag.done?(S.planStart?'dash':'setup'):'diagIntro')}
 function login(){
   if(!sb){app.innerHTML=`<section class="card"><h2>ابدأ</h2><p class="muted mb8">تعذّر الاتصال بالخادم، فسيُحفظ تقدّمك في هذا الجهاز فقط.</p>
     <label class="lbl" for="nm">اسم مستعار</label><div class="field"><input id="nm" maxlength="30" placeholder="مثال: نجم الكمي"></div><button class="btn" id="go">متابعة</button></section>`;
@@ -938,6 +960,7 @@ function login(){
   app.innerHTML=`<button class="muted mb8" data-go="home">‹ الرئيسية</button><section class="card">
     <div class="tabs2 adm" style="display:flex;gap:6px;margin-bottom:14px"><button class="btn ${up?'':'sec'}" style="min-height:42px;font-size:15px" data-m="up">حساب جديد</button><button class="btn ${up?'sec':''}" style="min-height:42px;font-size:15px" data-m="in">تسجيل الدخول</button></div>
     <h2>${up?'أنشئ حسابك':'سجّل الدخول'}</h2><p class="muted mb8">${up?'لا نطلب اسمك الحقيقي ولا رقم جوالك. اسم مستعار وبريد فقط، حتى نحفظ خطتك وتكمل من أي جهاز.':'ادخل ببريدك وكلمة المرور.'}</p>
+    <div id="oauth"></div>
     ${up?`<label class="lbl" for="nm">اسم مستعار</label><div class="field"><input id="nm" maxlength="30" placeholder="مثال: نجم الكمي"></div>`:''}
     <label class="lbl" for="em">البريد الإلكتروني</label><div class="field"><input id="em" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></div>
     <label class="lbl" for="pw">كلمة المرور</label><div class="field"><input id="pw" type="password" dir="ltr" autocomplete="${up?'new-password':'current-password'}" placeholder="${up?'٦ أحرف على الأقل':''}"></div>
@@ -955,6 +978,9 @@ function login(){
       $('#er').innerHTML=`<div class="note">${msg}</div>`}catch(e){$('#er').innerHTML='<div class="note">تعذّر الاتصال. تحقق من الإنترنت ثم حاول مرة أخرى.</div>'}
     setTimeout(()=>{fb.disabled=false},30000)};
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{loginMode=b.dataset.m;login()});
+  oauthOn().then(on=>{const box=$('#oauth');if(!box)return;const L=OAUTH.filter(o=>on[o.id]);if(!L.length)return;
+    box.innerHTML=L.map(o=>`<button class="btn sec gbtn mb8" data-oa="${o.id}">${o.ic}<span>${up?'أنشئ حسابك':'ادخل'} بحساب ${o.t}</span></button>`).join('')+'<div class="or">أو بالبريد وكلمة المرور</div>';
+    box.querySelectorAll('[data-oa]').forEach(b=>b.onclick=()=>{if(up&&$('#ok')&&!$('#ok').checked){$('#er').innerHTML='<div class="note">ضع علامة على خانة الموافقة أولًا.</div>';$('#ok').scrollIntoView({behavior:'smooth',block:'center'});return}oauthStart(b.dataset.oa)})});
   $('#go').onclick=async()=>{const em=$('#em').value.trim(),pw=$('#pw').value;const err=t=>{$('#er').innerHTML=`<div class="note">${t}</div>`};
     if(!/^\S+@\S+\.\S+$/.test(em))return err('اكتب بريدًا إلكترونيًا صحيحًا.');if(pw.length<6)return err('كلمة المرور ٦ أحرف على الأقل.');
     let nick='';if(up){nick=$('#nm').value.trim();if(nick.length<2)return err('اكتب اسمًا مستعارًا من حرفين على الأقل.');if(!$('#ok').checked)return err('ضع علامة على خانة الموافقة.')}
@@ -967,8 +993,7 @@ function login(){
       UID=r.data.session.user.id;
       if(up){if(ROOT.uid&&ROOT.uid!==UID)resetState();await sb.from('profiles').upsert({id:UID,nickname:nick,guardian_ok:true});S.user={name:nick,via:'email',since:today()};S.uid=UID;save()}
       else{S.user=S.user||{name:'طالب',via:'email',since:today()};await pullRemote()}
-      visit();if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
-      go(S.diag&&S.diag.done?(S.planStart?'dash':'setup'):'diagIntro')
+      visit();afterSignIn()
     }catch(e){$('#go').disabled=false;$('#go').textContent=up?'أنشئ الحساب':'دخول';err('تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.')}}}
 function newpass(){app.innerHTML=`<section class="card"><h2>كلمة مرور جديدة</h2><p class="muted mb8">اكتب كلمة المرور الجديدة لحسابك.</p>
   <label class="lbl" for="np">كلمة المرور الجديدة</label><div class="field"><input id="np" type="password" dir="ltr" autocomplete="new-password" placeholder="٦ أحرف على الأقل"></div>
@@ -1318,12 +1343,19 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);CT={videos:{},notice:'',store:{url:'',price:''},contact:''};mergeCT(x);localStorage.setItem(CKEY,JSON.stringify(CT));toast('استُورد الملف');admTab='v';admin()}catch(err){toast('الملف غير صالح')}})}}
 
 /* ---------- start ---------- */
-function start(){if(location.hash==='#admin')return go('admin');go(S.user&&S.diag&&S.diag.done?'dash':'home')}
+function start(){if(location.hash==='#admin')return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&S.diag&&S.diag.done?'dash':'home')}
 (async()=>{
   if(sb){try{const {data}=await sb.from('content').select('data').eq('id',1).maybeSingle();if(data)mergeCT(data.data)}catch(e){}
     try{const {data}=await sb.from('bank').select('data').eq('id','public').maybeSingle();if(data&&data.data&&data.data.units){PUBB=BANKS.q.pub=data.data;if(!FULL&&SEC==='q')setBank(PUBB,false)}}catch(e){}
     try{if(localStorage.getItem('muin_sec')==='v')await useSec('v')}catch(e){}
-    try{const {data}=await sb.auth.getSession();if(data&&data.session){UID=data.session.user.id;await pullRemote();await loadFull();visit()}}catch(e){}}
+    try{const {data}=await sb.auth.getSession();if(data&&data.session){UID=data.session.user.id;
+      const prov=(data.session.user.app_metadata||{}).provider;let back=null;try{back=JSON.parse(localStorage.getItem('muin_oauth')||'null');localStorage.removeItem('muin_oauth')}catch(e){}
+      if(back&&Date.now()-back.t<6e5){if(back.intent)intent=back.intent}
+      await pullRemote();
+      if(!ROOT.user&&prov&&prov!=='email'){const p=await sb.from('profiles').select('nickname').eq('id',UID).maybeSingle();
+        if(p.data&&p.data.nickname){ROOT.user={name:p.data.nickname,via:prov,since:today()};save()}else{window.OAUTH_VIA=prov;window.NEED_NICK=true}}
+      if(back&&back.sec==='v')await useSec('v');
+      await loadFull();if(ROOT.user)visit()}}catch(e){}}
   else{try{const r=await fetch('content.json',{cache:'no-store'});if(r.ok)mergeCT(await r.json())}catch(e){}loadDraft()}
   if(RECOVERY)return go('newpass');start()})();
 
