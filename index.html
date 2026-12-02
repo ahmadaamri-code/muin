@@ -945,8 +945,15 @@ function login(){
     <button class="btn" id="go">${up?'أنشئ الحساب':'دخول'}</button><div id="er"></div>
     ${up?'':'<button class="skip" id="fp">نسيت كلمة المرور؟</button>'}</section>`;
   if($('#fp'))$('#fp').onclick=async()=>{const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('#er').innerHTML='<div class="note">اكتب بريدك أولًا، ثم اضغط «نسيت كلمة المرور؟».</div>';return}
+    const fb=$('#fp');fb.disabled=true;
     try{const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
-      $('#er').innerHTML=`<div class="note">${error?'تعذّر الإرسال الآن، حاول بعد قليل.':'أرسلنا رابط تعيين كلمة مرور جديدة إلى بريدك. افتحه من هذا الجهاز.'}</div>`}catch(e){}};
+      if(error)console.warn('reset',error.status,error.message);
+      const msg=!error?'إذا كان هذا البريد مسجّلًا في مُعين فستصلك رسالة خلال دقائق. إن لم تجدها فابحث في الرسائل غير المرغوب فيها (Spam)، وافتح الرابط من هذا الجهاز.'
+        :/rate|limit|seconds/i.test(error.message)?'طلبت الرابط أكثر من مرة. انتظر قليلًا ثم حاول مرة أخرى.'
+        :/authori[sz]ed/i.test(error.message)?'لم تُفعَّل خدمة البريد لهذا العنوان بعد. تواصل مع إدارة مُعين.'
+        :'تعذّر الإرسال الآن، حاول بعد قليل.';
+      $('#er').innerHTML=`<div class="note">${msg}</div>`}catch(e){$('#er').innerHTML='<div class="note">تعذّر الاتصال. تحقق من الإنترنت ثم حاول مرة أخرى.</div>'}
+    setTimeout(()=>{fb.disabled=false},30000)};
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{loginMode=b.dataset.m;login()});
   $('#go').onclick=async()=>{const em=$('#em').value.trim(),pw=$('#pw').value;const err=t=>{$('#er').innerHTML=`<div class="note">${t}</div>`};
     if(!/^\S+@\S+\.\S+$/.test(em))return err('اكتب بريدًا إلكترونيًا صحيحًا.');if(pw.length<6)return err('كلمة المرور ٦ أحرف على الأقل.');
