@@ -868,7 +868,7 @@ const COURSES=[
   secs:[{id:'quant',t:'الكمي',d:'الحساب، والكسور، والنسبة، والجبر، والهندسة، والإحصاء، والمقارنة.',live:true},{id:'verbal',t:'اللفظي',d:'التناظر اللفظي، والمفردة الشاذة، وإكمال الجمل، والخطأ السياقي، واستيعاب المقروء.',live:true}]},
  {id:'tahsili',t:'التحصيلي',en:'SAAT',c:'#2BB5A0',ic:'learn',sub:'يقيس ما حصّلته من مفاهيم المواد العلمية في المرحلة الثانوية.',
   about:'الاختبار التحصيلي من هيئة تقويم التعليم والتدريب، ويغطي المفاهيم الأساسية في مواد المرحلة الثانوية العلمية.',
-  secs:[{id:'math',t:'الرياضيات',d:'',live:false},{id:'phys',t:'الفيزياء',d:'',live:false},{id:'chem',t:'الكيمياء',d:'',live:false,tah:{id:'chem',t:'وحدات مرتبة حسب وزنها في الاختبار، لكل وحدة: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'bio',t:'الأحياء',d:'',live:false}]},
+  secs:[{id:'math',t:'الرياضيات',d:'',live:false},{id:'phys',t:'الفيزياء',d:'',live:false},{id:'chem',t:'الكيمياء',d:'',live:false,tah:{id:'chem',t:'وحدات مرتبة حسب وزنها في الاختبار، لكل وحدة: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'bio',t:'الأحياء',d:'',live:false,tah:{id:'bio',t:'وحدات الأحياء وعلم البيئة مرتبة حسب وزنها في الاختبار، لكل وحدة: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}}]},
  {id:'step',t:'اختبار STEP',en:'STEP',c:'#8B7CF6',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
   about:'اختبار STEP من هيئة تقويم التعليم والتدريب، ويقيس كفايتك في اللغة الإنجليزية: القراءة، والتراكيب، والاستماع، وتحليل الكتابة.',
   secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]}];
@@ -957,7 +957,7 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
 
 /* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
 // Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
-const tx=s=>esc(s).replace(/[A-Za-z0-9\[Δ−+][^؀-ۿ،؛؟←]*[A-Za-z0-9¹²³⁰-⁹ⁿ⁺⁻₀-₉\])]/g,m=>{let t='';const n=c=>m.split(c).length;while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return`<bdi class="lr" dir="ltr">${m}</bdi>`+t});
+const tx=s=>esc(s).replace(/[A-Za-z0-9\[Δ−+][^؀-ۿ،؛؟←]*[A-Za-z0-9¹²³⁰-⁹ⁿ⁺⁻₀-₉ᴬ-ᵡʰ\])]/g,m=>{let t='';const n=c=>m.split(c).length;while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return`<bdi class="lr" dir="ltr">${m}</bdi>`+t});
 const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة'];
 const TLV={1:'تذكّر',2:'فهم وحساب',3:'قراءة شكل',4:'تطبيق'};
 let TU={};
@@ -978,7 +978,16 @@ function ptFig(){const els=[['H',1,1],['Li',1,2],['Na',1,3],['K',1,4],['Be',2,2]
    ${els.map(([e,g,p])=>`<rect x="${X(g)}" y="${Y(p)}" width="36" height="26" rx="5" style="fill:var(--bg);stroke:var(--line)"/><text x="${X(g)+18}" y="${Y(p)+18}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">${e}</text>`).join('')}
    <line x1="20" y1="140" x2="330" y2="140" style="stroke:var(--teal2)" stroke-width="2" marker-end="url(#ar)"/><text x="175" y="160" text-anchor="middle" font-size="11" style="fill:var(--teal2)">عبر الدورة: يقل نصف القطر، وتزيد طاقة التأين والكهروسالبية</text>
    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--teal2)"/></marker></defs></svg>`}
-function tuFig(n){return n==='pt'?ptFig():n==='ph'?phFig():''}
+function punFig(){const c=[['TT','Tt'],['Tt','tt']],x0=110,y0=30,w=70;
+  return`<svg class="phf" viewBox="0 0 300 190" dir="ltr" role="img" aria-label="مربع بانيت لتلقيح Tt مع Tt">
+   <text x="${x0+w}" y="18" text-anchor="middle" font-size="12" style="fill:var(--soft)">أمشاج الأب</text>
+   <text x="60" y="${y0+w}" text-anchor="middle" font-size="12" style="fill:var(--soft)">أمشاج الأم</text>
+   ${['T','t'].map((g,i)=>`<text x="${x0+w/2+i*w}" y="${y0+4}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--teal2)">${g}</text><text x="${x0-14}" y="${y0+16+w/2+i*w}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--teal2)">${g}</text>`).join('')}
+   ${c.map((r,i)=>r.map((g,j)=>`<rect x="${x0+j*w}" y="${y0+12+i*w}" width="${w}" height="${w}" style="fill:${g==='tt'?'var(--bg)':'var(--card)'};stroke:var(--ink)"/><text x="${x0+j*w+w/2}" y="${y0+12+i*w+w/2+6}" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--ink)">${g}</text>`).join('')).join('')}</svg>`}
+function pyrFig(){const L=[['٤','المستهلك الثالث','10 J'],['٣','المستهلك الثاني','100 J'],['٢','المستهلك الأول','1000 J'],['١','المنتجات','10000 J']];
+  return`<svg class="phf" viewBox="0 0 320 180" role="img" aria-label="هرم الطاقة بأربعة مستويات مرقمة">
+   ${L.map(([n,t,e],i)=>{const w=80+i*70,x=160-w/2,y=10+i*40;return`<rect x="${x}" y="${y}" width="${w}" height="36" rx="4" style="fill:var(--bg);stroke:var(--teal2)"/><text x="160" y="${y+23}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">${n} · ${t}</text><text x="${x+w+6}" y="${y+23}" font-size="10" dir="ltr" style="fill:var(--soft)">${e}</text>`}).join('')}</svg>`}
+function tuFig(n){return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig}[n]||(()=>''))()}
 function tuBlock(b){switch(b.k){
   case'h':return`<h3 class="mt16 mb8">${tx(b.x)}</h3>`;
   case'p':return`<p class="tp">${tx(b.x)}</p>`;
@@ -1000,7 +1009,7 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدات</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tsubj(a);return}
     const us=d.units,sc=us.map(tuScore),done=sc.filter(x=>x&&x.a===x.n).length,next=us.findIndex((u,i)=>!sc[i]||sc[i].a<sc[i].n);
     app.innerHTML=`<button class="muted mb8" id="tbk">‹ ${esc(C.t)}</button>
-     <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة مرتبة من الأعلى وزنًا في الاختبار إلى الأقل. ابدأ من الأعلى: الوحدات الثلاث الأولى وحدها تغطي أكثر من ربع أسئلة المادة.</p></div></section>
+     <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة مرتبة من الأعلى وزنًا في الاختبار إلى الأقل. ${d.hint?tx(d.hint):'ابدأ من الأعلى، فأول الوحدات تجمع أكبر عدد من الأسئلة.'}</p></div></section>
      <section class="card mt12"><div class="tmh"><b>تقدّمك في المادة</b><span>${AD(done)} من ${AD(us.length)}</span></div><div class="bar mt8"><i style="width:${done*100/us.length}%"></i></div>
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
      <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)} · ${'★'.repeat(u.stars||1)}<span class="tso">${'★'.repeat(5-(u.stars||1))}</span></span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div></button>`}).join('')}</div>`;
