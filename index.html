@@ -72,7 +72,7 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .gbtn svg{width:20px;height:20px}
 .note{background:#FFF6EA;border:1px solid #F6D7AE;color:#7A4A12;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-top:12px}
-.lr{white-space:nowrap}.lr.lw,.tcards .lr{white-space:normal}.rad{white-space:nowrap}.radv{display:inline-block;line-height:.9;border-top:.07em solid currentColor;padding:.1em .08em 0 .03em;margin-left:-.07em}
+.lr{white-space:nowrap}.lr.lw,.tcards .lr{white-space:normal}.rad{display:inline-flex;align-items:stretch;white-space:nowrap;direction:ltr;unicode-bidi:isolate;vertical-align:-.1em}.rads{display:block;width:.55em;flex:none;overflow:visible}.rads path{fill:none;stroke:currentColor;stroke-width:1.3px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.radv{display:block;line-height:1.05;border-top:1.3px solid currentColor;padding:.08em .1em 0 .06em;margin-left:-.5px}
 .tunits{display:grid;gap:10px}
 @media(min-width:640px){.tunits{grid-template-columns:1fr 1fr}}
 .tun .n{letter-spacing:1px}
@@ -968,13 +968,13 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
 
 /* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
 // Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
-const tx=s=>esc(s).replace(/[A-Za-z0-9\[(|∞±~¬⟨Α-ω−+¹²³⁰-⁹₀-₉√][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩\])]/g,m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${rt(m)}</bdi>`+t});
+const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[(|∞±~¬⟨Α-ω−+¹²³⁰-⁹₀-₉√][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩\])]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=(m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${rt(esc(m))}</bdi>`+t})(x[0])}return o+esc(s.slice(k))};
 // √ with a bar over the whole radicand: √(…) / √[…] lose their brackets under the bar; √3/2 keeps the bar on 3 only
 function rt(s){if(s.indexOf('√')<0)return s;let o='',i=0;const grp=j=>{const op=s[j],cl=op==='('?')':']';let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1};
   while(i<s.length){const c=s[i++];if(c!=='√'){o+=c;continue}let r='';
     if(s[i]==='('||s[i]==='['){const k=grp(i);if(k>0){r=s.slice(i+1,k);i=k+1}}
     else{const m=s.slice(i).match(/^[−-]?[0-9A-Za-zΑ-ω.]+[⁰-⁹¹²³ⁿ]*/);if(m){r=m[0];i+=r.length;if(/^[A-Za-z]+$/.test(r)&&s[i]==='('){const k=grp(i);if(k>0){r+=s.slice(i,k+1);i=k+1}}}}
-    o+=r?`<span class="rad">√<span class="radv">${rt(r)}</span></span>`:'√'}return o}
+    o+=r?`<span class="rad"><svg class="rads" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13.5 L2.4 12 L5.2 23.2 L10 .6"/></svg><span class="radv">${rt(r)}</span></span>`:'√'}return o}
 const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة'];
 const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
 let TU={};
@@ -1002,8 +1002,11 @@ function punFig(){const c=[['TT','Tt'],['Tt','tt']],x0=110,y0=30,w=70;
    ${['T','t'].map((g,i)=>`<text x="${x0+w/2+i*w}" y="${y0+4}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--teal2)">${g}</text><text x="${x0-14}" y="${y0+16+w/2+i*w}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--teal2)">${g}</text>`).join('')}
    ${c.map((r,i)=>r.map((g,j)=>`<rect x="${x0+j*w}" y="${y0+12+i*w}" width="${w}" height="${w}" style="fill:${g==='tt'?'var(--bg)':'var(--card)'};stroke:var(--ink)"/><text x="${x0+j*w+w/2}" y="${y0+12+i*w+w/2+6}" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--ink)">${g}</text>`).join('')).join('')}</svg>`}
 function pyrFig(){const L=[['٤','المستهلك الثالث','10 J'],['٣','المستهلك الثاني','100 J'],['٢','المستهلك الأول','1000 J'],['١','المنتجات','10000 J']];
-  return`<svg class="phf" viewBox="0 0 320 180" role="img" aria-label="هرم الطاقة بأربعة مستويات مرقمة">
-   ${L.map(([n,t,e],i)=>{const w=80+i*70,x=160-w/2,y=10+i*40;return`<rect x="${x}" y="${y}" width="${w}" height="36" rx="4" style="fill:var(--bg);stroke:var(--teal2)"/><text x="160" y="${y+23}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">${n} · ${t}</text><text x="${x+w+6}" y="${y+23}" font-size="10" dir="ltr" style="fill:var(--soft)">${e}</text>`}).join('')}</svg>`}
+  return`<svg class="phf" viewBox="0 0 360 190" dir="ltr" role="img" aria-label="هرم الطاقة بأربعة مستويات: كل مستوى ينتقل إليه نحو ١٠٪ من طاقة المستوى الذي تحته">
+   ${L.map(([n,t,e],i)=>{const w=196+i*50,x=180-w/2,y=6+i*45,cy=y+20;return`<rect x="${x}" y="${y}" width="${w}" height="40" rx="5" style="fill:${i===3?'#E2F3EA':'var(--bg)'};stroke:var(--teal2)"/>`+
+     `<circle cx="${x+w-16}" cy="${cy}" r="10" style="fill:var(--teal2)"/><text x="${x+w-16}" y="${cy+4.5}" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">${n}</text>`+
+     `<text x="${x+w-32}" y="${cy+5}" text-anchor="start" font-size="13" font-weight="700" style="fill:var(--ink);direction:rtl;unicode-bidi:plaintext">${t}</text>`+
+     `<text x="${x+10}" y="${cy+4.5}" text-anchor="start" font-size="11.5" font-weight="700" style="fill:var(--teal2);direction:ltr">${e}</text>`}).join('')}</svg>`}
 function vtFig(){const X=t=>40+25*t,Y=v=>170-7*v;
   return`<svg class="phf" viewBox="0 0 320 200" dir="ltr" role="img" aria-label="منحنى السرعة والزمن: تسارع حتى 20 m/s في 4 s ثم سرعة ثابتة حتى 8 s ثم تباطؤ حتى التوقف عند 10 s">
    <line x1="40" y1="170" x2="300" y2="170" style="stroke:var(--ink)"/><line x1="40" y1="170" x2="40" y2="20" style="stroke:var(--ink)"/>
@@ -1046,7 +1049,227 @@ function triFig(){
    <path d="M190 140 H290 V40 Z" style="fill:none;stroke:var(--teal2);stroke-width:2.5"/><path d="M282 140 V132 H290" style="fill:none;stroke:var(--ink)"/>
    <text x="240" y="158" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">1</text><text x="298" y="95" font-size="13" font-weight="700" style="fill:var(--ink)">1</text><text x="232" y="84" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--ink)">${svgRt('√2')}</text>
    <text x="212" y="135" font-size="11" style="fill:var(--acc)">45°</text><text x="268" y="68" font-size="11" style="fill:var(--acc)">45°</text></svg>`}
-function tuFig(n){return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig,vt:vtFig,cir:cirFig,uc:ucFig,par:parFig,tri:triFig}[n]||(()=>''))()}
+const bfN=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8" style="fill:var(--teal2);stroke:#fff;stroke-width:1"/><text x="${x}" y="${y+3.8}" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:#fff">${AD(n)}</text>`;
+const bfT=(x,y,t,a='start',s=11.5,c='var(--ink)',w=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${w}" style="fill:${c};direction:rtl;unicode-bidi:plaintext">${t}</text>`;
+const bfE=(x,y,t,s=11,c='var(--ink)',w=700,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="${w}" style="fill:${c};direction:ltr">${t}</text>`;
+const bfLn=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--soft);stroke-width:.9"/>`;
+const bfLeg=(it,y,cols=3,W=360)=>{const cw=(W-12)/cols;return it.map(([n,t],i)=>{const x=W-14-(i%cols)*cw,yy=y+Math.floor(i/cols)*20;return bfN(x,yy,n)+bfT(x-12,yy+4,t,'start',11)}).join('')};
+const bfLH=(n,cols=3)=>Math.ceil(n/cols)*20+6;
+const bfAr=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`;
+const bfSv=(w,h,lab,body)=>`<svg class="phf" viewBox="0 0 ${w} ${h}" dir="ltr" role="img" aria-label="${lab}">${body}</svg>`;
+const bfMito=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="12" ry="6.5" style="fill:#F6D5BE;stroke:#C0652B;stroke-width:1.2"/><path d="M-8 0 l2 -4 l2 7 l2 -7 l2 7 l2 -7 l2 7 l2 -4" style="fill:none;stroke:#C0652B;stroke-width:.9"/></g>`;
+const bfChl=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="12" ry="6" style="fill:#7CC48A;stroke:#2E7D4F;stroke-width:1.2"/><path d="M-6 -3v6M-2 -3.5v7M2 -3.5v7M6 -3v6" style="stroke:#2E7D4F;stroke-width:1.6"/></g>`;
+
+function cellFig(q){const it=[[1,'الغشاء البلازمي'],[2,'النواة'],[3,'الميتوكندريا'],[4,'الشبكة الإندوبلازمية'],[5,'جهاز جولجي'],[6,'الجدار الخلوي'],[7,'البلاستيدة الخضراء'],[8,'الفجوة المركزية'],[9,'المريكزان'],[10,'الجسم المحلل']],H=190;
+  const er=[26,32,38].map((r,i)=>{const a1=125*Math.PI/180,a2=235*Math.PI/180,cx=262,cy=96;return`<path d="M${cx+r*Math.cos(a1)} ${cy-r*Math.sin(a1)} A${r} ${r} 0 0 0 ${cx+r*Math.cos(a2)} ${cy-r*Math.sin(a2)}" style="fill:none;stroke:#7A8FB8;stroke-width:2.2"/>`}).join('')
+   +[130,150,170,190,210,230].map(a=>{const t=a*Math.PI/180;return`<circle cx="${262+41.5*Math.cos(t)}" cy="${96-41.5*Math.sin(t)}" r="1.6" style="fill:#34495E"/>`}).join('');
+  const gol=[0,1,2,3].map(i=>`<path d="M${296-i*1} ${60+i*6} q14 -7 28 0" style="fill:none;stroke:#9B5FB5;stroke-width:3;stroke-linecap:round"/>`).join('')+`<circle cx="328" cy="62" r="2.5" style="fill:#9B5FB5"/><circle cx="330" cy="76" r="2" style="fill:#9B5FB5"/>`;
+  return bfSv(360,q?H:H+bfLH(10),'خلية نباتية وخلية حيوانية مرقمة العضيات',
+   bfT(102,16,'خلية نباتية','middle',12.5,'var(--ink)',700)+bfT(270,16,'خلية حيوانية','middle',12.5,'var(--ink)',700)+
+   `<rect x="28" y="26" width="148" height="150" rx="8" style="fill:#E3F2E6;stroke:#3E8E5B;stroke-width:5"/><rect x="34" y="32" width="136" height="138" rx="5" style="fill:none;stroke:var(--teal2);stroke-width:1.3"/>
+    <rect x="70" y="56" width="80" height="78" rx="18" style="fill:#D6ECF7;stroke:#6FA8C9;stroke-width:1.2"/>
+    <circle cx="52" cy="52" r="14" style="fill:#DCE6F5;stroke:var(--teal2);stroke-width:1.3"/><circle cx="55" cy="49" r="4.5" style="fill:#8FA9CF"/>`+
+   bfChl(50,104,80)+bfChl(52,148,20)+bfChl(110,152,0)+bfChl(158,104,90)+bfMito(144,152,-15)+bfMito(108,44,10)+
+   `<ellipse cx="270" cy="100" rx="76" ry="72" style="fill:#FDF0E2;stroke:var(--teal2);stroke-width:1.6"/>`+er+
+   `<circle cx="262" cy="96" r="20" style="fill:#DCE6F5;stroke:var(--teal2);stroke-width:1.3"/><circle cx="266" cy="92" r="6" style="fill:#8FA9CF"/>`+gol+
+   bfMito(300,138,20)+bfMito(234,146,-25)+bfMito(312,108,80)+
+   `<rect x="290" y="86" width="9" height="4" rx="1.5" style="fill:#5D6D7E"/><rect x="301" y="83" width="4" height="9" rx="1.5" style="fill:#5D6D7E"/>
+    <circle cx="246" cy="50" r="6" style="fill:#F3B6B6;stroke:#C0504D;stroke-width:1"/>`+
+   [[168,72,1],[52,72,2],[132,160,3],[158,128,7],[110,96,8],[20,90,6]].map(([x,y,n])=>bfN(x,y,n)).join('')+
+   [[343,62,1],[262,121,2],[300,154,3],[220,104,4],[316,52,5],[294,74,9],[234,38,10]].map(([x,y,n])=>bfN(x,y,n)).join('')+
+   (q?'':bfLeg(it,H+4,3)))}
+
+const bfCh=(x,y,c,L=14,r=0,two=1)=>`<g transform="translate(${x} ${y}) rotate(${r})">${two?`<line x1="-2.3" y1="${-L/2}" x2="-2.3" y2="${L/2}" style="stroke:${c};stroke-width:3.4;stroke-linecap:round"/><line x1="2.3" y1="${-L/2}" x2="2.3" y2="${L/2}" style="stroke:${c};stroke-width:3.4;stroke-linecap:round"/><circle r="1.9" style="fill:#333"/>`:`<line x1="0" y1="${-L/2}" x2="0" y2="${L/2}" style="stroke:${c};stroke-width:3.4;stroke-linecap:round"/>`}</g>`;
+const bfR='#D0453A',bfB='#2F6DB5',bfCell='fill:#FDF0E2;stroke:var(--teal2);stroke-width:1.4';
+function mitFig(q){const X=[324,252,180,108,36],cy=52,nm=['الطور البيني','الطور التمهيدي','الطور الاستوائي','الطور الانفصالي','الطور النهائي'];
+  const sp=(cx,tx)=>tx.map(([x,y])=>`<line x1="${cx-26}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:#9AA7B6;stroke-width:.7"/><line x1="${cx+26}" y1="${cy}" x2="${2*cx-x}" y2="${y}" style="stroke:#9AA7B6;stroke-width:.7"/>`).join('');
+  const chr=(cx,cy)=>`<path d="M${cx-9} ${cy-3} q4 -6 8 0 t8 0 M${cx-8} ${cy+4} q4 -5 8 0 t7 1 M${cx-4} ${cy-8} q3 4 7 1" style="fill:none;stroke:#8E5BA8;stroke-width:1.3"/>`;
+  const c=[
+   `<circle cx="${X[0]}" cy="${cy}" r="27" style="${bfCell}"/><circle cx="${X[0]}" cy="${cy}" r="14" style="fill:#E3EAF5;stroke:var(--teal2)"/>`+chr(X[0],cy),
+   `<circle cx="${X[1]}" cy="${cy}" r="27" style="${bfCell}"/><circle cx="${X[1]}" cy="${cy}" r="16" style="fill:#E3EAF5;stroke:var(--teal2);stroke-dasharray:3 3"/>`+bfCh(X[1]-5,cy-3,bfR,14,30)+bfCh(X[1]+6,cy+5,bfB,9,-40),
+   `<circle cx="${X[2]}" cy="${cy}" r="27" style="${bfCell}"/>`+sp(X[2],[[X[2]-2,cy-8],[X[2]-2,cy+10]])+`<line x1="${X[2]}" y1="${cy-24}" x2="${X[2]}" y2="${cy+24}" style="stroke:#B8C2CE;stroke-dasharray:2 2"/>`+bfCh(X[2],cy-8,bfR,14)+bfCh(X[2],cy+10,bfB,9),
+   `<ellipse cx="${X[3]}" cy="${cy}" rx="31" ry="24" style="${bfCell}"/>`+sp(X[3],[[X[3]-15,cy-7],[X[3]-15,cy+9]])+bfCh(X[3]-15,cy-7,bfR,14,0,0)+bfCh(X[3]-15,cy+9,bfB,9,0,0)+bfCh(X[3]+15,cy-7,bfR,14,0,0)+bfCh(X[3]+15,cy+9,bfB,9,0,0),
+   `<path d="M${X[4]} ${cy-9} A19 19 0 1 0 ${X[4]} ${cy+9} A19 19 0 1 0 ${X[4]} ${cy-9}Z" style="${bfCell}"/><circle cx="${X[4]-15}" cy="${cy}" r="9" style="fill:#E3EAF5;stroke:var(--teal2)"/><circle cx="${X[4]+15}" cy="${cy}" r="9" style="fill:#E3EAF5;stroke:var(--teal2)"/>`+[-15,15].map(d=>`<path d="M${X[4]+d-5} ${cy-1} q2.5 -4 5 0 t5 0 M${X[4]+d-4} ${cy+3} q2 3 5 0" style="fill:none;stroke:#8E5BA8;stroke-width:1.1"/>`).join('')];
+  const ar=[0,1,2,3].map(i=>`<line x1="${X[i]-30}" y1="${cy}" x2="${X[i+1]+33}" y2="${cy}" style="stroke:var(--acc);stroke-width:2" marker-end="url(#bfa-mit)"/>`).join('');
+  return bfSv(360,q?98:110,'مراحل الانقسام المتساوي بالترتيب: البيني، التمهيدي، الاستوائي، الانفصالي، النهائي',`<defs>${bfAr('bfa-mit','var(--acc)')}</defs>`+c.join('')+ar+
+   X.map((x,i)=>bfN(x,cy+37,i+1)+(q?'':bfT(x,cy+50+2,nm[i].replace('الطور ',''),'middle',11.5,'var(--ink)',700))).join(''))}
+function meiFig(){const cell=(x,y,r,ch)=>`<circle cx="${x}" cy="${y}" r="${r}" style="${bfCell}"/>`+ch.map(([dx,dy,c,L])=>bfCh(x+dx,y+dy,c,L,0,0)).join('');
+  const P=[[-9,-3,bfR,14],[-3,-3,bfB,14],[4,3,bfR,8],[10,3,bfB,8]],n1=[[-4,0,bfR,14],[5,2,bfB,8]],n2=[[-4,0,bfB,14],[5,2,bfR,8]],n3=[[-4,0,bfR,14],[5,2,bfR,8]],n4=[[-4,0,bfB,14],[5,2,bfB,8]];
+  const a=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--acc);stroke-width:1.8" marker-end="url(#bfa-mei)"/>`;
+  return bfSv(360,170,'مقارنة: الانقسام المتساوي ينتج خليتين ثنائيتي المجموعة 2n، والمنصف ينتج أربع خلايا أحادية المجموعة n',`<defs>${bfAr('bfa-mei','var(--acc)')}</defs>
+   <line x1="186" y1="8" x2="186" y2="162" style="stroke:var(--line);stroke-width:1.2"/>`+
+   bfT(272,16,'الانقسام المتساوي','middle',12.5,'var(--teal2)',700)+bfT(92,16,'الانقسام المنصف','middle',12.5,'var(--teal2)',700)+
+   cell(272,46,19,P)+bfE(300,50,'2n',11,'var(--soft)',700,'start')+a(262,67,242,118)+a(282,67,302,118)+cell(236,140,19,P)+cell(308,140,19,P)+bfE(236,166,'2n',11,'var(--soft)')+bfE(308,166,'2n',11,'var(--soft)')+
+   cell(92,46,19,P)+bfE(120,50,'2n',11,'var(--soft)',700,'start')+a(82,66,62,84)+a(102,66,122,84)+cell(56,98,14,n1)+cell(128,98,14,n2)+
+   bfT(92,82,'الأول','middle',10.5,'var(--soft)')+bfT(92,121,'الثاني','middle',10,'var(--soft)')+
+   a(50,113,36,127)+a(62,113,74,127)+a(122,113,110,127)+a(134,113,148,127)+cell(30,141,12,n3)+cell(74,141,12,n1)+cell(110,141,12,n2)+cell(152,141,12,n4)+
+   [30,74,110,152].map(x=>bfE(x,166,'n',11,'var(--soft)')).join(''))}
+function dnaFig(q){const P=[['A','T'],['G','C'],['T','A'],['C','G'],['A','T']],X=[52,116,180,244,308],col={A:'#E57373',T:'#F2C94C',C:'#64B5F6',G:'#7BC67E'};
+  const pent=(x,y)=>'M'+[0,1,2,3,4].map(i=>{const t=(-90+72*i)*Math.PI/180;return(x+9*Math.cos(t)).toFixed(1)+' '+(y+9*Math.sin(t)).toFixed(1)}).join(' L')+'Z';
+  const it=[[1,'مجموعة الفوسفات'],[2,'سكر رايبوز منقوص الأكسجين'],[3,'قاعدة نيتروجينية'],[4,'روابط هيدروجينية'],[5,'نيوكليوتيد']],yT=44,yB=128;
+  let b=`<path d="M20 ${yT} H340 M20 ${yB} H340" style="stroke:#9AA7B6;stroke-width:2"/>`;
+  X.forEach((x,i)=>{const[t,u]=P[i];
+    b+=`<rect x="${x-11}" y="${yT+8}" width="22" height="30" rx="3" style="fill:${col[t]}"/><rect x="${x-11}" y="${yB-38}" width="22" height="30" rx="3" style="fill:${col[u]}"/>`+
+     bfE(x,yT+28,t,12,'#1B2533')+bfE(x,yB-18,u,12,'#1B2533')+
+     (t==='A'||t==='T'?[-4,4]:[-6,0,6]).map(d=>`<line x1="${x+d}" y1="${yT+39}" x2="${x+d}" y2="${yB-39}" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:2 1.5"/>`).join('')+
+     `<path d="${pent(x,yT)}" style="fill:#F7E3A8;stroke:#B8892B;stroke-width:1.2"/><path d="${pent(x,yB)}" style="fill:#F7E3A8;stroke:#B8892B;stroke-width:1.2"/>`;
+    if(i<4)b+=[yT,yB].map(y=>`<circle cx="${x+32}" cy="${y}" r="7" style="fill:#C9A0DC;stroke:#7D4E9C;stroke-width:1.2"/>`).join('')});
+  b+=`<rect x="${X[2]-14}" y="${yT-14}" width="${32+21}" height="56" rx="6" style="fill:none;stroke:var(--acc);stroke-width:1.6;stroke-dasharray:5 3"/>`;
+  b+=bfE(12,yT+4,"5′",11,'var(--soft)')+bfE(348,yT+4,"3′",11,'var(--soft)')+bfE(12,yB+4,"3′",11,'var(--soft)')+bfE(348,yB+4,"5′",11,'var(--soft)');
+  b+=bfN(X[3]+32,yT-16,1)+bfN(X[1],yT-17,2)+bfN(X[4]+20,yT+22,3)+bfN(X[1]+18,(yT+yB)/2,4)+bfN(X[2]+39,yT-14,5);
+  return bfSv(360,q?146:146+bfLH(5,2),'جزء من جزيء DNA: سلسلتان من النيوكليوتيدات، كل نيوكليوتيد سكر وفوسفات وقاعدة، و A يقابل T برابطتين، و C يقابل G بثلاث روابط',
+   `<g transform="translate(0 6)">${b}</g>`+(q?'':bfLeg(it,156,2)))}
+function protFig(q){const it=[[1,'DNA'],[2,'النسخ (بناء mRNA)'],[3,'RNA الرسول mRNA'],[4,'الرايبوسوم'],[5,'RNA الناقل tRNA'],[6,'الكودون'],[7,'سلسلة عديد الببتيد']];
+  let b=`<rect x="214" y="14" width="140" height="128" rx="34" style="fill:#E8EEF8;stroke:var(--teal2);stroke-width:2"/><rect x="214" y="98" width="8" height="16" style="fill:#E8EEF8"/>`+
+   bfT(330,34,'النواة','start',12,'var(--teal2)',700)+bfT(206,30,'السيتوبلازم','start',12,'var(--soft)',700)+
+   `<path d="M236 60 H268 C278 60 282 48 292 48 C302 48 306 60 316 60 H344" style="fill:none;stroke:#2F6DB5;stroke-width:3"/>
+    <path d="M236 74 H268 C278 74 282 86 292 86 C302 86 306 74 316 74 H344" style="fill:none;stroke:#2F6DB5;stroke-width:3"/>`+
+   [242,252,262,322,332].map(x=>`<line x1="${x}" y1="62" x2="${x}" y2="72" style="stroke:#2F6DB5;stroke-width:1.5"/>`).join('')+
+   `<path d="M308 80 C300 80 290 80 280 80" style="fill:none;stroke:var(--acc);stroke-width:3.2"/>
+    <path d="M280 80 C260 82 240 96 226 106 C210 118 200 150 180 150 H18" style="fill:none;stroke:var(--acc);stroke-width:3.2;stroke-dasharray:0"/>
+    <ellipse cx="120" cy="160" rx="34" ry="10" style="fill:#E9D3A8;stroke:#A07A3A;stroke-width:1.2"/>
+    <path d="M78 148 C78 112 162 112 162 148 Z" style="fill:#F3E3C1;stroke:#A07A3A;stroke-width:1.2;opacity:.95"/>
+    <path d="M18 150 H180" style="stroke:var(--acc);stroke-width:3.2"/>`+
+   
+   `<rect x="104" y="112" width="20" height="30" rx="5" style="fill:#B9D8B0;stroke:#4E8A45;stroke-width:1.2"/><circle cx="114" cy="104" r="7" style="fill:#E57373;stroke:#A33;stroke-width:1"/>`+
+   bfE(114,140,'UAC',8.5,'#1B2533')+bfE(114,162,'AUG',9,'#8A5A12')+
+   [[100,94,'#64B5F6'],[88,84,'#7BC67E'],[74,78,'#F2C94C'],[60,76,'#C9A0DC']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" style="fill:${c};stroke:#555;stroke-width:.8"/>`).join('')+
+   bfN(340,90,1)+bfN(292,98,2)+bfN(196,140,3)+bfN(150,126,4)+bfN(132,104,5)+bfN(114,178,6)+bfN(54,92,7)+
+   (q?'':bfT(292,124,'النسخ','middle',11.5,'var(--teal2)',700)+bfT(120,196,'الترجمة','middle',11.5,'var(--teal2)',700));
+  return bfSv(360,q?188:204+bfLH(7,3),'بناء البروتين: النسخ في النواة يكوّن mRNA، ثم الترجمة على الرايبوسوم حيث يجلب tRNA الأحماض الأمينية حسب الكودونات',b+(q?'':bfLeg(it,214,3)))}
+const bfTub=(d,w=8,c='#B98A3E',f='#FBE9C6')=>`<path d="${d}" style="fill:none;stroke:${c};stroke-width:${w+3};stroke-linecap:round;stroke-linejoin:round"/><path d="${d}" style="fill:none;stroke:${f};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"/>`;
+function pedFig(q){const sq=(x,y,f)=>`<rect x="${x-12}" y="${y-12}" width="24" height="24" style="fill:${f?'#34495E':'#fff'};stroke:#34495E;stroke-width:2"/>`,ci=(x,y,f)=>`<circle cx="${x}" cy="${y}" r="12.5" style="fill:${f?'#34495E':'#fff'};stroke:#34495E;stroke-width:2"/>`;
+  const L=(d)=>`<path d="${d}" style="fill:none;stroke:#34495E;stroke-width:1.8"/>`;
+  let b=L('M162 34 H206 M184 34 V70 M114 70 H254 M114 70 V84 M184 70 V84 M254 70 V84')+sq(150,34,0)+ci(218,34,0)+sq(114,96,0)+ci(184,96,1)+sq(254,96,0)+
+   bfN(150,60,1)+bfN(218,60,2)+bfN(114,122,3)+bfN(184,122,4)+bfN(254,122,5)+
+   bfT(352,38,'الجيل الأول','start',11,'var(--soft)')+bfT(352,100,'الجيل الثاني','start',11,'var(--soft)');
+  if(!q){const y=150,it=[[sq,0,'ذكر سليم'],[ci,0,'أنثى سليمة'],[sq,1,'ذكر مصاب'],[ci,1,'أنثى مصابة']];
+    b+=`<g transform="translate(0 ${y}) scale(.75)" >`+'</g>'+it.map(([f,s2,t],i)=>{const x=340-i*86;return`<g transform="translate(${x} ${y}) scale(.7) translate(${-x} ${-y})">${f(x,y,s2)}</g>`+bfT(x-13,y+4,t,'start',11)}).join('');}
+  return bfSv(360,q?136:166,'سجل نسب لصفة متنحية: أبوان سليمان (١ و ٢) أنجبا ابنًا سليمًا (٣) وبنتًا مصابة (٤) وابنًا سليمًا (٥)',b)}
+function heartFig(q){const it=[[1,'الأذين الأيمن'],[2,'البطين الأيمن'],[3,'الأذين الأيسر'],[4,'البطين الأيسر'],[5,'الأبهر'],[6,'الشريان الرئوي'],[7,'الوريد الأجوف'],[8,'الأوردة الرئوية'],[9,'الصمام ثلاثي الشرفات'],[10,'الصمام الثنائي (الميترالي)']];
+  const B=['#2F6DB5','#C9DBF2'],R=['#C0392B','#F6CDC8'],bl=`fill:${B[1]};stroke:${B[0]};stroke-width:2`,rd=`fill:${R[1]};stroke:${R[0]};stroke-width:2`;
+  const tube=(d,c,w=14)=>`<path d="${d}" style="fill:none;stroke:${c[0]};stroke-width:${w}"/><path d="${d}" style="fill:none;stroke:${c[1]};stroke-width:${w-5}"/>`;
+  const vl=x=>`<path d="M${x-12} 128 L${x-3} 140 M${x+12} 128 L${x+3} 140" style="stroke:#7F6A3A;stroke-width:3;stroke-linecap:round"/>`;
+  const fa=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:2" marker-end="url(#bfa-h${c==='#1D4E89'?'b':'r'})"/>`;
+  const db='#1D4E89',dr='#8E1F14';
+  let b=`<defs>${bfAr('bfa-hb',db)}${bfAr('bfa-hr',dr)}</defs>`+
+   tube('M34 70 H74 Q92 70 104 92',B)+tube('M34 160 H74 Q92 160 104 126',B)+tube('M336 102 H262',R,12)+tube('M336 120 H262',R,12)+
+   `<rect x="100" y="80" width="72" height="52" rx="14" style="${bl}"/><rect x="190" y="80" width="72" height="52" rx="14" style="${rd}"/>`+
+   `<path d="M100 136 H172 V218 Q132 212 114 184 Q100 162 100 136Z" style="${bl}"/><path d="M190 136 H264 Q268 182 238 208 Q214 226 190 224Z" style="${rd}"/>`+
+   tube('M158 150 V50 H34',B,16)+tube('M206 150 V40 Q206 22 226 22 H300 Q318 22 318 42 V62',R,17)+vl(122)+vl(240)+
+   fa(40,70,62,70,db)+fa(40,160,62,160,db)+fa(122,94,122,140,db)+fa(130,198,150,166,db)+fa(158,112,158,82,db)+fa(110,50,50,50,db)+
+   fa(330,102,290,102,dr)+fa(330,120,290,120,dr)+fa(240,92,240,140,dr)+fa(230,206,212,170,dr)+fa(206,112,206,74,dr)+fa(318,38,318,62,dr)+
+   bfT(56,38,'إلى الرئتين','middle',10.5,'var(--soft)')+bfT(50,90,'من الجسم','middle',10.5,'var(--soft)')+bfT(50,180,'من الجسم','middle',10.5,'var(--soft)')+
+   bfT(318,80,'إلى الجسم','middle',10.5,'var(--soft)')+bfT(312,144,'من الرئتين','middle',10.5,'var(--soft)')+
+   bfN(110,108,1)+bfN(116,166,2)+bfN(252,106,3)+bfN(252,170,4)+bfN(262,22,5)+bfN(130,50,6)+bfN(86,70,7)+bfN(276,111,8)+bfN(140,148,9)+bfN(222,148,10);
+  return bfSv(360,q?232:244+bfLH(10,2),'قلب الإنسان: أربع حجرات وصماماتها والأوعية الرئيسة واتجاه سريان الدم',b+(q?'':bfT(180,242,'الجانب الأيمن للقلب يظهر على يسار الرسم','middle',10.5,'var(--soft)')+bfLeg(it,262,2)))}
+function nephFig(q){const it=[[1,'الكبيبة'],[2,'محفظة بومان'],[3,'الأنبوب الملتوي القريب'],[4,'التواء هنلي'],[5,'الأنبوب الملتوي البعيد'],[6,'القناة الجامعة']];
+  let b=bfTub('M280 66 C272 92 258 46 246 70 C236 92 222 46 208 70 C198 90 184 50 170 66 C160 74 152 70 150 82 V170 Q150 186 163 186 Q176 186 176 170 V114 C186 92 196 136 208 116 C218 98 230 136 242 114 C248 104 256 110 262 116')+
+   bfTub('M262 92 V200',12,'#8C6A2E','#EBCB8B')+
+   `<path d="M354 40 H318" style="stroke:#C0392B;stroke-width:5"/><path d="M318 62 H354" style="stroke:#8E2B5E;stroke-width:4"/>`+
+   `<circle cx="300" cy="52" r="23" style="fill:#FBE9C6;stroke:#B98A3E;stroke-width:3"/>`+
+   [[294,46],[304,44],[308,54],[298,58],[290,54],[302,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" style="fill:none;stroke:#C0392B;stroke-width:2"/>`).join('')+
+   `<path d="M262 200 v8" style="stroke:#8C6A2E;stroke-width:2"/>`+bfT(250,214,'إلى الحوض الكلوي','end',10.5,'var(--soft)').replace('text-anchor="end"','text-anchor="middle"')+
+   
+   bfN(300,52,1)+bfN(280,30,2)+bfN(228,46,3)+bfN(136,150,4)+bfN(206,140,5)+bfN(280,170,6);
+  return bfSv(360,q?220:224+bfLH(6,2),'النفرون: الكبيبة داخل محفظة بومان، ثم الأنبوب الملتوي القريب، فالتواء هنلي، فالأنبوب الملتوي البعيد، ثم القناة الجامعة',b+(q?'':bfLeg(it,236,2)))}
+function neuFig(q){const it=[[1,'الزوائد الشجيرية'],[2,'جسم الخلية'],[3,'النواة'],[4,'المحور'],[5,'الغلاف المايليني'],[6,'نهايات المحور']];
+  const dn=[[318,44,340,20],[340,20,352,12],[340,20,346,30],[320,62,350,66],[350,66,356,56],[350,66,354,78],[314,74,334,100],[334,100,346,104],[334,100,330,112],[300,36,304,12],[304,12,296,6],[304,12,314,8],[290,76,286,104],[286,104,276,110]];
+  let b=`<defs>${bfAr('bfa-neu','var(--acc)')}</defs>`+dn.map(([a,c,d,e])=>`<line x1="${a}" y1="${c}" x2="${d}" y2="${e}" style="stroke:#7D4E9C;stroke-width:3;stroke-linecap:round"/>`).join('')+
+   `<line x1="280" y1="58" x2="62" y2="58" style="stroke:#7D4E9C;stroke-width:3.5"/>`+
+   `<path d="M304 36 C326 36 330 56 322 70 C314 84 290 84 284 70 C276 54 286 36 304 36Z" style="fill:#E7D7F0;stroke:#7D4E9C;stroke-width:2"/><circle cx="304" cy="58" r="8" style="fill:#B48CCB;stroke:#7D4E9C"/>`+
+   [236,196,156,116,76].map(x=>`<rect x="${x}" y="50" width="34" height="16" rx="8" style="fill:#F8E7B5;stroke:#C9A13B;stroke-width:1.4"/>`).join('')+
+   [[62,58,36,34],[62,58,30,52],[62,58,30,68],[62,58,38,84]].map(([a,c,d,e])=>`<line x1="${a}" y1="${c}" x2="${d}" y2="${e}" style="stroke:#7D4E9C;stroke-width:2.5"/><circle cx="${d}" cy="${e}" r="5" style="fill:#B48CCB;stroke:#7D4E9C"/>`).join('')+
+   `<line x1="250" y1="24" x2="110" y2="24" style="stroke:var(--acc);stroke-width:2" marker-end="url(#bfa-neu)"/>`+bfT(180,16,'اتجاه السيال العصبي','middle',10.5,'var(--soft)')+
+   bfN(346,40,1)+bfLn(288,74,278,92)+bfN(276,94,2)+bfLn(304,58,322,96)+bfN(322,96,3)+bfN(232,82,4)+bfLn(232,74,232,60)+bfN(176,82,5)+bfLn(176,74,176,66)+bfN(18,58,6);
+  return bfSv(360,q?118:120+bfLH(6,3),'العصبون: زوائد شجيرية، جسم الخلية ونواته، محور يغلفه غلاف مايليني، ونهايات المحور',b+(q?'':bfLeg(it,130,3)))}
+function flowFig(q){const it=[[1,'الميسم'],[2,'القلم'],[3,'المبيض'],[4,'البويضة'],[5,'المتك'],[6,'الخيط'],[7,'البتلة'],[8,'السبلة']];
+  const pet=(m)=>`<path d="M${180+m*18} 150 C${180+m*70} 146 ${180+m*96} 96 ${180+m*72} 66 C${180+m*48} 74 ${180+m*30} 116 ${180+m*12} 146Z" style="fill:#F7C6D9;stroke:#C2185B;stroke-width:1.4"/>`;
+  const sep=(m)=>`<path d="M${180+m*14} 158 C${180+m*40} 158 ${180+m*62} 168 ${180+m*72} 182 C${180+m*48} 182 ${180+m*26} 176 ${180+m*12} 166Z" style="fill:#8BC98F;stroke:#2E7D4F;stroke-width:1.3"/>`;
+  const sta=(m)=>`<path d="M${180+m*14} 152 Q${180+m*30} 110 ${180+m*42} 76" style="fill:none;stroke:#C9A13B;stroke-width:2.4"/><ellipse cx="${180+m*44}" cy="${68}" rx="6.5" ry="11" transform="rotate(${m*18} ${180+m*44} 68)" style="fill:#F2C14E;stroke:#A07A1A;stroke-width:1.3"/>`;
+  let b=`<path d="M180 214 V160" style="stroke:#2E7D4F;stroke-width:6"/>`+pet(-1)+pet(1)+sep(-1)+sep(1)+
+   `<path d="M156 158 Q180 176 204 158 Z" style="fill:#A5D6A7;stroke:#2E7D4F;stroke-width:1.3"/>`+
+   `<path d="M180 160 C160 160 158 130 172 116 L176 104 H184 L188 116 C202 130 200 160 180 160Z" style="fill:#C8E6C9;stroke:#388E3C;stroke-width:1.5"/>`+
+   [[174,138],[186,138],[174,150],[186,150]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="4.4" style="fill:#FFF8E1;stroke:#8D6E63"/>`).join('')+
+   `<rect x="177" y="56" width="6" height="50" style="fill:#C8E6C9;stroke:#388E3C;stroke-width:1.2"/><path d="M170 58 Q172 46 180 50 Q188 46 190 58 Z" style="fill:#66BB6A;stroke:#2E7D4F;stroke-width:1.3"/>`+
+   sta(-1)+sta(1)+
+   [[60,48,180,50,1],[60,86,180,86,2],[60,124,163,132,3],[60,160,174,151,4],[300,48,226,66,5],[300,96,207,110,6],[300,134,246,120,7],[300,176,236,176,8]].map(([x,y,a,c,n])=>bfLn(x,y,a,c)+bfN(x,y,n)).join('');
+  return bfSv(360,q?218:218+bfLH(8,4)+20,'تركيب الزهرة: الميسم والقلم والمبيض والبويضات (الكربلة)، والمتك والخيط (السداة)، والبتلات والسبلات',b+(q?'':bfLeg(it,232,4)+bfT(250,282,'السداة = ٥ + ٦','middle',11,'var(--teal2)',700)+bfT(110,282,'الكربلة (المدقة) = ١ + ٢ + ٣','middle',11,'var(--teal2)',700)))}
+function bacFig(q){const it=[[1,'المحفظة'],[2,'الجدار الخلوي'],[3,'الغشاء البلازمي'],[4,'الكروموسوم (DNA دائري)'],[5,'البلازميد'],[6,'الرايبوسومات'],[7,'السوط'],[8,'الشعيرات']];
+  const ch='M150 70 C160 58 176 62 184 70 C194 60 206 66 204 78 C214 86 204 98 192 94 C184 104 166 102 160 94 C148 100 138 90 144 82 C134 76 140 66 150 70Z';
+  let b=[110,140,190,230,262].map(x=>`<line x1="${x}" y1="${x<130||x>250?48:42}" x2="${x+(x%3?3:-3)}" y2="${x<130||x>250?36:28}" style="stroke:#8C6A2E;stroke-width:1.6"/><line x1="${x}" y1="${x<130||x>250?112:118}" x2="${x-(x%3?3:-3)}" y2="${x<130||x>250?124:132}" style="stroke:#8C6A2E;stroke-width:1.6"/>`).join('')+
+   `<path d="M72 80 C60 68 52 94 40 80 S20 66 8 82" style="fill:none;stroke:#8C6A2E;stroke-width:2.2"/>`+
+   `<rect x="70" y="40" width="220" height="80" rx="40" style="fill:#EAF4E4;stroke:#7FAE6A;stroke-width:1.6;stroke-dasharray:4 2"/>
+    <rect x="78" y="48" width="204" height="64" rx="32" style="fill:#F3E9CC;stroke:#8C6A2E;stroke-width:3"/>
+    <rect x="85" y="55" width="190" height="50" rx="25" style="fill:#FFF9EE;stroke:var(--teal2);stroke-width:1.5"/>`+
+   `<path d="${ch}" style="fill:none;stroke:#2F6DB5;stroke-width:2"/><circle cx="240" cy="70" r="6" style="fill:none;stroke:#9B5FB5;stroke-width:2"/><circle cx="250" cy="90" r="5" style="fill:none;stroke:#9B5FB5;stroke-width:2"/>`+
+   [[104,70],[112,90],[122,64],[126,96],[216,62],[222,98],[262,78],[132,80],[228,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.3" style="fill:#5D4037"/>`).join('')+
+   bfLn(300,30,286,56)+bfN(306,24,1)+bfLn(320,80,281,80)+bfN(326,80,2)+bfLn(300,132,268,98)+bfN(306,136,3)+bfLn(186,138,184,100)+bfN(186,144,4)+bfLn(248,140,250,96)+bfN(248,146,5)+bfLn(118,140,112,92)+bfN(118,146,6)+bfN(22,62,7)+bfLn(140,14,140,28)+bfN(140,12,8).replace('cy="12"','cy="12"');
+  return bfSv(360,q?156:160+bfLH(8,2),'تركيب الخلية البكتيرية: محفظة وجدار خلوي وغشاء بلازمي وكروموسوم دائري وبلازميدات ورايبوسومات وسوط وشعيرات',`<g transform="translate(0 4)">${b}</g>`+(q?'':bfLeg(it,172,2)))}
+function phgFig(q){const it=[[1,'الرأس (الكابسيد)'],[2,'المادة الوراثية DNA'],[3,'الذيل'],[4,'ألياف الذيل']],cx=150;
+  const hex='M'+[0,1,2,3,4,5].map(i=>{const t=(30+60*i)*Math.PI/180;return(cx+32*Math.cos(t)).toFixed(1)+' '+(48+32*Math.sin(t)).toFixed(1)}).join(' L')+'Z';
+  let b=`<path d="${hex}" style="fill:#E3EAF5;stroke:var(--teal2);stroke-width:2.2"/><path d="M${cx-16} 40 q6 -12 12 0 t12 0 t10 4 M${cx-14} 54 q6 10 12 0 t12 0 t6 -2 M${cx-10} 30 q8 6 18 2" style="fill:none;stroke:#C0392B;stroke-width:2"/>`+
+   `<rect x="${cx-9}" y="80" width="18" height="6" style="fill:#9AB3D5;stroke:var(--teal2)"/><rect x="${cx-8}" y="86" width="16" height="50" style="fill:#C9DBF2;stroke:var(--teal2);stroke-width:1.5"/>`+
+   [94,102,110,118,126].map(y=>`<line x1="${cx-8}" y1="${y}" x2="${cx+8}" y2="${y}" style="stroke:var(--teal2);stroke-width:1"/>`).join('')+
+   `<rect x="${cx-20}" y="136" width="40" height="7" rx="2" style="fill:#9AB3D5;stroke:var(--teal2)"/>`+
+   [[-18,-40,-50],[-10,-26,-30],[18,40,50],[10,26,30]].map(([a,c,d])=>`<path d="M${cx+a} 142 L${cx+c} 156 L${cx+d} 176" style="fill:none;stroke:var(--teal2);stroke-width:2"/>`).join('')+
+   bfLn(214,30,178,34)+bfN(220,30,1)+bfLn(86,48,cx-12,50)+bfN(80,48,2)+bfLn(214,110,cx+9,110)+bfN(220,110,3)+bfLn(214,160,cx+30,164)+bfN(220,160,4);
+  return bfSv(300,q?184:184+bfLH(4,2),'آكل البكتيريا: رأس من الكابسيد يحوي DNA، وذيل، وألياف ذيلية',b+(q?'':bfLeg(it,196,2,300)))}
+function webFig(){const N={'عشب':[90,176,0],'قمح':[270,176,0],'جرادة':[40,124,1],'أرنب':[150,124,1],'فأر':[270,124,1],'ضفدع':[40,74,2],'ثعبان':[180,74,2],'صقر':[270,24,2]};
+  const E=[['عشب','جرادة'],['عشب','أرنب'],['قمح','فأر'],['جرادة','ضفدع'],['ضفدع','ثعبان'],['أرنب','ثعبان'],['فأر','ثعبان'],['ثعبان','صقر'],['فأر','صقر']];
+  const C=[['#D9F0DC','#2E7D4F'],['#FFF3C4','#B08A12'],['#FCE0CC','#C0652B']],w=29,h=12;
+  const ed=E.map(([a,c])=>{let[x1,y1]=N[a],[x2,y2]=N[c];const dx=x2-x1,dy=y2-y1,f=(X,Y)=>{const t=Math.min(Math.abs(dx)>0?w/Math.abs(dx):9,Math.abs(dy)>0?h/Math.abs(dy):9);return t};const t1=f()+.02,t2=f()+.06;
+    return`<line x1="${x1+dx*t1}" y1="${y1+dy*t1}" x2="${x2-dx*t2}" y2="${y2-dy*t2}" style="stroke:#5D6D7E;stroke-width:1.6" marker-end="url(#bfa-web)"/>`}).join('');
+  return bfSv(360,232,'شبكة غذائية: عشب وقمح، جرادة وأرنب وفأر، ضفدع وثعبان، وصقر',`<defs>${bfAr('bfa-web','#5D6D7E')}</defs>`+ed+
+   Object.entries(N).map(([t,[x,y,k]])=>`<rect x="${x-w}" y="${y-h}" width="${2*w}" height="${2*h}" rx="8" style="fill:${C[k][0]};stroke:${C[k][1]};stroke-width:1.5"/>`+bfT(x,y+4.5,t,'middle',12.5,'var(--ink)',700)).join('')+
+   [['منتجات',0],['آكلات أعشاب',1],['آكلات لحوم',2]].map(([t,k],i)=>{const x=340-i*112;return`<rect x="${x-12}" y="210" width="12" height="12" rx="3" style="fill:${C[k][0]};stroke:${C[k][1]}"/>`+bfT(x-17,220,t,'start',11)}).join(''))}
+function popFig(q){const X=t=>44+t*290,Y=v=>176-v*140,K=0.72,pts=[],js=[];
+  for(let t=0;t<=1.0001;t+=0.02){pts.push(`${X(t).toFixed(1)},${Y(K/(1+(K/0.03-1)*Math.exp(-6*t))).toFixed(1)}`);const v=0.03*Math.exp(6*t);if(v<=1.02)js.push(`${X(t).toFixed(1)},${Y(v).toFixed(1)}`)}
+  let b=`<defs>${bfAr('bfa-pop','var(--ink)')}</defs><line x1="44" y1="176" x2="346" y2="176" style="stroke:var(--ink);stroke-width:1.5" marker-end="url(#bfa-pop)"/><line x1="44" y1="176" x2="44" y2="18" style="stroke:var(--ink);stroke-width:1.5" marker-end="url(#bfa-pop)"/>`+
+   `<line x1="44" y1="${Y(K)}" x2="340" y2="${Y(K)}" style="stroke:var(--bad);stroke-width:1.6;stroke-dasharray:6 4"/>`+
+   `<polyline points="${js.join(' ')}" style="fill:none;stroke:var(--acc);stroke-width:3"/><polyline points="${pts.join(' ')}" style="fill:none;stroke:var(--teal2);stroke-width:3"/>`+
+   bfT(346,192,'الزمن','start',11.5,'var(--soft)',700)+bfT(52,16,'عدد الأفراد','end',11.5,'var(--soft)',700)+
+   bfN(194,44,1)+bfN(300,100,2)+bfN(350,Y(K)-12,3);
+  if(!q)b+=bfT(182,48,'نمو أسي (J)','start',11.5,'var(--acc)',700)+bfT(340,124,'نمو لوجستي (S)','start',11.5,'var(--teal2)',700)+bfT(338,Y(K)-8,'السعة الاستيعابية (K)','start',11.5,'var(--bad)',700);
+  return bfSv(360,198,'منحنيا النمو: الأسي على شكل J، واللوجستي على شكل S يستقر عند السعة الاستيعابية K',b)}
+function rdnaFig(q){const it=[[1,'قطع البلازميد والجين بإنزيم القطع نفسه'],[2,'تتكامل الأطراف اللاصقة للجين والبلازميد'],[3,'إنزيم الربط يربط الجين بالبلازميد'],[4,'إدخال البلازميد المعاد تركيبه إلى البكتيريا']],X=[316,228,140,52],cy=54,r=24;
+  const arc=(x,g)=>{const a=g*Math.PI/180;return`<path d="M${x+r*Math.sin(a)} ${cy-r*Math.cos(a)} A${r} ${r} 0 1 1 ${x-r*Math.sin(a)} ${cy-r*Math.cos(a)}" style="fill:none;stroke:#2F6DB5;stroke-width:5"/>`};
+  const gene=(x,y)=>`<rect x="${x-12}" y="${y-3}" width="24" height="6" style="fill:#D0453A"/><path d="M${x-12} ${y-3} h-3 v3 M${x+12} ${y} h3 v3" style="stroke:#D0453A;stroke-width:2.4;fill:none"/>`;
+  let b=`<defs>${bfAr('bfa-rd','var(--acc)')}</defs>`+arc(X[0],18)+`<path d="M${X[0]-36} 108 H${X[0]-14}" style="stroke:#5D6D7E;stroke-width:5"/><path d="M${X[0]+14} 108 H${X[0]+36}" style="stroke:#5D6D7E;stroke-width:5"/>`+gene(X[0],108)+
+   `<path d="M${X[0]-17} 98 l3 -6 M${X[0]+17} 98 l-3 -6" style="stroke:var(--bad);stroke-width:2"/>`+bfT(X[0],126,'جين مرغوب','middle',10,'var(--soft)')+
+   arc(X[1],18)+gene(X[1],cy-r-12)+`<path d="M${X[1]} ${cy-r-6} v6" style="stroke:var(--soft);stroke-dasharray:2 2"/>`+
+   `<circle cx="${X[2]}" cy="${cy}" r="${r}" style="fill:none;stroke:#2F6DB5;stroke-width:5"/><path d="M${X[2]-r*Math.sin(.32)} ${cy-r*Math.cos(.32)} A${r} ${r} 0 0 1 ${X[2]+r*Math.sin(.32)} ${cy-r*Math.cos(.32)}" style="fill:none;stroke:#D0453A;stroke-width:6"/>`+
+   `<rect x="${X[3]-44}" y="${cy-30}" width="88" height="60" rx="28" style="fill:#F3E9CC;stroke:#8C6A2E;stroke-width:2"/><path d="M${X[3]-30} ${cy+4} c6 -14 18 -14 22 -2 c6 12 -12 16 -14 6" style="fill:none;stroke:#5D6D7E;stroke-width:1.6"/>`+
+   `<circle cx="${X[3]+16}" cy="${cy}" r="10" style="fill:none;stroke:#2F6DB5;stroke-width:3"/><path d="M${X[3]+16-10*Math.sin(.4)} ${cy-10*Math.cos(.4)} A10 10 0 0 1 ${X[3]+16+10*Math.sin(.4)} ${cy-10*Math.cos(.4)}" style="fill:none;stroke:#D0453A;stroke-width:4"/>`+
+   [0,1,2].map(i=>`<line x1="${X[i]-36}" y1="${cy}" x2="${X[i+1]+38+(i==2?10:0)}" y2="${cy}" style="stroke:var(--acc);stroke-width:2" marker-end="url(#bfa-rd)"/>`).join('')+
+   X.map((x,i)=>bfN(x,i?96:142,i+1)).join('')+bfT(X[0],cy+4,'بلازميد','middle',10,'var(--soft)')+bfT(X[3],cy+66,'بكتيريا','middle',10,'var(--soft)');
+  return bfSv(360,q?154:158+bfLH(4,1),'خطوات صنع DNA معاد التركيب: قطع البلازميد والجين بإنزيم القطع، ثم تكامل الأطراف اللاصقة، ثم الربط بإنزيم الربط، ثم إدخاله إلى البكتيريا',b+(q?'':bfLeg(it,170,1)))}
+function gelFig(){const L=[['الأم',276,[52,88,124]],['الطفل',216,[52,106,124,142]],['الرجل أ',156,[70,106,142]],['الرجل ب',96,[70,124,160]]];
+  return bfSv(360,206,'الفصل الكهربائي لبصمة DNA: الأم والطفل ورجلان؛ كل شريط في الطفل يطابق شريطًا من الأم أو من الرجل أ',`<defs>${bfAr('bfa-gel','var(--acc)')}</defs>
+   <rect x="62" y="30" width="248" height="150" rx="6" style="fill:#E8EEF4;stroke:#9AA7B6;stroke-width:1.5"/>`+
+   L.map(([t,x,bs])=>`<rect x="${x-16}" y="34" width="32" height="8" rx="1.5" style="fill:#fff;stroke:#9AA7B6"/>`+bfT(x,24,t,'middle',11.5,'var(--ink)',700)+bs.map(y=>`<rect x="${x-15}" y="${y+4}" width="30" height="6" rx="2" style="fill:#1F5F96"/>`).join('')).join('')+
+   bfE(48,44,'−',16,'var(--ink)')+bfE(48,182,'+',15,'var(--bad)')+
+   `<line x1="326" y1="44" x2="326" y2="170" style="stroke:var(--acc);stroke-width:2" marker-end="url(#bfa-gel)"/>`+bfT(334,62,'حركة','start',10.5,'var(--soft)').replace('x="334"','x="352"')+bfT(352,76,'DNA','start',10.5,'var(--soft)')+
+   bfT(186,198,'القطع الأصغر تتحرك أبعد نحو القطب الموجب','middle',10.5,'var(--soft)'))}
+function cladFig(q){const T=[['الجلكي',330],['سمكة عظمية',262],['الضفدع',194],['السحلية',126],['الأرنب',58]],P=t=>[300-242*t,180-146*t],tn=x=>(387.6-x)/329.6;
+  const tr=[[1,'الفكوك'],[2,'الأطراف الأربعة'],[3,'البيضة الرهلية'],[4,'الشعر والغدد اللبنية']],tm=[.278,.484,.69,.897];
+  let b=`<line x1="${P(-.06)[0]}" y1="${P(-.06)[1]}" x2="58" y2="34" style="stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>`+
+   T.map(([t,x])=>{const[nx,ny]=P(tn(x));return`<line x1="${nx}" y1="${ny}" x2="${x}" y2="34" style="stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>`+bfT(x,24,t,'middle',11.5,'var(--ink)',700)}).join('')+
+   tm.map((t,i)=>{const[x,y]=P(t);return`<line x1="${x-5}" y1="${y+8}" x2="${x+5}" y2="${y-8}" style="stroke:var(--bad);stroke-width:3"/>`+bfN(x+14,y+12,i+1)}).join('');
+  return bfSv(360,q?196:200+bfLH(4,2),'مخطط تفرعي: الجلكي، ثم سمكة عظمية (الفكوك)، ثم الضفدع (الأطراف الأربعة)، ثم السحلية (البيضة الرهلية)، ثم الأرنب (الشعر)',b+(q?'':bfLeg(tr,208,2)))}
+function limbFig(q){const bn=(x1,y1,x2,y2,w,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${w};stroke-linecap:round"/>`,C=['#4F7FD9','#F29A38','#43A05A','#9B5FB5'];
+  const car=(x,y)=>[[-4,0],[3,0],[-1,5],[6,5]].map(([a,c])=>`<circle cx="${x+a}" cy="${y+c}" r="3" style="fill:${C[2]}"/>`).join('');
+  const it=[[1,'العضد'],[2,'الكعبرة والزند'],[3,'عظام الرسغ'],[4,'الأمشاط والسلاميات']];
+  let b=`<path d="M66 22 L8 170 Q20 150 30 174 Q44 150 58 166 Q66 146 80 142 Z" style="fill:#ECEFF3;stroke:#B0BAC6"/>`+
+   `<path d="M128 40 Q108 118 132 172 Q150 176 160 122 Q164 70 152 40 Z" style="fill:#E3EAF5;stroke:#9AB3D5"/>`+
+   bn(318,18,318,70,9,C[0])+bn(312,76,306,118,5,C[1])+bn(324,76,321,118,5,C[1])+car(312,124)+[[304,132,292,152],[308,136,304,170],[313,136,312,174],[318,136,320,172],[323,134,330,162]].map(a=>bn(...a,3,C[3])).join('')+
+   bn(236,22,226,70,8,C[0])+bn(222,76,228,122,4,C[1])+bn(230,76,236,120,4,C[1])+car(232,126)+[[226,134,222,150],[230,136,229,154],[235,136,236,155],[240,136,243,153]].map(a=>bn(...a,3,C[3])).join('')+
+   bn(140,26,140,46,12,C[0])+bn(134,52,132,72,6,C[1])+bn(146,52,148,72,6,C[1])+car(139,78)+[[128,88,122,140],[134,90,132,162],[140,90,142,166],[146,90,152,156],[152,88,160,120]].map(a=>bn(...a,3,C[3])).join('')+
+   bn(68,24,54,60,6,C[0])+bn(52,64,30,96,4,C[1])+car(26,100)+[[24,104,18,92],[26,108,10,166],[28,108,30,170],[30,106,56,162],[32,104,78,140]].map(a=>bn(...a,2.4,C[3])).join('')+
+   [['الإنسان',318],['القطة',232],['الحوت',140],['الخفاش',44]].map(([t,x])=>bfT(x,196,t,'middle',12,'var(--ink)',700)).join('')+
+   bfLn(318,44,342,44)+bfN(346,44,1)+bfLn(322,98,342,98)+bfN(346,98,2)+bfLn(318,126,342,126)+bfN(346,126,3)+bfLn(328,156,342,156)+bfN(346,156,4);
+  return bfSv(360,q?204:206+bfLH(4,2),'الأطراف الأمامية للإنسان والقطة والحوت والخفاش: العظام نفسها بالترتيب نفسه وبوظائف مختلفة (تراكيب متماثلة)',b+(q?'':it.map(([n,t],i)=>{const x=346-(i%2)*174,y=222+Math.floor(i/2)*20;return`<rect x="${x-30}" y="${y-6}" width="14" height="8" rx="3" style="fill:${C[i]}"/>`+bfN(x,y-2,n)+bfT(x-36,y+2,t,'start',11)}).join('')))}
+function tuFig(n){return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig,vt:vtFig,cir:cirFig,uc:ucFig,par:parFig,tri:triFig,cell:()=>cellFig(0),cellq:()=>cellFig(1),mit:()=>mitFig(0),mitq:()=>mitFig(1),dna:()=>dnaFig(0),dnaq:()=>dnaFig(1),prot:()=>protFig(0),protq:()=>protFig(1),ped:()=>pedFig(0),pedq:()=>pedFig(1),heart:()=>heartFig(0),heartq:()=>heartFig(1),neph:()=>nephFig(0),nephq:()=>nephFig(1),neu:()=>neuFig(0),neuq:()=>neuFig(1),flow:()=>flowFig(0),flowq:()=>flowFig(1),bac:()=>bacFig(0),bacq:()=>bacFig(1),phg:()=>phgFig(0),phgq:()=>phgFig(1),pop:()=>popFig(0),popq:()=>popFig(1),rdna:()=>rdnaFig(0),rdnaq:()=>rdnaFig(1),clad:()=>cladFig(0),cladq:()=>cladFig(1),limb:()=>limbFig(0),limbq:()=>limbFig(1),mei:meiFig,web:webFig,gel:gelFig}[n]||(()=>''))()}
 function tuBlock(b){switch(b.k){
   case'h':return`<h3 class="mt16 mb8">${tx(b.x)}</h3>`;
   case'p':return`<p class="tp">${tx(b.x)}</p>`;
