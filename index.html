@@ -93,6 +93,10 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .tt th:first-child{border-start-start-radius:10px}.tt th:last-child{border-start-end-radius:10px}
 .tt td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px;color:var(--soft)}.crumb button{color:var(--teal2);font-weight:600;padding:2px 0}.crumb button:hover{text-decoration:underline}.crumb b{color:var(--navy);font-weight:600}
+svg[dir="ltr"] text{direction:ltr}
+.lmaps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.lmap{flex:1 1 220px;max-width:340px;text-align:center}.lmh{font-weight:700;margin-top:2px;color:var(--navy)}.lmh.y{color:#1E8E5A}.lmh.n{color:#C0392B}
+.lflows{margin:10px 0;display:grid;gap:6px}.lflh{font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}.lflow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.lfv{min-width:38px;padding:6px 10px;border-radius:20px;background:#EEF3F9;border:1.5px solid #C9D6E6;font-weight:700;color:var(--navy);text-align:center}.lfv.q{background:#FFF4EA;border-color:#C0571F;color:#C0571F}.lfo{padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-align:center;line-height:1.2}.lfo small{display:block;font-size:10.5px;font-weight:500;opacity:.8}.lfa{color:var(--soft);font-weight:700}.lflow.bk .lfo{background:#C0571F}.lflow.bk .lfa{color:#C0571F}
+.lill{text-align:center;margin:10px 0}.lcap2{font-size:13px;color:var(--soft);margin-top:4px}
 .llist{display:grid;gap:10px;margin-top:10px}.tile.lli{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:start;padding:14px 16px}.lli>div{flex:1}.lli .n{font-weight:700;color:var(--teal2);font-size:20px;min-width:26px}.lli h3{margin:0}.lli p{margin:2px 0 0;color:var(--soft);font-size:13.5px}.lli .lmin{margin-inline-start:auto;color:var(--soft);font-size:13px;white-space:nowrap}.lli.dn .lmin{color:#1E8E5A;font-weight:700}
 .ldots{display:flex;gap:6px;justify-content:center;margin:12px 0 0}.ldots span{width:9px;height:9px;border-radius:50%;background:var(--line)}.ldots .d{background:var(--teal2)}.ldots .c{background:var(--acc);width:22px;border-radius:6px}
 .lsm{font-size:13px;color:var(--soft);margin:6px 0;display:block}.lmc{margin:10px 0}.opt.pk{border-color:var(--teal2);background:#EAF3FB}.tw.u{background:#F3F5F8;border-color:var(--line)}
@@ -1294,8 +1298,10 @@ function limbFig(q){const bn=(x1,y1,x2,y2,w,c)=>`<line x1="${x1}" y1="${y1}" x2=
    bfLn(318,44,342,44)+bfN(346,44,1)+bfLn(322,98,342,98)+bfN(346,98,2)+bfLn(318,126,342,126)+bfN(346,126,3)+bfLn(328,156,342,156)+bfN(346,156,4);
   return bfSv(360,q?204:206+bfLH(4,2),'الأطراف الأمامية للإنسان والقطة والحوت والخفاش: العظام نفسها بالترتيب نفسه وبوظائف مختلفة (تراكيب متماثلة)',b+(q?'':it.map(([n,t],i)=>{const x=346-(i%2)*174,y=222+Math.floor(i/2)*20;return`<rect x="${x-30}" y="${y-6}" width="14" height="8" rx="3" style="fill:${C[i]}"/>`+bfN(x,y-2,n)+bfT(x-36,y+2,t,'start',11)}).join('')))}
 function gplot(o){const W=300,H=220,P=16,[x0,x1]=o.x,[y0,y1]=o.y,sx=v=>(P+(v-x0)*(W-2*P)/(x1-x0)).toFixed(1),sy=v=>(H-P-(v-y0)*(H-2*P)/(y1-y0)).toFixed(1);let g='';
-  for(let v=Math.ceil(x0);v<=x1;v++)g+=`<line x1="${sx(v)}" y1="${sy(y0)}" x2="${sx(v)}" y2="${sy(y1)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`;
-  for(let v=Math.ceil(y0);v<=y1;v++)g+=`<line x1="${sx(x0)}" y1="${sy(v)}" x2="${sx(x1)}" y2="${sy(v)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`;
+  const [gx,gy]=o.g||[1,1],r6=v=>Math.round(v*1e6)/1e6;
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v=r6(v+gx))g+=`<line x1="${sx(v)}" y1="${sy(y0)}" x2="${sx(v)}" y2="${sy(y1)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`+(o.tk&&v&&v>x0&&v<x1?`<text x="${sx(v)}" y="${(+sy(Math.max(y0,Math.min(0,y1)))+13).toFixed(1)}" font-size="10" fill="#6B7480" text-anchor="middle">${v<0?'−'+(-v):v}</text>`:'');
+  for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v=r6(v+gy))g+=`<line x1="${sx(x0)}" y1="${sy(v)}" x2="${sx(x1)}" y2="${sy(v)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`+(o.tk&&v&&v>y0&&v<y1?`<text x="${(+sx(Math.max(x0,Math.min(0,x1)))-4).toFixed(1)}" y="${(+sy(v)+3.5).toFixed(1)}" font-size="10" fill="#6B7480" text-anchor="end">${v<0?'−'+(-v):v}</text>`:'');
+  if(o.ax){if(o.ax[0])g+=`<text x="${W-P}" y="${(+sy(Math.max(y0,0))-6).toFixed(1)}" font-size="11.5" font-weight="600" fill="#5B6470" text-anchor="end" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[0])}</text>`;if(o.ax[1])g+=`<text x="${(+sx(Math.max(x0,0))+6).toFixed(1)}" y="${P+4}" font-size="11.5" font-weight="600" fill="#5B6470" text-anchor="start" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[1])}</text>`}
   (o.c||[]).forEach(c=>{let d='',pen=0;const N=240,[t0,t1]=c.t||[x0,x1];for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N,[X,Y]=c.p?c.p(t):[t,c.f(t)];if(!isFinite(Y)||Y<y0-.5||Y>y1+.5||X<x0||X>x1){pen=0;continue}d+=(pen?'L':'M')+sx(X)+' '+sy(Y);pen=1}
     g+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.4}" ${c.dash?'stroke-dasharray="5 4"':''} stroke-linecap="round"/>`});
   (o.s||[]).forEach(([a,b,c,d,col,dash])=>g+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col}" stroke-width="2.4" ${dash?'stroke-dasharray="5 4"':''}/>`);
@@ -1312,19 +1318,58 @@ const GFIG={
   g_flr:()=>{const s=[],dt=[];for(let k=-3;k<=3;k++){s.push([k,k,k+1,k,GN]);dt.push([k,k,GN],[k+1,k,GN,1])}return gplot({x:[-3,4],y:[-3,4],s,dt,l:[[-2.8,3.3,'y = ⟦x⟧',GN]]})}};
 const BASEF={sq:x=>x*x,sqrt:x=>x<0?NaN:Math.sqrt(x),abs:Math.abs,cube:x=>x**3,recip:x=>Math.abs(x)<1e-9?NaN:1/x,lin:x=>x};
 const GCOL=c=>({n:GN,a:GA,g:GG}[c]||c||GN);
-const curveOf=c=>({f:x=>{const v=(c.a??1)*BASEF[c.fn||'sq']((c.b??1)*(x-(c.h??0)))+(c.k??0);return c.fn==='recip'&&Math.abs(v)>40?NaN:v},col:GCOL(c.col),dash:c.dash,w:c.w});
-function lPlot(b){return gplot({x:b.x||[-5,5],y:b.y||[-5,5],c:(b.c||[]).map(curveOf),s:(b.s||[]).map(r=>[...r.slice(0,4),GCOL(r[4]),r[5]]),dt:(b.dt||[]).map(([x,y,c,o])=>[x,y,GCOL(c),o]),l:(b.l||[]).map(([x,y,t,c,ar])=>[x,y,t,GCOL(c),ar])})}
+const curveOf=c=>({f:x=>{if(c.d&&(x<c.d[0]||x>c.d[1]))return NaN;const v=(c.a??1)*BASEF[c.fn||'sq']((c.b??1)*(x-(c.h??0)))+(c.k??0);return c.fn==='recip'&&Math.abs(v)>40?NaN:v},col:GCOL(c.col),dash:c.dash,w:c.w});
+function lPlot(b){return gplot({g:b.g,tk:b.tk,ax:b.ax,x:b.x||[-5,5],y:b.y||[-5,5],c:(b.c||[]).map(curveOf),s:(b.s||[]).map(r=>[...r.slice(0,4),GCOL(r[4]),r[5]]),dt:(b.dt||[]).map(([x,y,c,o])=>[x,y,GCOL(c),o]),l:(b.l||[]).map(([x,y,t,c,ar])=>[x,y,t,GCOL(c),ar])})}
 function lNL(b){const [r0,r1]=b.r,W=320,H=64,P=18,sx=v=>P+(v-r0)*(W-2*P)/(r1-r0);let g=`<line x1="${P-8}" y1="30" x2="${W-P+8}" y2="30" stroke="#6B7480" stroke-width="1.4"/>`;
   for(let v=Math.ceil(r0);v<=r1;v++)g+=`<line x1="${sx(v)}" y1="25" x2="${sx(v)}" y2="35" stroke="#6B7480"/><text x="${sx(v)}" y="52" font-size="11" text-anchor="middle" fill="#5B6470">${v<0?'−'+(-v):v}</text>`;
   (b.seg||[]).forEach(([a,c,ca,cc])=>{const x1=a==null?P-8:sx(a),x2=c==null?W-P+8:sx(c);g+=`<line x1="${x1}" y1="30" x2="${x2}" y2="30" stroke="${GA}" stroke-width="5" stroke-linecap="round"/>`;
     if(a==null)g+=`<path d="M${P-12} 30 l9 -6 v12z" fill="${GA}"/>`;if(c==null)g+=`<path d="M${W-P+12} 30 l-9 -6 v12z" fill="${GA}"/>`;
     if(a!=null)g+=`<circle cx="${sx(a)}" cy="30" r="5.5" fill="${ca?GA:'#fff'}" stroke="${GA}" stroke-width="2.2"/>`;if(c!=null)g+=`<circle cx="${sx(c)}" cy="30" r="5.5" fill="${cc?GA:'#fff'}" stroke="${GA}" stroke-width="2.2"/>`});
   (b.holes||[]).forEach(v=>g+=`<circle cx="${sx(v)}" cy="30" r="5.5" fill="#fff" stroke="${GA}" stroke-width="2.2"/>`);
-  return`<div class="lnl"><svg viewBox="0 0 ${W} ${H}" dir="ltr" style="max-width:360px;width:100%">${g}</svg>${b.cap?`<div class="lcap">${tx(b.cap)}</div>`:''}</div>`}
+  if(b.arrow){const[a,c]=b.arrow;g+=`<path d="M${sx(a)} 22 Q${(sx(a)+sx(c))/2} 2 ${sx(c)} 22" fill="none" stroke="${GN}" stroke-width="1.8" marker-end="url(#nla)"/><defs><marker id="nla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GN}"/></marker></defs>`}
+  (b.pts||[]).forEach(([v,t])=>g+=`<circle cx="${sx(v)}" cy="30" r="5" fill="${GN}"/>`+(t?`<text x="${sx(v)}" y="${b.arrow?60:16}" font-size="11.5" font-weight="700" text-anchor="middle" fill="${GN}">${esc(t)}</text>`:''));
+  return`<div class="lnl"><svg viewBox="0 ${b.arrow?-4:0} ${W} ${H+(b.arrow?8:0)}" dir="ltr" style="max-width:360px;width:100%">${g}</svg>${b.cap?`<div class="lcap">${tx(b.cap)}</div>`:''}</div>`}
 const mN=v=>typeof v==='number'?fmtN(v):String(v).replace(/(^|\s)-(?=\d)/g,'$1−');
 const fmtN=v=>{const s=Math.abs(v)%1===0?String(Math.abs(v)):String(Math.abs(v));return(v<0?'−':'')+s};
 function eqFmt(fn,a,h,k){const X=h===0?'x':`x ${h>0?'−':'+'} ${fmtN(Math.abs(h))}`,P=h===0;let core={sq:P?'x²':`(${X})²`,sqrt:`√${P?'x':'('+X+')'}`,abs:`|${X}|`,cube:P?'x³':`(${X})³`,recip:`1/${P?'x':'('+X+')'}`,lin:X}[fn];
   const A=a===1?'':a===-1?'−':fmtN(a)+(fn==='lin'&&P?'':'');let s=`y = ${A}${a!==1&&a!==-1&&fn==='lin'&&!P?'('+core+')':core}`;if(k)s+=` ${k>0?'+':'−'} ${fmtN(Math.abs(k))}`;return s}
+let MKN=0;
+const svT=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||13}" font-weight="${o.fw||600}" fill="${o.c||GN}" text-anchor="${o.a||'middle'}" style="direction:${o.ar?'rtl':'ltr'};unicode-bidi:plaintext">${esc(t)}</text>`;
+function lMap(b){return`<div class="lmaps">${b.items.map(it=>{const id='mk'+(++MKN),cols=[it.A,it.B,it.C].filter(Boolean),W=cols.length===3?330:240,H=Math.max(150,46+Math.max(...cols.map(c=>c.length))*30),cx=cols.map((_,i)=>cols.length===3?55+i*110:60+i*120);
+  const Y=(c,i)=>40+(H-50)/(c.length)*(i+.5);let g=`<defs><marker id="${id}n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GN}"/></marker><marker id="${id}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GA}"/></marker><marker id="${id}r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C0392B"/></marker></defs>`;
+  const hd=it.hd||['المدخلات','المخرجات','المخرجات'];
+  cols.forEach((c,i)=>{g+=`<ellipse cx="${cx[i]}" cy="${(H+30)/2}" rx="34" ry="${(H-40)/2}" fill="${i?'#FFF4EA':'#EEF3F9'}" stroke="${i?GA:GN}" stroke-width="1.6"/>`+svT(cx[i],18,(it.hd&&it.hd[i])||hd[Math.min(i,1)],{fs:11.5,c:'#5B6470',ar:1});c.forEach((v,j)=>g+=svT(cx[i],Y(c,j)+5,v,{fs:14,fw:700,c:i?'#A0481A':GN}))});
+  const edge=(c0,c1,e,col,bad,rev)=>e.forEach(([p,q],k)=>{const isBad=(bad||[]).includes(k),x1=cx[c0]+30,x2=cx[c1]-30,y1=Y(cols[c0],p),y2=Y(cols[c1],q),mk=isBad?'r':col;
+    g+=rev?`<path d="M${x2} ${y2+5} Q${(x1+x2)/2} ${(y1+y2)/2+22} ${x1} ${y1+5}" fill="none" stroke="${GA}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${id}a)"/>`
+      :`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isBad?'#C0392B':col==='a'?GA:GN}" stroke-width="${isBad?2.4:1.8}" marker-end="url(#${id}${mk})"/>`});
+  edge(0,1,it.e||[],'n',it.bad);if(it.r)edge(0,1,it.r,'a',null,1);if(it.C)edge(1,2,it.e2||[],'a');
+  if(it.fl)it.fl.forEach(([x,t,c])=>g+=svT(x,H-2,t,{fs:12,c:GCOL(c)}));
+  return`<div class="lmap"><svg viewBox="0 0 ${W} ${H+8}" dir="ltr" style="max-width:${W+20}px;width:100%">${g}</svg>${it.h?`<div class="lmh ${it.ok===1?'y':it.ok===0?'n':''}">${tx(it.h)}</div>`:''}</div>`}).join('')}</div>`}
+function lFlow(b){return`<div class="lflows">${b.rows.map(r=>`${r.h?`<div class="lflh">${tx(r.h)}</div>`:''}<div class="lflow ${r.back?'bk':''}" dir="ltr">${r.v.map((x,i)=>{const op=typeof x==='object'&&x;const ar=i?`<span class="lfa">→</span>`:'';
+  return ar+(op?`<span class="lfo">${tx(op.op)}${op.n?`<small>${tx(op.n)}</small>`:''}</span>`:`<span class="lfv ${x==='؟'?'q':''}">${tx(String(x))}</span>`)}).join('')}</div>`).join('')}</div>`}
+const ILL={
+ vend:()=>{let g=`<rect x="14" y="12" width="120" height="186" rx="12" fill="#1F4E79"/><rect x="24" y="24" width="72" height="112" rx="6" fill="#DDEBF7"/>`;
+  const C=['#E8862A','#3BA55C','#2E86DE','#E84A5F'];for(let r=0;r<4;r++)for(let c=0;c<3;c++)g+=`<rect x="${30+c*22}" y="${30+r*26}" width="14" height="20" rx="4" fill="${C[(r+c)%4]}"/>`;
+  g+=`<rect x="102" y="24" width="24" height="70" rx="4" fill="#163A5C"/>`;['A1','B3','C2'].forEach((k,i)=>g+=`<rect x="105" y="${30+i*20}" width="18" height="14" rx="3" fill="${k==='B3'?'#F5B041':'#5D7FA3'}"/>`+svT(114,41+i*20,k,{fs:8.5,c:k==='B3'?GN:'#fff'}));
+  g+=`<rect x="30" y="150" width="88" height="34" rx="6" fill="#0E2C47"/>`;
+  const bottle=(x,y,col,lab)=>`<rect x="${x}" y="${y+10}" width="26" height="46" rx="7" fill="${col}"/><rect x="${x+8}" y="${y}" width="10" height="12" rx="2" fill="${col}"/><rect x="${x+3}" y="${y+24}" width="20" height="14" rx="2" fill="#fff" opacity=".85"/>`+svT(x+13,y+34,lab,{fs:8,c:GN,ar:1});
+  g+=svT(205,40,'الضغطة الأولى: B3',{fs:12,ar:1})+`<path d="M150 60 H186" stroke="${GN}" stroke-width="2" marker-end="url(#vm)"/>`+bottle(196,46,'#E8862A','عصير')+`<path d="M232 76 l6 6 l12 -14" stroke="#1E8E5A" stroke-width="3" fill="none"/>`;
+  g+=svT(205,124,'الضغطة الثانية: B3',{fs:12,ar:1})+`<path d="M150 144 H186" stroke="${GN}" stroke-width="2" marker-end="url(#vm)"/>`+bottle(196,130,'#7FB3D5','ماء')+`<path d="M234 150 l14 14 M248 150 l-14 14" stroke="#C0392B" stroke-width="3"/>`+svT(214,204,'زر واحد أعطى مخرجين: الآلة معطلة',{fs:11,c:'#C0392B',ar:1});
+  return`<svg viewBox="0 0 330 214" dir="ltr" style="max-width:360px;width:100%"><defs><marker id="vm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GN}"/></marker></defs>${g}</svg>`},
+ calc:()=>{const one=(x,l1)=>`<rect x="${x}" y="8" width="130" height="170" rx="14" fill="#2C3E50"/><rect x="${x+12}" y="20" width="106" height="50" rx="6" fill="#C8D6C1"/>`+svT(x+112,40,l1,{fs:13,c:'#1B2631',a:'end'})+svT(x+112,62,'Math ERROR',{fs:12,c:'#B03A2E',a:'end',fw:700})
+   +Array.from({length:12},(_,i)=>`<rect x="${x+14+(i%4)*26}" y="${82+Math.floor(i/4)*30}" width="20" height="22" rx="4" fill="${i%4===3?'#E67E22':'#566573'}"/>`).join('');
+   return`<svg viewBox="0 0 300 186" dir="ltr" style="max-width:340px;width:100%">${one(10,'√(−4)')}${one(160,'1 ÷ 0')}</svg>`},
+ socks:()=>{const sock=(x,y,c)=>`<path d="M${x} ${y} h18 v30 q0 10 10 10 h8 q8 0 8 7 q0 7 -8 7 h-20 q-16 0 -16 -16z" fill="${c}"/><rect x="${x}" y="${y}" width="18" height="7" rx="2" fill="#2E86C1"/><path d="M${x+4} ${y+1} v5 M${x+9} ${y+1} v5 M${x+14} ${y+1} v5" stroke="#AED6F1" stroke-width="1.2"/><path d="M${x+36} ${y+40} q8 0 8 7 q0 7 -8 7z" fill="#2E86C1"/><path d="M${x} ${y+40} q0 14 14 14 v-14z" fill="#2E86C1" opacity=".7"/>`,shoe=(x,y)=>`<path d="M${x} ${y+28} h22 q4 -12 14 -10 q14 2 18 14 v12 h-54z" fill="#6E4B2A"/><rect x="${x}" y="${y+42}" width="54" height="6" rx="2" fill="#3B2A17"/>`;
+  const row=(y,a,b,ok,lab)=>`${a==='s'?sock(20,y,'#5DADE2'):shoe(14,y)}`+`<path d="M84 ${y+28} H108" stroke="${GN}" stroke-width="2" marker-end="url(#sk)"/>`+`${b==='s'?sock(122,y,'#5DADE2'):shoe(116,y)}`+`<path d="M186 ${y+28} H210" stroke="${GN}" stroke-width="2" marker-end="url(#sk)"/>`
+   +(ok?`${sock(226,y,'#5DADE2')}${shoe(220,y)}`:`${shoe(220,y)}<path d="M228 ${y+2} h18 v26 q0 8 8 8 h20 v12 h-30 q-16 0 -16 -14z" fill="#5DADE2" opacity=".9"/>`)
+   +(ok?`<path d="M290 ${y+30} l7 7 l13 -16" stroke="#1E8E5A" stroke-width="3" fill="none"/>`:`<path d="M290 ${y+22} l16 16 M306 ${y+22} l-16 16" stroke="#C0392B" stroke-width="3"/>`)+svT(170,y+66,lab,{fs:11.5,ar:1,c:ok?'#1E8E5A':'#C0392B'});
+  return`<svg viewBox="0 0 330 168" dir="ltr" style="max-width:360px;width:100%"><defs><marker id="sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GN}"/></marker></defs>${row(4,'s','h',1,'جورب ثم حذاء')}${row(86,'h','s',0,'حذاء ثم جورب')}</svg>`},
+ fold:()=>{const X=v=>150+v*40,Y=v=>150-v*14;let p='',q='';for(let i=0;i<=60;i++){const x=-3+i*.1;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1)}
+  return`<svg viewBox="0 0 300 170" dir="ltr" style="max-width:340px;width:100%"><rect x="20" y="8" width="260" height="150" rx="6" fill="#FFFDF6" stroke="#D9D2BF"/><path d="M150 8 V158" stroke="${GA}" stroke-width="2" stroke-dasharray="6 4"/>${svT(212,24,'خط الطيّ: محور y',{fs:11,c:GA,ar:1})}<path d="${p}" fill="none" stroke="${GN}" stroke-width="2.6"/>
+   <path d="M${X(-2)} ${Y(4)} Q150 ${Y(4)-30} ${X(2)} ${Y(4)}" fill="none" stroke="${GG}" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${X(-2)}" cy="${Y(4)}" r="4" fill="${GA}"/><circle cx="${X(2)}" cy="${Y(4)}" r="4" fill="${GA}"/>${svT(X(-2)-6,Y(4)+18,'(−2, 4)',{fs:11,c:GA})}${svT(X(2)+6,Y(4)+18,'(2, 4)',{fs:11,c:GA})}</svg>`}
+};
+function lIll(b){const f=ILL[b.x];return f?`<div class="lill">${f()}${b.cap?`<div class="lcap2">${tx(b.cap)}</div>`:''}</div>`:''}
+
 function lMC(q,key,pick,o={}){const done=pick!=null;
   return`<div class="lmc${o.neutral?' neu':''}">${o.lbl?`<span class="lsm">${o.lbl}</span>`:''}${q.q?`<div class="qtext">${tx(q.q)}</div>`:''}
    <div class="opts ${q.o.every(x=>x.length<=14&&!/[^؀-ۿ]{11,}/.test(x))?'g2':''}">${q.o.map((x,n)=>`<button class="opt ${done?(o.neutral?(n===pick?'pk':''):(n===q.a?'ok':n===pick?'no':'')):''}" data-mk="${key}" data-n="${n}" ${done?'disabled':''}><i>${LET[n]}</i><span>${tx(x)}</span></button>`).join('')}</div>
@@ -1344,6 +1389,9 @@ function lSlide(b,key,lk){const v=slideState(b,lk[key]);return`<div class="lsl" 
 function lBlock(b,key,lk,lsn){switch(b.k){
   case'plot':return lPlot(b);
   case'nl':return lNL(b);
+  case'map':return lMap(b);
+  case'flow':return lFlow(b);
+  case'ill':return lIll(b);
   case'tab':return lTab(b);
   case'take':return`<div class="ltake"><b>الخلاصة</b>${tx(b.x)}</div>`;
   case'hook':return`<p class="lhook">${tx(b.x)}</p>`;
