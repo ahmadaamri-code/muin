@@ -7,7 +7,7 @@
 <meta name="description" content="اعرف أين تخطئ في القدرات العامة، الكمي واللفظي، وتدرّب عليه وحده. ابدأ بتشخيص مجاني وثلاثة دروس تجريبية.">
 <meta name="theme-color" content="#0A2340">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0A2340;--navy2:#10385F;--teal:#0A2340;--teal2:#1F5F96;--acc:#F29A38;--or:#E5862A;--sky:#7FC3EA;--ink:#1B2533;--soft:#6B7A8C;--line:#DCE3EB;--bg:#EEF2F6;--card:#fff;--ok:#1E8E5A;--bad:#D0453A;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -544,6 +544,123 @@ svg.fig.dic{max-width:104mm}
 .cap{font-family:Plex;font-size:11px;color:var(--soft);text-align:center;margin:0 0 8px}
 .pw,.cmp span.pw{unicode-bidi:isolate;display:inline!important;font-size:inherit!important;color:inherit!important}
 .fig{max-width:100%!important;height:auto}
+
+/* ---------- الصفحة الرئيسية: سبورة مُعين ---------- */
+body.r-home{--eo:cubic-bezier(.23,1,.32,1);--board:#1b3a32;--board2:#163029;--chalk:#f4f1e6;--cmute:#c3d6cd;--amber:#ffd166;--coral:#ff8a7a;--cgreen:#9be7b9;--line:rgba(244,241,230,.45);
+  background:var(--board);color:var(--chalk);font-family:Tajawal,"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  background-image:radial-gradient(1200px 600px at 85% -10%,rgba(255,255,255,.07),transparent 60%),radial-gradient(900px 500px at 0% 40%,rgba(255,255,255,.04),transparent 60%),radial-gradient(700px 420px at 100% 75%,rgba(255,255,255,.035),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.r-home ::selection{background:var(--amber);color:var(--board)}
+body.r-home .top{background:transparent;position:relative}
+body.r-home .logo{font-family:Tajawal,sans-serif;font-weight:800;font-size:22px}
+body.r-home .logo i{background:var(--amber)}body.r-home .logo i::after{border-color:var(--board)}
+body.r-home .acct button,body.r-home .acct a{font-family:inherit}
+body.r-home .hbtn{background:transparent;border-color:rgba(244,241,230,.3);color:var(--chalk);font-weight:700}body.r-home .hbtn.acc{background:var(--amber);border-color:var(--amber);color:#1b2a22}
+@media(max-width:640px){body.r-home #hUp{display:none}}
+body.r-home :focus-visible{outline:2.5px dashed var(--amber);outline-offset:3px;border-radius:6px}
+body.r-home main .wrap{max-width:1120px}
+body.r-home h1,body.r-home h2,body.r-home h3{color:var(--chalk);font-family:Tajawal,sans-serif}
+.bh-hero{display:grid;gap:40px;align-items:center;padding:56px 0 72px}
+@media(min-width:900px){.bh-hero{grid-template-columns:1.15fr 1fr;padding:84px 0 96px}}
+@media(max-width:899px){.bh-hero{gap:0;padding:30px 0 56px}.bh-say{display:contents}.bh-say h1{order:1}.bh-mach{order:2;margin-top:22px!important}.bh-lede{order:3}.bh-acts{order:4}.bh-note{order:5}.bh-lx{display:none}}
+.bh-say h1{font-size:clamp(42px,7.4vw,84px);line-height:1.12;font-weight:800;letter-spacing:0;text-wrap:balance}
+.bh-u{position:relative;display:inline-block;color:var(--amber)}
+.bh-u svg{position:absolute;inset-inline:-2%;bottom:-.1em;width:104%;height:.32em;overflow:visible}
+.bh-u path{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.bh-lede{font-size:clamp(17px,2vw,20px);color:var(--cmute);max-width:34ch;margin-top:22px;line-height:1.8}
+.bh-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:28px}
+.bh-cta{font:inherit;font-weight:800;font-size:18px;background:var(--amber);color:#1b2a22;border:0;border-radius:14px;padding:16px 30px;cursor:pointer;
+  box-shadow:0 6px 18px -6px rgba(0,0,0,.45),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform 160ms var(--eo),box-shadow 200ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.bh-cta:hover{box-shadow:0 12px 26px -8px rgba(0,0,0,.55),inset 0 -3px 0 rgba(0,0,0,.12)}}.bh-cta:active{transform:scale(.97)}
+.bh-alt{font:inherit;font-weight:800;font-size:17px;background:transparent;border:2px solid rgba(244,241,230,.55);color:var(--chalk);border-radius:14px;padding:14px 24px;cursor:pointer;transition:transform 160ms var(--eo),border-color 200ms var(--eo),background-color 200ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.bh-alt:hover{border-color:var(--amber);background:rgba(255,209,102,.08)}}.bh-alt:active{transform:scale(.97)}
+.bh-note{font-size:14.5px;color:var(--cmute);margin-top:14px}
+.bh-next{font:inherit;font-weight:700;font-size:15.5px;background:none;border:0;color:var(--amber);cursor:pointer;padding:10px 2px;margin-top:6px;text-decoration:underline;text-decoration-color:rgba(255,209,102,.35);text-underline-offset:6px;transition:text-decoration-color 200ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.bh-next:hover{text-decoration-color:var(--amber)}}
+.bh-mach{margin:0;padding:24px 22px 16px;background:rgba(0,0,0,.12);border-radius:22px;position:relative;text-align:center}
+.bh-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.bh-frame path{fill:none;stroke:rgba(244,241,230,.42);stroke-width:2.2;stroke-linecap:round}
+.bh-mach figcaption{font-size:15px;color:var(--cmute);text-align:start}
+.bh-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:24px 0 20px}
+.bh-in,.bh-out{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;border:2.5px solid var(--chalk);flex:none}
+.bh-out{color:var(--cgreen);border-color:var(--cgreen)}
+.bh-box{border:3px solid var(--amber);color:var(--amber);border-radius:18px;padding:16px 22px;font-size:34px;font-weight:800;flex:none}
+.bh-ar{width:46px;height:20px;flex:0 1 46px;min-width:22px;overflow:visible}.bh-ar path{fill:none;stroke:rgba(244,241,230,.75);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bh-keys{display:flex;justify-content:center;gap:10px}
+.bh-keys button{font:inherit;font-size:22px;font-weight:800;width:56px;height:52px;border-radius:12px;border:2px solid rgba(244,241,230,.45);background:transparent;color:var(--chalk);cursor:pointer;transition:transform 140ms var(--eo),background-color 150ms var(--eo),border-color 150ms var(--eo)}
+.bh-keys button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+@media(hover:hover) and (pointer:fine){.bh-keys button:hover{border-color:var(--amber);background:rgba(255,209,102,.1)}}.bh-keys button:active{transform:scale(.95)}
+.bh-hist{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;color:var(--cmute);font-size:17px;min-height:28px;margin-top:14px;font-weight:700}
+@media(min-width:900px){.bh-in,.bh-out{width:88px;height:88px;font-size:38px}.bh-box{font-size:40px;padding:20px 28px}.bh-mach{padding:30px 28px 18px}}
+.bh-trap,.bh-wall,.bh-tests,.bh-how,.bh-faq{padding:56px 0;border-top:2px dashed rgba(244,241,230,.16)}
+body.r-home h2{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.25;margin-bottom:14px}
+.bh-trap{display:grid;gap:28px;align-items:start}@media(min-width:900px){.bh-trap{grid-template-columns:1fr 1.15fr}}
+.bh-say2 p{color:var(--cmute);font-size:17.5px;max-width:38ch}
+.bh-ask{color:var(--cmute);font-size:16px;margin-bottom:6px}
+.bh-qs{font-size:30px;font-weight:800;text-align:center;margin-bottom:16px}
+.bh-opts{display:grid;gap:10px}@media(min-width:600px){.bh-opts{grid-template-columns:1fr 1fr}}
+.bh-op{font:inherit;text-align:start;background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--chalk);cursor:pointer;transition:transform 140ms var(--eo),border-color 150ms var(--eo),background-color 150ms var(--eo)}.bh-op:active{transform:scale(.98)}
+.bh-op span{display:block;font-size:20px;font-weight:700}.bh-op em{display:none;font-style:normal;font-size:15px;margin-top:8px;line-height:1.75}
+@media(hover:hover) and (pointer:fine){.bh-op:hover{border-color:rgba(244,241,230,.75)}}
+.bh-op.pk[data-k=ok],.bh-op.rv{border-color:var(--cgreen);background:rgba(155,231,185,.08)}.bh-op.pk[data-k=ok] em,.bh-op.rv em{display:block;color:var(--cgreen)}
+.bh-tok{color:var(--cgreen)}
+.bh-op.pk[data-k=bad]{border-color:var(--coral);background:rgba(255,138,122,.08)}.bh-op.pk[data-k=bad] em{display:block;color:#ffd6cf}
+.bh-tn{position:relative;display:inline-block;color:var(--coral);font-size:1.25em;font-weight:800;padding:2px 10px;margin-inline-end:4px}
+.bh-tn svg{position:absolute;inset:-6px -4px;width:calc(100% + 8px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.bh-tn path{fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.bh-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bh-q .bh-next{display:block;margin-top:12px}
+.bh-wall .bh-say2 p{max-width:46ch}
+.bh-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:10px 26px;margin:30px auto 26px;max-width:900px}
+.bh-nm{font:inherit;font-weight:800;font-size:var(--s);line-height:1.3;background:none;border:0;color:var(--chalk);cursor:pointer;padding:4px 6px;transform:rotate(var(--r));opacity:.88;
+  text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:8px;transition:color 180ms var(--eo),opacity 180ms var(--eo),text-decoration-color 180ms var(--eo),transform 160ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.bh-nm:hover{opacity:1;text-decoration-color:rgba(255,209,102,.5)}}
+.bh-nm:active{transform:rotate(var(--r)) scale(.96)}
+.bh-nm[aria-pressed=true]{color:var(--amber);opacity:1;text-decoration-color:var(--amber)}
+@media(max-width:600px){.bh-nm{font-size:calc(var(--s) * .72)}.bh-names{gap:6px 16px}}
+.bh-slate{max-width:760px;margin:0 auto;min-height:220px;padding:26px 26px 22px;border-radius:20px;background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 2px rgba(244,241,230,.12),inset 0 10px 30px rgba(0,0,0,.18)}
+.bh-slate h3{font-size:28px;font-weight:800;color:var(--coral);margin-bottom:6px}
+.bh-def{font-size:18px;color:var(--chalk);line-height:1.8}
+.bh-ex{font-size:16.5px;color:var(--cmute);margin-top:14px;line-height:1.85}
+.bh-pair{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:16px;font-size:17px;align-items:center}
+.bh-x{color:var(--cmute)}.bh-x .bh-tn{font-size:1.1em}.bh-v{color:var(--cmute)}.bh-v b{color:var(--cgreen);font-size:1.1em}
+.bh-hint{color:var(--cmute);text-align:center;padding-top:70px}
+.bh-wall>.bh-next{display:block;margin:18px auto 0}
+.bh-panels{display:grid;gap:8px 0}@media(min-width:760px){.bh-panels{grid-template-columns:1fr 1fr}.bh-panel+.bh-panel{border-inline-start:2px dashed rgba(244,241,230,.28)}}
+.bh-panel{font:inherit;text-align:start;color:var(--chalk);background:none;border:0;border-radius:0;padding:22px 28px 22px 28px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:transform 160ms var(--eo)}
+@media(max-width:759px){.bh-panel{padding:18px 4px}.bh-panel+.bh-panel{border-top:2px dashed rgba(244,241,230,.2)}}
+.bh-panel:active{transform:scale(.98)}
+.bh-panel h3{font-size:34px;font-weight:800}.bh-panel p{color:var(--cmute);font-size:16px}
+.bh-secs{font-size:15.5px;color:var(--chalk);opacity:.9}.bh-go{color:var(--amber);font-weight:800;margin-top:6px;transition:transform 200ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.bh-panel:hover .bh-go{transform:translateX(-6px)}}
+.bh-soon{margin-top:22px;color:var(--cmute);font-size:15px}.bh-soon button{font:inherit;background:none;border:0;color:var(--amber);cursor:pointer;font-weight:700;padding:10px 4px}
+body.r-home .howto{gap:18px;max-width:760px}body.r-home .howto div{gap:16px}
+body.r-home .howto b{background:transparent;border:2px solid var(--amber);color:var(--amber);width:34px;height:34px;font-size:15px}
+body.r-home .howto p{font-size:16.5px;color:var(--cmute)}body.r-home .howto p strong{color:var(--chalk)}
+@media(min-width:900px){body.r-home .howto{display:grid;grid-template-columns:repeat(5,1fr);max-width:none;gap:0}
+ body.r-home .howto div{flex-direction:column;align-items:flex-start;gap:12px;padding-inline-end:26px;position:relative}
+ body.r-home .howto div:not(:last-child)::after{content:"";position:absolute;top:8px;inset-inline-end:6px;width:18px;height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M18 10 C 13 9, 8 11, 3 10 M8 5 L3 10 L8 15' fill='none' stroke='%23ffd166' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+ body.r-home .howto p{font-size:15.5px}.bh-faqs{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}}
+body.r-home details.faq{border-top:1px solid rgba(244,241,230,.16);max-width:760px}body.r-home details.faq summary{color:var(--chalk);font-size:17px}
+body.r-home details.faq summary::after{color:var(--amber)}body.r-home details.faq p{color:var(--cmute)}
+body.r-home #foot{background:#12271f;color:var(--cmute);border-top:14px solid #5a4632;box-shadow:inset 0 3px 0 rgba(255,255,255,.08);position:relative}
+body.r-home #foot::before{content:"";position:absolute;top:-12px;inset-inline-start:12%;width:46px;height:8px;border-radius:4px;background:var(--chalk);box-shadow:62px 1px 0 -1px var(--amber),110px 0 0 -1px var(--coral)}
+body.r-home #foot h4{color:var(--chalk)}body.r-home #foot .logo i{background:var(--amber)}
+body.r-home .notice{background:rgba(0,0,0,.2);color:var(--chalk);border-color:rgba(244,241,230,.2)}
+@media (prefers-reduced-motion:no-preference){
+ body.r-home .bh-u path{stroke-dashoffset:1;animation:bhDraw 700ms var(--eo) .3s forwards}
+ .bh-mach.run .bh-in{animation:bhIn 250ms var(--eo)}
+ .bh-mach.run .bh-box{animation:bhPulse 300ms var(--eo) 150ms}
+ .bh-mach.run .bh-out{animation:bhOut 250ms var(--eo) 350ms both}
+ .bh-op em{animation:bhFade 200ms var(--eo)}
+ .bh-op.pk .bh-tn path,.bh-slate.wr .bh-tn path{stroke-dashoffset:1;animation:bhDraw 450ms var(--eo) 120ms forwards}
+ .bh-slate{transition:opacity 150ms var(--eo),filter 150ms var(--eo)}.bh-slate.er{opacity:0;filter:blur(3px)}
+ .bh-slate.wr>*{animation:bhWrite 280ms var(--eo) both}.bh-slate.wr>*:nth-child(2){animation-delay:50ms}.bh-slate.wr>*:nth-child(3){animation-delay:100ms}.bh-slate.wr>*:nth-child(4){animation-delay:150ms}}
+@media (prefers-reduced-motion:reduce){.bh-mach.run .bh-out,.bh-op em,.bh-slate.wr>*{animation:bhFadeOnly 200ms linear}.bh-slate.er{opacity:0}}@keyframes bhFadeOnly{from{opacity:0}}
+@keyframes bhDraw{to{stroke-dashoffset:0}}@keyframes bhIn{from{transform:translateY(-14px);opacity:0}}
+@keyframes bhPulse{50%{transform:scale(1.05)}}
+@keyframes bhOut{from{transform:scale(.9);opacity:0}}@keyframes bhFade{from{opacity:0;transform:translateY(-4px)}}
+@keyframes bhWrite{from{opacity:0;clip-path:inset(0 0 0 100%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-width:480px){.bh-in,.bh-out{width:56px;height:56px;font-size:24px}.bh-box{font-size:24px;padding:10px 12px}.bh-keys button{width:50px;height:48px}.bh-mach{padding:18px 14px 10px}.bh-row{margin:16px 0 14px}}
 </style>
 </head>
 <body>
@@ -817,7 +934,7 @@ function go(r,arg){
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
   if(!NAVPOP)navPush(r,arg);route=r;window.scrollTo(0,0);closeMenu();
   const inApp=!!(S.user&&S.diag&&S.diag.done&&!['admin','diag','lesson','practice','login','newpass','tunit','tsubj'].includes(r));
-  $('#tabs').classList.toggle('hide',!inApp);document.body.classList.toggle('inapp',inApp);
+  $('#tabs').classList.toggle('hide',!inApp);document.body.classList.toggle('inapp',inApp);document.body.classList.toggle('r-home',r==='home');
   renderAcct();renderFoot();
   const tabOf={dash:'dash',plan:'plan',learn:'learn',unit:'learn',lesson:'learn',strat:'learn',strats:'learn',train:'train',practice:'train',board:'board'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
@@ -851,7 +968,7 @@ function renderAcct(){const a=$('#acct');if(!a)return;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout}
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
-    $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>{loginMode='up';go('login')}}
+    $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('course',{id:'qudurat'})}
 document.addEventListener('click',e=>{if(!e.target.closest('#acct'))closeMenu()});
 $('#tabs').innerHTML=[['dash','home','الرئيسية'],['plan','plan','خطتي'],['learn','learn','تعلّم'],['train','train','تدرّب'],['board','board','لوحتي']].map(([r,i,t])=>`<button data-go="${r}">${IC[i]}<span>${t}</span></button>`).join('');
 function renderFoot(){const f=$('#foot');if(!f)return;const y=AD(new Date().getFullYear());
@@ -939,19 +1056,80 @@ function myCourses(){const ks=new Set([...(S.courses||[]),...Object.keys(S.wait|
 function startSection(c,x){if(c.id!=='qudurat'||!x.live)return;enroll('qudurat.'+x.id);
   useSec(x.id==='verbal'?'v':'q').then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك ثم حاول مرة أخرى.');
     if(!S.user)return go(S.diag&&S.diag.done?'result':'diagIntro');go(S.diag&&S.diag.done?'dash':'diagIntro')})}
+const BH_TRAPS=[
+ ['الصدى','خيار يعيد كلمات من النص، لكن في غير موضعها.','النص: «يهاجر الطائر جنوبًا حين يقلّ الطعام، لا حين يبرد الجو». لماذا يهاجر؟','لأن الجو يبرد','لأن الطعام يقلّ'],
+ ['نصف الحقيقة','خيار صحيح في جزء منه، ناقص في الباقي.','النص: «يحتاج الخبز إلى دقيق وماء وخميرة». ما الذي يحتاج إليه؟','دقيق وماء','دقيق وماء وخميرة'],
+ ['الحدود','خيار يعمّم ما قيّده النص، أو يقيّد ما أطلقه.','النص: «أكثر الطيور تطير». أيّ العبارات يقولها النص؟','كل الطيور تطير','بعض الطيور لا تطير'],
+ ['الواقع','خيار صحيح في الواقع، لكن النص لم يقله.','النص: «القهوة تزيد اليقظة ساعات». ماذا يقول النص؟','القهوة تفسد النوم','القهوة تزيد اليقظة'],
+ ['المرآة','العلاقة نفسها، لكن بترتيب معكوس.','بيضة : فرخ','ثمرة : زهرة','زهرة : ثمرة'],
+ ['الجار','خيار من الموضوع نفسه، لكن علاقته مختلفة.','إبرة : خياطة (أداة والعمل الذي تُستعمل فيه)','مقصّ : خيّاط','منشار : نجارة'],
+ ['الأثر','يظن أن الأولى تؤدي إلى الثانية فيقرأ العلاقة سببًا ونتيجة، وهي غير ذلك.','ميزان : وزن (أداة ووظيفتها)','تعب : نوم','مسطرة : قياس'],
+ ['الدرجة','العلاقة صحيحة، لكن شدتها غير شدة السؤال.','جائع : متضوّر (الثانية أشد)','عطشان : ظمآن','متعب : منهك'],
+ ['المعنى الشائع','الكلمة بمعناها المشهور، لا بمعناها في جملتها.','«شربنا من عين القرية». كلمة «عين» تعني:','عضو البصر','نبع الماء'],
+ ['السلامة الظاهرة','خيار سليم لغةً، لكنه يكسر معنى الجملة.','«لم يكن غنيًّا، ...... كان كريمًا».','لذلك','لكنه']];
+const BH_CIRC='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 6 9, 38 3, 68 5 C 95 7, 99 29, 72 35 C 44 40, 6 35, 9 17"/></svg>';
 function home(){
   if(S.user&&S.diag&&S.diag.done)return go('dash');
-  app.innerHTML=`<section class="hero center lhero"><div class="kick">منصة للاستعداد للاختبارات الوطنية</div>
-    <h1>استعد لاختبارك <em>بعمق</em>،<br>بخطة تبدأ من مستواك أنت.</h1>
-    <p>اختر اختبارك، وابدأ بتشخيص قصير يكشف أين تخطئ، ثم خطة يومية حتى موعد اختبارك.</p>
-    <button class="btn hcta" id="hStart">ابدأ تشخيص القدرات</button><p class="hnote">التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p></section>
-  <h2 class="mt16 mb8">اختر اختبارك</h2><div class="home2 hcrs">
-    <div>${COURSES.filter(liveCount).map(courseCard).join('')}</div>
-    <section class="card soon"><span class="lbl">قريبًا على مُعين</span>${COURSES.filter(c=>!liveCount(c)).map(c=>`<button data-c="${c.id}" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><span class="st"><b>${c.t}</b><small>${c.secs.map(x=>x.t).join('، ')}</small></span><span class="cgo">أبلغني ←</span></button>`).join('')}</section></div>
+  const live=COURSES.filter(liveCount),soon=COURSES.filter(c=>!liveCount(c));
+  const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
+  app.innerHTML=`<section class="bh-hero">
+   <div class="bh-say">
+    <h1>افهم الفكرة<br>وهي <span class="bh-u">تتحرك<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 30 3, 52 16, 80 9 S 130 4, 158 11 S 188 13, 197 7"/></svg></span>.</h1>
+    <p class="bh-lede">دروس للقدرات والتحصيلي تشرح بالحركة<span class="bh-lx">، وتسمّي كل خطأ تقع فيه، وتأخذك من مستواك أنت إلى مستوى الاختبار</span>.</p>
+    <div class="bh-acts"><button class="bh-cta" id="hStart">ابدأ تشخيص القدرات</button><button class="bh-alt" data-c="tahsili">ادخل التحصيلي</button></div>
+    <p class="bh-note">التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p>
+   </div>
+   <figure class="bh-mach" id="bhM">
+    <svg class="bh-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M20 7 C 120 3, 290 10, 383 6 C 395 7, 395 21, 394 40 C 392 120, 397 210, 393 279 C 392 293, 381 295, 360 294 C 260 297, 130 291, 22 295 C 9 294, 5 284, 6 262 C 9 180, 3 90, 7 23 C 7 11, 10 7, 20 7 Z"/></svg>
+    <figcaption>جرّب: اختر عددًا وأدخله في الآلة.</figcaption>
+    <div class="bh-row" dir="ltr"><span class="bh-in" id="bhIn">؟</span><svg class="bh-ar" viewBox="0 0 46 20" aria-hidden="true"><path d="M2 11 C 14 8, 27 12, 40 9 M31 3 L41 9 L32 16"/></svg><span class="bh-box">× 3</span><svg class="bh-ar" viewBox="0 0 46 20" aria-hidden="true"><path d="M2 10 C 13 12, 27 8, 40 10 M31 4 L41 10 L32 16"/></svg><span class="bh-out" id="bhOut">؟</span></div>
+    <div class="bh-keys" dir="ltr">${[2,4,5,7].map(n=>`<button data-n="${n}" aria-pressed="false" aria-label="أدخل ${n}">${n}</button>`).join('')}</div>
+    <p class="bh-hist" id="bhH" dir="ltr" aria-live="polite"></p>
+    <button class="bh-next" data-c="tahsili">هكذا تُشرح الدوال في التحصيلي ←</button>
+   </figure></section>
+  <section class="bh-trap">
+   <div class="bh-say2"><h2>لكل خيار خاطئ اسم.</h2>
+    <p>لا نكتفي بقول «خطأ». نسمّي الفخ الذي وقعت فيه ونشرحه، فلا تقع فيه مرة أخرى. جرّب هذا السؤال من اللفظي.</p></div>
+   <div class="bh-q" id="bhQ"><p class="bh-ask">اختر الزوج الذي بين كلمتيه العلاقة نفسها:</p><p class="bh-qs">سحاب : مطر</p>
+    <div class="bh-opts">${[['نار : دخان','ok','<b class="bh-tok">صحيح.</b> السحاب يُنتج المطر، والنار تُنتج الدخان.'],['مطر : سحاب','bad',tn('المرآة')+' الكلمتان صحيحتان لكن الترتيب معكوس: المطر لا يُنتج السحاب.'],['ماء : نهر','bad',tn('الجار')+' الموضوع قريب، لكن العلاقة غيرها: النهر يتكوّن من الماء، ولا يُنتجه الماء.'],['سماء : غيم','bad',tn('الجار')+' الكلمتان من الموضوع نفسه، لكن العلاقة مكان: الغيم يكون في السماء.']].map(([t,k,w])=>`<button class="bh-op" data-k="${k}" aria-pressed="false"><span>${t}</span><em>${w}</em></button>`).join('')}</div>
+    <p class="bh-live" id="bhQL" aria-live="polite"></p>
+    <button class="bh-next" id="bhQN" hidden>هذا من درس «الاتجاه وفخ المرآة» ← ابدأ تشخيص اللفظي</button></div></section>
+  <section class="bh-wall" id="bhW"><div class="bh-say2"><h2>الفخاخ العشرة، بأسمائها.</h2>
+    <p>كل خيار خاطئ في اللفظي يقع في واحد من عشرة فخاخ. المس اسمًا لترى مثالًا عليه.</p></div>
+   <div class="bh-names">${BH_TRAPS.map((t,i)=>`<button class="bh-nm" data-t="${i}" aria-pressed="false" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2][i]}deg;--s:${[34,26,30,24,36,28,22,30,25,27][i]}px">${t[0]}</button>`).join('')}</div>
+   <div class="bh-slate" id="bhS" aria-live="polite"><p class="bh-hint">اختر فخًّا من الأسماء أعلاه.</p></div>
+   <button class="bh-next" data-c="qudurat">تتعلّمها كلها في دروس اللفظي ← ابدأ التشخيص</button></section>
+  <section class="bh-tests"><h2>اختر اختبارك</h2>
+   <div class="bh-panels">${live.map(c=>`<button class="bh-panel" data-c="${c.id}"><h3>${c.t}</h3><p>${c.sub}</p><span class="bh-secs">${c.secs.map(x=>x.t).join(' · ')}</span><span class="bh-go">ابدأ ←</span></button>`).join('')}</div>
+   ${soon.map(c=>`<p class="bh-soon">قريبًا على مُعين: <b>${c.t}</b> (${c.secs.map(x=>x.t).join('، ')}). <button data-w="${c.id}">أبلغني عند الإطلاق ←</button></p>`).join('')}</section>
   ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
-  <section class="card mt16"><h3 class="mb8">كيف يعمل مُعين؟</h3>${howtoHTML()}</section>
-  <section class="card"><h3 class="mb8">أسئلة شائعة</h3>${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','القسم الكمي من اختبار القدرات متاح كاملًا، والقسم اللفظي بدأ بالتشخيص والوحدة الأولى وتُضاف وحداته تباعًا. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
-  bindCourses();$('#hStart').onclick=()=>go('course',{id:'qudurat'})}
+  <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${howtoHTML()}</section>
+  <section class="bh-faq"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','اختبار القدرات متاح كاملًا بقسميه: الكمي، واللفظي بوحداته التسع ودروسه الستة والأربعين واختباره الشامل. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+  bindCourses();$('#hStart').onclick=()=>go('course',{id:'qudurat'});
+  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const c=COURSES.find(x=>x.id===b.dataset.w);if(c)joinWait(c,c.secs[0])});
+  bhWire()}
+function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#bhOut'),H=$('#bhH'),done=[];let t=0;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const keys=M.querySelectorAll('[data-n]');
+  const feed=n=>{clearTimeout(t);M.classList.remove('run');void M.offsetWidth;inE.textContent=n;outE.textContent='؟';M.classList.add('run');
+    keys.forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.n===n)));
+    t=setTimeout(()=>{outE.textContent=n*3;if(!done.includes(n))done.push(n);H.innerHTML=done.map(x=>`<span>${x} → ${x*3}</span>`).join('')},still?0:350)};
+  keys.forEach(b=>b.onclick=()=>feed(+b.dataset.n));
+  if(!still)setTimeout(()=>{if(!done.length&&document.body.contains(M))feed(2)},1100);
+  const Q=$('#bhQ'),ok=Q.querySelector('[data-k=ok]');
+  Q.querySelectorAll('.bh-op').forEach(b=>b.onclick=()=>{Q.querySelectorAll('.bh-op').forEach(x=>{x.classList.remove('pk','rv');x.setAttribute('aria-pressed','false')});
+    b.classList.add('pk');b.setAttribute('aria-pressed','true');Q.dataset.st=b.dataset.k;
+    if(b.dataset.k!=='ok')ok.classList.add('rv');
+    $('#bhQL').textContent=b.querySelector('em').textContent+(b.dataset.k!=='ok'?' والصحيح: نار : دخان.':'');
+    $('#bhQN').hidden=false});
+  $('#bhQN').onclick=()=>go('course',{id:'qudurat'});
+  const W=$('#bhW'),SL=$('#bhS');let wt=0;
+  W.querySelectorAll('.bh-nm').forEach(b=>b.onclick=()=>{const [n,d,q,w,c]=BH_TRAPS[+b.dataset.t];
+    W.querySelectorAll('.bh-nm').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    clearTimeout(wt);SL.classList.add('er');
+    wt=setTimeout(()=>{SL.innerHTML=`<h3>فخ ${n}</h3><p class="bh-def">${d}</p><p class="bh-ex">${q}</p>
+      <p class="bh-pair"><span class="bh-x">الفخ: <b class="bh-tn">${w}${BH_CIRC}</b></span><span class="bh-v">الصحيح: <b>${c}</b></span></p>`;
+      SL.classList.remove('er');SL.classList.remove('wr');void SL.offsetWidth;SL.classList.add('wr')},still?0:160)})}
 /* ---------- plans page (paywall) ---------- */
 function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats).reduce((x,s)=>x+s.n,0);
   const head=why==='trial'?['أنهيت دروسك التجريبية','اشترك لتكمل خطتك كما هي، من حيث توقفت.']
