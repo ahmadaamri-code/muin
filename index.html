@@ -106,6 +106,7 @@ svg[dir="ltr"] text{direction:ltr}
 .lvl{margin:10px 0}.lvlp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lvlc{flex:1 1 230px;max-width:340px;border:1px solid var(--line,#E3E7EC);border-radius:14px;padding:8px;text-align:center}
 .lvlb{min-height:38px;margin-top:4px;padding:6px 8px;border-radius:10px;font-weight:700;font-size:14px;background:#F2F4F7;color:#5B6470}.lvlb.y{background:#E6F5EC;color:#1E8E5A}.lvlb.n{background:#FDECEA;color:#C0392B}
 .lvlk{display:flex;gap:10px;align-items:center;margin-top:10px}.lvlk input{flex:1;accent-color:#C0571F}
+.lsort .lchip{touch-action:none;cursor:grab}.ldrag{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 8px 20px rgba(0,0,0,.18);background:#fff}.lghost{opacity:.35}.lbin.ov{outline:3px solid #C0571F;background:#FFF4EA}
 .lmaps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.lmap{flex:1 1 220px;max-width:340px;text-align:center}.lmh{font-weight:700;margin-top:2px;color:var(--navy)}.lmh.y{color:#1E8E5A}.lmh.n{color:#C0392B}
 .lflows{margin:10px 0;display:grid;gap:6px}.lflh{font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}.lflow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.lfv{min-width:38px;padding:6px 10px;border-radius:20px;background:#EEF3F9;border:1.5px solid #C9D6E6;font-weight:700;color:var(--navy);text-align:center}.lfv.q{background:#FFF4EA;border-color:#C0571F;color:#C0571F}.lfo{padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-align:center;line-height:1.2}.lfo small{display:block;font-size:10.5px;font-weight:500;opacity:.8}.lfa{color:var(--soft);font-weight:700}.lflow.bk .lfo{background:#C0571F}.lflow.bk .lfa{color:#C0571F}
 .lill{text-align:center;margin:10px 0}.lcap2{font-size:13px;color:var(--soft);margin-top:4px}
@@ -1459,7 +1460,7 @@ function lBlock(b,key,lk,lsn){switch(b.k){
     return`<div class="lpair">${side(b.L)}${side(b.R)}</div>${b.ask?lMC(b.ask,key,lk[key]):''}`}
   case'sort':{const pl=lk[key]||{},sel=lk[key+':sel'],w=lk[key+':w'];
     return`<div class="lsort">${b.q?`<div class="qtext">${tx(b.q)}</div>`:''}<div class="lchips">${b.items.map((it,n)=>pl[n]!=null?'':`<button class="lchip ${sel===n?'sel':''}" data-so="${key}" data-n="${n}" dir="ltr">${tx(it[0])}</button>`).join('')}</div>
-     ${sel!=null?'<p class="lsm">اختر السلة المناسبة:</p>':b.items.some((_,n)=>pl[n]==null)?'<p class="lsm">اختر عنصرًا ثم سلته.</p>':''}
+     ${sel!=null?'<p class="lsm">اضغط المجموعة المناسبة، أو اسحب البطاقة إليها.</p>':b.items.some((_,n)=>pl[n]==null)?'<p class="lsm">اسحب كل بطاقة إلى المجموعة المناسبة.</p>':''}
      ${w?`<div class="tw n">${tx(b.items[w[0]][0])} ليست في «${tx(b.bins[w[1]])}». حاول مرة أخرى.</div>`:''}
      <div class="lbins">${b.bins.map((h,bi)=>`<div class="lbin ${sel!=null?'act':''}" data-sb="${key}" data-n="${bi}"><b>${tx(h)}</b>${b.items.map((it,n)=>pl[n]===bi?`<div class="lin2"><span dir="ltr">${tx(it[0])}</span><small>${tx(it[2]||'')}</small></div>`:'').join('')}</div>`).join('')}</div></div>`}
   case'fade':{const p=lk[key];return`<div class="lex"><b>أكمل أنت</b><div class="qtext">${tx(b.q)}</div><ol class="lst">${b.given.map(s=>`<li>${tx(s)}</li>`).join('')}<li class="${p==null?'lq':''}">${p==null?'؟':tx(b.o[b.a])}</li></ol>${lMC({q:b.ask,o:b.o,a:b.a,why:b.why},key,p)}</div>`}
@@ -1499,9 +1500,14 @@ function learnWire(app,st,draw,d){
   app.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{st.lk[b.dataset.mk]=+b.dataset.n;sv();draw(true)});
   app.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{const k=b.dataset.mi,a=st.lk[k]=st.lk[k]||[],n=+b.dataset.n;const i=a.indexOf(n);if(i>=0)a.splice(i,1);a.push(n);sv();draw(true)});
   app.querySelectorAll('[data-wx]').forEach(b=>b.onclick=()=>{const k=b.dataset.wx+':n';st.lk[k]=(st.lk[k]||0)+1;sv();draw(true)});
-  app.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{st.lk[b.dataset.so+':sel']=+b.dataset.n;delete st.lk[b.dataset.so+':w'];draw(true)});
-  app.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{const k=b.dataset.sb,sel=st.lk[k+':sel'];if(sel==null)return;const blk=findBlk(d,st,k),bin=+b.dataset.n;
-    if(blk.items[sel][1]===bin){(st.lk[k]=st.lk[k]||{})[sel]=bin;delete st.lk[k+':sel'];delete st.lk[k+':w']}else st.lk[k+':w']=[sel,bin];sv();draw(true)});
+  const sortPut=(k,sel,bin)=>{const blk=findBlk(d,st,k);if(blk.items[sel][1]===bin){(st.lk[k]=st.lk[k]||{})[sel]=bin;delete st.lk[k+':sel'];delete st.lk[k+':w']}else{st.lk[k+':w']=[sel,bin];delete st.lk[k+':sel']}sv();draw(true)};
+  app.querySelectorAll('[data-so]').forEach(b=>{b.onclick=()=>{st.lk[b.dataset.so+':sel']=+b.dataset.n;delete st.lk[b.dataset.so+':w'];draw(true)};
+    b.onpointerdown=e=>{if(e.button)return;const k=b.dataset.so,n=+b.dataset.n,x0=e.clientX,y0=e.clientY;let gh=null,over=null;
+      const mv=ev=>{if(!gh){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<8)return;gh=b.cloneNode(true);gh.className='lchip ldrag';document.body.appendChild(gh);b.classList.add('lghost');app.querySelectorAll(`[data-sb="${k}"]`).forEach(x=>x.classList.add('act'))}
+        ev.preventDefault();gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';gh.style.visibility='hidden';const t=document.elementFromPoint(ev.clientX,ev.clientY);gh.style.visibility='';const bin=t&&t.closest(`[data-sb="${k}"]`);if(over!==bin){over&&over.classList.remove('ov');bin&&bin.classList.add('ov');over=bin}};
+      const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!gh)return;gh.remove();b.classList.remove('lghost');b.onclick=null;setTimeout(()=>{b.onclick=()=>{st.lk[k+':sel']=n;draw(true)}},0);if(over)sortPut(k,n,+over.dataset.n);else{app.querySelectorAll(`[data-sb="${k}"]`).forEach(x=>x.classList.remove('act'))}};
+      addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
+  app.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{const k=b.dataset.sb,sel=st.lk[k+':sel'];if(sel==null)return;sortPut(k,sel,+b.dataset.n)});
   app.querySelectorAll('[data-er]').forEach(b=>b.onclick=()=>{const k=b.dataset.er,a=st.lk[k]=st.lk[k]||[],n=+b.dataset.n;if(!a.includes(n))a.push(n);sv();draw(true)});
   app.querySelectorAll('[data-sl]').forEach(inp=>{const k=inp.dataset.sl,blk=findBlk(d,st,k);
     inp.oninput=()=>{const v=st.lk[k]=Object.assign(slideState(blk,st.lk[k]),{[inp.dataset.p]:+inp.value});inp.previousElementSibling.querySelector('span').textContent=fmtN(+inp.value);
