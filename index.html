@@ -1683,6 +1683,7 @@ function learnView(d,st){const L=d.learn,li=st.li;
   const l=L[li],lk=st.lk;
   if(!l.beats){const k=Math.min(st.lr[li]||0,l.ex.steps.length),all=k===l.ex.steps.length;
     return lHead(l,li,L.length)+`<section class="card mt12 tu ln">${l.idea.map(tuBlock).join('')}<div class="lex"><b>مثال</b><div class="qtext">${tx(l.ex.q)}</div><ol class="lst">${l.ex.steps.slice(0,k).map(x=>`<li>${tx(x)}</li>`).join('')}</ol>${all?`<div class="tw y"><b>النتيجة:</b> ${tx(l.ex.ans)}</div>`:`<button class="btn sec" data-ls="${li}">${k?'الخطوة التالية':'ابدأ الحل'} (${AD(k+1)} من ${AD(l.ex.steps.length)})</button>`}</div></section>`+(all?`<h3 class="mt12">تحقّق من فهمك</h3>`+tuQ(l.check,'lc:'+li,st.lc[li]):'')+lFoot(li,L.length,true,true,st.lc[li]!=null)}
+  if(l.vid){st.lv=st.lv||{};if(st.lv[li]!==l.vid){st.lv[li]=l.vid;st.lb[li]=0}}
   const B=lBeatsOf(l),bi=Math.min(st.lb[li]||0,B.length-1),beat=B[bi];
   const html=beat.b.map((b,j)=>b.k==='_check'?`<h3 class="mb8">تحقّق من فهمك</h3>`+lMC(l.check,`L${li}:c`,lk[`L${li}:c`]):lBlock(b,`L${li}:${bi}:${j}`,lk,l)).join('');
   const done=beat.b.every((b,j)=>b.k==='_check'?lk[`L${li}:c`]!=null:lDone(b,`L${li}:${bi}:${j}`,lk));
