@@ -1207,7 +1207,10 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
 
 /* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
 // Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
-const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~¬⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩⟧\])}]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=(m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${rt(esc(m))}</bdi>`+t})(x[0])}return o+esc(s.slice(k))};
+const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~¬⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩⟧\])}]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=txc(x[0])}return o+esc(s.slice(k))};
+/* «مكان x: f(3) = ...»: النقطتان تفصلان الرمز عن المعادلة، فكل جزء في عزل مستقل حتى لا تنتقل «x:» إلى الطرف الآخر، والمعادلة تنزل سطرًا */
+const txw=m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${rt(esc(m))}</bdi>`+t};
+const txc=m=>{const k=m.search(/\S:\s/);if(k<0)return txw(m);const a=m.slice(0,k+1),b=m.slice(k+2).trimStart();return b?txw(a)+':'+(/=/.test(b)?'<br>':' ')+txc(b):txw(m)};
 // √ with a bar over the whole radicand: √(…) / √[…] lose their brackets under the bar; √3/2 keeps the bar on 3 only
 function rt(s){if(s.indexOf('√')<0)return s;let o='',i=0;const grp=j=>{const op=s[j],cl=op==='('?')':']';let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1};
   while(i<s.length){const c=s[i++];if(c!=='√'){o+=c;continue}let r='';
