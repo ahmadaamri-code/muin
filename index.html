@@ -92,6 +92,7 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .tt th{background:var(--navy);color:var(--card);font-weight:600;padding:8px;text-align:start}
 .tt th:first-child{border-start-start-radius:10px}.tt th:last-child{border-start-end-radius:10px}
 .tt td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.lex{background:#F6F8FB;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}.lex>b{color:var(--teal2);font-size:14px}.lst{margin:8px 0 10px;padding-inline-start:22px;line-height:1.9}.lst li{margin-bottom:4px}.ln h2{font-size:21px}
 .tmap{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .tmap small{color:var(--soft);font-size:13px}
 .tmh{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;align-items:baseline}
@@ -968,21 +969,21 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
 
 /* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
 // Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
-const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[(|∞±~¬⟨Α-ω−+¹²³⁰-⁹₀-₉√][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩\])]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=(m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${rt(esc(m))}</bdi>`+t})(x[0])}return o+esc(s.slice(k))};
+const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~¬⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩⟧\])}]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=(m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${rt(esc(m))}</bdi>`+t})(x[0])}return o+esc(s.slice(k))};
 // √ with a bar over the whole radicand: √(…) / √[…] lose their brackets under the bar; √3/2 keeps the bar on 3 only
 function rt(s){if(s.indexOf('√')<0)return s;let o='',i=0;const grp=j=>{const op=s[j],cl=op==='('?')':']';let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1};
   while(i<s.length){const c=s[i++];if(c!=='√'){o+=c;continue}let r='';
     if(s[i]==='('||s[i]==='['){const k=grp(i);if(k>0){r=s.slice(i+1,k);i=k+1}}
     else{const m=s.slice(i).match(/^[−-]?[0-9A-Za-zΑ-ω.]+[⁰-⁹¹²³ⁿ]*/);if(m){r=m[0];i+=r.length;if(/^[A-Za-z]+$/.test(r)&&s[i]==='('){const k=grp(i);if(k>0){r+=s.slice(i,k+1);i=k+1}}}}
     o+=r?`<span class="rad"><svg class="rads" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13.5 L2.4 12 L5.2 23.2 L10 .6"/></svg><span class="radv">${rt(r)}</span></span>`:'√'}return o}
-const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة'];
+const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة','الشرح'];
 const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
 let TU={};
 async function tuLoad(id){if(TU[id])return TU[id];let d=null;
   if(sb){try{const r=await sb.from('bank').select('data').eq('id','t_'+id).maybeSingle();d=r&&r.data&&r.data.data}catch(e){}}
   if(!d&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'.json');if(r.ok)d=await r.json()}catch(e){}}
   if(d&&d.sum)d={subj:d.subj,units:[d]};return d&&d.units?(TU[id]=d):null}
-function tuSt(id){ROOT.tunit=ROOT.tunit||{};return ROOT.tunit[id]=ROOT.tunit[id]||{st:0,seen:[0],ex:{},pr:{},br:{}}}
+function tuSt(id){ROOT.tunit=ROOT.tunit||{};const t=ROOT.tunit[id]=ROOT.tunit[id]||{st:0,seen:[0],ex:{},pr:{},br:{}};t.lc=t.lc||{};t.lr=t.lr||{};return t}
 function phFig(){const X=v=>20+v*320/14,P=[[1,1],[2,5],[3,7],[4,11]];
   return`<svg class="phf" viewBox="0 0 360 116" dir="ltr" role="img" aria-label="مقياس pH من صفر إلى ١٤ عليه أربع نقاط"><defs><linearGradient id="phg"><stop offset="0" style="stop-color:var(--bad)"/><stop offset=".35" style="stop-color:var(--acc)"/><stop offset=".5" style="stop-color:var(--ok)"/><stop offset=".75" style="stop-color:var(--teal2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs>
    <rect x="20" y="50" width="320" height="14" rx="7" fill="url(#phg)"/>
@@ -1269,7 +1270,24 @@ function limbFig(q){const bn=(x1,y1,x2,y2,w,c)=>`<line x1="${x1}" y1="${y1}" x2=
    [['الإنسان',318],['القطة',232],['الحوت',140],['الخفاش',44]].map(([t,x])=>bfT(x,196,t,'middle',12,'var(--ink)',700)).join('')+
    bfLn(318,44,342,44)+bfN(346,44,1)+bfLn(322,98,342,98)+bfN(346,98,2)+bfLn(318,126,342,126)+bfN(346,126,3)+bfLn(328,156,342,156)+bfN(346,156,4);
   return bfSv(360,q?204:206+bfLH(4,2),'الأطراف الأمامية للإنسان والقطة والحوت والخفاش: العظام نفسها بالترتيب نفسه وبوظائف مختلفة (تراكيب متماثلة)',b+(q?'':it.map(([n,t],i)=>{const x=346-(i%2)*174,y=222+Math.floor(i/2)*20;return`<rect x="${x-30}" y="${y-6}" width="14" height="8" rx="3" style="fill:${C[i]}"/>`+bfN(x,y-2,n)+bfT(x-36,y+2,t,'start',11)}).join('')))}
-function tuFig(n){return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig,vt:vtFig,cir:cirFig,uc:ucFig,par:parFig,tri:triFig,cell:()=>cellFig(0),cellq:()=>cellFig(1),mit:()=>mitFig(0),mitq:()=>mitFig(1),dna:()=>dnaFig(0),dnaq:()=>dnaFig(1),prot:()=>protFig(0),protq:()=>protFig(1),ped:()=>pedFig(0),pedq:()=>pedFig(1),heart:()=>heartFig(0),heartq:()=>heartFig(1),neph:()=>nephFig(0),nephq:()=>nephFig(1),neu:()=>neuFig(0),neuq:()=>neuFig(1),flow:()=>flowFig(0),flowq:()=>flowFig(1),bac:()=>bacFig(0),bacq:()=>bacFig(1),phg:()=>phgFig(0),phgq:()=>phgFig(1),pop:()=>popFig(0),popq:()=>popFig(1),rdna:()=>rdnaFig(0),rdnaq:()=>rdnaFig(1),clad:()=>cladFig(0),cladq:()=>cladFig(1),limb:()=>limbFig(0),limbq:()=>limbFig(1),mei:meiFig,web:webFig,gel:gelFig}[n]||(()=>''))()}
+function gplot(o){const W=300,H=220,P=16,[x0,x1]=o.x,[y0,y1]=o.y,sx=v=>(P+(v-x0)*(W-2*P)/(x1-x0)).toFixed(1),sy=v=>(H-P-(v-y0)*(H-2*P)/(y1-y0)).toFixed(1);let g='';
+  for(let v=Math.ceil(x0);v<=x1;v++)g+=`<line x1="${sx(v)}" y1="${sy(y0)}" x2="${sx(v)}" y2="${sy(y1)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`;
+  for(let v=Math.ceil(y0);v<=y1;v++)g+=`<line x1="${sx(x0)}" y1="${sy(v)}" x2="${sx(x1)}" y2="${sy(v)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`;
+  (o.c||[]).forEach(c=>{let d='',pen=0;const N=240,[t0,t1]=c.t||[x0,x1];for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N,[X,Y]=c.p?c.p(t):[t,c.f(t)];if(!isFinite(Y)||Y<y0-.5||Y>y1+.5||X<x0||X>x1){pen=0;continue}d+=(pen?'L':'M')+sx(X)+' '+sy(Y);pen=1}
+    g+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.4}" ${c.dash?'stroke-dasharray="5 4"':''} stroke-linecap="round"/>`});
+  (o.s||[]).forEach(([a,b,c,d,col,dash])=>g+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col}" stroke-width="2.4" ${dash?'stroke-dasharray="5 4"':''}/>`);
+  (o.dt||[]).forEach(([x,y,col,open])=>g+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="3.6" fill="${open?'#fff':col}" stroke="${col}" stroke-width="1.8"/>`);
+  (o.l||[]).forEach(([x,y,t,col,ar])=>g+=`<text x="${sx(x)}" y="${sy(y)}" fill="${col}" font-size="12.5" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" text-anchor="start" style="direction:${ar?'rtl':'ltr'};unicode-bidi:plaintext">${esc(t)}</text>`);
+  return`<svg class="phf gph" viewBox="0 0 ${W} ${H}" dir="ltr" role="img" style="max-width:340px">${g}</svg>`}
+const GN='#0A2340',GA='#C0571F',GG='#8A93A0';
+const GFIG={
+  g_vlt:()=>gplot({x:[-1,5],y:[-3,3],c:[{p:t=>[t*t,t],t:[-2.2,2.2],col:GN}],s:[[2,-3,2,3,GA,1]],dt:[[2,Math.SQRT2,GA],[2,-Math.SQRT2,GA]],l:[[3.1,2.3,'x = y²',GN],[4.8,-2.6,'الخط الرأسي يقطعه مرتين',GA,1]]}),
+  g_rng:()=>gplot({x:[-3,3],y:[-1,6],c:[{f:x=>x*x+1,col:GN}],s:[[-3,1,3,1,GA,1]],dt:[[0,1,GA]],l:[[1.75,2.3,'y = x² + 1',GN],[-0.4,0.35,'أدنى قيمة 1',GA,1]]}),
+  g_inv:()=>gplot({x:[-3,5],y:[-3,5],c:[{f:x=>x,col:GG,dash:1,w:1.6},{f:x=>2*x+1,col:GN},{f:x=>(x-1)/2,col:GA}],dt:[[1,3,GN],[3,1,GA]],l:[[-2.6,4.4,'f(x) = 2x + 1',GN],[2.2,-0.6,'f⁻¹(x) = (x − 1)/2',GA],[3.9,3.4,'y = x',GG]]}),
+  g_shift:()=>gplot({x:[-3,5],y:[-1,7],c:[{f:x=>x*x,col:GG,dash:1},{f:x=>(x-2)**2+1,col:GN}],dt:[[0,0,GG],[2,1,GN]],l:[[-2.95,2.2,'y = x²',GG],[2.5,0.25,'y = (x − 2)² + 1',GN]]}),
+  g_sym:()=>gplot({x:[-3,3],y:[-4,4],c:[{f:x=>x*x,col:GN},{f:x=>x**3,col:GA}],l:[[-2.95,1.5,'y = x²',GN],[0.4,-3.4,'y = x³',GA]]}),
+  g_flr:()=>{const s=[],dt=[];for(let k=-3;k<=3;k++){s.push([k,k,k+1,k,GN]);dt.push([k,k,GN],[k+1,k,GN,1])}return gplot({x:[-3,4],y:[-3,4],s,dt,l:[[-2.8,3.3,'y = ⟦x⟧',GN]]})}};
+function tuFig(n){if(GFIG[n])return GFIG[n]();return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig,vt:vtFig,cir:cirFig,uc:ucFig,par:parFig,tri:triFig,cell:()=>cellFig(0),cellq:()=>cellFig(1),mit:()=>mitFig(0),mitq:()=>mitFig(1),dna:()=>dnaFig(0),dnaq:()=>dnaFig(1),prot:()=>protFig(0),protq:()=>protFig(1),ped:()=>pedFig(0),pedq:()=>pedFig(1),heart:()=>heartFig(0),heartq:()=>heartFig(1),neph:()=>nephFig(0),nephq:()=>nephFig(1),neu:()=>neuFig(0),neuq:()=>neuFig(1),flow:()=>flowFig(0),flowq:()=>flowFig(1),bac:()=>bacFig(0),bacq:()=>bacFig(1),phg:()=>phgFig(0),phgq:()=>phgFig(1),pop:()=>popFig(0),popq:()=>popFig(1),rdna:()=>rdnaFig(0),rdnaq:()=>rdnaFig(1),clad:()=>cladFig(0),cladq:()=>cladFig(1),limb:()=>limbFig(0),limbq:()=>limbFig(1),mei:meiFig,web:webFig,gel:gelFig}[n]||(()=>''))()}
 function tuBlock(b){switch(b.k){
   case'h':return`<h3 class="mt16 mb8">${tx(b.x)}</h3>`;
   case'p':return`<p class="tp">${tx(b.x)}</p>`;
@@ -1303,14 +1321,20 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   tuLoad(a.id).then(S0=>{if(route!=='tunit')return;const d=S0&&S0.units[a.u|0];
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدة</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tunit(a);return}
     const st=tuSt(d.id);
-    const draw=keep=>{const y=scrollY,s=st.st;
+    const ORD=d.learn&&d.learn.length?[0,5,1,2,3,4]:[0,1,2,3,4];if(!ORD.includes(st.st))st.st=0;
+    const draw=keep=>{const y=scrollY,s=st.st,pos=ORD.indexOf(s);
       const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
       let body='';
       if(s===0)body=`<section class="card"><span class="lbl">موضوعات الوحدة</span><p class="muted mb8">موضوعات الوحدة، ومثال على صيغة السؤال في كل منها.</p>
          <ol class="tmap">${d.map.map(([t,p,ex])=>`<li><div class="tmh"><b>${tx(t)}</b></div><small>${tx(ex)}</small></li>`).join('')}</ol>
          <div class="note">${tx(d.lose)}</div></section>`;
+      else if(s===5)body=`<p class="muted">اقرأ الفكرة، ثم تابع المثال خطوة خطوة، ثم أجب عن سؤال التحقق قبل أن تنتقل إلى الدرس التالي.</p>`+d.learn.map((l,i)=>{const k=Math.min(st.lr[i]||0,l.ex.steps.length),all=k===l.ex.steps.length;
+         return`<section class="card mt12 tu ln"><span class="lbl">الدرس ${AD(i+1)} من ${AD(d.learn.length)}</span><h2 class="mb8">${tx(l.t)}</h2>${l.idea.map(tuBlock).join('')}
+          <div class="lex"><b>مثال</b><div class="qtext">${tx(l.ex.q)}</div><ol class="lst">${l.ex.steps.slice(0,k).map(x=>`<li>${tx(x)}</li>`).join('')}</ol>
+          ${all?`<div class="tw y"><b>النتيجة:</b> ${tx(l.ex.ans)}</div>`:`<button class="btn sec" data-ls="${i}">${k?'الخطوة التالية':'ابدأ الحل'} (${AD(k+1)} من ${AD(l.ex.steps.length)})</button>`}</div></section>`
+          +(all?`<h3 class="mt12">تحقّق من فهمك</h3>`+tuQ(l.check,'lc:'+i,st.lc[i]):'')}).join('');
       else if(s===1)body=d.sum.map((g,i)=>`<section class="card mt12 tu"><span class="lbl">${AD(i+1)} · ${tx(g.h)}</span>${g.b.map(tuBlock).join('')}</section>`).join('');
-      else if(s===2)body=`<p class="muted">ثمانية قوالب يتكرر منها السؤال. أجب أولًا، ثم اقرأ لماذا وُضع كل خيار خاطئ: هذا ما يجعلك تميّز الفخ في الاختبار.</p>`+d.ex.map((q,i)=>tuQ(q,'ex:'+i,st.ex[i])).join('');
+      else if(s===2)body=`<p class="muted">أمثلة محلولة على أنواع الأسئلة. أجب أولًا، ثم اقرأ لماذا وُضع كل خيار خاطئ، فهذا يساعدك على تمييز الخطأ قبل أن تقع فيه.</p>`+d.ex.map((q,i)=>tuQ(q,'ex:'+i,st.ex[i])).join('');
       else if(s===3)body=`<section class="card"><div class="tmh"><b>تدريب متدرّج · ${AD(prN)} سؤالًا</b><span>${AD(prOk)} من ${AD(prA)}</span></div><div class="bar mt8"><i style="width:${prA*100/prN}%"></i></div>
          ${prA===prN?`<p class="mt8">${prOk>=prN*.8?'ممتاز، أنت جاهز لأسئلة هذا الفصل.':prOk>=prN*.6?'جيد، راجع بطاقات الفخاخ ثم أعد أخطاءك.':'راجع الملخص والأنماط ثم أعد أخطاءك.'}</p>`:''}
          ${prA>prOk?`<button class="btn sec mt12" id="tre">أعد الأسئلة التي أخطأت فيها (${AD(prA-prOk)})</button>`:''}</section>`+d.pr.map((q,i)=>tuQ(q,'pr:'+i,st.pr[i])).join('');
@@ -1319,12 +1343,13 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
       app.innerHTML=`<button class="muted mb8" id="tbk">‹ ${tx(S0.subj)}</button>
        <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p></div></section>
-       <nav class="tsteps">${TSTEPS.map((t,i)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(i+1)}</b>${t}</button>`).join('')}</nav>
+       <nav class="tsteps">${ORD.map((i,j)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(j+1)}</b>${TSTEPS[i]}</button>`).join('')}</nav>
        ${body}
-       <div class="row mt16">${s>0?`<button class="btn sec" data-t="${s-1}">‹ ${TSTEPS[s-1]}</button>`:''}${s<4?`<button class="btn" data-t="${s+1}">التالي: ${TSTEPS[s+1]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`;
+       <div class="row mt16">${pos>0?`<button class="btn sec" data-t="${ORD[pos-1]}">‹ ${TSTEPS[ORD[pos-1]]}</button>`:''}${pos<ORD.length-1?`<button class="btn" data-t="${ORD[pos+1]}">التالي: ${TSTEPS[ORD[pos+1]]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`;
       $('#tbk').onclick=()=>go('tsubj',{c:C.id,id:a.id});
       app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.st=+b.dataset.t;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
       app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');st[k][i]=+b.dataset.n;save();draw(true)});
+      app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ls;st.lr[i]=(st.lr[i]||0)+1;save();draw(true)});
       const re=$('#tre');if(re)re.onclick=()=>{d.pr.forEach((q,i)=>{if(st.pr[i]!==q.a)delete st.pr[i]});save();draw(true)};
       const dn=$('#tdone');if(dn)dn.onclick=()=>{st.fin=today();save();toast('أحسنت! عُد لبطاقات المراجعة بعد يوم');go('tsubj',{c:C.id,id:a.id})};
       window.scrollTo(0,keep?y:0)};
