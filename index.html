@@ -94,6 +94,18 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .tt td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px;color:var(--soft)}.crumb button{color:var(--teal2);font-weight:600;padding:2px 0}.crumb button:hover{text-decoration:underline}.crumb b{color:var(--navy);font-weight:600}
 svg[dir="ltr"] text{direction:ltr}
+
+@media (prefers-reduced-motion:no-preference){.mo .drw{stroke-dasharray:1;stroke-dashoffset:1;animation:drw 1.3s ease forwards}
+.mo .pop,.lmap .fd{opacity:0;animation:fdi .45s ease forwards}.fin{opacity:0;animation:fin .4s ease forwards}
+.mIn{display:inline-block;animation:mIn .5s ease}.mFx{animation:mFx .6s ease .35s}.mOut{display:inline-block;opacity:0;animation:mOut .45s ease .8s forwards}
+.foldA{transform-box:view-box;transform-origin:150px 0;animation:fold 3.4s ease-in-out .6s 3 both}.pls{animation:pls 1s ease-in-out infinite}}
+@keyframes drw{to{stroke-dashoffset:0}}@keyframes fdi{to{opacity:1}}@keyframes fin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes mIn{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}@keyframes mFx{50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(192,87,31,.25)}}
+@keyframes mOut{from{transform:translateY(-10px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes fold{0%,12%{transform:scaleX(1)}50%,80%{transform:scaleX(-1)}100%{transform:scaleX(1)}}@keyframes pls{50%{r:9}}
+.lvl{margin:10px 0}.lvlp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lvlc{flex:1 1 230px;max-width:340px;border:1px solid var(--line,#E3E7EC);border-radius:14px;padding:8px;text-align:center}
+.lvlb{min-height:38px;margin-top:4px;padding:6px 8px;border-radius:10px;font-weight:700;font-size:14px;background:#F2F4F7;color:#5B6470}.lvlb.y{background:#E6F5EC;color:#1E8E5A}.lvlb.n{background:#FDECEA;color:#C0392B}
+.lvlk{display:flex;gap:10px;align-items:center;margin-top:10px}.lvlk input{flex:1;accent-color:#C0571F}
 .lmaps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.lmap{flex:1 1 220px;max-width:340px;text-align:center}.lmh{font-weight:700;margin-top:2px;color:var(--navy)}.lmh.y{color:#1E8E5A}.lmh.n{color:#C0392B}
 .lflows{margin:10px 0;display:grid;gap:6px}.lflh{font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}.lflow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.lfv{min-width:38px;padding:6px 10px;border-radius:20px;background:#EEF3F9;border:1.5px solid #C9D6E6;font-weight:700;color:var(--navy);text-align:center}.lfv.q{background:#FFF4EA;border-color:#C0571F;color:#C0571F}.lfo{padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-align:center;line-height:1.2}.lfo small{display:block;font-size:10.5px;font-weight:500;opacity:.8}.lfa{color:var(--soft);font-weight:700}.lflow.bk .lfo{background:#C0571F}.lflow.bk .lfa{color:#C0571F}
 .lill{text-align:center;margin:10px 0}.lcap2{font-size:13px;color:var(--soft);margin-top:4px}
@@ -1303,11 +1315,13 @@ function gplot(o){const W=300,H=220,P=16,[x0,x1]=o.x,[y0,y1]=o.y,sx=v=>(P+(v-x0)
   for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v=r6(v+gy))g+=`<line x1="${sx(x0)}" y1="${sy(v)}" x2="${sx(x1)}" y2="${sy(v)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`+(o.tk&&v&&v>y0&&v<y1?`<text x="${(+sx(Math.max(x0,Math.min(0,x1)))-4).toFixed(1)}" y="${(+sy(v)+3.5).toFixed(1)}" font-size="10" fill="#6B7480" text-anchor="end">${v<0?'−'+(-v):v}</text>`:'');
   if(o.ax){if(o.ax[0])g+=`<text x="${W-P}" y="${(+sy(Math.max(y0,0))-6).toFixed(1)}" font-size="11.5" font-weight="600" fill="#5B6470" text-anchor="end" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[0])}</text>`;if(o.ax[1])g+=`<text x="${(+sx(Math.max(x0,0))+6).toFixed(1)}" y="${P+4}" font-size="11.5" font-weight="600" fill="#5B6470" text-anchor="start" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[1])}</text>`}
   (o.c||[]).forEach(c=>{let d='',pen=0;const N=240,[t0,t1]=c.t||[x0,x1];for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N,[X,Y]=c.p?c.p(t):[t,c.f(t)];if(!isFinite(Y)||Y<y0-.5||Y>y1+.5||X<x0||X>x1){pen=0;continue}d+=(pen?'L':'M')+sx(X)+' '+sy(Y);pen=1}
-    g+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.4}" ${c.dash?'stroke-dasharray="5 4"':''} stroke-linecap="round"/>`});
-  (o.s||[]).forEach(([a,b,c,d,col,dash])=>g+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col}" stroke-width="2.4" ${dash?'stroke-dasharray="5 4"':''}/>`);
-  (o.dt||[]).forEach(([x,y,col,open])=>g+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="3.6" fill="${open?'#fff':col}" stroke="${col}" stroke-width="1.8"/>`);
-  (o.l||[]).forEach(([x,y,t,col,ar])=>g+=`<text x="${sx(x)}" y="${sy(y)}" fill="${col}" font-size="12.5" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" text-anchor="start" style="direction:${ar?'rtl':'ltr'};unicode-bidi:plaintext">${esc(t)}</text>`);
-  return`<svg class="phf gph" viewBox="0 0 ${W} ${H}" dir="ltr" role="img" style="max-width:340px">${g}</svg>`}
+    g+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.4}" ${c.dash?'stroke-dasharray="5 4"':''} stroke-linecap="round" ${c.attr||''}/>`});const pa=o.an?` class="pop" style="animation-delay:${o.dl||1}s"`:'';
+  (o.s||[]).forEach(([a,b,c,d,col,dash])=>g+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col}" stroke-width="2.4" ${dash?'stroke-dasharray="5 4"':''}${pa}/>`);
+  (o.dt||[]).forEach(([x,y,col,open])=>g+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="3.6" fill="${open?'#fff':col}" stroke="${col}" stroke-width="1.8"${pa}/>`);
+  (o.l||[]).forEach(([x,y,t,col,ar])=>g+=`<text x="${sx(x)}" y="${sy(y)}" fill="${col}" font-size="12.5" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" text-anchor="start"${o.an?' class="pop"':''} style="${o.an?`animation-delay:${o.dl||1}s;`:''}direction:${ar?'rtl':'ltr'};unicode-bidi:plaintext">${esc(t)}</text>`);
+  (o.mvp||[]).forEach(([a,b,c,d,col])=>g+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 3" opacity=".6"/><circle r="5" fill="${col}" stroke="#fff" stroke-width="1.5"><animate attributeName="cx" values="${sx(a)};${sx(a)};${sx(c)};${sx(c)}" keyTimes="0;.25;.7;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="cy" values="${sy(b)};${sy(b)};${sy(d)};${sy(d)}" keyTimes="0;.25;.7;1" dur="3.2s" repeatCount="indefinite"/></circle>`);
+  g+=o.ov||'';
+  return`<svg class="phf gph${o.an?' mo':''}" viewBox="0 0 ${W} ${H}" dir="ltr" role="img" style="max-width:340px">${g}</svg>`}
 const GN='#0A2340',GA='#C0571F',GG='#8A93A0';
 const GFIG={
   g_vlt:()=>gplot({x:[-1,5],y:[-3,3],c:[{p:t=>[t*t,t],t:[-2.2,2.2],col:GN}],s:[[2,-3,2,3,GA,1]],dt:[[2,Math.SQRT2,GA],[2,-Math.SQRT2,GA]],l:[[3.1,2.3,'x = y²',GN],[4.8,-2.6,'الخط الرأسي يقطعه مرتين',GA,1]]}),
@@ -1319,7 +1333,6 @@ const GFIG={
 const BASEF={sq:x=>x*x,sqrt:x=>x<0?NaN:Math.sqrt(x),abs:Math.abs,cube:x=>x**3,recip:x=>Math.abs(x)<1e-9?NaN:1/x,lin:x=>x};
 const GCOL=c=>({n:GN,a:GA,g:GG}[c]||c||GN);
 const curveOf=c=>({f:x=>{if(c.d&&(x<c.d[0]||x>c.d[1]))return NaN;const v=(c.a??1)*BASEF[c.fn||'sq']((c.b??1)*(x-(c.h??0)))+(c.k??0);return c.fn==='recip'&&Math.abs(v)>40?NaN:v},col:GCOL(c.col),dash:c.dash,w:c.w});
-function lPlot(b){return gplot({g:b.g,tk:b.tk,ax:b.ax,x:b.x||[-5,5],y:b.y||[-5,5],c:(b.c||[]).map(curveOf),s:(b.s||[]).map(r=>[...r.slice(0,4),GCOL(r[4]),r[5]]),dt:(b.dt||[]).map(([x,y,c,o])=>[x,y,GCOL(c),o]),l:(b.l||[]).map(([x,y,t,c,ar])=>[x,y,t,GCOL(c),ar])})}
 function lNL(b){const [r0,r1]=b.r,W=320,H=64,P=18,sx=v=>P+(v-r0)*(W-2*P)/(r1-r0);let g=`<line x1="${P-8}" y1="30" x2="${W-P+8}" y2="30" stroke="#6B7480" stroke-width="1.4"/>`;
   for(let v=Math.ceil(r0);v<=r1;v++)g+=`<line x1="${sx(v)}" y1="25" x2="${sx(v)}" y2="35" stroke="#6B7480"/><text x="${sx(v)}" y="52" font-size="11" text-anchor="middle" fill="#5B6470">${v<0?'−'+(-v):v}</text>`;
   (b.seg||[]).forEach(([a,c,ca,cc])=>{const x1=a==null?P-8:sx(a),x2=c==null?W-P+8:sx(c);g+=`<line x1="${x1}" y1="30" x2="${x2}" y2="30" stroke="${GA}" stroke-width="5" stroke-linecap="round"/>`;
@@ -1335,18 +1348,18 @@ function eqFmt(fn,a,h,k){const X=h===0?'x':`x ${h>0?'−':'+'} ${fmtN(Math.abs(h
   const A=a===1?'':a===-1?'−':fmtN(a)+(fn==='lin'&&P?'':'');let s=`y = ${A}${a!==1&&a!==-1&&fn==='lin'&&!P?'('+core+')':core}`;if(k)s+=` ${k>0?'+':'−'} ${fmtN(Math.abs(k))}`;return s}
 let MKN=0;
 const svT=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||13}" font-weight="${o.fw||600}" fill="${o.c||GN}" text-anchor="${o.a||'middle'}" style="direction:${o.ar?'rtl':'ltr'};unicode-bidi:plaintext">${esc(t)}</text>`;
-function lMap(b){return`<div class="lmaps">${b.items.map(it=>{const id='mk'+(++MKN),cols=[it.A,it.B,it.C].filter(Boolean),W=cols.length===3?330:240,H=Math.max(150,46+Math.max(...cols.map(c=>c.length))*30),cx=cols.map((_,i)=>cols.length===3?55+i*110:60+i*120);
+function lMap(b){const an=anOnce(b);let ak=0;return`<div class="lmaps">${b.items.map(it=>{const id='mk'+(++MKN),cols=[it.A,it.B,it.C].filter(Boolean),W=cols.length===3?330:240,H=Math.max(150,46+Math.max(...cols.map(c=>c.length))*30),cx=cols.map((_,i)=>cols.length===3?55+i*110:60+i*120);
   const Y=(c,i)=>40+(H-50)/(c.length)*(i+.5);let g=`<defs><marker id="${id}n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GN}"/></marker><marker id="${id}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GA}"/></marker><marker id="${id}r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C0392B"/></marker></defs>`;
   const hd=it.hd||['المدخلات','المخرجات','المخرجات'];
   cols.forEach((c,i)=>{g+=`<ellipse cx="${cx[i]}" cy="${(H+30)/2}" rx="34" ry="${(H-40)/2}" fill="${i?'#FFF4EA':'#EEF3F9'}" stroke="${i?GA:GN}" stroke-width="1.6"/>`+svT(cx[i],18,(it.hd&&it.hd[i])||hd[Math.min(i,1)],{fs:11.5,c:'#5B6470',ar:1});c.forEach((v,j)=>g+=svT(cx[i],Y(c,j)+5,v,{fs:14,fw:700,c:i?'#A0481A':GN}))});
-  const edge=(c0,c1,e,col,bad,rev)=>e.forEach(([p,q],k)=>{const isBad=(bad||[]).includes(k),x1=cx[c0]+30,x2=cx[c1]-30,y1=Y(cols[c0],p),y2=Y(cols[c1],q),mk=isBad?'r':col;
-    g+=rev?`<path d="M${x2} ${y2+5} Q${(x1+x2)/2} ${(y1+y2)/2+22} ${x1} ${y1+5}" fill="none" stroke="${GA}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${id}a)"/>`
-      :`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isBad?'#C0392B':col==='a'?GA:GN}" stroke-width="${isBad?2.4:1.8}" marker-end="url(#${id}${mk})"/>`});
+  const edge=(c0,c1,e,col,bad,rev)=>e.forEach(([p,q],k)=>{const fa=an?` class="fd" style="animation-delay:${(.3+(ak++)*.4).toFixed(2)}s"`:'';const isBad=(bad||[]).includes(k),x1=cx[c0]+30,x2=cx[c1]-30,y1=Y(cols[c0],p),y2=Y(cols[c1],q),mk=isBad?'r':col;
+    g+=rev?`<path d="M${x2} ${y2+5} Q${(x1+x2)/2} ${(y1+y2)/2+22} ${x1} ${y1+5}" fill="none" stroke="${GA}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${id}a)"${fa}/>`
+      :`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isBad?'#C0392B':col==='a'?GA:GN}" stroke-width="${isBad?2.4:1.8}" marker-end="url(#${id}${mk})"${fa}/>`});
   edge(0,1,it.e||[],'n',it.bad);if(it.r)edge(0,1,it.r,'a',null,1);if(it.C)edge(1,2,it.e2||[],'a');
   if(it.fl)it.fl.forEach(([x,t,c])=>g+=svT(x,H-2,t,{fs:12,c:GCOL(c)}));
   return`<div class="lmap"><svg viewBox="0 0 ${W} ${H+8}" dir="ltr" style="max-width:${W+20}px;width:100%">${g}</svg>${it.h?`<div class="lmh ${it.ok===1?'y':it.ok===0?'n':''}">${tx(it.h)}</div>`:''}</div>`}).join('')}</div>`}
-function lFlow(b){return`<div class="lflows">${b.rows.map(r=>`${r.h?`<div class="lflh">${tx(r.h)}</div>`:''}<div class="lflow ${r.back?'bk':''}" dir="ltr">${r.v.map((x,i)=>{const op=typeof x==='object'&&x;const ar=i?`<span class="lfa">→</span>`:'';
-  return ar+(op?`<span class="lfo">${tx(op.op)}${op.n?`<small>${tx(op.n)}</small>`:''}</span>`:`<span class="lfv ${x==='؟'?'q':''}">${tx(String(x))}</span>`)}).join('')}</div>`).join('')}</div>`}
+function lFlow(b){const an=anOnce(b);let fk=0;const fi=()=>an?` fin" style="animation-delay:${(.2+(fk++)*.32).toFixed(2)}s`:'';return`<div class="lflows">${b.rows.map(r=>`${r.h?`<div class="lflh">${tx(r.h)}</div>`:''}<div class="lflow ${r.back?'bk':''}" dir="ltr">${r.v.map((x,i)=>{const op=typeof x==='object'&&x;const ar=i?`<span class="lfa${fi()}">→</span>`:'';
+  return ar+(op?`<span class="lfo${fi()}">${tx(op.op)}${op.n?`<small>${tx(op.n)}</small>`:''}</span>`:`<span class="lfv ${x==='؟'?'q':''}${fi()}">${tx(String(x))}</span>`)}).join('')}</div>`).join('')}</div>`}
 const ILL={
  vend:()=>{let g=`<rect x="14" y="12" width="120" height="186" rx="12" fill="#1F4E79"/><rect x="24" y="24" width="72" height="112" rx="6" fill="#DDEBF7"/>`;
   const C=['#E8862A','#3BA55C','#2E86DE','#E84A5F'];for(let r=0;r<4;r++)for(let c=0;c<3;c++)g+=`<rect x="${30+c*22}" y="${30+r*26}" width="14" height="20" rx="4" fill="${C[(r+c)%4]}"/>`;
@@ -1364,16 +1377,47 @@ const ILL={
    +(ok?`${sock(226,y,'#5DADE2')}${shoe(220,y)}`:`${shoe(220,y)}<path d="M228 ${y+2} h18 v26 q0 8 8 8 h20 v12 h-30 q-16 0 -16 -14z" fill="#5DADE2" opacity=".9"/>`)
    +(ok?`<path d="M290 ${y+30} l7 7 l13 -16" stroke="#1E8E5A" stroke-width="3" fill="none"/>`:`<path d="M290 ${y+22} l16 16 M306 ${y+22} l-16 16" stroke="#C0392B" stroke-width="3"/>`)+svT(170,y+66,lab,{fs:11.5,ar:1,c:ok?'#1E8E5A':'#C0392B'});
   return`<svg viewBox="0 0 330 168" dir="ltr" style="max-width:360px;width:100%"><defs><marker id="sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GN}"/></marker></defs>${row(4,'s','h',1,'جورب ثم حذاء')}${row(86,'h','s',0,'حذاء ثم جورب')}</svg>`},
- fold:()=>{const X=v=>150+v*40,Y=v=>150-v*14;let p='',q='';for(let i=0;i<=60;i++){const x=-3+i*.1;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1)}
-  return`<svg viewBox="0 0 300 170" dir="ltr" style="max-width:340px;width:100%"><rect x="20" y="8" width="260" height="150" rx="6" fill="#FFFDF6" stroke="#D9D2BF"/><path d="M150 8 V158" stroke="${GA}" stroke-width="2" stroke-dasharray="6 4"/>${svT(212,24,'خط الطيّ: محور y',{fs:11,c:GA,ar:1})}<path d="${p}" fill="none" stroke="${GN}" stroke-width="2.6"/>
+ fold:()=>{const X=v=>150+v*40,Y=v=>150-v*14;let p='',q='';for(let i=0;i<=60;i++){const x=-3+i*.1;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1)}for(let i=0;i<=30;i++){const x=-3+i*.1;q+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(x*x).toFixed(1)}
+  return`<svg viewBox="0 0 300 170" dir="ltr" style="max-width:340px;width:100%"><rect x="20" y="8" width="260" height="150" rx="6" fill="#FFFDF6" stroke="#D9D2BF"/><path d="M150 8 V158" stroke="${GA}" stroke-width="2" stroke-dasharray="6 4"/>${svT(212,24,'خط الطيّ: محور y',{fs:11,c:GA,ar:1})}<path d="${p}" fill="none" stroke="${GN}" stroke-width="2.6"/><g class="foldA"><path d="${q}" fill="none" stroke="${GA}" stroke-width="4" opacity=".55"/></g>
    <path d="M${X(-2)} ${Y(4)} Q150 ${Y(4)-30} ${X(2)} ${Y(4)}" fill="none" stroke="${GG}" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${X(-2)}" cy="${Y(4)}" r="4" fill="${GA}"/><circle cx="${X(2)}" cy="${Y(4)}" r="4" fill="${GA}"/>${svT(X(-2)-6,Y(4)+18,'(−2, 4)',{fs:11,c:GA})}${svT(X(2)+6,Y(4)+18,'(2, 4)',{fs:11,c:GA})}</svg>`}
 };
 function lIll(b){const f=ILL[b.x];return f?`<div class="lill">${f()}${b.cap?`<div class="lcap2">${tx(b.cap)}</div>`:''}</div>`:''}
 
-function lMC(q,key,pick,o={}){const done=pick!=null;
+const ANIM=new WeakSet(),anOnce=b=>{if(!b||typeof b!=='object'||ANIM.has(b))return false;ANIM.add(b);return true},MACHS={};
+const isId=c=>!(c.h||c.k)&&(c.a??1)===1&&(c.b??1)===1;
+function lPlot(b){const an=anOnce(b),C=b.c||[],gh=C.find(c=>c.dash);let mo=0;
+  const cs=C.map((c,i)=>{const o=curveOf(c);if(!an||c.dash)return o;
+    if(gh&&gh.fn===c.fn&&c.fn!=='lin'&&isId(gh)&&!isId(c)){mo=1;o.attr=`data-mo='${JSON.stringify({fn:c.fn,to:{a:c.a??1,b:c.b??1,h:c.h??0,k:c.k??0},x:b.x||[-5,5],y:b.y||[-5,5]})}'`}
+    else o.attr=`pathLength="1" class="drw" style="animation-delay:${(i*.45).toFixed(2)}s"`;return o});
+  return gplot({an,dl:mo?2.3:Math.max(.9,C.filter(c=>!c.dash).length*.45+.6),g:b.g,tk:b.tk,ax:b.ax,x:b.x||[-5,5],y:b.y||[-5,5],c:cs,s:(b.s||[]).map(r=>[...r.slice(0,4),GCOL(r[4]),r[5]]),dt:(b.dt||[]).map(([x,y,c,o])=>[x,y,GCOL(c),o]),l:(b.l||[]).map(([x,y,t,c,ar])=>[x,y,t,GCOL(c),ar]),mvp:(b.mvp||[]).map(([a,c,d,e,col])=>[a,c,d,e,GCOL(col)])})}
+const gMap=(xr,yr)=>{const W=300,H=220,P=16;return[v=>P+(v-xr[0])*(W-2*P)/(xr[1]-xr[0]),v=>H-P-(v-yr[0])*(H-2*P)/(yr[1]-yr[0])]};
+function runMotion(root){
+  root.querySelectorAll('path[data-mo]').forEach(p=>{const m=JSON.parse(p.getAttribute('data-mo'));p.removeAttribute('data-mo');const orig=p.getAttribute('d'),fr={a:1,b:1,h:0,k:0},to=m.to,[sx,sy]=gMap(m.x,m.y),[x0,x1]=m.x,[y0,y1]=m.y;
+    const dOf=q=>{let d='',pen=0;for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240,y=q.a*BASEF[m.fn](q.b*(x-q.h))+q.k;if(!isFinite(y)||y<y0-.5||y>y1+.5){pen=0;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1);pen=1}return d||'M0 0'};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    p.setAttribute('d',dOf(fr));const t0=performance.now()+450,D=1700;
+    const step=now=>{if(!p.isConnected)return;let u=Math.min(1,Math.max(0,(now-t0)/D));const e=u<.5?2*u*u:1-(-2*u+2)**2/2,q={};for(const k in fr)q[k]=fr[k]+(to[k]-fr[k])*e;p.setAttribute('d',u<1?dOf(q):orig);if(u<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+/* vertical-line test */
+function vlHits(pn,x){const ys=[];(pn.c||[]).forEach(c=>{const y=curveOf(c).f(x);if(isFinite(y)&&y>=pn.y[0]-1e-9&&y<=pn.y[1]+1e-9&&!ys.some(v=>Math.abs(v-y)<1e-6))ys.push(y)});return ys}
+function lVL(b,key,lk){const x=lk[key+':x']??b.x0??b.x[0];
+  return`<div class="lvl" data-vl="${key}"><div class="lvlp">${b.panels.map((pn,i)=>`<div class="lvlc"><div class="lph" dir="ltr">${tx(pn.h)}</div>${gplot({x:b.x,y:pn.y,tk:1,c:(pn.c||[]).map(curveOf),ov:`<g data-vg="${i}"></g>`})}<div class="lvlb" data-vb="${i}"></div></div>`).join('')}</div>
+   <div class="lvlk"><button class="btn sec" data-vp="${key}">▶ حرّك الخط</button><input type="range" min="${b.x[0]}" max="${b.x[1]}" step="0.05" value="${x}" data-vr="${key}" dir="ltr" aria-label="موضع الخط الرأسي"></div>
+   <p class="lsm">اسحب المؤشر، أو اضغط الزر ليتحرك الخط وحده.</p></div>`}
+function vlSet(el,b,x){b.panels.forEach((pn,i)=>{const [sx,sy]=gMap(b.x,pn.y),g=el.querySelector(`[data-vg="${i}"]`),bx=el.querySelector(`[data-vb="${i}"]`),ys=vlHits(pn,x),n=ys.length,col=n>1?'#C0392B':n?'#1E8E5A':'#8A93A0',X=sx(x).toFixed(1);
+  g.innerHTML=`<line x1="${X}" y1="16" x2="${X}" y2="204" stroke="${col}" stroke-width="2.6" stroke-dasharray="${n?'':'5 4'}"/>`+ys.map(y=>`<circle cx="${X}" cy="${sy(y).toFixed(1)}" r="${n>1?7:6}" fill="${col}" stroke="#fff" stroke-width="2"${n>1?' class="pls"':''}/>`).join('')+`<text x="${X}" y="214" font-size="11" font-weight="700" fill="${col}" text-anchor="middle">x = ${fmtN(Math.round(x*10)/10)}</text>`;
+  bx.className='lvlb '+(n>1?'n':n?'y':'');bx.innerHTML=n>1?'يقطعه في نقطتين: مدخل واحد له مخرجان':n?'يقطعه في نقطة واحدة: مخرج واحد':'لا يقطعه هنا: هذا المدخل ليس في المجال'})}
+function vlWire(app,st,draw,d){app.querySelectorAll('[data-vl]').forEach(el=>{const key=el.dataset.vl,b=findBlk(d,st,key),r=el.querySelector('[data-vr]'),btn=el.querySelector('[data-vp]');let raf=0;
+  const finish=()=>{if(st.lk[key]==null){st.lk[key]=1;save();setTimeout(()=>draw(true),700)}};
+  const set=x=>{st.lk[key+':x']=x;r.value=x;vlSet(el,b,x)};set(+r.value);
+  r.oninput=()=>{cancelAnimationFrame(raf);set(+r.value);if(b.panels.some(pn=>vlHits(pn,+r.value).length>1))finish()};
+  const play=()=>{cancelAnimationFrame(raf);const [a,c]=b.x,t0=performance.now(),D=4200;const f=now=>{if(!el.isConnected)return;const u=Math.min(1,(now-t0)/D);set(Math.round((a+(c-a)*u)*20)/20);if(u<1)raf=requestAnimationFrame(f);else finish()};raf=requestAnimationFrame(f)};
+  btn.onclick=play;if(st.lk[key]==null&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>el.isConnected&&play(),700)})}
+
+function lPerm(n,key){const a=[...Array(n).keys()];let h=2166136261;for(const c of String(key)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}for(let i=n-1;i>0;i--){h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;const j=(h>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function lMC(q,key,pick,o={}){const done=pick!=null,P=lPerm(q.o.length,key),pos=n=>P.indexOf(n);
   return`<div class="lmc${o.neutral?' neu':''}">${o.lbl?`<span class="lsm">${o.lbl}</span>`:''}${q.q?`<div class="qtext">${tx(q.q)}</div>`:''}
-   <div class="opts ${q.o.every(x=>x.length<=14&&!/[^؀-ۿ]{11,}/.test(x))?'g2':''}">${q.o.map((x,n)=>`<button class="opt ${done?(o.neutral?(n===pick?'pk':''):(n===q.a?'ok':n===pick?'no':'')):''}" data-mk="${key}" data-n="${n}" ${done?'disabled':''}><i>${LET[n]}</i><span>${tx(x)}</span></button>`).join('')}</div>
-   ${done?`${o.neutral?`<div class="tw u"><b>توقّعك:</b> ${tx(q.o[pick])}</div>`:''}${o.show?o.show:''}<div class="tw ${o.neutral?'u':pick===q.a?'y':'n'}">${o.neutral?'':`<b>${pick===q.a?'صحيح.':'ليست هذه، والصحيح ('+LET[q.a]+').'}</b> `}${tx((q.why||[])[pick]||'')}</div>`:''}</div>`}
+   <div class="opts ${q.o.every(x=>x.length<=14&&!/[^؀-ۿ]{11,}/.test(x))?'g2':''}">${P.map((n,i)=>{const x=q.o[n];return`<button class="opt ${done?(o.neutral?(n===pick?'pk':''):(n===q.a?'ok':n===pick?'no':'')):''}" data-mk="${key}" data-n="${n}" ${done?'disabled':''}><i>${LET[i]}</i><span>${tx(x)}</span></button>`}).join('')}</div>
+   ${done?`${o.neutral?`<div class="tw u"><b>توقّعك:</b> ${tx(q.o[pick])}</div>`:''}${o.show?o.show:''}<div class="tw ${o.neutral?'u':pick===q.a?'y':'n'}">${o.neutral?'':`<b>${pick===q.a?'صحيح.':'ليست هذه، والصحيح ('+LET[pos(q.a)]+').'}</b> `}${tx((q.why||[])[pick]||'')}</div>`:''}</div>`}
 function lTab(b){const hl=new Set((b.hl||[]).map(([r,c])=>r+':'+c));return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td class="${hl.has(ri+':'+ci)?'hl':''}">${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function slideState(b,v){v=v||{};const P=b.p||{},val=n=>v[n]!=null?v[n]:(P[n]?P[n][3]:n==='a'?1:0);return{a:val('a'),h:val('h'),k:val('k')}}
 function slideInner(b,key,lk){const v=slideState(b,lk[key]),tn=lk[key+':t']||0,T=b.tasks||[],cur=T[tn],gl=b.goal,gok=gl&&tn>=T.length&&['a','h','k'].every(n=>gl[n]==null||gl[n]===v[n]);
@@ -1397,10 +1441,12 @@ function lBlock(b,key,lk,lsn){switch(b.k){
   case'hook':return`<p class="lhook">${tx(b.x)}</p>`;
   case'rules':return`<div class="lrules">${b.items.map(r=>`<div><i dir="ltr">${tx(r.ic)}</i><b>${tx(r.h)}</b><span>${tx(r.x)}</span></div>`).join('')}</div>`;
   case'recall':return lMC(b,key,lk[key],{lbl:'من الدرس '+tx(b.from||'')});
+  case'q':return lMC(b,key,lk[key]);
+  case'vline':return lVL(b,key,lk);
   case'predict':return lMC(b,key,lk[key],{neutral:1,show:lk[key]!=null?(b.show||[]).map((x,j)=>lBlock(x,key+'s'+j,lk)).join(''):''});
-  case'machine':{const tr=lk[key]||[],last=tr[tr.length-1],need=Math.min(3,b.ins.length),io=last!=null?b.ins[last]:null;
+  case'machine':{const tr=lk[key]||[],last=tr[tr.length-1],need=Math.min(3,b.ins.length),io=last!=null?b.ins[last]:null,sg=tr.join(','),chg=io&&MACHS[key]!==sg;MACHS[key]=sg;
     return`<div class="lmac"><div class="lchips">${b.ins.map((r,n)=>`<button class="lchip ${tr.includes(n)?'on':''}" data-mi="${key}" data-n="${n}" dir="ltr">${tx(mN(r[0]))}</button>`).join('')}</div>
-     <div class="lbox ${io&&io[1]==null?'bad':''}"><div class="lrw"><span>المدخل</span><b dir="ltr">${io?tx(mN(io[0])):'؟'}</b></div><div class="lfx">${tx(b.f)}</div><div class="lrw"><span>المخرج</span><b>${io?(io[1]==null?'✕':tx(mN(io[1]))):'…'}</b></div></div>
+     <div class="lbox ${io&&io[1]==null?'bad':''}"><div class="lrw"><span>المدخل</span><b dir="ltr" class="${chg?'mIn':''}">${io?tx(mN(io[0])):'؟'}</b></div><div class="lfx ${chg?'mFx':''}">${tx(b.f)}</div><div class="lrw"><span>المخرج</span><b class="${chg?'mOut':''}">${io?(io[1]==null?'✕':tx(mN(io[1]))):'…'}</b></div></div>
      ${io&&io[1]==null?`<div class="tw n">${tx(io[2]||'')}</div>`:''}${tr.length<need?`<p class="lsm">اختر عددًا وأدخله في الآلة (${AD(tr.length)} من ${AD(need)}).</p>`:''}
      ${b.ask&&new Set(tr).size>=need?lMC(b.ask,key+':a',lk[key+':a']):''}</div>`}
   case'slide':return lSlide(b,key,lk);
@@ -1422,7 +1468,7 @@ function lBlock(b,key,lk,lsn){switch(b.k){
      ${ok?`<div class="tw y"><b>أحسنت.</b> ${tx(b.why)}</div>`:tr.length?'<div class="tw n">هذا السطر صحيح. ابحث في سطر آخر.</div>':''}</div>`}
   default:return tuBlock(b)}}
 function lDone(b,key,lk){switch(b.k){
-  case'predict':case'recall':case'fade':return lk[key]!=null;
+  case'predict':case'recall':case'q':case'vline':case'fade':return lk[key]!=null;
   case'machine':return b.ask?lk[key+':a']!=null:(lk[key]||[]).length>=Math.min(3,b.ins.length);
   case'slide':return(lk[key+':t']||0)>=(b.tasks||[]).length;
   case'wex':return(lk[key+':n']||0)>=b.steps.length;
@@ -1461,7 +1507,8 @@ function learnWire(app,st,draw,d){
     inp.oninput=()=>{const v=st.lk[k]=Object.assign(slideState(blk,st.lk[k]),{[inp.dataset.p]:+inp.value});inp.previousElementSibling.querySelector('span').textContent=fmtN(+inp.value);
       const T=blk.tasks||[],tn=st.lk[k+':t']||0,t=T[tn];let adv=false;if(t&&Object.entries(t.when).every(([n,x])=>v[n]===x)){st.lk[k+':t']=tn+1;adv=true}
       const box=inp.closest('.lsl').querySelector('.lslv');box.innerHTML=slideInner(blk,k,st.lk);if(adv){sv();const nb=app.querySelector('[data-bt]:not(.sec)');if(nb&&lDone(blk,k,st.lk)){draw(true)}}};
-    inp.onchange=()=>sv()})}
+    inp.onchange=()=>sv()});
+  vlWire(app,st,draw,d);runMotion(app)}
 function findBlk(d,st,k){const m=k.match(/^L(\d+):(\d+):(\d+)/);const l=d.learn[+m[1]];return lBeatsOf(l)[+m[2]].b[+m[3]]}
 
 function tuFig(n){if(GFIG[n])return GFIG[n]();return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig,vt:vtFig,cir:cirFig,uc:ucFig,par:parFig,tri:triFig,cell:()=>cellFig(0),cellq:()=>cellFig(1),mit:()=>mitFig(0),mitq:()=>mitFig(1),dna:()=>dnaFig(0),dnaq:()=>dnaFig(1),prot:()=>protFig(0),protq:()=>protFig(1),ped:()=>pedFig(0),pedq:()=>pedFig(1),heart:()=>heartFig(0),heartq:()=>heartFig(1),neph:()=>nephFig(0),nephq:()=>nephFig(1),neu:()=>neuFig(0),neuq:()=>neuFig(1),flow:()=>flowFig(0),flowq:()=>flowFig(1),bac:()=>bacFig(0),bacq:()=>bacFig(1),phg:()=>phgFig(0),phgq:()=>phgFig(1),pop:()=>popFig(0),popq:()=>popFig(1),rdna:()=>rdnaFig(0),rdnaq:()=>rdnaFig(1),clad:()=>cladFig(0),cladq:()=>cladFig(1),limb:()=>limbFig(0),limbq:()=>limbFig(1),mei:meiFig,web:webFig,gel:gelFig}[n]||(()=>''))()}
