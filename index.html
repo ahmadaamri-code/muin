@@ -1754,7 +1754,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
     const draw=keep=>{const y=scrollY,s=st.st,pos=ORD.indexOf(s);
       const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
       let body='';
-      if(s===0)body=`<section class="card"><span class="lbl">موضوعات الوحدة</span><p class="muted mb8">موضوعات الوحدة، ومثال على صيغة السؤال في كل منها.</p>
+      if(s===0)body=(d.vid?`<section class="card mb12"><div class="vwrap"><div class="vcap"><i>فيديو</i>مقدمة الوحدة: قصة موضوعاتها في دقائق</div><div class="vid"><video data-lv="${esc(d.vid)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div></div></section>`:'')+`<section class="card"><span class="lbl">موضوعات الوحدة</span><p class="muted mb8">موضوعات الوحدة، ومثال على صيغة السؤال في كل منها.</p>
          <ol class="tmap">${d.map.map(([t,p,ex])=>`<li><div class="tmh"><b>${tx(t)}</b></div><small>${tx(ex)}</small></li>`).join('')}</ol>
          <div class="note">${tx(d.lose)}</div></section>`;
       else if(s===5)body=learnView(d,st);
