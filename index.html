@@ -92,7 +92,8 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .tt th{background:var(--navy);color:var(--card);font-weight:600;padding:8px;text-align:start}
 .tt th:first-child{border-start-start-radius:10px}.tt th:last-child{border-start-end-radius:10px}
 .tt td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
-.llist{display:grid;gap:10px;margin-top:10px}.lli{display:flex;gap:12px;align-items:center;text-align:start}.lli .n{font-weight:700;color:var(--teal2);font-size:20px;min-width:26px}.lli h3{margin:0}.lli p{margin:2px 0 0;color:var(--soft);font-size:13.5px}.lli .lmin{margin-inline-start:auto;color:var(--soft);font-size:13px;white-space:nowrap}.lli.dn .lmin{color:#1E8E5A;font-weight:700}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px;color:var(--soft)}.crumb button{color:var(--teal2);font-weight:600;padding:2px 0}.crumb button:hover{text-decoration:underline}.crumb b{color:var(--navy);font-weight:600}
+.llist{display:grid;gap:10px;margin-top:10px}.tile.lli{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:start;padding:14px 16px}.lli>div{flex:1}.lli .n{font-weight:700;color:var(--teal2);font-size:20px;min-width:26px}.lli h3{margin:0}.lli p{margin:2px 0 0;color:var(--soft);font-size:13.5px}.lli .lmin{margin-inline-start:auto;color:var(--soft);font-size:13px;white-space:nowrap}.lli.dn .lmin{color:#1E8E5A;font-weight:700}
 .ldots{display:flex;gap:6px;justify-content:center;margin:12px 0 0}.ldots span{width:9px;height:9px;border-radius:50%;background:var(--line)}.ldots .d{background:var(--teal2)}.ldots .c{background:var(--acc);width:22px;border-radius:6px}
 .lsm{font-size:13px;color:var(--soft);margin:6px 0;display:block}.lmc{margin:10px 0}.opt.pk{border-color:var(--teal2);background:#EAF3FB}.tw.u{background:#F3F5F8;border-color:var(--line)}
 .leq{font-size:18px;font-weight:700;color:#C0571F;text-align:center;margin:6px 0}.lrg{display:block;margin:8px 0}.lrg b{display:block;font-size:14px;color:var(--navy)}.lrg input{width:100%;accent-color:#C0571F}
@@ -785,6 +786,10 @@ function openItem(x){if(x.k==='l')go('lesson',{u:x.u,i:x.i});else if(x.k==='s')g
 
 /* ---------- router ---------- */
 let route='home';
+const NAV={};let NAVN=0,NAVPOP=false,NAVCUR=null;
+function navPush(r,arg,pre){const same=NAVCUR&&NAVCUR.r===r&&JSON.stringify(NAVCUR.arg||null)===JSON.stringify(arg||null)&&!pre;const n=++NAVN;NAV[n]=NAVCUR={r,arg,pre};
+  try{const url=location.pathname+(r==='admin'?'#admin':'');if(!history.state||!history.state.mu||same)history.replaceState({mu:n},'',url);else history.pushState({mu:n},'',url)}catch(e){}}
+window.addEventListener('popstate',e=>{const n=e.state&&e.state.mu,en=n&&NAV[n];if(!en){if(n)start();return}NAVCUR=en;NAVPOP=true;try{en.pre&&en.pre()}catch(_){}go(en.r,en.arg);NAVPOP=false});
 function go(r,arg){
   if(!FULL&&!OPEN_ROUTES.includes(r)){
     if(sb&&UID){app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الدروس...</p></section>';loadFull().then(ok=>ok?go(r,arg):needFull(r,arg));return}
@@ -793,7 +798,7 @@ function go(r,arg){
   if(FULL&&!PAID){ // trial: 3 lessons, then the plans page
     if(r==='lesson'&&isLocked(arg.u,arg.i))return go(TRIAL_LEFT>0?'unlock':'pricing',TRIAL_LEFT>0?arg:{why:'trial'});
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
-  route=r;window.scrollTo(0,0);closeMenu();
+  if(!NAVPOP)navPush(r,arg);route=r;window.scrollTo(0,0);closeMenu();
   const inApp=!!(S.user&&S.diag&&S.diag.done&&!['admin','diag','lesson','practice','login','newpass','tunit','tsubj'].includes(r));
   $('#tabs').classList.toggle('hide',!inApp);document.body.classList.toggle('inapp',inApp);
   renderAcct();renderFoot();
@@ -804,6 +809,9 @@ function go(r,arg){
   app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','practice','lesson','result','howto','setup','unlock','nick','tunit'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
   ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj})[r](arg)}
+let CRUMBS=[];
+function crumb(items){CRUMBS=items;return`<nav class="crumb mb8">${items.map((x,i)=>i<items.length-1&&x[1]?`<button data-cr="${i}">${tx(x[0])}</button><span>‹</span>`:`<b>${tx(x[0])}</b>`).join('')}</nav>`}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cr]');if(c){const f=CRUMBS[+c.dataset.cr];if(f&&f[1])f[1]();return}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin')go('admin')});
 
@@ -1390,7 +1398,7 @@ function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل ال
 function lFoot(i,N,old,_,ok){return ok?`<div class="row mt12">${i<N-1?`<button class="btn" data-lf="${i}" data-nx="1">أنهيت الدرس: التالي ‹</button>`:`<button class="btn" data-lf="${i}">أنهيت الدروس</button>`}</div>`:''}
 function learnWire(app,st,draw,d){
   const sv=()=>{save()};
-  app.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{st.li=+b.dataset.lo;sv();draw()});
+  app.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lo;st.li=i;sv();if(NAVCUR){NAVCUR.pre=NAVCUR.pre||(()=>{st.st=5;st.li=null});navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=5;st.li=i})}draw()});
   app.querySelectorAll('[data-lx]').forEach(b=>b.onclick=()=>{st.li=null;sv();draw()});
   app.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{st.lb[st.li]=+b.dataset.bt;sv();draw()});
   app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;st.ld[i]=1;st.li=b.dataset.nx&&i+1<d.learn.length?i+1:null;sv();draw()});
@@ -1429,12 +1437,11 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   tuLoad(a.id).then(d=>{if(route!=='tsubj')return;
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدات</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tsubj(a);return}
     const us=d.units,sc=us.map(tuScore),done=sc.filter(x=>x&&x.a===x.n).length,next=us.findIndex((u,i)=>!sc[i]||sc[i].a<sc[i].n);
-    app.innerHTML=`<button class="muted mb8" id="tbk">‹ ${esc(C.t)}</button>
+    app.innerHTML=`${crumb([['الرئيسية',()=>go(S.user?'courses':'home')],[C.t,()=>go('course',{id:C.id})],[d.subj]])}
      <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة. ${d.hint?tx(d.hint):'ابدأ من الأعلى، فأول الوحدات تجمع أكبر عدد من الأسئلة.'}</p></div></section>
      <section class="card mt12"><div class="tmh"><b>تقدّمك في المادة</b><span>${AD(done)} من ${AD(us.length)}</span></div><div class="bar mt8"><i style="width:${done*100/us.length}%"></i></div>
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
      <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div></button>`}).join('')}</div>`;
-    $('#tbk').onclick=()=>go('course',{id:C.id});
     app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('tunit',{c:C.id,id:a.id,u:+b.dataset.u}))})}
 function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   if(sb&&!UID)return needFull('tunit',a);
@@ -1458,13 +1465,12 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       else body=`<section class="card"><span class="lbl">بطاقات المراجعة</span><p class="muted mb8">راجعها بعد يوم، ثم بعد أسبوع، ثم ليلة الاختبار.</p><div class="tcards">${d.cards.map(([h,x])=>`<div class="tcard"><h4>${tx(h)}</h4><p>${tx(x)}</p></div>`).join('')}</div></section>
         <section class="card mt12"><span class="lbl">فخاخ الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
-      app.innerHTML=`<button class="muted mb8" id="tbk">‹ ${tx(S0.subj)}</button>
+      app.innerHTML=`${crumb([['الرئيسية',()=>go(S.user?'courses':'home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(s===5&&st.li!=null?[['الدرس '+AD(st.li+1)]]:[])])}
        <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p></div></section>
        <nav class="tsteps">${ORD.map((i,j)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(j+1)}</b>${TSTEPS[i]}</button>`).join('')}</nav>
        ${body}
        ${s===5&&st.li!=null?'':`<div class="row mt16">${pos>0?`<button class="btn sec" data-t="${ORD[pos-1]}">‹ ${TSTEPS[ORD[pos-1]]}</button>`:''}${pos<ORD.length-1?`<button class="btn" data-t="${ORD[pos+1]}">التالي: ${TSTEPS[ORD[pos+1]]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`}`;
-      $('#tbk').onclick=()=>go('tsubj',{c:C.id,id:a.id});
-      app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.st=+b.dataset.t;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
+      app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p0=st.st,l0=st.li,n0=+b.dataset.t;if(NAVCUR&&n0!==p0){if(!NAVCUR.pre)NAVCUR.pre=()=>{st.st=p0;st.li=l0};navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=n0;st.li=null})}st.st=n0;st.li=n0===5?st.li:st.li;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
       app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');st[k][i]=+b.dataset.n;save();draw(true)});
       app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ls;st.lr[i]=(st.lr[i]||0)+1;save();draw(true)});
       if(s===5)learnWire(app,st,draw,d);
