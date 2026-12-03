@@ -879,7 +879,7 @@ const COURSES=[
   secs:[{id:'quant',t:'الكمي',d:'الحساب، والكسور، والنسبة، والجبر، والهندسة، والإحصاء، والمقارنة.',live:true},{id:'verbal',t:'اللفظي',d:'التناظر اللفظي، والمفردة الشاذة، وإكمال الجمل، والخطأ السياقي، واستيعاب المقروء.',live:true}]},
  {id:'tahsili',t:'التحصيلي',en:'SAAT',c:'#2BB5A0',ic:'learn',sub:'يقيس ما حصّلته من مفاهيم المواد العلمية في المرحلة الثانوية.',
   about:'الاختبار التحصيلي من هيئة تقويم التعليم والتدريب، ويغطي المفاهيم الأساسية في مواد المرحلة الثانوية العلمية.',
-  secs:[{id:'math',t:'الرياضيات',d:'',live:false,tah:{id:'math',t:'وحدات الرياضيات مرتبة حسب وزنها في الاختبار، لكل وحدة: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'phys',t:'الفيزياء',d:'',live:false,tah:{id:'phys',t:'وحدات الفيزياء مرتبة حسب وزنها في الاختبار، لكل وحدة: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'chem',t:'الكيمياء',d:'',live:false,tah:{id:'chem',t:'وحدات مرتبة حسب وزنها في الاختبار، لكل وحدة: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'bio',t:'الأحياء',d:'',live:false,tah:{id:'bio',t:'وحدات الأحياء وعلم البيئة مرتبة حسب وزنها في الاختبار، لكل وحدة: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}}]},
+  secs:[{id:'math',t:'الرياضيات',d:'',live:false,tah:{id:'math',t:'وحدات الرياضيات لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'phys',t:'الفيزياء',d:'',live:false,tah:{id:'phys',t:'وحدات الفيزياء لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'chem',t:'الكيمياء',d:'',live:false,tah:{id:'chem',t:'وحدات الكيمياء، لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'bio',t:'الأحياء',d:'',live:false,tah:{id:'bio',t:'وحدات الأحياء وعلم البيئة لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}}]},
  {id:'step',t:'اختبار STEP',en:'STEP',c:'#8B7CF6',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
   about:'اختبار STEP من هيئة تقويم التعليم والتدريب، ويقيس كفايتك في اللغة الإنجليزية: القراءة، والتراكيب، والاستماع، وتحليل الكتابة.',
   secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]}];
@@ -1278,7 +1278,7 @@ function tuBlock(b){switch(b.k){
   case'fig':return tuFig(b.x);
   case'tab':return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}return''}
 function tuQ(q,key,pick){const done=pick!=null,why=Array.isArray(q.why)?q.why:null,ok=pick===q.a;
-  return`<section class="card tq mt12" data-k="${key}"><div class="tqh">${q.pat?`<span class="chip o">${tx(q.pat)}</span>`:''}${q.tag?`<span class="chip">${tx(q.tag)}</span>`:''}${q.lv?`<span class="chip">${TLV[q.lv]||''}</span>`:''}${q.hot?'<span class="chip hot">يتكرر في الاختبار</span>':''}</div>
+  return`<section class="card tq mt12" data-k="${key}"><div class="tqh">${q.pat?`<span class="chip o">${tx(q.pat)}</span>`:''}${q.tag?`<span class="chip">${tx(q.tag)}</span>`:''}${q.lv?`<span class="chip">${TLV[q.lv]||''}</span>`:''}</div>
    ${q.fig?tuFig(q.fig):''}<div class="qtext">${tx(q.q)}</div>
    <div class="opts ${q.o.every(o=>o.length<=14&&!/[^؀-ۿ]{11,}/.test(o))?'g2':''}">${q.o.map((o,n)=>`<button class="opt ${done?(n===q.a?'ok':n===pick?'no':''):''}" data-n="${n}" ${done?'disabled':''}><i>${LET[n]}</i><span>${tx(o)}</span></button>`).join('')}</div>
    ${done?(why?`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة':'ليست هذه، الصحيحة ('+LET[q.a]+')'}</b> تفكير واضع السؤال في كل خيار:</div><ul class="tws">${q.o.map((o,n)=>`<li class="${n===q.a?'y':n===pick?'n':''}"><b>${LET[n]}</b><span>${tx(why[n])}</span></li>`).join('')}</ul>`
@@ -1291,10 +1291,10 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدات</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tsubj(a);return}
     const us=d.units,sc=us.map(tuScore),done=sc.filter(x=>x&&x.a===x.n).length,next=us.findIndex((u,i)=>!sc[i]||sc[i].a<sc[i].n);
     app.innerHTML=`<button class="muted mb8" id="tbk">‹ ${esc(C.t)}</button>
-     <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة مرتبة من الأعلى وزنًا في الاختبار إلى الأقل. ${d.hint?tx(d.hint):'ابدأ من الأعلى، فأول الوحدات تجمع أكبر عدد من الأسئلة.'}</p></div></section>
+     <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة. ${d.hint?tx(d.hint):'ابدأ من الأعلى، فأول الوحدات تجمع أكبر عدد من الأسئلة.'}</p></div></section>
      <section class="card mt12"><div class="tmh"><b>تقدّمك في المادة</b><span>${AD(done)} من ${AD(us.length)}</span></div><div class="bar mt8"><i style="width:${done*100/us.length}%"></i></div>
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
-     <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)} · ${'★'.repeat(u.stars||1)}<span class="tso">${'★'.repeat(5-(u.stars||1))}</span></span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div></button>`}).join('')}</div>`;
+     <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div></button>`}).join('')}</div>`;
     $('#tbk').onclick=()=>go('course',{id:C.id});
     app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('tunit',{c:C.id,id:a.id,u:+b.dataset.u}))})}
 function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
@@ -1306,8 +1306,8 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
     const draw=keep=>{const y=scrollY,s=st.st;
       const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
       let body='';
-      if(s===0)body=`<section class="card"><span class="lbl">أين تتركّز أسئلة هذه الوحدة؟</span><p class="muted mb8">توزيع تقريبي لأسئلة الوحدة على موضوعاتها، ومثال على صيغة كل سؤال.</p>
-         <ol class="tmap">${d.map.map(([t,p,ex])=>`<li><div class="tmh"><b>${tx(t)}</b><span>${AD(p)}٪</span></div><div class="bar"><i style="width:${p*100/Math.max(...d.map.map(m=>m[1]))}%"></i></div><small>${tx(ex)}</small></li>`).join('')}</ol>
+      if(s===0)body=`<section class="card"><span class="lbl">موضوعات الوحدة</span><p class="muted mb8">موضوعات الوحدة، ومثال على صيغة السؤال في كل منها.</p>
+         <ol class="tmap">${d.map.map(([t,p,ex])=>`<li><div class="tmh"><b>${tx(t)}</b></div><small>${tx(ex)}</small></li>`).join('')}</ol>
          <div class="note">${tx(d.lose)}</div></section>`;
       else if(s===1)body=d.sum.map((g,i)=>`<section class="card mt12 tu"><span class="lbl">${AD(i+1)} · ${tx(g.h)}</span>${g.b.map(tuBlock).join('')}</section>`).join('');
       else if(s===2)body=`<p class="muted">ثمانية قوالب يتكرر منها السؤال. أجب أولًا، ثم اقرأ لماذا وُضع كل خيار خاطئ: هذا ما يجعلك تميّز الفخ في الاختبار.</p>`+d.ex.map((q,i)=>tuQ(q,'ex:'+i,st.ex[i])).join('');
