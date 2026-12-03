@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1B3A32;--navy2:#24493F;--teal:#1B3A32;--teal2:#1F5F96;--acc:#F5B532;--or:#A8650F;--sky:#A8DCC0;--ink:#1F2A25;--soft:#5F6D66;--line:#E2DCCB;--bg:#F3F0E6;--card:#fff;--ok:#1E8E5A;--bad:#D0453A;--r:16px}
+:root{--navy:#1B3A32;--navy2:#24493F;--teal:#1B3A32;--teal2:#2A6F7F;--acc:#F5B532;--or:#A8650F;--sky:#A8DCC0;--ink:#1F2A25;--soft:#5F6D66;--line:#E2DCCB;--bg:#F3F0E6;--card:#fff;--ok:#1E8E5A;--bad:#D0453A;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--ink);font-family:Tajawal,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -27,7 +27,7 @@ input{font:inherit}
 .logo i::after{content:"";position:absolute;inset:6px;border:2px solid var(--navy);border-radius:2px;transform:rotate(45deg)}
 .logo small{font-weight:500;font-size:12px;color:var(--sky);border:1px solid rgba(127,195,234,.45);border-radius:20px;padding:0 9px;margin-inline-start:4px}
 .tabs{margin-inline-start:auto;display:flex;gap:4px}
-.tabs button{padding:6px 11px;border-radius:20px;font-size:14px;color:#BFD0E2}
+.tabs button{padding:6px 11px;border-radius:20px;font-size:14px;color:#C3D6CD}
 .tabs button.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
 main{padding:20px 0 40px}.card:last-of-type{margin-bottom:24px}
 /* common */
@@ -53,9 +53,9 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .hero .kick{color:var(--sky);font-size:14px;font-weight:600}
 .hero h1{color:#fff;margin:6px 0 10px;font-size:29px}
 .hero h1 em{font-style:normal;color:var(--acc)}
-.hero p{color:#C9D6E4;font-size:15.5px;margin-bottom:20px}
+.hero p{color:#D3DDD6;font-size:15.5px;margin-bottom:20px}
 .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.facts span{font-size:13px;color:#C9D6E4;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:2px 11px}
+.facts span{font-size:13px;color:#D3DDD6;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:2px 11px}
 .steps{display:grid;gap:10px}
 .step{display:flex;gap:12px;align-items:flex-start}
 .step b{flex:none;width:30px;height:30px;border-radius:50%;background:#EAE4D2;color:var(--teal2);display:grid;place-items:center;font-size:15px}
@@ -104,11 +104,11 @@ svg[dir="ltr"] text{direction:ltr}
 @keyframes mOut{from{transform:translateY(-10px) scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes fold{0%,12%{transform:scaleX(1)}50%,80%{transform:scaleX(-1)}100%{transform:scaleX(1)}}@keyframes pls{50%{r:9}}
 .lvl{margin:10px 0}.lvlp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.lvlc{flex:1 1 230px;max-width:340px;border:1px solid var(--line,#E3E7EC);border-radius:14px;padding:8px;text-align:center}
-.lvlb{min-height:38px;margin-top:4px;padding:6px 8px;border-radius:10px;font-weight:700;font-size:14px;background:#F2F4F7;color:#5B6470}.lvlb.y{background:#E6F5EC;color:#1E8E5A}.lvlb.n{background:#FDECEA;color:#C0392B}
+.lvlb{min-height:38px;margin-top:4px;padding:6px 8px;border-radius:10px;font-weight:700;font-size:14px;background:#F2F4F7;color:#5C6660}.lvlb.y{background:#E6F5EC;color:#1E8E5A}.lvlb.n{background:#FDECEA;color:#C0392B}
 .lvlk{display:flex;gap:10px;align-items:center;margin-top:10px}.lvlk input{flex:1;accent-color:#C0571F}
 .lsort .lchip{touch-action:none;cursor:grab}.ldrag{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 8px 20px rgba(0,0,0,.18);background:#fff}.lghost{opacity:.35}.lbin.ov{outline:3px solid #C0571F;background:#FFF4EA}
 .lmaps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.lmap{flex:1 1 220px;max-width:340px;text-align:center}.lmh{font-weight:700;margin-top:2px;color:var(--navy)}.lmh.y{color:#1E8E5A}.lmh.n{color:#C0392B}
-.lflows{margin:10px 0;display:grid;gap:6px}.lflh{font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}.lflow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.lfv{min-width:38px;padding:6px 10px;border-radius:20px;background:#F2EDDF;border:1.5px solid #C9D6E6;font-weight:700;color:var(--navy);text-align:center}.lfv.q{background:#FFF4EA;border-color:#C0571F;color:#C0571F}.lfo{padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-align:center;line-height:1.2}.lfo small{display:block;font-size:10.5px;font-weight:500;opacity:.8}.lfa{color:var(--soft);font-weight:700}.lflow.bk .lfo{background:#C0571F}.lflow.bk .lfa{color:#C0571F}
+.lflows{margin:10px 0;display:grid;gap:6px}.lflh{font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}.lflow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.lfv{min-width:38px;padding:6px 10px;border-radius:20px;background:#F2EDDF;border:1.5px solid #D8D2C0;font-weight:700;color:var(--navy);text-align:center}.lfv.q{background:#FFF4EA;border-color:#C0571F;color:#C0571F}.lfo{padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-align:center;line-height:1.2}.lfo small{display:block;font-size:10.5px;font-weight:500;opacity:.8}.lfa{color:var(--soft);font-weight:700}.lflow.bk .lfo{background:#C0571F}.lflow.bk .lfa{color:#C0571F}
 .lill{text-align:center;margin:10px 0}.lcap2{font-size:13px;color:var(--soft);margin-top:4px}
 .llist{display:grid;gap:10px;margin-top:10px}.tile.lli{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:start;padding:14px 16px}.lli>div{flex:1}.lli .n{font-weight:700;color:var(--teal2);font-size:20px;min-width:26px}.lli h3{margin:0}.lli p{margin:2px 0 0;color:var(--soft);font-size:13.5px}.lli .lmin{margin-inline-start:auto;color:var(--soft);font-size:13px;white-space:nowrap}.lli.dn .lmin{color:#1E8E5A;font-weight:700}
 .ldots{display:flex;gap:6px;justify-content:center;margin:12px 0 0}.ldots span{width:9px;height:9px;border-radius:50%;background:var(--line)}.ldots .d{background:var(--teal2)}.ldots .c{background:var(--acc);width:22px;border-radius:6px}
@@ -148,7 +148,7 @@ svg[dir="ltr"] text{direction:ltr}
 .tcard p{margin:0;font-size:14px;line-height:1.8}
 /* question */
 .qhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.bar{flex:1;height:8px;border-radius:8px;background:#DCE5EF;overflow:hidden}
+.bar{flex:1;height:8px;border-radius:8px;background:#E8E2CF;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--teal2);border-radius:8px;transition:width .25s}
 .qcount{font-size:14px;color:var(--soft);font-weight:600;white-space:nowrap}
 .xbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--soft);font-size:20px}
@@ -201,13 +201,13 @@ details.idea[open] summary::after{content:" ⌄"}
 .fp .fph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .fp .fph b{font-size:18px}.fp .fph span{color:var(--sky);font-size:13px}
 .fprow{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
-.fprow .nm{color:#DCE6F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fprow .nm{color:#E3EAE4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dots{display:flex;gap:5px}
 .dots i{flex:1;height:12px;border-radius:4px;background:rgba(255,255,255,.12)}
 .dots i.on{background:var(--sky)}
 .dots.w i.on{background:var(--acc)}
 .fprow .pc{font-weight:600;text-align:left;color:#fff}
-.fpfoot{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#BFD0E2}
+.fpfoot{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#C3D6CD}
 .fpfoot b{color:#fff;font-size:18px;display:block;line-height:1.5}.fpfoot>div:last-child{text-align:left;max-width:60%}
 .route{display:grid;gap:8px}
 .route div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
@@ -239,7 +239,7 @@ footer a{color:var(--teal2)}
 @media (max-width:480px){.logo small{display:none}.tabs button{padding:6px 9px;font-size:13.5px}}
 @media (min-width:700px){.hero{padding:40px 34px 30px}.hero h1{font-size:34px}}
 /* lesson */
-.lnav{display:flex;gap:4px;margin-bottom:12px}.lnav i{flex:1;height:5px;border-radius:5px;background:#D5DFEA}.lnav i.on{background:var(--acc)}.lnav i.done{background:var(--teal2)}
+.lnav{display:flex;gap:4px;margin-bottom:12px}.lnav i{flex:1;height:5px;border-radius:5px;background:#E2DCCB}.lnav i.on{background:var(--acc)}.lnav i.done{background:var(--teal2)}
 .lk{font-size:13px;font-weight:600;color:var(--or);margin-bottom:2px}
 .lcard h2{margin-bottom:10px}
 .lcard .ideabox{padding:0}
@@ -319,7 +319,7 @@ ol.st.err li.bad{border-color:var(--bad);background:#FCECEA}ol.st.err li.good{bo
 .tabs button{display:flex;align-items:center;gap:6px}.tabs button svg{width:17px;height:17px}
 .acct{position:relative;display:flex;gap:8px;align-items:center}
 .tabs:not(.hide)+.acct{margin-inline-start:6px}.tabs.hide+.acct{margin-inline-start:auto}
-.hbtn{font-size:14px;font-weight:600;color:#DCE6F0;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22)}
+.hbtn{font-size:14px;font-weight:600;color:#E3EAE4;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22)}
 .hbtn.acc{background:var(--acc);color:var(--navy);border-color:var(--acc)}
 .uchip{display:flex;align-items:center;gap:8px;padding:3px 4px 3px 12px;border-radius:30px;background:rgba(255,255,255,.08);color:#fff;font-size:14px}
 .uchip .av{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--navy);display:grid;place-items:center;font-weight:700}
@@ -339,21 +339,21 @@ ol.st.err li.bad{border-color:var(--bad);background:#FCECEA}ol.st.err li.good{bo
  .hbtn{padding:6px 10px;font-size:13px}
 }
 @media (max-width:380px){.hbtn.acc{display:none}}
-#foot{background:var(--navy);color:#BFD0E2;margin-top:30px}
+#foot{background:var(--navy);color:#C3D6CD;margin-top:30px}
 #foot .ft{max-width:1080px;margin:0 auto;padding:30px 18px 18px;display:grid;gap:22px;grid-template-columns:1fr}
 @media(min-width:700px){#foot .ft{grid-template-columns:2fr 1fr 1fr}}
 #foot .fb p{font-size:14px;margin-top:8px;max-width:360px;color:#A9BED3}
 #foot h4{color:#fff;font-size:14px;margin-bottom:8px}
 #foot .ft>div:not(.fb){display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-#foot button,#foot a,#foot span{font-size:14px;color:#BFD0E2;text-decoration:none}#foot button:hover,#foot a:hover{color:#fff}
+#foot button,#foot a,#foot span{font-size:14px;color:#C3D6CD;text-decoration:none}#foot button:hover,#foot a:hover{color:#fff}
 #foot .fc{max-width:1080px;margin:0 auto;padding:12px 18px 22px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#8FA6BE}
 .notice{display:flex;gap:10px;align-items:flex-start}.notice svg{width:20px;height:20px;flex:none;color:var(--or);margin-top:2px}
 .dhero{background:var(--navy);color:#fff;border-radius:22px;padding:24px;display:flex;gap:18px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
 .dhero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,195,234,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(127,195,234,.07) 1px,transparent 1px);background-size:22px 22px}
 .dhero>*{position:relative}.dhero .kick{color:var(--sky);font-weight:600;font-size:14px}.dhero h1{color:#fff;font-size:24px;margin:4px 0 12px}
-.dstats{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#C9D6E4}.dstats span{display:flex;align-items:center;gap:6px}.dstats svg{width:18px;height:18px;color:var(--acc)}.dstats b{color:#fff;font-size:16px}
+.dstats{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#D3DDD6}.dstats span{display:flex;align-items:center;gap:6px}.dstats svg{width:18px;height:18px;color:var(--acc)}.dstats b{color:#fff;font-size:16px}
 .ring{position:relative;width:118px;height:118px;flex:none}.ring svg{width:100%;height:100%}.ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ring b{font-size:28px;line-height:1.1}.ring span{font-size:11.5px;color:#BFD0E2;max-width:80px;line-height:1.3}
+.ring b{font-size:28px;line-height:1.1}.ring span{font-size:11.5px;color:#C3D6CD;max-width:80px;line-height:1.3}
 @media(max-width:520px){.dhero{padding:18px}.dhero h1{font-size:20px}.ring{width:92px;height:92px}.ring b{font-size:22px}}
 .card.next{border-top:4px solid var(--acc)}.card.next h2{font-size:21px;margin:2px 0 4px}
 .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
@@ -363,7 +363,7 @@ ol.st.err li.bad{border-color:var(--bad);background:#FCECEA}ol.st.err li.good{bo
 /* countdown in the dashboard hero (replaces the empty ring) */
 .cdown{flex:none;min-width:104px;text-align:center;border:1px solid rgba(127,195,234,.3);background:rgba(255,255,255,.06);border-radius:18px;padding:12px 14px}
 .cdown b{display:block;font-size:34px;line-height:1.1;color:var(--acc)}.cdown b.sm{font-size:22px}
-.cdown span{display:block;font-size:12.5px;color:#C9D6E4;line-height:1.4;margin-top:2px}
+.cdown span{display:block;font-size:12.5px;color:#D3DDD6;line-height:1.4;margin-top:2px}
 @media(max-width:520px){.cdown{min-width:84px;padding:10px}.cdown b{font-size:28px}}
 /* home: hero start button + coming-soon list */
 .hero .hcta{max-width:360px;margin:4px auto 0}
@@ -401,12 +401,12 @@ ol.st.err li.bad{border-color:var(--bad);background:#FCECEA}ol.st.err li.good{bo
 .pdfb{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--teal2);border:1.5px solid var(--line);border-radius:20px;padding:4px 12px;background:#fff;flex:none}
 .pdfb svg{width:16px;height:16px}
 body.noscroll{overflow:hidden}
-.pdfov{position:fixed;inset:0;z-index:60;background:#1B2533;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pdfov{position:fixed;inset:0;z-index:60;background:#1F2A25;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pdfh{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:10px 14px;font-weight:600;font-size:15px}
 .pdfh .xbtn{color:#fff}
 .pdfp{flex:1;overflow:auto;padding:12px 8px 40px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .pdfp canvas{background:#fff;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:100%;height:auto;pointer-events:none}
-.pdfp .muted{color:#C9D6E4}
+.pdfp .muted{color:#D3DDD6}
 @media print{.pdfov{display:none!important}}
 .ll em.lk2{color:var(--soft)}.ll em.lk2 svg{width:16px;height:16px;vertical-align:middle}
 .chh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.chh .lbl{display:flex;align-items:center;gap:6px;margin:0}.chh .lbl svg{width:16px;height:16px;color:var(--or)}
@@ -431,7 +431,7 @@ details.faq{border-top:1px solid var(--line);padding:4px 0}details.faq summary{c
 .cs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.cs span{font-size:12.5px;border-radius:20px;padding:2px 10px;background:#F1F4F8;color:var(--soft)}.cs span.lv{background:#E2F3EA;color:#1E6E48;font-weight:600}
 .cgo{margin-top:auto;font-weight:700;color:var(--navy);font-size:14.5px}
 .chero{display:flex;gap:16px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:22px;padding:24px;border-right:6px solid var(--cc)}
-.chero .ci{flex:none;background:var(--cc)}.chero .kick{color:var(--sky);font-weight:700;font-size:13px}.chero h1{color:#fff;font-size:26px;margin:2px 0 6px}.chero p{color:#C9D6E4;font-size:15px}
+.chero .ci{flex:none;background:var(--cc)}.chero .kick{color:var(--sky);font-weight:700;font-size:13px}.chero h1{color:#fff;font-size:26px;margin:2px 0 6px}.chero p{color:#D3DDD6;font-size:15px}
 .sec{background:#fff;border-radius:16px;padding:18px;border:1.5px solid var(--line)}.sec.lv{border-color:var(--cc);box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 15%,transparent)}
 .sec .sh{display:flex;justify-content:space-between;align-items:center}.sec p{font-size:14px;color:var(--soft);margin-top:4px}
 .route b{color:var(--navy)}
@@ -814,7 +814,7 @@ async function openPdf(lid,title){closePdf();
     for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n);const v0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:W/v0.width*dpr});
       const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;cv.style.width=W+'px';box.appendChild(cv);
       const cx=cv.getContext('2d');await pg.render({canvasContext:cx,viewport:vp}).promise;
-      cx.save();cx.globalAlpha=.11;cx.fillStyle='#0A2340';cx.font=`700 ${Math.round(15*dpr)}px "IBM Plex Sans Arabic",Tahoma,sans-serif`;cx.textAlign='center';
+      cx.save();cx.globalAlpha=.11;cx.fillStyle='#1B3A32';cx.font=`700 ${Math.round(15*dpr)}px "IBM Plex Sans Arabic",Tahoma,sans-serif`;cx.textAlign='center';
       cx.translate(cv.width/2,cv.height/2);cx.rotate(-Math.PI/6);const step=150*dpr;
       for(let y=-cv.height;y<cv.height;y+=step)for(let x=-cv.width;x<cv.width;x+=step*2.4)cx.fillText(mark,x+(y/step%2?step*1.2:0),y);cx.restore()}}
   catch(e){if(!$('#pdfov'))return;box.innerHTML=`<section class="card center mt16"><h3>تعذّر فتح الملخص</h3><p class="muted mt8">${e&&e.message==='signin'?'سجّل الدخول أولًا.':'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.'}</p></section>`}}
@@ -1307,12 +1307,12 @@ function cellFig(q){const it=[[1,'الغشاء البلازمي'],[2,'النوا
    bfT(102,16,'خلية نباتية','middle',12.5,'var(--ink)',700)+bfT(270,16,'خلية حيوانية','middle',12.5,'var(--ink)',700)+
    `<rect x="28" y="26" width="148" height="150" rx="8" style="fill:#E3F2E6;stroke:#3E8E5B;stroke-width:5"/><rect x="34" y="32" width="136" height="138" rx="5" style="fill:none;stroke:var(--teal2);stroke-width:1.3"/>
     <rect x="70" y="56" width="80" height="78" rx="18" style="fill:#D6ECF7;stroke:#6FA8C9;stroke-width:1.2"/>
-    <circle cx="52" cy="52" r="14" style="fill:#DCE6F5;stroke:var(--teal2);stroke-width:1.3"/><circle cx="55" cy="49" r="4.5" style="fill:#8FA9CF"/>`+
+    <circle cx="52" cy="52" r="14" style="fill:#E8E2CF;stroke:var(--teal2);stroke-width:1.3"/><circle cx="55" cy="49" r="4.5" style="fill:#8FA9CF"/>`+
    bfChl(50,104,80)+bfChl(52,148,20)+bfChl(110,152,0)+bfChl(158,104,90)+bfMito(144,152,-15)+bfMito(108,44,10)+
    `<ellipse cx="270" cy="100" rx="76" ry="72" style="fill:#FDF0E2;stroke:var(--teal2);stroke-width:1.6"/>`+er+
-   `<circle cx="262" cy="96" r="20" style="fill:#DCE6F5;stroke:var(--teal2);stroke-width:1.3"/><circle cx="266" cy="92" r="6" style="fill:#8FA9CF"/>`+gol+
+   `<circle cx="262" cy="96" r="20" style="fill:#E8E2CF;stroke:var(--teal2);stroke-width:1.3"/><circle cx="266" cy="92" r="6" style="fill:#8FA9CF"/>`+gol+
    bfMito(300,138,20)+bfMito(234,146,-25)+bfMito(312,108,80)+
-   `<rect x="290" y="86" width="9" height="4" rx="1.5" style="fill:#5D6D7E"/><rect x="301" y="83" width="4" height="9" rx="1.5" style="fill:#5D6D7E"/>
+   `<rect x="290" y="86" width="9" height="4" rx="1.5" style="fill:#5F6D66"/><rect x="301" y="83" width="4" height="9" rx="1.5" style="fill:#5F6D66"/>
     <circle cx="246" cy="50" r="6" style="fill:#F3B6B6;stroke:#C0504D;stroke-width:1"/>`+
    [[168,72,1],[52,72,2],[132,160,3],[158,128,7],[110,96,8],[20,90,6]].map(([x,y,n])=>bfN(x,y,n)).join('')+
    [[343,62,1],[262,121,2],[300,154,3],[220,104,4],[316,52,5],[294,74,9],[234,38,10]].map(([x,y,n])=>bfN(x,y,n)).join('')+
@@ -1321,12 +1321,12 @@ function cellFig(q){const it=[[1,'الغشاء البلازمي'],[2,'النوا
 const bfCh=(x,y,c,L=14,r=0,two=1)=>`<g transform="translate(${x} ${y}) rotate(${r})">${two?`<line x1="-2.3" y1="${-L/2}" x2="-2.3" y2="${L/2}" style="stroke:${c};stroke-width:3.4;stroke-linecap:round"/><line x1="2.3" y1="${-L/2}" x2="2.3" y2="${L/2}" style="stroke:${c};stroke-width:3.4;stroke-linecap:round"/><circle r="1.9" style="fill:#333"/>`:`<line x1="0" y1="${-L/2}" x2="0" y2="${L/2}" style="stroke:${c};stroke-width:3.4;stroke-linecap:round"/>`}</g>`;
 const bfR='#D0453A',bfB='#2F6DB5',bfCell='fill:#FDF0E2;stroke:var(--teal2);stroke-width:1.4';
 function mitFig(q){const X=[324,252,180,108,36],cy=52,nm=['الطور البيني','الطور التمهيدي','الطور الاستوائي','الطور الانفصالي','الطور النهائي'];
-  const sp=(cx,tx)=>tx.map(([x,y])=>`<line x1="${cx-26}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:#9AA7B6;stroke-width:.7"/><line x1="${cx+26}" y1="${cy}" x2="${2*cx-x}" y2="${y}" style="stroke:#9AA7B6;stroke-width:.7"/>`).join('');
+  const sp=(cx,tx)=>tx.map(([x,y])=>`<line x1="${cx-26}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:#A0A89F;stroke-width:.7"/><line x1="${cx+26}" y1="${cy}" x2="${2*cx-x}" y2="${y}" style="stroke:#A0A89F;stroke-width:.7"/>`).join('');
   const chr=(cx,cy)=>`<path d="M${cx-9} ${cy-3} q4 -6 8 0 t8 0 M${cx-8} ${cy+4} q4 -5 8 0 t7 1 M${cx-4} ${cy-8} q3 4 7 1" style="fill:none;stroke:#8E5BA8;stroke-width:1.3"/>`;
   const c=[
    `<circle cx="${X[0]}" cy="${cy}" r="27" style="${bfCell}"/><circle cx="${X[0]}" cy="${cy}" r="14" style="fill:#E3EAF5;stroke:var(--teal2)"/>`+chr(X[0],cy),
    `<circle cx="${X[1]}" cy="${cy}" r="27" style="${bfCell}"/><circle cx="${X[1]}" cy="${cy}" r="16" style="fill:#E3EAF5;stroke:var(--teal2);stroke-dasharray:3 3"/>`+bfCh(X[1]-5,cy-3,bfR,14,30)+bfCh(X[1]+6,cy+5,bfB,9,-40),
-   `<circle cx="${X[2]}" cy="${cy}" r="27" style="${bfCell}"/>`+sp(X[2],[[X[2]-2,cy-8],[X[2]-2,cy+10]])+`<line x1="${X[2]}" y1="${cy-24}" x2="${X[2]}" y2="${cy+24}" style="stroke:#B8C2CE;stroke-dasharray:2 2"/>`+bfCh(X[2],cy-8,bfR,14)+bfCh(X[2],cy+10,bfB,9),
+   `<circle cx="${X[2]}" cy="${cy}" r="27" style="${bfCell}"/>`+sp(X[2],[[X[2]-2,cy-8],[X[2]-2,cy+10]])+`<line x1="${X[2]}" y1="${cy-24}" x2="${X[2]}" y2="${cy+24}" style="stroke:#BCC3BB;stroke-dasharray:2 2"/>`+bfCh(X[2],cy-8,bfR,14)+bfCh(X[2],cy+10,bfB,9),
    `<ellipse cx="${X[3]}" cy="${cy}" rx="31" ry="24" style="${bfCell}"/>`+sp(X[3],[[X[3]-15,cy-7],[X[3]-15,cy+9]])+bfCh(X[3]-15,cy-7,bfR,14,0,0)+bfCh(X[3]-15,cy+9,bfB,9,0,0)+bfCh(X[3]+15,cy-7,bfR,14,0,0)+bfCh(X[3]+15,cy+9,bfB,9,0,0),
    `<path d="M${X[4]} ${cy-9} A19 19 0 1 0 ${X[4]} ${cy+9} A19 19 0 1 0 ${X[4]} ${cy-9}Z" style="${bfCell}"/><circle cx="${X[4]-15}" cy="${cy}" r="9" style="fill:#E3EAF5;stroke:var(--teal2)"/><circle cx="${X[4]+15}" cy="${cy}" r="9" style="fill:#E3EAF5;stroke:var(--teal2)"/>`+[-15,15].map(d=>`<path d="M${X[4]+d-5} ${cy-1} q2.5 -4 5 0 t5 0 M${X[4]+d-4} ${cy+3} q2 3 5 0" style="fill:none;stroke:#8E5BA8;stroke-width:1.1"/>`).join('')];
   const ar=[0,1,2,3].map(i=>`<line x1="${X[i]-30}" y1="${cy}" x2="${X[i+1]+33}" y2="${cy}" style="stroke:var(--acc);stroke-width:2" marker-end="url(#bfa-mit)"/>`).join('');
@@ -1346,10 +1346,10 @@ function meiFig(){const cell=(x,y,r,ch)=>`<circle cx="${x}" cy="${y}" r="${r}" s
 function dnaFig(q){const P=[['A','T'],['G','C'],['T','A'],['C','G'],['A','T']],X=[52,116,180,244,308],col={A:'#E57373',T:'#F2C94C',C:'#64B5F6',G:'#7BC67E'};
   const pent=(x,y)=>'M'+[0,1,2,3,4].map(i=>{const t=(-90+72*i)*Math.PI/180;return(x+9*Math.cos(t)).toFixed(1)+' '+(y+9*Math.sin(t)).toFixed(1)}).join(' L')+'Z';
   const it=[[1,'مجموعة الفوسفات'],[2,'سكر رايبوز منقوص الأكسجين'],[3,'قاعدة نيتروجينية'],[4,'روابط هيدروجينية'],[5,'نيوكليوتيد']],yT=44,yB=128;
-  let b=`<path d="M20 ${yT} H340 M20 ${yB} H340" style="stroke:#9AA7B6;stroke-width:2"/>`;
+  let b=`<path d="M20 ${yT} H340 M20 ${yB} H340" style="stroke:#A0A89F;stroke-width:2"/>`;
   X.forEach((x,i)=>{const[t,u]=P[i];
     b+=`<rect x="${x-11}" y="${yT+8}" width="22" height="30" rx="3" style="fill:${col[t]}"/><rect x="${x-11}" y="${yB-38}" width="22" height="30" rx="3" style="fill:${col[u]}"/>`+
-     bfE(x,yT+28,t,12,'#1B2533')+bfE(x,yB-18,u,12,'#1B2533')+
+     bfE(x,yT+28,t,12,'#1F2A25')+bfE(x,yB-18,u,12,'#1F2A25')+
      (t==='A'||t==='T'?[-4,4]:[-6,0,6]).map(d=>`<line x1="${x+d}" y1="${yT+39}" x2="${x+d}" y2="${yB-39}" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:2 1.5"/>`).join('')+
      `<path d="${pent(x,yT)}" style="fill:#F7E3A8;stroke:#B8892B;stroke-width:1.2"/><path d="${pent(x,yB)}" style="fill:#F7E3A8;stroke:#B8892B;stroke-width:1.2"/>`;
     if(i<4)b+=[yT,yB].map(y=>`<circle cx="${x+32}" cy="${y}" r="7" style="fill:#C9A0DC;stroke:#7D4E9C;stroke-width:1.2"/>`).join('')});
@@ -1371,7 +1371,7 @@ function protFig(q){const it=[[1,'DNA'],[2,'النسخ (بناء mRNA)'],[3,'RNA
     <path d="M18 150 H180" style="stroke:var(--acc);stroke-width:3.2"/>`+
    
    `<rect x="104" y="112" width="20" height="30" rx="5" style="fill:#B9D8B0;stroke:#4E8A45;stroke-width:1.2"/><circle cx="114" cy="104" r="7" style="fill:#E57373;stroke:#A33;stroke-width:1"/>`+
-   bfE(114,140,'UAC',8.5,'#1B2533')+bfE(114,162,'AUG',9,'#8A5A12')+
+   bfE(114,140,'UAC',8.5,'#1F2A25')+bfE(114,162,'AUG',9,'#8A5A12')+
    [[100,94,'#64B5F6'],[88,84,'#7BC67E'],[74,78,'#F2C94C'],[60,76,'#C9A0DC']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" style="fill:${c};stroke:#555;stroke-width:.8"/>`).join('')+
    bfN(340,90,1)+bfN(292,98,2)+bfN(196,140,3)+bfN(150,126,4)+bfN(132,104,5)+bfN(114,178,6)+bfN(54,92,7)+
    (q?'':bfT(292,124,'النسخ','middle',11.5,'var(--teal2)',700)+bfT(120,196,'الترجمة','middle',11.5,'var(--teal2)',700));
@@ -1386,7 +1386,7 @@ function pedFig(q){const sq=(x,y,f)=>`<rect x="${x-12}" y="${y-12}" width="24" h
     b+=`<g transform="translate(0 ${y}) scale(.75)" >`+'</g>'+it.map(([f,s2,t],i)=>{const x=340-i*86;return`<g transform="translate(${x} ${y}) scale(.7) translate(${-x} ${-y})">${f(x,y,s2)}</g>`+bfT(x-13,y+4,t,'start',11)}).join('');}
   return bfSv(360,q?136:166,'سجل نسب لصفة متنحية: أبوان سليمان (١ و ٢) أنجبا ابنًا سليمًا (٣) وبنتًا مصابة (٤) وابنًا سليمًا (٥)',b)}
 function heartFig(q){const it=[[1,'الأذين الأيمن'],[2,'البطين الأيمن'],[3,'الأذين الأيسر'],[4,'البطين الأيسر'],[5,'الأبهر'],[6,'الشريان الرئوي'],[7,'الوريد الأجوف'],[8,'الأوردة الرئوية'],[9,'الصمام ثلاثي الشرفات'],[10,'الصمام الثنائي (الميترالي)']];
-  const B=['#2F6DB5','#C9DBF2'],R=['#C0392B','#F6CDC8'],bl=`fill:${B[1]};stroke:${B[0]};stroke-width:2`,rd=`fill:${R[1]};stroke:${R[0]};stroke-width:2`;
+  const B=['#2F6DB5','#E2DCCB'],R=['#C0392B','#F6CDC8'],bl=`fill:${B[1]};stroke:${B[0]};stroke-width:2`,rd=`fill:${R[1]};stroke:${R[0]};stroke-width:2`;
   const tube=(d,c,w=14)=>`<path d="${d}" style="fill:none;stroke:${c[0]};stroke-width:${w}"/><path d="${d}" style="fill:none;stroke:${c[1]};stroke-width:${w-5}"/>`;
   const vl=x=>`<path d="M${x-12} 128 L${x-3} 140 M${x+12} 128 L${x+3} 140" style="stroke:#7F6A3A;stroke-width:3;stroke-linecap:round"/>`;
   const fa=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:2" marker-end="url(#bfa-h${c==='#1D4E89'?'b':'r'})"/>`;
@@ -1448,7 +1448,7 @@ function bacFig(q){const it=[[1,'المحفظة'],[2,'الجدار الخلوي'
 function phgFig(q){const it=[[1,'الرأس (الكابسيد)'],[2,'المادة الوراثية DNA'],[3,'الذيل'],[4,'ألياف الذيل']],cx=150;
   const hex='M'+[0,1,2,3,4,5].map(i=>{const t=(30+60*i)*Math.PI/180;return(cx+32*Math.cos(t)).toFixed(1)+' '+(48+32*Math.sin(t)).toFixed(1)}).join(' L')+'Z';
   let b=`<path d="${hex}" style="fill:#E3EAF5;stroke:var(--teal2);stroke-width:2.2"/><path d="M${cx-16} 40 q6 -12 12 0 t12 0 t10 4 M${cx-14} 54 q6 10 12 0 t12 0 t6 -2 M${cx-10} 30 q8 6 18 2" style="fill:none;stroke:#C0392B;stroke-width:2"/>`+
-   `<rect x="${cx-9}" y="80" width="18" height="6" style="fill:#9AB3D5;stroke:var(--teal2)"/><rect x="${cx-8}" y="86" width="16" height="50" style="fill:#C9DBF2;stroke:var(--teal2);stroke-width:1.5"/>`+
+   `<rect x="${cx-9}" y="80" width="18" height="6" style="fill:#9AB3D5;stroke:var(--teal2)"/><rect x="${cx-8}" y="86" width="16" height="50" style="fill:#E2DCCB;stroke:var(--teal2);stroke-width:1.5"/>`+
    [94,102,110,118,126].map(y=>`<line x1="${cx-8}" y1="${y}" x2="${cx+8}" y2="${y}" style="stroke:var(--teal2);stroke-width:1"/>`).join('')+
    `<rect x="${cx-20}" y="136" width="40" height="7" rx="2" style="fill:#9AB3D5;stroke:var(--teal2)"/>`+
    [[-18,-40,-50],[-10,-26,-30],[18,40,50],[10,26,30]].map(([a,c,d])=>`<path d="M${cx+a} 142 L${cx+c} 156 L${cx+d} 176" style="fill:none;stroke:var(--teal2);stroke-width:2"/>`).join('')+
@@ -1458,8 +1458,8 @@ function webFig(){const N={'عشب':[90,176,0],'قمح':[270,176,0],'جرادة'
   const E=[['عشب','جرادة'],['عشب','أرنب'],['قمح','فأر'],['جرادة','ضفدع'],['ضفدع','ثعبان'],['أرنب','ثعبان'],['فأر','ثعبان'],['ثعبان','صقر'],['فأر','صقر']];
   const C=[['#D9F0DC','#2E7D4F'],['#FFF3C4','#B08A12'],['#FCE0CC','#C0652B']],w=29,h=12;
   const ed=E.map(([a,c])=>{let[x1,y1]=N[a],[x2,y2]=N[c];const dx=x2-x1,dy=y2-y1,f=(X,Y)=>{const t=Math.min(Math.abs(dx)>0?w/Math.abs(dx):9,Math.abs(dy)>0?h/Math.abs(dy):9);return t};const t1=f()+.02,t2=f()+.06;
-    return`<line x1="${x1+dx*t1}" y1="${y1+dy*t1}" x2="${x2-dx*t2}" y2="${y2-dy*t2}" style="stroke:#5D6D7E;stroke-width:1.6" marker-end="url(#bfa-web)"/>`}).join('');
-  return bfSv(360,232,'شبكة غذائية: عشب وقمح، جرادة وأرنب وفأر، ضفدع وثعبان، وصقر',`<defs>${bfAr('bfa-web','#5D6D7E')}</defs>`+ed+
+    return`<line x1="${x1+dx*t1}" y1="${y1+dy*t1}" x2="${x2-dx*t2}" y2="${y2-dy*t2}" style="stroke:#5F6D66;stroke-width:1.6" marker-end="url(#bfa-web)"/>`}).join('');
+  return bfSv(360,232,'شبكة غذائية: عشب وقمح، جرادة وأرنب وفأر، ضفدع وثعبان، وصقر',`<defs>${bfAr('bfa-web','#5F6D66')}</defs>`+ed+
    Object.entries(N).map(([t,[x,y,k]])=>`<rect x="${x-w}" y="${y-h}" width="${2*w}" height="${2*h}" rx="8" style="fill:${C[k][0]};stroke:${C[k][1]};stroke-width:1.5"/>`+bfT(x,y+4.5,t,'middle',12.5,'var(--ink)',700)).join('')+
    [['منتجات',0],['آكلات أعشاب',1],['آكلات لحوم',2]].map(([t,k],i)=>{const x=340-i*112;return`<rect x="${x-12}" y="210" width="12" height="12" rx="3" style="fill:${C[k][0]};stroke:${C[k][1]}"/>`+bfT(x-17,220,t,'start',11)}).join(''))}
 function popFig(q){const X=t=>44+t*290,Y=v=>176-v*140,K=0.72,pts=[],js=[];
@@ -1474,19 +1474,19 @@ function popFig(q){const X=t=>44+t*290,Y=v=>176-v*140,K=0.72,pts=[],js=[];
 function rdnaFig(q){const it=[[1,'قطع البلازميد والجين بإنزيم القطع نفسه'],[2,'تتكامل الأطراف اللاصقة للجين والبلازميد'],[3,'إنزيم الربط يربط الجين بالبلازميد'],[4,'إدخال البلازميد المعاد تركيبه إلى البكتيريا']],X=[316,228,140,52],cy=54,r=24;
   const arc=(x,g)=>{const a=g*Math.PI/180;return`<path d="M${x+r*Math.sin(a)} ${cy-r*Math.cos(a)} A${r} ${r} 0 1 1 ${x-r*Math.sin(a)} ${cy-r*Math.cos(a)}" style="fill:none;stroke:#2F6DB5;stroke-width:5"/>`};
   const gene=(x,y)=>`<rect x="${x-12}" y="${y-3}" width="24" height="6" style="fill:#D0453A"/><path d="M${x-12} ${y-3} h-3 v3 M${x+12} ${y} h3 v3" style="stroke:#D0453A;stroke-width:2.4;fill:none"/>`;
-  let b=`<defs>${bfAr('bfa-rd','var(--acc)')}</defs>`+arc(X[0],18)+`<path d="M${X[0]-36} 108 H${X[0]-14}" style="stroke:#5D6D7E;stroke-width:5"/><path d="M${X[0]+14} 108 H${X[0]+36}" style="stroke:#5D6D7E;stroke-width:5"/>`+gene(X[0],108)+
+  let b=`<defs>${bfAr('bfa-rd','var(--acc)')}</defs>`+arc(X[0],18)+`<path d="M${X[0]-36} 108 H${X[0]-14}" style="stroke:#5F6D66;stroke-width:5"/><path d="M${X[0]+14} 108 H${X[0]+36}" style="stroke:#5F6D66;stroke-width:5"/>`+gene(X[0],108)+
    `<path d="M${X[0]-17} 98 l3 -6 M${X[0]+17} 98 l-3 -6" style="stroke:var(--bad);stroke-width:2"/>`+bfT(X[0],126,'جين مرغوب','middle',10,'var(--soft)')+
    arc(X[1],18)+gene(X[1],cy-r-12)+`<path d="M${X[1]} ${cy-r-6} v6" style="stroke:var(--soft);stroke-dasharray:2 2"/>`+
    `<circle cx="${X[2]}" cy="${cy}" r="${r}" style="fill:none;stroke:#2F6DB5;stroke-width:5"/><path d="M${X[2]-r*Math.sin(.32)} ${cy-r*Math.cos(.32)} A${r} ${r} 0 0 1 ${X[2]+r*Math.sin(.32)} ${cy-r*Math.cos(.32)}" style="fill:none;stroke:#D0453A;stroke-width:6"/>`+
-   `<rect x="${X[3]-44}" y="${cy-30}" width="88" height="60" rx="28" style="fill:#F3E9CC;stroke:#8C6A2E;stroke-width:2"/><path d="M${X[3]-30} ${cy+4} c6 -14 18 -14 22 -2 c6 12 -12 16 -14 6" style="fill:none;stroke:#5D6D7E;stroke-width:1.6"/>`+
+   `<rect x="${X[3]-44}" y="${cy-30}" width="88" height="60" rx="28" style="fill:#F3E9CC;stroke:#8C6A2E;stroke-width:2"/><path d="M${X[3]-30} ${cy+4} c6 -14 18 -14 22 -2 c6 12 -12 16 -14 6" style="fill:none;stroke:#5F6D66;stroke-width:1.6"/>`+
    `<circle cx="${X[3]+16}" cy="${cy}" r="10" style="fill:none;stroke:#2F6DB5;stroke-width:3"/><path d="M${X[3]+16-10*Math.sin(.4)} ${cy-10*Math.cos(.4)} A10 10 0 0 1 ${X[3]+16+10*Math.sin(.4)} ${cy-10*Math.cos(.4)}" style="fill:none;stroke:#D0453A;stroke-width:4"/>`+
    [0,1,2].map(i=>`<line x1="${X[i]-36}" y1="${cy}" x2="${X[i+1]+38+(i==2?10:0)}" y2="${cy}" style="stroke:var(--acc);stroke-width:2" marker-end="url(#bfa-rd)"/>`).join('')+
    X.map((x,i)=>bfN(x,i?96:142,i+1)).join('')+bfT(X[0],cy+4,'بلازميد','middle',10,'var(--soft)')+bfT(X[3],cy+66,'بكتيريا','middle',10,'var(--soft)');
   return bfSv(360,q?154:158+bfLH(4,1),'خطوات صنع DNA معاد التركيب: قطع البلازميد والجين بإنزيم القطع، ثم تكامل الأطراف اللاصقة، ثم الربط بإنزيم الربط، ثم إدخاله إلى البكتيريا',b+(q?'':bfLeg(it,170,1)))}
 function gelFig(){const L=[['الأم',276,[52,88,124]],['الطفل',216,[52,106,124,142]],['الرجل أ',156,[70,106,142]],['الرجل ب',96,[70,124,160]]];
   return bfSv(360,206,'الفصل الكهربائي لبصمة DNA: الأم والطفل ورجلان؛ كل شريط في الطفل يطابق شريطًا من الأم أو من الرجل أ',`<defs>${bfAr('bfa-gel','var(--acc)')}</defs>
-   <rect x="62" y="30" width="248" height="150" rx="6" style="fill:#E8EEF4;stroke:#9AA7B6;stroke-width:1.5"/>`+
-   L.map(([t,x,bs])=>`<rect x="${x-16}" y="34" width="32" height="8" rx="1.5" style="fill:#fff;stroke:#9AA7B6"/>`+bfT(x,24,t,'middle',11.5,'var(--ink)',700)+bs.map(y=>`<rect x="${x-15}" y="${y+4}" width="30" height="6" rx="2" style="fill:#1F5F96"/>`).join('')).join('')+
+   <rect x="62" y="30" width="248" height="150" rx="6" style="fill:#E8EEF4;stroke:#A0A89F;stroke-width:1.5"/>`+
+   L.map(([t,x,bs])=>`<rect x="${x-16}" y="34" width="32" height="8" rx="1.5" style="fill:#fff;stroke:#A0A89F"/>`+bfT(x,24,t,'middle',11.5,'var(--ink)',700)+bs.map(y=>`<rect x="${x-15}" y="${y+4}" width="30" height="6" rx="2" style="fill:#2A6F7F"/>`).join('')).join('')+
    bfE(48,44,'−',16,'var(--ink)')+bfE(48,182,'+',15,'var(--bad)')+
    `<line x1="326" y1="44" x2="326" y2="170" style="stroke:var(--acc);stroke-width:2" marker-end="url(#bfa-gel)"/>`+bfT(334,62,'حركة','start',10.5,'var(--soft)').replace('x="334"','x="352"')+bfT(352,76,'DNA','start',10.5,'var(--soft)')+
    bfT(186,198,'القطع الأصغر تتحرك أبعد نحو القطب الموجب','middle',10.5,'var(--soft)'))}
@@ -1499,7 +1499,7 @@ function cladFig(q){const T=[['الجلكي',330],['سمكة عظمية',262],['
 function limbFig(q){const bn=(x1,y1,x2,y2,w,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${w};stroke-linecap:round"/>`,C=['#4F7FD9','#F29A38','#43A05A','#9B5FB5'];
   const car=(x,y)=>[[-4,0],[3,0],[-1,5],[6,5]].map(([a,c])=>`<circle cx="${x+a}" cy="${y+c}" r="3" style="fill:${C[2]}"/>`).join('');
   const it=[[1,'العضد'],[2,'الكعبرة والزند'],[3,'عظام الرسغ'],[4,'الأمشاط والسلاميات']];
-  let b=`<path d="M66 22 L8 170 Q20 150 30 174 Q44 150 58 166 Q66 146 80 142 Z" style="fill:#ECEFF3;stroke:#B0BAC6"/>`+
+  let b=`<path d="M66 22 L8 170 Q20 150 30 174 Q44 150 58 166 Q66 146 80 142 Z" style="fill:#ECEFF3;stroke:#B4BBB3"/>`+
    `<path d="M128 40 Q108 118 132 172 Q150 176 160 122 Q164 70 152 40 Z" style="fill:#E3EAF5;stroke:#9AB3D5"/>`+
    bn(318,18,318,70,9,C[0])+bn(312,76,306,118,5,C[1])+bn(324,76,321,118,5,C[1])+car(312,124)+[[304,132,292,152],[308,136,304,170],[313,136,312,174],[318,136,320,172],[323,134,330,162]].map(a=>bn(...a,3,C[3])).join('')+
    bn(236,22,226,70,8,C[0])+bn(222,76,228,122,4,C[1])+bn(230,76,236,120,4,C[1])+car(232,126)+[[226,134,222,150],[230,136,229,154],[235,136,236,155],[240,136,243,153]].map(a=>bn(...a,3,C[3])).join('')+
@@ -1510,9 +1510,9 @@ function limbFig(q){const bn=(x1,y1,x2,y2,w,c)=>`<line x1="${x1}" y1="${y1}" x2=
   return bfSv(360,q?204:206+bfLH(4,2),'الأطراف الأمامية للإنسان والقطة والحوت والخفاش: العظام نفسها بالترتيب نفسه وبوظائف مختلفة (تراكيب متماثلة)',b+(q?'':it.map(([n,t],i)=>{const x=346-(i%2)*174,y=222+Math.floor(i/2)*20;return`<rect x="${x-30}" y="${y-6}" width="14" height="8" rx="3" style="fill:${C[i]}"/>`+bfN(x,y-2,n)+bfT(x-36,y+2,t,'start',11)}).join('')))}
 function gplot(o){const W=300,H=220,P=16,[x0,x1]=o.x,[y0,y1]=o.y,sx=v=>(P+(v-x0)*(W-2*P)/(x1-x0)).toFixed(1),sy=v=>(H-P-(v-y0)*(H-2*P)/(y1-y0)).toFixed(1);let g='';
   const [gx,gy]=o.g||[1,1],r6=v=>Math.round(v*1e6)/1e6;
-  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v=r6(v+gx))g+=`<line x1="${sx(v)}" y1="${sy(y0)}" x2="${sx(v)}" y2="${sy(y1)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`+(o.tk&&v&&v>x0&&v<x1?`<text x="${sx(v)}" y="${(+sy(Math.max(y0,Math.min(0,y1)))+13).toFixed(1)}" font-size="10" fill="#6B7480" text-anchor="middle">${v<0?'−'+(-v):v}</text>`:'');
-  for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v=r6(v+gy))g+=`<line x1="${sx(x0)}" y1="${sy(v)}" x2="${sx(x1)}" y2="${sy(v)}" stroke="${v?'#E6EAEF':'#6B7480'}" stroke-width="${v?1:1.4}"/>`+(o.tk&&v&&v>y0&&v<y1?`<text x="${(+sx(Math.max(x0,Math.min(0,x1)))-4).toFixed(1)}" y="${(+sy(v)+3.5).toFixed(1)}" font-size="10" fill="#6B7480" text-anchor="end">${v<0?'−'+(-v):v}</text>`:'');
-  if(o.ax){if(o.ax[0])g+=`<text x="${W-P}" y="${(+sy(Math.max(y0,0))-6).toFixed(1)}" font-size="11.5" font-weight="600" fill="#5B6470" text-anchor="end" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[0])}</text>`;if(o.ax[1])g+=`<text x="${(+sx(Math.max(x0,0))+6).toFixed(1)}" y="${P+4}" font-size="11.5" font-weight="600" fill="#5B6470" text-anchor="start" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[1])}</text>`}
+  for(let v=Math.ceil(x0/gx)*gx;v<=x1+1e-9;v=r6(v+gx))g+=`<line x1="${sx(v)}" y1="${sy(y0)}" x2="${sx(v)}" y2="${sy(y1)}" stroke="${v?'#E6EAEF':'#66706A'}" stroke-width="${v?1:1.4}"/>`+(o.tk&&v&&v>x0&&v<x1?`<text x="${sx(v)}" y="${(+sy(Math.max(y0,Math.min(0,y1)))+13).toFixed(1)}" font-size="10" fill="#66706A" text-anchor="middle">${v<0?'−'+(-v):v}</text>`:'');
+  for(let v=Math.ceil(y0/gy)*gy;v<=y1+1e-9;v=r6(v+gy))g+=`<line x1="${sx(x0)}" y1="${sy(v)}" x2="${sx(x1)}" y2="${sy(v)}" stroke="${v?'#E6EAEF':'#66706A'}" stroke-width="${v?1:1.4}"/>`+(o.tk&&v&&v>y0&&v<y1?`<text x="${(+sx(Math.max(x0,Math.min(0,x1)))-4).toFixed(1)}" y="${(+sy(v)+3.5).toFixed(1)}" font-size="10" fill="#66706A" text-anchor="end">${v<0?'−'+(-v):v}</text>`:'');
+  if(o.ax){if(o.ax[0])g+=`<text x="${W-P}" y="${(+sy(Math.max(y0,0))-6).toFixed(1)}" font-size="11.5" font-weight="600" fill="#5C6660" text-anchor="end" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[0])}</text>`;if(o.ax[1])g+=`<text x="${(+sx(Math.max(x0,0))+6).toFixed(1)}" y="${P+4}" font-size="11.5" font-weight="600" fill="#5C6660" text-anchor="start" style="direction:ltr;unicode-bidi:plaintext">${esc(o.ax[1])}</text>`}
   (o.c||[]).forEach(c=>{let d='',pen=0;const N=240,[t0,t1]=c.t||[x0,x1];for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N,[X,Y]=c.p?c.p(t):[t,c.f(t)];if(!isFinite(Y)||Y<y0-.5||Y>y1+.5||X<x0||X>x1){pen=0;continue}d+=(pen?'L':'M')+sx(X)+' '+sy(Y);pen=1}
     g+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.4}" ${c.dash?'stroke-dasharray="5 4"':''} stroke-linecap="round" ${c.attr||''}/>`});const pa=o.an?` class="pop" style="animation-delay:${o.dl||1}s"`:'';
   (o.s||[]).forEach(([a,b,c,d,col,dash])=>g+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col}" stroke-width="2.4" ${dash?'stroke-dasharray="5 4"':''}${pa}/>`);
@@ -1521,7 +1521,7 @@ function gplot(o){const W=300,H=220,P=16,[x0,x1]=o.x,[y0,y1]=o.y,sx=v=>(P+(v-x0)
   (o.mvp||[]).forEach(([a,b,c,d,col])=>g+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3 3" opacity=".6"/><circle r="5" fill="${col}" stroke="#fff" stroke-width="1.5"><animate attributeName="cx" values="${sx(a)};${sx(a)};${sx(c)};${sx(c)}" keyTimes="0;.25;.7;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="cy" values="${sy(b)};${sy(b)};${sy(d)};${sy(d)}" keyTimes="0;.25;.7;1" dur="3.2s" repeatCount="indefinite"/></circle>`);
   g+=o.ov||'';
   return`<svg class="phf gph${o.an?' mo':''}" viewBox="0 0 ${W} ${H}" dir="ltr" role="img" style="max-width:340px">${g}</svg>`}
-const GN='#0A2340',GA='#C0571F',GG='#8A93A0';
+const GN='#1B3A32',GA='#C0571F',GG='#8E968F';
 const GFIG={
   g_vlt:()=>gplot({x:[-1,5],y:[-3,3],c:[{p:t=>[t*t,t],t:[-2.2,2.2],col:GN}],s:[[2,-3,2,3,GA,1]],dt:[[2,Math.SQRT2,GA],[2,-Math.SQRT2,GA]],l:[[3.1,2.3,'x = y²',GN],[4.8,-2.6,'الخط الرأسي يقطعه مرتين',GA,1]]}),
   g_rng:()=>gplot({x:[-3,3],y:[-1,6],c:[{f:x=>x*x+1,col:GN}],s:[[-3,1,3,1,GA,1]],dt:[[0,1,GA]],l:[[1.75,2.3,'y = x² + 1',GN],[-0.4,0.35,'أدنى قيمة 1',GA,1]]}),
@@ -1532,8 +1532,8 @@ const GFIG={
 const BASEF={sq:x=>x*x,sqrt:x=>x<0?NaN:Math.sqrt(x),abs:Math.abs,cube:x=>x**3,recip:x=>Math.abs(x)<1e-9?NaN:1/x,lin:x=>x};
 const GCOL=c=>({n:GN,a:GA,g:GG}[c]||c||GN);
 const curveOf=c=>({f:x=>{if(c.d&&(x<c.d[0]||x>c.d[1]))return NaN;const v=(c.a??1)*BASEF[c.fn||'sq']((c.b??1)*(x-(c.h??0)))+(c.k??0);return c.fn==='recip'&&Math.abs(v)>40?NaN:v},col:GCOL(c.col),dash:c.dash,w:c.w});
-function lNL(b){const [r0,r1]=b.r,W=320,H=64,P=18,sx=v=>P+(v-r0)*(W-2*P)/(r1-r0);let g=`<line x1="${P-8}" y1="30" x2="${W-P+8}" y2="30" stroke="#6B7480" stroke-width="1.4"/>`;
-  for(let v=Math.ceil(r0);v<=r1;v++)g+=`<line x1="${sx(v)}" y1="25" x2="${sx(v)}" y2="35" stroke="#6B7480"/><text x="${sx(v)}" y="52" font-size="11" text-anchor="middle" fill="#5B6470">${v<0?'−'+(-v):v}</text>`;
+function lNL(b){const [r0,r1]=b.r,W=320,H=64,P=18,sx=v=>P+(v-r0)*(W-2*P)/(r1-r0);let g=`<line x1="${P-8}" y1="30" x2="${W-P+8}" y2="30" stroke="#66706A" stroke-width="1.4"/>`;
+  for(let v=Math.ceil(r0);v<=r1;v++)g+=`<line x1="${sx(v)}" y1="25" x2="${sx(v)}" y2="35" stroke="#66706A"/><text x="${sx(v)}" y="52" font-size="11" text-anchor="middle" fill="#5C6660">${v<0?'−'+(-v):v}</text>`;
   (b.seg||[]).forEach(([a,c,ca,cc])=>{const x1=a==null?P-8:sx(a),x2=c==null?W-P+8:sx(c);g+=`<line x1="${x1}" y1="30" x2="${x2}" y2="30" stroke="${GA}" stroke-width="5" stroke-linecap="round"/>`;
     if(a==null)g+=`<path d="M${P-12} 30 l9 -6 v12z" fill="${GA}"/>`;if(c==null)g+=`<path d="M${W-P+12} 30 l-9 -6 v12z" fill="${GA}"/>`;
     if(a!=null)g+=`<circle cx="${sx(a)}" cy="30" r="5.5" fill="${ca?GA:'#fff'}" stroke="${GA}" stroke-width="2.2"/>`;if(c!=null)g+=`<circle cx="${sx(c)}" cy="30" r="5.5" fill="${cc?GA:'#fff'}" stroke="${GA}" stroke-width="2.2"/>`});
@@ -1550,7 +1550,7 @@ const svT=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||13}" font-we
 function lMap(b){const an=anOnce(b);let ak=0;return`<div class="lmaps">${b.items.map(it=>{const id='mk'+(++MKN),cols=[it.A,it.B,it.C].filter(Boolean),W=cols.length===3?330:240,H=Math.max(150,46+Math.max(...cols.map(c=>c.length))*30),cx=cols.map((_,i)=>cols.length===3?55+i*110:60+i*120);
   const Y=(c,i)=>40+(H-50)/(c.length)*(i+.5);let g=`<defs><marker id="${id}n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GN}"/></marker><marker id="${id}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GA}"/></marker><marker id="${id}r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C0392B"/></marker></defs>`;
   const hd=it.hd||['المدخلات','المخرجات','المخرجات'];
-  cols.forEach((c,i)=>{g+=`<ellipse cx="${cx[i]}" cy="${(H+30)/2}" rx="34" ry="${(H-40)/2}" fill="${i?'#FFF4EA':'#EEF3F9'}" stroke="${i?GA:GN}" stroke-width="1.6"/>`+svT(cx[i],18,(it.hd&&it.hd[i])||hd[Math.min(i,1)],{fs:11.5,c:'#5B6470',ar:1});c.forEach((v,j)=>g+=svT(cx[i],Y(c,j)+5,v,{fs:14,fw:700,c:i?'#A0481A':GN}))});
+  cols.forEach((c,i)=>{g+=`<ellipse cx="${cx[i]}" cy="${(H+30)/2}" rx="34" ry="${(H-40)/2}" fill="${i?'#FFF4EA':'#EEF3F9'}" stroke="${i?GA:GN}" stroke-width="1.6"/>`+svT(cx[i],18,(it.hd&&it.hd[i])||hd[Math.min(i,1)],{fs:11.5,c:'#5C6660',ar:1});c.forEach((v,j)=>g+=svT(cx[i],Y(c,j)+5,v,{fs:14,fw:700,c:i?'#A0481A':GN}))});
   const edge=(c0,c1,e,col,bad,rev)=>e.forEach(([p,q],k)=>{const fa=an?` class="fd" style="animation-delay:${(.3+(ak++)*.4).toFixed(2)}s"`:'';const isBad=(bad||[]).includes(k),x1=cx[c0]+30,x2=cx[c1]-30,y1=Y(cols[c0],p),y2=Y(cols[c1],q),mk=isBad?'r':col;
     g+=rev?`<path d="M${x2} ${y2+5} Q${(x1+x2)/2} ${(y1+y2)/2+22} ${x1} ${y1+5}" fill="none" stroke="${GA}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#${id}a)"${fa}/>`
       :`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isBad?'#C0392B':col==='a'?GA:GN}" stroke-width="${isBad?2.4:1.8}" marker-end="url(#${id}${mk})"${fa}/>`});
@@ -1602,7 +1602,7 @@ function lVL(b,key,lk){const x=lk[key+':x']??b.x0??b.x[0];
   return`<div class="lvl" data-vl="${key}"><div class="lvlp">${b.panels.map((pn,i)=>`<div class="lvlc"><div class="lph" dir="ltr">${tx(pn.h)}</div>${gplot({x:b.x,y:pn.y,tk:1,c:(pn.c||[]).map(curveOf),ov:`<g data-vg="${i}"></g>`})}<div class="lvlb" data-vb="${i}"></div></div>`).join('')}</div>
    <div class="lvlk"><button class="btn sec" data-vp="${key}">▶ حرّك الخط</button><input type="range" min="${b.x[0]}" max="${b.x[1]}" step="0.05" value="${x}" data-vr="${key}" dir="ltr" aria-label="موضع الخط الرأسي"></div>
    <p class="lsm">اسحب المؤشر، أو اضغط الزر ليتحرك الخط وحده.</p></div>`}
-function vlSet(el,b,x){b.panels.forEach((pn,i)=>{const [sx,sy]=gMap(b.x,pn.y),g=el.querySelector(`[data-vg="${i}"]`),bx=el.querySelector(`[data-vb="${i}"]`),ys=vlHits(pn,x),n=ys.length,col=n>1?'#C0392B':n?'#1E8E5A':'#8A93A0',X=sx(x).toFixed(1);
+function vlSet(el,b,x){b.panels.forEach((pn,i)=>{const [sx,sy]=gMap(b.x,pn.y),g=el.querySelector(`[data-vg="${i}"]`),bx=el.querySelector(`[data-vb="${i}"]`),ys=vlHits(pn,x),n=ys.length,col=n>1?'#C0392B':n?'#1E8E5A':'#8E968F',X=sx(x).toFixed(1);
   g.innerHTML=`<line x1="${X}" y1="16" x2="${X}" y2="204" stroke="${col}" stroke-width="2.6" stroke-dasharray="${n?'':'5 4'}"/>`+ys.map(y=>`<circle cx="${X}" cy="${sy(y).toFixed(1)}" r="${n>1?7:6}" fill="${col}" stroke="#fff" stroke-width="2"${n>1?' class="pls"':''}/>`).join('')+`<text x="${X}" y="214" font-size="11" font-weight="700" fill="${col}" text-anchor="middle">x = ${fmtN(Math.round(x*10)/10)}</text>`;
   bx.className='lvlb '+(n>1?'n':n?'y':'');bx.innerHTML=n>1?'يقطعه في نقطتين: مدخل واحد له مخرجان':n?'يقطعه في نقطة واحدة: مخرج واحد':'لا يقطعه هنا: هذا المدخل ليس في المجال'})}
 function vlWire(app,st,draw,d){app.querySelectorAll('[data-vl]').forEach(el=>{const key=el.dataset.vl,b=findBlk(d,st,key),r=el.querySelector('[data-vr]'),btn=el.querySelector('[data-vp]');let raf=0;
@@ -1788,7 +1788,7 @@ function quant(){
     <h1>افهم الكمي <em>بعمق</em>،<br>بخطة تبدأ من مستواك أنت.</h1>
     <p>تشخيص قصير يكشف أين تخطئ، ثم خطة يومية حتى موعد اختبارك: درس مشروح بالصورة والفيديو، وأساليب حل تختصر الوقت، وتدريب يعيد عليك أخطاءك حتى تتقنها.</p>
     <button class="btn" data-go="${S.user?'diagIntro':'login'}">${S.diag&&!S.diag.done?'أكمل التشخيص':'ابدأ التشخيص'}</button>
-    <p style="margin:10px 0 0;font-size:14px;color:#C9D6E4">لديك حساب؟ <a href="#" id="hl" style="color:var(--sky)">سجّل الدخول</a></p>
+    <p style="margin:10px 0 0;font-size:14px;color:#D3DDD6">لديك حساب؟ <a href="#" id="hl" style="color:var(--sky)">سجّل الدخول</a></p>
     <div class="facts"><span>جرّب ${AD(TRIAL_N)} دروس</span><span>${AD(U.reduce((a,x)=>a+x.ls.length,0))} درسًا مشروحًا</span><span>${AD(ST.length)} أسلوب حل</span><span>${AD(TESTS.length)} اختبارات شاملة</span></div>
   </section></div><div>
   ${CT.notice?`<div class="notice">${esc(CT.notice)}</div>`:''}
@@ -1938,14 +1938,14 @@ function fpHTML(mode){
   return`<div class="fp"><div class="fph"><b>${S.user?'بصمة '+esc(S.user.name)+' في '+SN():'بصمتك في '+SN()}</b><span>مُعين</span></div>${rows}
   <div class="fpfoot"><div>صحيح التشخيص<b>${AD(tot)} / ${AD(DIAG_N)}</b></div><div>${mode==='diag'?'أضعف وحدة':'الإتقان الحالي'}<b>${mode==='diag'?U[weakest()].n:AD(Math.round(overall()*100))+'٪'}</b></div></div></div>`}
 function shareCard(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  g.fillStyle='#0A2340';g.fillRect(0,0,W,H);g.strokeStyle='rgba(127,195,234,.08)';g.lineWidth=2;
+  g.fillStyle='#1B3A32';g.fillRect(0,0,W,H);g.strokeStyle='rgba(127,195,234,.08)';g.lineWidth=2;
   for(let x=0;x<W;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
   g.direction='rtl';g.textAlign='right';const F='"IBM Plex Sans Arabic",Tahoma,sans-serif';
   g.fillStyle='#F29A38';g.font='700 40px '+F;g.fillText('مُعين · القدرات '+SN(),W-80,120);g.fillStyle='#fff';g.font='700 64px '+F;g.fillText('بصمتي في '+SN(),W-80,215);
-  U.forEach((un,u)=>{const y=330+u*88,d=diagScore(u)||0;g.fillStyle='#DCE6F0';g.font='500 36px '+F;g.fillText(un.n.split(' ').slice(0,3).join(' '),W-80,y+12);
-    for(let i=0;i<3;i++){g.fillStyle=i<d?(d<2?'#F29A38':'#7FC3EA'):'rgba(255,255,255,.12)';g.fillRect(300-i*80-70,y-14,66,28)}});
+  U.forEach((un,u)=>{const y=330+u*88,d=diagScore(u)||0;g.fillStyle='#E3EAE4';g.font='500 36px '+F;g.fillText(un.n.split(' ').slice(0,3).join(' '),W-80,y+12);
+    for(let i=0;i<3;i++){g.fillStyle=i<d?(d<2?'#F29A38':'#A8DCC0'):'rgba(255,255,255,.12)';g.fillRect(300-i*80-70,y-14,66,28)}});
   g.fillStyle='#fff';g.font='700 56px '+F;g.fillText(AD(S.diag.ans.filter(a=>a===1).length)+' من '+AD(DIAG_N),W-80,1200);
-  g.fillStyle='#BFD0E2';g.font='500 32px '+F;g.fillText('اكتشف بصمتك أنت أيضًا',W-80,1260);return new Promise(r=>c.toBlob(r,'image/png'))}
+  g.fillStyle='#C3D6CD';g.font='500 32px '+F;g.fillText('اكتشف بصمتك أنت أيضًا',W-80,1260);return new Promise(r=>c.toBlob(r,'image/png'))}
 function result(){const D=S.diag;
   app.innerHTML=`<span class="chip o">نتيجة التشخيص</span><h2 class="mt8 mb8">هذه بصمتك، ومنها نبني خطتك.</h2>${fpHTML('diag')}
   ${S.user?`<div class="row mt12"><button class="btn sec" id="sh">شارك البطاقة</button><button class="btn" data-go="setup">ابنِ خطتي</button></div>`:`<section class="card mt12 save1"><h3>احفظ بصمتك وابنِ خطتك</h3><p class="muted mb8">أنشئ حسابًا باسم مستعار وبريد، فنحفظ نتيجتك ونبني خطتك حتى يوم اختبارك.</p><button class="btn" id="sv1">أنشئ حسابي واحفظ النتيجة</button><button class="skip" id="sh">شارك البطاقة</button></section>`}
@@ -2002,7 +2002,7 @@ function learn(){
   app.innerHTML=`<h2 class="mb8">تعلّم</h2>
   ${videoHTML('intro')?`<section class="card">${videoHTML('intro','مقدمة')}</section>`:''}
   ${ST.length?`<section class="card" style="background:var(--navy);color:#fff"><div class="lk" style="color:var(--acc)">قبل الوحدات</div><h2 style="color:#fff">أساليب الحل</h2>
-    <p style="color:#C9D6E4;font-size:15px;margin:6px 0 12px">${AD(ST.length)} أسلوبًا تتكرر في مئات الأسئلة: متى تستخدم كل أسلوب، وكيف تفكر فيه، ولماذا يصح، ومثال محلول بطريقتين لترى الوقت الذي يوفّره.</p>
+    <p style="color:#D3DDD6;font-size:15px;margin:6px 0 12px">${AD(ST.length)} أسلوبًا تتكرر في مئات الأسئلة: متى تستخدم كل أسلوب، وكيف تفكر فيه، ولماذا يصح، ومثال محلول بطريقتين لترى الوقت الذي يوفّره.</p>
     <button class="btn" data-go="strats">افتح أساليب الحل</button></section>`:''}
   <h3 class="mt16 mb8">الوحدات</h3><div class="grid3">${U.map((un,u)=>`<button class="tile" data-u="${u}"><div class="n">الوحدة ${AD(u+1)} · ${PATHN[pathOf(u)]}</div><h3>${un.n}</h3><p>${AD(un.ls.length)} دروس${un.ls.some((_,i)=>hasVid(vidKey('lesson',u,i)))||hasVid(vidKey('unit',u))?' · <span class="vb">فيها فيديو</span>':''}</p><div class="pg"><i style="width:${unitProg(u)*100}%"></i></div></button>`).join('')}</div>`;
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('unit',{u:+b.dataset.u}))}
@@ -2113,7 +2113,7 @@ function practice(cfg){const test=cfg.kind==='test';let k=0,score=0;const log=[]
         const common=!ok&&isCommon(it,pick);
         let h=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(hintN?'إجابة صحيحة بعد تلميح':'إجابة صحيحة!'):'ليست هذه الإجابة'}</h3><div>${it.q.s}</div>`;
         if(!ok&&it.q.f)h+=`<div class="why"><b>${common?'وقعت في الخطأ الشائع: ':'الخطأ الشائع هنا: '}</b>${it.q.f}</div>`;h+='</div>';
-        if(common&&L){const vk=vidKey('lesson',lo[0],lo[1]);h+=`<div class="deep"><h4>◆ عمق: لماذا يحدث هذا الخطأ؟</h4><div style="font-size:14.5px;color:#C9D6E4">${L.mis}</div>
+        if(common&&L){const vk=vidKey('lesson',lo[0],lo[1]);h+=`<div class="deep"><h4>◆ عمق: لماذا يحدث هذا الخطأ؟</h4><div style="font-size:14.5px;color:#D3DDD6">${L.mis}</div>
           <details class="idea" style="background:#fff;margin-top:10px"><summary>${hasVid(vk)?'شاهد شرح الفكرة':'اقرأ الفكرة بالصورة'}</summary><div class="ideabox">${hasVid(vk)?videoHTML(vk,''):''}${L.idea}</div></details></div>`}
         $('#fb').innerHTML=h;$('#nx').textContent=k+1<items.length?'السؤال التالي':'أنهِ الجلسة';$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
       else{k++;show()}}}
