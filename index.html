@@ -1610,6 +1610,7 @@ function slideInner(b,key,lk){const v=slideState(b,lk[key]),tn=lk[key+':t']||0,T
 function lSlide(b,key,lk){const v=slideState(b,lk[key]);return`<div class="lsl" data-slk="${key}"><div class="lslv">${slideInner(b,key,lk)}</div>
   ${Object.entries(b.p||{}).map(([n,[mn,mx,stp]])=>`<label class="lrg"><b dir="ltr">${n} = <span>${fmtN(v[n])}</span></b><input type="range" dir="ltr" min="${mn}" max="${mx}" step="${stp}" value="${v[n]}" data-sl="${key}" data-p="${n}"></label>`).join('')}</div>`}
 function lBlock(b,key,lk,lsn){switch(b.k){
+  case'vid':return`<div class="vwrap"><div class="vcap"><i>فيديو</i>شاهد شرح الدرس على السبورة، ثم انتقل إلى الأنشطة.</div><div class="vid"><video data-lv="${esc(b.id)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div></div>`;
   case'plot':return lPlot(b);
   case'nl':return lNL(b);
   case'map':return lMap(b);
@@ -1647,6 +1648,7 @@ function lBlock(b,key,lk,lsn){switch(b.k){
      ${ok?`<div class="tw y"><b>أحسنت.</b> ${tx(b.why)}</div>`:tr.length?'<div class="tw n">هذا السطر صحيح. ابحث في سطر آخر.</div>':''}</div>`}
   default:return tuBlock(b)}}
 function lDone(b,key,lk){switch(b.k){
+  case'vid':return true;
   case'predict':case'recall':case'q':case'vline':case'fade':return lk[key]!=null;
   case'machine':return b.ask?lk[key+':a']!=null:(lk[key]||[]).length>=Math.min(3,b.ins.length);
   case'slide':return(lk[key+':t']||0)>=(b.tasks||[]).length;
@@ -1655,7 +1657,7 @@ function lDone(b,key,lk){switch(b.k){
   case'sort':{const pl=lk[key]||{};return b.items.every((_,n)=>pl[n]!=null)}
   case'err':return(lk[key]||[]).includes(b.bad);
   default:return true}}
-function lBeatsOf(l){if(l._B)return l._B;const B=l.beats.slice(),last=B[B.length-1],hasT=l.beats.some(x=>x.b.some(y=>y.k==='take'));if(last&&last.n==='تحقّق'){const i=last.b.findIndex(y=>y.k==='take');const bb=last.b.slice();bb.splice(i<0?bb.length:i,0,{k:'_check'});B[B.length-1]={n:last.n,b:bb}}else B.push({n:'تحقّق',b:[{k:'_check'},...(l.take&&!hasT?[{k:'take',x:l.take}]:[])]});return l._B=B}
+function lBeatsOf(l){if(l._B)return l._B;const B=(l.vid?[{n:'شاهد',b:[{k:'vid',id:l.vid}]}]:[]).concat(l.beats),last=B[B.length-1],hasT=l.beats.some(x=>x.b.some(y=>y.k==='take'));if(last&&last.n==='تحقّق'){const i=last.b.findIndex(y=>y.k==='take');const bb=last.b.slice();bb.splice(i<0?bb.length:i,0,{k:'_check'});B[B.length-1]={n:last.n,b:bb}}else B.push({n:'تحقّق',b:[{k:'_check'},...(l.take&&!hasT?[{k:'take',x:l.take}]:[])]});return l._B=B}
 function learnView(d,st){const L=d.learn,li=st.li;
   if(li==null||!L[li])return`<p class="muted">${AD(L.length)} دروس قصيرة. كل درس بضع دقائق: تتوقّع، ثم تجرّب، ثم تفهم القاعدة وتطبقها.</p><div class="llist">${L.map((l,i)=>`<button class="tile lli ${st.ld[i]?'dn':''}" data-lo="${i}"><span class="n">${AD(i+1)}</span><div><h3>${tx(l.t)}</h3><p>${tx(l.goal||'')}</p></div><span class="lmin">${st.ld[i]?'✓':l.min?AD(l.min)+' د':''}</span></button>`).join('')}</div>`;
   const l=L[li],lk=st.lk;
