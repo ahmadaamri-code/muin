@@ -492,11 +492,13 @@ body.noscroll{overflow:hidden}
 .rdt,.rdo{display:flex;align-items:center;gap:2px;background:#16201C;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.45);overflow-x:auto;max-width:100%}
 .rdt button{display:flex;align-items:center;gap:5px;color:#C9D6D0;padding:7px 10px;border-radius:11px;font-size:13px;white-space:nowrap}.rdt button svg{width:19px;height:19px;flex:none}
 .rdt button.on{background:#F2C14E;color:#16201C;font-weight:700}.rdt button:disabled{opacity:.35}.rdt b{color:#fff;font-size:13px;min-width:44px;text-align:center;font-weight:600}
+.rdz{width:54px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:600;font-family:inherit;text-align:center;border-radius:9px;padding:5px 2px}.rdz:focus{outline:2px solid #F2C14E;background:#fff;color:#16201C}
+.rdt .rdz1{font-weight:700;font-size:12.5px;padding:6px 8px}
 .rdsep{width:1px;align-self:stretch;background:rgba(255,255,255,.12);margin:4px 3px;flex:none}
 .rdc{width:28px;height:28px;border-radius:50%;background:var(--c);border:2px solid transparent;box-shadow:inset 0 0 0 2px #16201C;flex:none}.rdc.on{border-color:#fff}
 .rds{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;flex:none}.rds i{border-radius:50%}.rds.on{background:rgba(255,255,255,.16)}
 .rdhint{color:#C9D6D0;font-size:13px;padding:0 8px;white-space:nowrap}
-@media (max-width:640px){.rdt button span{display:none}.rdt button{padding:5px}.rdt button svg{width:20px;height:20px}.rdt b{min-width:36px;font-size:12px}.rdt [data-act=fit]{display:none}.rdsep{margin:4px 1px}.rdbar{bottom:8px}.stk{width:30cqw}}.bkpg.ok{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+@media (max-width:640px){.rdt button span{display:none}.rdt button{padding:5px}.rdt button svg{width:20px;height:20px}.rdt b{min-width:36px;font-size:12px}.rdsep{margin:4px 1px}.rdbar{bottom:8px}.stk{width:30cqw}}.bkpg.ok{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .bkend{flex:none;width:min(100%,820px)}
 .pdfh button.bkpn{border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:3px 10px}.pdfh button.bkpn:hover{background:rgba(255,255,255,.1)}
 .bkbm{color:#C3D6CD;width:32px;height:32px;display:grid;place-items:center;border-radius:9px}.bkbm svg{width:20px;height:20px}.bkbm.on{color:#F2C14E}.bkbm.on svg{fill:#F2C14E}
@@ -505,12 +507,36 @@ body.noscroll{overflow:hidden}
 .rdgo form{display:flex;gap:6px;align-items:center}.rdgo input{flex:1;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
 .rdgo .btn{width:auto;flex:none;padding:8px 16px;margin:0}.rdgo h4{margin:12px 0 6px;font-size:14px}.rdgl{display:flex;flex-wrap:wrap;gap:6px}.rdgl button{border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;background:#fff}.rdgl button:hover{border-color:var(--acc)}
 .pdfov.rdfs .pdfh,.pdfov.rdfs .bktabs>button{display:none}
+.bkpc{display:block;height:5px;border-radius:9px;background:#E3ECE7;overflow:hidden;margin-top:4px;width:100%}.bkpc>i{display:block;height:100%;background:#1F7A5A;border-radius:9px}
+.bkp .bkpc+span{font-size:12px;color:#1F7A5A}.hbr{font-size:13px;color:var(--soft)}.hbr .bkpc{margin-bottom:4px}
+.bkth{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.bkth button{aspect-ratio:1100/1556;border-radius:8px;border:1px solid var(--line);background:#F4F3EE center/cover no-repeat;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bkth button:hover{border-color:var(--acc)}.bkth span{position:absolute;inset:auto 0 0 0;background:rgba(15,59,44,.82);color:#fff;font-size:12px;padding:3px}
+@media (max-width:640px){.bkth{grid-template-columns:repeat(2,1fr)}}
+.bkx summary{cursor:pointer;font-weight:600;padding:6px 0}.bkxc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}.bkxc ol{margin:0;padding-inline-start:18px;line-height:1.9;font-size:14px}.bkxc h4{margin:0 0 4px}.bkxc .chip{font-size:11px;padding:1px 7px}
+.bkfq dt{font-weight:700;margin-top:10px}.bkfq dd{margin:2px 0 0;color:var(--soft)}
+.qhead .bkln{margin-inline-start:auto}.qhead .bkln+.pdfb{margin-inline-start:6px}.chero .bkln{margin:10px 0 0;display:inline-flex}
+/* قبل صفحة بداية كل درس: شريط يربطه بشرحه وتدريبه في الموقع */
+.lsb{flex:none;width:var(--pgw,min(100%,820px));max-width:100%;margin-inline:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#E8F3EE;border:1px solid #B9DCCB;border-radius:12px;padding:8px 12px;color:#14372B;font-size:14px}
+.lsb span{flex:1;min-width:180px}.lsb button{display:inline-flex;align-items:center;gap:5px;background:#1F7A5A;color:#fff;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600}.lsb button+button{background:#fff;color:#1F7A5A;border:1.5px solid #1F7A5A}.lsb svg{width:15px;height:15px}
+.bkdev{flex:none;width:min(100%,820px);margin-inline:auto}.bkdl{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:8px}.bkdl li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.bkdl li div{display:flex;flex-direction:column}
+/* لون الصفحة: دافئ أو ليلي (يُغيّر صورة الصفحة فقط، وتبقى ألوان القلم كما هي) */
+.pdfp[data-th=warm] .pim{filter:sepia(.32) brightness(.98)}.pdfp[data-th=dark] .pim{filter:invert(.9) hue-rotate(180deg) brightness(.95)}.pdfp[data-th=dark] .bkpg.ok{background:#1a1a1a}
+.rdgo{width:min(400px,calc(100% - 20px));max-height:78vh;padding:0;display:flex;flex-direction:column}.rdgo[hidden]{display:none}
+.rdgo.side,.rdgo.stop{inset-inline-end:auto;max-height:none;border-radius:0;box-shadow:0 0 24px rgba(0,0,0,.35);z-index:3}.rdgo.side{bottom:0}.rdgo.stop{border-bottom:3px solid #F2C14E}
+.rdpx{flex:none!important;font-size:20px!important;line-height:1;padding:4px 10px!important;color:var(--soft)}.rdgo .rdpb{flex:1;min-height:0}
+.rdls.toc .rdnl{margin:10px 4px 4px}.rdls.toc .rdnl:first-child{margin-top:0}.rdli.cur{background:#E8F3EE;box-shadow:inset 3px 0 0 #1F7A5A}.rdli.cur b{color:#14372B}#bkpn.on{background:#F2C14E;color:#16201C}
+.rdtabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);flex:none}.rdtabs button{flex:1;padding:7px 6px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--soft)}.rdtabs button.on{background:#E8F3EE;color:#14372B}
+.rdpb{padding:12px 14px;overflow:auto}.rdpb>.btn.sec{width:100%;display:flex;align-items:center;justify-content:center;gap:6px}.rdpb>.btn svg{width:18px;height:18px}
+.rdls{display:flex;flex-direction:column;gap:2px}.rdli{display:flex;align-items:center;gap:10px;text-align:start;padding:7px 8px;border-radius:9px;font-size:13.5px}.rdli:hover{background:#F2F7F4}.rdli b{min-width:30px;color:#1F7A5A}.rdli span{flex:1}.rdli em{font-style:normal;color:var(--soft);font-size:12px;display:flex}.rdli em svg{width:15px;height:15px}
+.rdsf{display:flex;gap:6px}.rdsf input{flex:1;min-width:0;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit}.rdsf .btn{width:auto;padding:8px 12px;margin:0}.rdsf .btn svg{width:18px;height:18px;display:block}.rdsr{margin-top:10px}
+.rdnl{font-size:12.5px;font-weight:700;color:#1F7A5A;margin:10px 0 4px}.rdni{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;text-align:start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px}.rdni:hover{border-color:var(--acc)}
+.rdni q{display:block;background:var(--nc,#FFF1A8);border-radius:6px;padding:5px 8px;quotes:none;font-size:13px;line-height:1.6}.rdpb h4{margin:12px 0 6px;font-size:14px}.rdpb h4:first-child{margin-top:0}
 /* مكان شريط الأدوات: أعلى (الأصل) أو أسفل أو أحد الجانبين، ويُسحب من مقبضه */
 .rdgrip{cursor:grab;touch-action:none;color:#8FA39A!important;padding:7px 4px!important}.rdbar.drag{opacity:.85;transition:none}.rdbar.drag .rdgrip{cursor:grabbing}
 .rdbar.d-top,.rdbar.d-r,.rdbar.d-l{bottom:auto}.rdbar.d-bottom{flex-direction:column-reverse}
 .rdbar.d-r,.rdbar.d-l{left:auto;transform:translateY(-50%);flex-direction:row;align-items:center;max-width:none}.rdbar.d-r{right:8px}.rdbar.d-l{left:8px;flex-direction:row-reverse}
 .rdbar.d-r .rdt,.rdbar.d-l .rdt,.rdbar.d-r .rdo,.rdbar.d-l .rdo{flex-direction:column;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 150px)}
-.rdbar.d-r .rdt button span,.rdbar.d-l .rdt button span,.rdbar.d-r .rdhint,.rdbar.d-l .rdhint,.rdbar.d-r [data-act=fit],.rdbar.d-l [data-act=fit]{display:none}
+.rdbar.d-r .rdt button span,.rdbar.d-l .rdt button span,.rdbar.d-r .rdhint,.rdbar.d-l .rdhint{display:none}.rdbar.d-r .rdz,.rdbar.d-l .rdz{width:46px;font-size:11.5px}.rdbar.d-r .rdz1,.rdbar.d-l .rdz1{font-size:11px;padding:6px 3px}
 .rdbar.d-r .rdsep,.rdbar.d-l .rdsep{width:auto;height:1px;margin:3px 4px}.rdbar.d-r .rdt button,.rdbar.d-l .rdt button{padding:7px}.rdbar.d-r .rdt b,.rdbar.d-l .rdt b{min-width:0;font-size:11.5px}
 .rdr .pdfp[data-dock=top]{padding-bottom:60px}
 .bktabs{flex-wrap:wrap;align-items:center;overflow:visible;position:relative;z-index:4;row-gap:6px}
@@ -1360,9 +1386,10 @@ function homeBooksHTML(){return`<div class="bh-say2"><h2>كتب مُعين</h2><
   <div class="hbk">${BOOKS.map(b=>{const own=ownsBook(b.id),P=b.parts||[],pages=P.reduce((a,p)=>a+(p.pages||0),0);
    return`<div class="hbi">${bookCover(b)}<div><h3>${esc(b.title)}</h3><p class="muted">${P.map(p=>esc(p.t)).join(' · ')}${pages?' · '+AD(pages)+' صفحة':''}</p>
     <div class="pr mt8">${own?'<b>في حسابك</b>':`<b>${money(b.price_halalas)}</b> ريالًا <span>دفعة واحدة</span>`}</div>
-    <div class="row mt8"><button class="btn${own?'':' sec'}" data-hb="${esc(b.id)}">${own?'اقرأ الكتاب':'تصفّح العينة'}</button>${own?'':'<button class="btn" data-go="store">اشترِ</button>'}</div></div></div>`}).join('')}</div>
+    ${(()=>{const r=bkResume(b);return r&&r.p.pages?`<p class="hbr mt8"><i class="bkpc"><i style="width:${Math.max(3,Math.round(100*r.r.m/r.p.pages))}%"></i></i>وصلت إلى صفحة ${AD(r.r.l)} في ${esc(r.p.t)}</p>`:''})()}
+    <div class="row mt8"><button class="btn${own?'':' sec'}" data-hb="${esc(b.id)}">${bkResume(b)?'تابع القراءة':own?'اقرأ الكتاب':'تصفّح العينة'}</button>${own?'':'<button class="btn" data-go="store">اشترِ</button>'}</div></div></div>`}).join('')}</div>
   <p class="mt12 hbp">النسخ المطبوعة قريبًا. <button class="linkb" data-go="store">أبلغني حين تتوفر</button></p>`}
-function bindHomeBooks(){bookCovers();app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(b)openBook(b.id,(b.parts[0]||{}).id)})}
+function bindHomeBooks(){bookCovers();app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(!b)return;const r=bkResume(b);r?openBook(b.id,r.p.id,r.r.l):openBook(b.id,(b.parts[0]||{}).id)})}
 function home(){ // الصفحة الرئيسية للموقع، للزائر وللطالب المسجّل
     const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
@@ -1498,6 +1525,17 @@ const BCOV={};
 async function bookCovers(){if(!sb)return;for(const el of app.querySelectorAll('[data-cov]')){const b=BOOKS.find(x=>x.id===el.dataset.cov),p=b&&(b.parts||[])[0];if(!p||!p.pages)continue;
   try{if(!BCOV[b.id]||BCOV[b.id].t<Date.now()-3e6){const {data}=await sb.storage.from('books').createSignedUrl(`${b.id}/${p.id}/s/001.jpg`,3600);if(!data)continue;BCOV[b.id]={u:data.signedUrl,t:Date.now()}}
     const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${BCOV[b.id].u}")`;el.classList.add('img')};im.src=BCOV[b.id].u}catch(e){}}}
+/* تقدّم القراءة: آخر صفحة وأبعد صفحة في كل جزء (ROOT.bkr، يُحفظ في الحساب) */
+const bkProg=(b,p)=>(ROOT.bkr||{})[b.id+'.'+p.id];
+function bkResume(b){const r=(b.parts||[]).map(p=>({p,r:bkProg(b,p)})).filter(x=>x.r&&x.r.l>1).sort((x,y)=>(y.r.at||0)-(x.r.at||0))[0];return r||null}
+const BK_FAQ=[['هل يُنزَّل الكتاب أو يُطبع؟','لا. يُقرأ داخل الموقع فقط، على الجوال أو الحاسب، وعلى صفحاته اسم صاحب الحساب.'],
+  ['على كم جهاز أقرؤه؟','على جهازين. وإن غيّرت جهازك، تزيل أحدهما من القارئ نفسه، مرة كل ٧ أيام.'],
+  ['هل تبقى ملاحظاتي وتظليلي؟','نعم. تُحفظ في حسابك، وتجدها على أي جهاز تقرأ منه، ومجموعةً في لوحة «ملاحظاتي».'],
+  ['ما علاقة الكتاب بدروس الموقع؟','عند بداية كل درس في الكتاب زر ينقلك إلى شرحه وأسئلته في مُعين، وفي كل درس بالموقع زر يفتح صفحته في الكتاب.'],
+  ['هل الكتاب ضمن الباقات؟','لا. يُشترى وحده بدفعة واحدة، ويبقى في حسابك.']];
+async function storeThumbs(){const els=[...app.querySelectorAll('[data-sth]')];if(!els.length||!sb)return;
+  const paths=els.map(e=>e.dataset.sth);const {data}=await sb.storage.from('books').createSignedUrls(paths,600);if(!data)return;
+  els.forEach((e,k)=>{const u=data[k]&&data[k].signedUrl;if(u)e.style.backgroundImage=`url("${u}")`})}
 async function store(){app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل المتجر...</p></section>';await loadBooks();if(route!=='store')return;
   const w=ROOT.wait||{};
   app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],['المتجر']])}
@@ -1506,16 +1544,22 @@ async function store(){app.innerHTML='<section class="card center"><p class="mut
    return`<section class="card bkcard"><div class="bkrow">${bookCover(b)}<div class="bkinfo">
     <span class="chip">نسخة رقمية</span><h2 class="mt8">${esc(b.title)}</h2><p class="muted mt8">${esc(b.subtitle||'')}</p>
     ${own?`<p class="mt12"><b>الكتاب في حسابك.</b> اختر الجزء الذي تريد قراءته.</p>`:`<div class="pr mt12"><b>${money(b.price_halalas)}</b> ريالًا <span>دفعة واحدة، ويبقى الكتاب في حسابك</span></div>`}
-    <div class="bkparts mt12">${P.map(p=>`<button class="bkp" data-rd="${esc(b.id)}" data-pt="${esc(p.id)}"><b>${esc(p.t)}</b><span>${p.pages?AD(p.pages)+' صفحة':''}${own?' · اقرأ':p.sample?' · تصفّح '+AD(p.sample)+' صفحة':' · تصفّح العينة'}</span></button>`).join('')}</div>
+    ${(()=>{const r=bkResume(b);return r?`<button class="btn sec mt12 bkcont" data-rd="${esc(b.id)}" data-pt="${esc(r.p.id)}" data-pg="${r.r.l}">تابع القراءة: ${esc(r.p.t)} · صفحة ${AD(r.r.l)}</button>`:''})()}
+    <div class="bkparts mt12">${P.map(p=>{const r=bkProg(b,p),pc=r&&p.pages?Math.round(100*r.m/p.pages):0;return`<button class="bkp" data-rd="${esc(b.id)}" data-pt="${esc(p.id)}"><b>${esc(p.t)}</b><span>${p.pages?AD(p.pages)+' صفحة':''}${own?' · اقرأ':p.sample?' · تصفّح '+AD(p.sample)+' صفحة':' · تصفّح العينة'}</span>${pc?`<i class="bkpc" title="وصلت إلى صفحة ${AD(r.m)}"><i style="width:${Math.max(3,pc)}%"></i></i><span>قرأت ${AD(pc)}٪</span>`:''}</button>`}).join('')}</div>
     ${own?'':`<button class="btn mt12" data-buy="${esc(b.id)}">اشترِ النسخة الرقمية · ${money(b.price_halalas)} ريالًا</button><div data-bn="${esc(b.id)}"></div>`}
-    <ul class="sum mt12"><li>${pages?AD(pages)+' صفحة في '+(P.length===2?'جزأين':AD(P.length)+' أجزاء')+'.':''} العينة: ${esc((P[0]&&P[0].sn)||'الغلاف والفهرس وأول الدروس')} من كل جزء.</li><li>يُقرأ داخل الموقع فقط، ولا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.</li></ul></div></div></section>
+    <ul class="sum mt12"><li>${pages?AD(pages)+' صفحة في '+(P.length===2?'جزأين':AD(P.length)+' أجزاء')+'.':''} العينة: ${esc((P[0]&&P[0].sn)||'الغلاف والفهرس وأول الدروس')} من كل جزء.</li><li>يُقرأ داخل الموقع فقط، ولا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.</li></ul></div></div>
+    ${(()=>{const p0=P[0];if(!p0||!p0.sample)return'';const fl=(p0.ls||[])[0],tp=(p0.toc||[])[0];const pick=[1,tp&&tp[0],fl&&fl[0],fl&&fl[0]+1].filter((n,i,a)=>n&&n<=p0.sample&&a.indexOf(n)===i).slice(0,4);
+      return`<h3 class="mt16 mb8">نظرة داخل الكتاب</h3><div class="bkth">${pick.map(n=>`<button data-rd="${esc(b.id)}" data-pt="${esc(p0.id)}" data-pg="${n}" data-sth="${esc(b.id)}/${esc(p0.id)}/s/${String(n).padStart(3,'0')}.jpg" aria-label="افتح صفحة ${AD(n)}"><span>صفحة ${AD(n)}</span></button>`).join('')}</div>`})()}
+    ${P.some(p=>(p.ls||[]).length)?`<details class="bkx mt12"><summary>محتويات الكتاب: ${P.map(p=>AD((p.ls||[]).length)+' '+(b.id==='tahsili'?'وحدة':'درسًا')+' في '+esc(p.t)).join('، ')}</summary>
+      <div class="bkxc">${P.map(p=>(p.ls||[]).length?`<div><h4>${esc(p.t)}</h4><ol>${p.ls.map(l=>`<li><button class="linkb" data-rd="${esc(b.id)}" data-pt="${esc(p.id)}" data-pg="${l[0]}">${AD(l[1])} ${esc(l[2])}</button>${!own&&l[0]<=(p.sample||0)?' <span class="chip">في العينة</span>':''}</li>`).join('')}</ol></div>`:'').join('')}</div></details>`:''}
+    <details class="bkx mt8"><summary>أسئلة شائعة</summary><dl class="bkfq">${BK_FAQ.map(([q,a])=>`<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl></details></section>
    ${b.print_soon?`<section class="card bkprint mt12"><div><span class="chip o">قريبًا</span><h3 class="mt8">${esc(b.title)} مطبوعًا</h3><p class="muted mt8">نُجهّز النسخة الورقية من الكتاب. اترك لنا خبرًا لنبلغك حين تتوفر.</p></div>
     ${w['print.'+b.id]?'<p class="mt8"><b>سنبلغك حين تتوفر.</b></p>':`<button class="btn sec mt8" data-bkw="${esc(b.id)}">أبلغني حين تتوفر</button>`}</section>`:''}`}).join('')}`;
-  app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>openBook(x.dataset.rd,x.dataset.pt));bookCovers();
+  app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>openBook(x.dataset.rd,x.dataset.pt,+x.dataset.pg||0));bookCovers();storeThumbs();
   app.querySelectorAll('[data-buy]').forEach(x=>x.onclick=()=>buyBook(x.dataset.buy));
   app.querySelectorAll('[data-bkw]').forEach(x=>x.onclick=()=>{const id=x.dataset.bkw;if(!S.user){intent={store:'print',b:id};loginMode='up';toast('أنشئ حسابًا لنبلغك حين تتوفر');return go('login')}
     ROOT.wait=Object.assign({},ROOT.wait,{['print.'+id]:today()});save();toast('سنبلغك حين تتوفر النسخة المطبوعة');store()})}
-function buyBook(id){const b=BOOKS.find(x=>x.id===id);if(!b)return;
+function buyBook(id){const b=BOOKS.find(x=>x.id===id);if(!b)return;trackBook(id,'buy');
   if(!S.user){intent={store:'buy',b:id};loginMode='up';toast('أنشئ حسابًا أولًا، فالكتاب يُحفظ فيه');return go('login')}
   if(!PAY_READY){ROOT.wantBook=id;save();const n=app.querySelector(`[data-bn="${id}"]`);if(n)n.innerHTML='<div class="note mt12">الدفع الإلكتروني يُفتح قريبًا. سجّلنا طلبك، وسنبلغك حين يُفتح.</div>';return}
   /* الدفع: تُستدعى دالة الخادم create-payment بـ book_id فقط، وهي تسعّر بـ quote_book وتنشئ العملية لدى البوابة، ثم تضيف الكتاب إلى book_owners بعد إشعار البوابة */}
@@ -1528,11 +1572,11 @@ const RIC={hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',hl:'<path d="M9 15l-4 5h6l2-2"/><path d="M8 14l8-8 4 4-8 8z"/>',
   er:'<path d="M8 20h12"/><path d="M5 16l9-9 5 5-6 6H9z"/>',note:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
-  fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',pv:'<path d="M15 6l-6 6 6 6"/>',nx:'<path d="M9 6l6 6-6 6"/>',grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
+  fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',pv:'<path d="M15 6l-6 6 6 6"/>',nx:'<path d="M9 6l6 6-6 6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',play:'<path d="M7 5l12 7-12 7z"/>',qz:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
 const rsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${RIC[k]}</svg>`;
 let RD={tool:'hand',pc:0,hc:0,ps:1,hs:1,nc:0,zoom:1,dock:'top'};
 try{Object.assign(RD,JSON.parse(localStorage.getItem('muin_rd')||'{}'),{tool:'hand'})}catch(e){}
-const rdSaveCfg=()=>{try{localStorage.setItem('muin_rd',JSON.stringify({pc:RD.pc,hc:RD.hc,ps:RD.ps,hs:RD.hs,nc:RD.nc,zoom:RD.zoom,dock:RD.dock}))}catch(e){}};
+const rdSaveCfg=()=>{try{localStorage.setItem('muin_rd',JSON.stringify({pc:RD.pc,hc:RD.hc,ps:RD.ps,hs:RD.hs,nc:RD.nc,zoom:RD.zoom,dock:RD.dock,th:RD.th}))}catch(e){}};
 /* خط ناعم بنقاط وسطى */
 function rdStroke(cx,st,W,H){const P=st.pts;if(!P||!P.length)return;cx.save();
   if(st.t==='h'){cx.globalAlpha=.38;cx.globalCompositeOperation='multiply';cx.lineCap=P.length>1?'butt':'round'}else cx.lineCap='round';
@@ -1541,12 +1585,41 @@ function rdStroke(cx,st,W,H){const P=st.pts;if(!P||!P.length)return;cx.save();
   for(let i=1;i<P.length-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;cx.quadraticCurveTo(P[i][0]*W,P[i][1]*H,mx*W,my*H)}
   if(P.length>1)cx.lineTo(P[P.length-1][0]*W,P[P.length-1][1]*H);cx.stroke();cx.restore()}
 function rdNear(st,x,y,r){return st.pts.some(p=>Math.hypot(p[0]-x,(p[1]-y)*1.41)<r+st.w/2)}
-async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
-  closePdf();const own=ownsBook(id);const mark=own&&sb&&UID?await pdfMark():'عينة · مُعين';
+/* جهاز القارئ: رقم عشوائي محفوظ في هذا المتصفح، واسم يعرفه الطالب (نظام التشغيل والمتصفح) */
+function devId(){let d=null;try{d=localStorage.getItem('muin_dev')}catch(e){}if(!/^[a-z0-9]{20}$/.test(d||'')){d=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');try{localStorage.setItem('muin_dev',d)}catch(e){}}return d}
+function devLabel(){const u=navigator.userAgent,os=/iPhone/.test(u)?'آيفون':/iPad/.test(u)?'آيباد':/Android/.test(u)?'أندرويد':/Windows/.test(u)?'ويندوز':/Mac/.test(u)?'ماك':'جهاز',
+  br=/Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'';return os+(br?' · '+br:'')}
+async function bookDevice(){try{const {data,error}=await sb.rpc('book_device',{p_device:devId(),p_label:devLabel()});return error||!data?{ok:true}:data}catch(e){return{ok:true}}}
+const trackBook=(b,k)=>{try{if(sb)sb.rpc('track_book',{p_book:b,p_kind:k}).then(()=>{},()=>{})}catch(e){}};
+const fdAr=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',timeZone:'Asia/Riyadh'});
+/* البحث في الكتاب: مفتاح الكلمة حروفها مرتبة (كما في tools/book_toc.py)، لأن النص المستخرج يقلب ترتيب بعض الحروف.
+   تُجرَّب السوابق واللواحق الشائعة، فيجد «حساب» في «الحساب» و«بالحساب». */
+const bkKey=w=>{w=w.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'');return w.length>=2?[...w].sort().join(''):''};
+const BK_PRE=['','ال','و','ب','ل','ف','ك','وال','بال','لل','فال','كال'],BK_SUF=['','ه','ات','ان','ين','ون','ها','ي'];
+const bkVars=w=>{const b=w.replace(/^ال/,'');const S=new Set();BK_PRE.forEach(p=>BK_SUF.forEach(x=>{const k=bkKey(p+b+x);if(k)S.add(k)}));return S};
+function bkSearch(ix,q){const ws=q.split(/\s+/).filter(w=>bkKey(w));if(!ws.length)return[];const V=ws.map(bkVars);
+  if(!ix._s)ix._s=ix.p.map(x=>new Set(x.split(' ')));const out=[];ix._s.forEach((S,i)=>{if(V.every(v=>[...v].some(k=>S.has(k))))out.push(i+1)});return out}
+const BKIX={};
+/* الدرس الذي فيه صفحة: آخر درس يبدأ قبلها، ما لم يبدأ بعده موضوع آخر في الفهرس */
+function bkLessonOf(p,n){const LS=p.ls||[];const l=[...LS].reverse().find(x=>x[0]<=n);if(!l)return null;
+  const nb=Math.min(...(p.toc||[]).map(e=>e[5]).filter(t=>t>l[0]),...LS.map(x=>x[0]).filter(t=>t>l[0]),1e9);return n<nb?l:null}
+const bkLsName=(id,l)=>(id==='tahsili'?'الوحدة ':'الدرس ')+AD(l[1]);
+/* من صفحة الدرس في الموقع إلى صفحته في الكتاب: [data-bkl="كتاب|جزء|رقم الدرس"] */
+let BK_LS=false;
+async function bookLinks(){const els=[...app.querySelectorAll('[data-bkl]')];if(!els.length)return;if(!BK_LS){await loadBooks();BK_LS=true}
+  els.forEach(el=>{if(!el.isConnected)return;const [b,pt,code]=el.dataset.bkl.split('|'),B=BOOKS.find(x=>x.id===b),Pp=B&&(B.parts||[]).find(x=>x.id===pt),l=Pp&&(Pp.ls||[]).find(x=>x[1]===code);if(!l)return;
+    el.outerHTML=`<button class="pdfb bkln" data-bko="${esc(b)}|${esc(pt)}|${l[0]}" title="${esc(B.title)}">${IC.book}${b==='tahsili'?'الوحدة':'الدرس'} في الكتاب</button>`});
+  app.querySelectorAll('[data-bko]').forEach(x=>x.onclick=()=>{const [b,pt,n]=x.dataset.bko.split('|');openBook(b,pt,+n)})}
+async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)return;const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
+  closePdf();let own=ownsBook(id),dev=null;
+  /* صاحب الكتاب يقرؤه على جهازين؛ من جهاز ثالث يرى العينة ومعها طريقة استبدال جهاز */
+  if(own&&sb&&UID&&!IS_ADMIN){dev=await bookDevice();if(!dev.ok)own=false}
+  if(!own)trackBook(id,'open');
+  const mark=own&&sb&&UID?await pdfMark():'عينة · مُعين';
   const ov=document.createElement('div');ov.className='pdfov rdr';ov.id='pdfov';
   ov.oncontextmenu=e=>e.preventDefault();ov.addEventListener('dragstart',e=>e.preventDefault());ov.addEventListener('copy',e=>{if(!e.target.closest('textarea'))e.preventDefault()});
   document.body.appendChild(ov);document.body.classList.add('noscroll');
-  let obs=null,NOTES={},dirty={},saveT=null,undo=[],curN=1,api=null;
+  let obs=null,NOTES={},dirty={},saveT=null,undo=[],curN=1,api=null,want=+page||0,endSent=false,prT=null;
   /* ملء الشاشة: القارئ كله بأدواته يملأ الشاشة، والخروج بالزر نفسه أو بمفتاح Esc، فيبقى كل شيء كما هو.
      حيث لا يتيح المتصفح ملء الشاشة (الآيفون) يُخفى الرأس والتبويبات ليتسع مكان الصفحة. */
   const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -1556,8 +1629,8 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
     else{const rq=ov.requestFullscreen||ov.webkitRequestFullscreen;let ok=false;if(rq){try{await rq.call(ov);ok=true}catch(e){}}if(!ok)ov.classList.add('rdfs')}fsSync()};
   const onKey=e=>{if($('#pdfov')!==ov||!api)return;if(e.target&&e.target.closest&&e.target.closest('textarea,input'))return;const c=e.code;
     if((e.ctrlKey||e.metaKey)&&c==='KeyZ'){e.preventDefault();api.undo();return}if(e.ctrlKey||e.metaKey||e.altKey)return;
-    if(c==='Equal'||c==='NumpadAdd')api.zoom(RD.zoom*1.25);else if(c==='Minus'||c==='NumpadSubtract')api.zoom(RD.zoom/1.25);else if(c==='Digit0'||c==='Numpad0')api.zoom(1);
-    else if(c==='KeyF')fsToggle();else if(c==='ArrowLeft'&&RD.tool==='hand'){e.preventDefault();api.step(1)}else if(c==='ArrowRight'&&RD.tool==='hand'){e.preventDefault();api.step(-1)}else if(c==='KeyB')api.bm();else if(c==='Escape'){if($('#rdgo')&&!$('#rdgo').hidden)$('#rdgo').hidden=true;else if(ov.classList.contains('rdfs')){ov.classList.remove('rdfs');fsSync()}}};
+    if(c==='Equal'||c==='NumpadAdd')api.zs(1);else if(c==='Minus'||c==='NumpadSubtract')api.zs(-1);else if(c==='Digit0'||c==='Numpad0')api.zoom(1);
+    else if(c==='KeyF')fsToggle();else if(c==='ArrowLeft'&&RD.tool==='hand'){e.preventDefault();api.step(1)}else if(c==='ArrowRight'&&RD.tool==='hand'){e.preventDefault();api.step(-1)}else if(c==='KeyB')api.bm();else if(c==='Escape'){if($('#rdgo')&&!$('#rdgo').hidden)api.closePanel();else if(ov.classList.contains('rdfs')){ov.classList.remove('rdfs');fsSync()}}};
   const onRs=()=>{if(api)api.refit()};
   document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);document.addEventListener('keydown',onKey);window.addEventListener('resize',onRs);
   const remote=!!(sb&&UID);const lkey=pid=>`muin_bn_${id}_${pid}`;
@@ -1572,7 +1645,7 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
   const pg=n=>NOTES[n]=NOTES[n]||{s:[],n:[]};
   ov._close=()=>{flush();document.removeEventListener('fullscreenchange',fsSync);document.removeEventListener('webkitfullscreenchange',fsSync);document.removeEventListener('keydown',onKey);window.removeEventListener('resize',onRs);
     if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}};
-  const draw=async()=>{const p=P[pi];if(obs)obs.disconnect();
+  const draw=async()=>{const p=P[pi];if(obs)obs.disconnect();let hiCheck=null;
     const N=p.pages||0,smp=own?N:Math.min(p.sample||0,N),W=p.w||1100,H=p.h||1556;
     ov.innerHTML=`<div class="pdfh"><button class="xbtn" id="pdfx" aria-label="إغلاق">×</button><span class="rdtt">${esc(b.title)}${own?'':' · عينة'}</span>
      <div class="rdnav" id="rdnav"><button id="rdprev" title="الصفحة السابقة (→)">${rsv('nx')}<span>السابقة</span></button>
@@ -1585,18 +1658,34 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
      <div class="pdfp" id="pdfp"><p class="muted center mt16">جارٍ التحميل...</p></div>
      <div class="rdbar" id="rdbar"></div>`;
     $('#pdfx').onclick=closePdf;ov.querySelectorAll('[data-pi]').forEach(x=>x.onclick=async()=>{await flush();pi=+x.dataset.pi;undo=[];curN=1;api=null;draw()});
+    const toPart=async(k,n)=>{if(k===pi){api&&api.jump(n);return}await flush();pi=k;want=n;undo=[];curN=1;api=null;draw()};
     await loadNotes(p.id);if(!$('#pdfov'))return;
     const box=$('#pdfp'),pn=$('#bkpn'),busy={},TOC=p.toc||[],OFF=p.off||0;
     const tocL=n=>{const E=TOC.filter(e=>e[0]===n);return E.length?`<div class="tcl"><span class="tch">اضغط أي موضوع لتنتقل إلى صفحته</span>${E.map(e=>`<button class="tce" data-to="${e[5]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="انتقل إلى صفحة ${AD(e[5]+OFF)}"></button>`).join('')}</div>`:''};
-    box.innerHTML=N?Array.from({length:smp},(_,i)=>`<div class="bkpg${(NOTES[i+1]||{}).bm?' bm':''}" data-n="${i+1}" style="aspect-ratio:${W}/${H}"><span class="bkld">${AD(i+1)}</span>${tocL(i+1)}<canvas class="ink" width="${W}" height="${H}"></canvas><div class="nts"></div></div>`).join('')
+    const LS=p.ls||[],tah=id==='tahsili';
+    const lsBar=n=>LS.filter(l=>l[0]===n).map(l=>`<div class="lsb"><span><b>${bkLsName(id,l)}</b> ${esc(l[2])}</span><button data-lsv="${esc(l[1])}">${rsv('play')}${tah?'ادرس الوحدة في مُعين':'شاهد الشرح'}</button>${tah?'':`<button data-lsq="${esc(l[1])}">${rsv('qz')}تدرّب على أسئلته</button>`}</div>`).join('');
+    const devCard=dev&&!dev.ok?`<section class="card bkdev"><h3>كتابك مفتوح على جهازين</h3><p class="muted mt8">تقرأ النسخة الكاملة على جهازين على الأكثر، وهذا الجهاز (${esc(devLabel())}) يعرض العينة الآن. لتقرأ عليه، أزل أحد الجهازين. يمكنك استبدال جهاز مرة كل ٧ أيام.</p>
+      <ul class="bkdl">${(dev.devices||[]).map(d=>`<li><div><b>${esc(d.label||'جهاز')}</b><span class="muted">آخر قراءة ${fdAr(d.seen)}</span></div><button class="btn sec" data-dvr="${esc(d.id)}">أزله واقرأ هنا</button></li>`).join('')}</ul>
+      ${dev.next?`<p class="note mt8">استبدلت جهازًا قبل أيام، فيمكنك الاستبدال من جديد في ${fdAr(dev.next)}.</p>`:''}</section>`:'';
+    box.innerHTML=devCard+(N?Array.from({length:smp},(_,i)=>`${lsBar(i+1)}<div class="bkpg${(NOTES[i+1]||{}).bm?' bm':''}" data-n="${i+1}" style="aspect-ratio:${W}/${H}"><span class="bkld">${AD(i+1)}</span>${tocL(i+1)}<canvas class="ink" width="${W}" height="${H}"></canvas><div class="nts"></div></div>`).join('')
       +(!own&&N>smp?`<section class="card center bkend"><h3>انتهت العينة</h3><p class="muted mt8">في ${esc(p.t)} ${AD(N-smp)} صفحة أخرى، وفي الكتاب كله ${AD(P.reduce((a,x)=>a+(x.pages||0),0))} صفحة.</p><button class="btn mt12" id="bkbuy">اشترِ الكتاب · ${money(b.price_halalas)} ريالًا</button></section>`:'')
-      :'<p class="muted center mt16">هذا الجزء يُضاف قريبًا.</p>';
+      :'<p class="muted center mt16">هذا الجزء يُضاف قريبًا.</p>');
+    box.dataset.th=RD.th||'';
     if($('#bkbuy'))$('#bkbuy').onclick=()=>{closePdf();buyBook(id)};
+    box.querySelectorAll('[data-dvr]').forEach(x=>x.onclick=async()=>{x.disabled=true;const {data}=await sb.rpc('book_device_remove',{p_device:x.dataset.dvr});
+      if(data&&data.ok){toast('أُزيل الجهاز. يُفتح الكتاب كاملًا هنا.');openBook(id,P[pi].id,curN)}else{x.disabled=false;toast(data&&data.next?'يمكنك الاستبدال من جديد في '+fdAr(data.next):'تعذّر الإزالة. حاول مرة أخرى.')}});
+    /* من الكتاب إلى الموقع: شرح الدرس وتدريبه */
+    const toSite=(code,prac)=>{closePdf();if(tah)return go('tunit',{c:'tahsili',id:p.id,u:+code-1});const [u,i]=code.split('.').map(n=>+n-1);
+      useSec(p.id==='verbal'?'v':'q').then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك.');if(prac&&FULL&&U[u]&&U[u].ls[i])go('practice',{kind:'lesson',u,i,refs:pickQs(u,i)});else go('lesson',{u,i})})};
+    box.querySelectorAll('[data-lsv]').forEach(x=>x.onclick=()=>toSite(x.dataset.lsv,false));box.querySelectorAll('[data-lsq]').forEach(x=>x.onclick=()=>toSite(x.dataset.lsq,true));
     /* التكبير: عرض الصفحة = العرض المناسب × نسبة التكبير */
-    const setZoom=(z,keep)=>{const r=box.scrollTop/(box.scrollHeight||1);RD.zoom=Math.min(3,Math.max(.5,Math.round(z*100)/100));
+    const setZoom=(z,keep)=>{const r=box.scrollTop/(box.scrollHeight||1);z=Math.min(3,Math.max(.5,Math.round(z*100)/100));if(Math.abs(z-1)<.04)z=1;RD.zoom=z;
       const cs=getComputedStyle(box),bw=Math.min(box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),820);box.style.setProperty('--pgw',Math.round(bw*RD.zoom)+'px');
-      const zl=$('#rdz');if(zl)zl.textContent=AD(Math.round(RD.zoom*100))+'٪';if(keep!==false)box.scrollTop=r*box.scrollHeight;rdSaveCfg()};
+      const zl=$('#rdz');if(zl&&document.activeElement!==zl)zl.value=AD(Math.round(RD.zoom*100))+'٪';const z1=ov.querySelector('[data-act=fit]');if(z1)z1.classList.toggle('on',RD.zoom===1);if(keep!==false)box.scrollTop=r*box.scrollHeight;rdSaveCfg();if(hiCheck)hiCheck()};
     setZoom(RD.zoom,false);
+    /* درجات ثابتة تمر بـ١٠٠٪ دائمًا */
+    const ZS=[.5,.67,.75,.85,1,1.15,1.3,1.5,1.75,2,2.5,3];
+    const zStep=k=>{const z=RD.zoom;setZoom(k>0?(ZS.find(v=>v>z+.005)||3):([...ZS].reverse().find(v=>v<z-.005)||.5))};
     box.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(RD.zoom*(e.deltaY<0?1.1:.9))},{passive:false});
     /* تكبير بإصبعين على الجوال */
     let pin=null;box.addEventListener('touchstart',e=>{if(e.touches.length===2){const [a,c]=e.touches;pin={d:Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY),z:RD.zoom}}},{passive:true});
@@ -1607,7 +1696,7 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
     const renderBar=()=>{const t=RD.tool,pal=t==='p'?RD_PEN:t==='h'?RD_HL:t==='note'?RD_NOTE:null,ci=t==='p'?RD.pc:t==='h'?RD.hc:RD.nc;
       bar.innerHTML=`<div class="rdt"><button class="rdgrip" title="اسحب الأدوات إلى أعلى الصفحة أو أسفلها أو أحد جانبيها" aria-label="انقل شريط الأدوات">${rsv('grip')}</button>${[['hand','تصفّح'],['p','قلم'],['h','مظلّل'],['er','ممحاة'],['note','ورقة ملاحظة']].map(([k,l])=>`<button data-tl="${k}" class="${t===k?'on':''}" aria-pressed="${t===k}" title="${l}">${rsv(k==='p'?'pen':k==='h'?'hl':k)}<span>${l}</span></button>`).join('')}
         <i class="rdsep"></i><button data-act="undo" title="تراجع"${undo.length?'':' disabled'}>${rsv('undo')}<span>تراجع</span></button>
-        <i class="rdsep"></i><button data-act="zout" title="تصغير">${rsv('zout')}</button><b id="rdz">${AD(Math.round(RD.zoom*100))}٪</b><button data-act="zin" title="تكبير">${rsv('zin')}</button><button data-act="fit" title="بعرض الشاشة (0)">${rsv('fit')}</button><button data-act="fs" title="${fsOn()?'خروج من ملء الشاشة (F)':'ملء الشاشة (F)'}" aria-pressed="${fsOn()}">${rsv(fsOn()?'fsx':'fs')}</button></div>
+        <i class="rdsep"></i><button data-act="zout" title="تصغير">${rsv('zout')}</button><input id="rdz" class="rdz" inputmode="numeric" enterkeyhint="done" aria-label="نسبة التكبير، اكتب رقمًا ثم Enter" title="اكتب النسبة ثم اضغط Enter" value="${AD(Math.round(RD.zoom*100))}٪"><button data-act="zin" title="تكبير">${rsv('zin')}</button><button data-act="fit" class="rdz1${RD.zoom===1?' on':''}" title="الحجم الأصلي ١٠٠٪ (0)">١٠٠٪</button><button data-act="th" title="لون الصفحة: عادي، دافئ، ليلي" aria-label="لون الصفحة">${rsv('moon')}</button><button data-act="fs" title="${fsOn()?'خروج من ملء الشاشة (F)':'ملء الشاشة (F)'}" aria-pressed="${fsOn()}">${rsv(fsOn()?'fsx':'fs')}</button></div>
        ${pal?`<div class="rdo">${pal.map((c,i)=>`<button class="rdc${i===ci?' on':''}" data-c="${i}" style="--c:${c}" aria-label="لون ${AD(i+1)}"></button>`).join('')}
         ${t==='p'||t==='h'?`<i class="rdsep"></i>${[0,1,2].map(i=>`<button class="rds${i===(t==='p'?RD.ps:RD.hs)?' on':''}" data-s="${i}" aria-label="سماكة ${AD(i+1)}"><i style="width:${[5,9,14][i]}px;height:${[5,9,14][i]}px;background:${pal[ci]}"></i></button>`).join('')}`:''}
         ${t==='note'?'<span class="rdhint">المس الصفحة حيث تريد الورقة</span>':''}</div>`:t==='er'?'<div class="rdo"><span class="rdhint">مرّر على الخط لتمسحه</span></div>':''}`;
@@ -1624,13 +1713,22 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
       bar.querySelectorAll('[data-tl]').forEach(x=>x.onclick=()=>{RD.tool=x.dataset.tl;box.classList.toggle('drawing',RD.tool!=='hand');renderBar()});
       bar.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const i=+x.dataset.c;if(t==='p')RD.pc=i;else if(t==='h')RD.hc=i;else RD.nc=i;rdSaveCfg();renderBar()});
       bar.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const i=+x.dataset.s;if(t==='p')RD.ps=i;else RD.hs=i;rdSaveCfg();renderBar()});
-      bar.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{const a=x.dataset.act;if(a==='zin')setZoom(RD.zoom*1.25);if(a==='zout')setZoom(RD.zoom/1.25);if(a==='fit')setZoom(1);if(a==='undo')doUndo();if(a==='fs')fsToggle()})};
+      bar.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{const a=x.dataset.act;if(a==='zin')zStep(1);if(a==='zout')zStep(-1);if(a==='fit')setZoom(1);if(a==='undo')doUndo();if(a==='fs')fsToggle();if(a==='th'){RD.th=RD.th==='warm'?'dark':RD.th==='dark'?'':'warm';box.dataset.th=RD.th;rdSaveCfg();toast(RD.th==='warm'?'لون ورقي دافئ':RD.th==='dark'?'وضع ليلي: الصفحة داكنة والكتابة فاتحة':'لون الصفحة العادي')}});
+      const zi=bar.querySelector('#rdz');if(zi){const zSet=()=>{const v=+String(zi.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g,'');zi.blur();if(v>0){if(v<50||v>300)toast('النسبة بين ٥٠٪ و٣٠٠٪');setZoom(v/100)}else setZoom(RD.zoom)};
+        zi.onfocus=()=>{zi.value=AD(Math.round(RD.zoom*100));zi.select()};zi.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();zSet()}else if(e.key==='Escape'){zi.blur()}else if(e.key==='ArrowUp'){e.preventDefault();zStep(1);zi.value=AD(Math.round(RD.zoom*100))}else if(e.key==='ArrowDown'){e.preventDefault();zStep(-1);zi.value=AD(Math.round(RD.zoom*100))}};
+        zi.onblur=()=>{zi.value=AD(Math.round(RD.zoom*100))+'٪'}}};
     /* أعلى: داخل صف التبويبات على اليسار، فلا يغطي الصفحة. الجانبان: طولي، ويُترك له مكان فتبتعد الصفحة عنه. أسفل: عائم */
     const dockBar=()=>{const d=['top','bottom','r','l'].includes(RD.dock)?RD.dock:'top',tabs=ov.querySelector('.bktabs');
       if(d==='top'&&tabs){if(bar.parentNode!==tabs)tabs.appendChild(bar)}else if(bar.parentNode!==ov)ov.appendChild(bar);
       bar.className='rdbar d-'+d;bar.style.cssText='';box.dataset.dock=d;
       const sp=Math.min(116,Math.round(box.clientWidth*.3))+'px';box.style.paddingLeft=d==='l'?sp:'';box.style.paddingRight=d==='r'?sp:'';
-      if(d==='r'||d==='l')bar.style.top=(box.offsetTop+box.clientHeight/2)+'px'};
+      if(d==='r'||d==='l')bar.style.top=(box.offsetTop+box.clientHeight/2)+'px';
+      /* لوحة الفهرس مفتوحة: على الشاشة العريضة عمود جانبي تتقلّص الصفحة بجانبه، وعلى الجوال تنزل من الأعلى وتنزل الصفحة تحتها */
+      const g=$('#rdgo');if(!g)return;box.style.marginTop='';g.style.cssText='';const open=!g.hidden,wide=ov.clientWidth>=760;
+      g.classList.toggle('side',open&&wide);g.classList.toggle('stop',open&&!wide);if(!open)return;const top=box.offsetTop;g.style.top=top+'px';
+      if(wide){const w=Math.min(340,Math.round(ov.clientWidth*.3)),sd=d==='r'?'left':'right',k=sd==='left'?'paddingLeft':'paddingRight';
+        g.style[sd]='0';g.style.width=w+'px';box.style[k]=((parseFloat(box.style[k])||8)+w)+'px';if(d==='bottom')bar.style.left=(sd==='right'?(ov.clientWidth-w)/2:w+(ov.clientWidth-w)/2)+'px'}
+      else{const h=Math.round(Math.min(ov.clientHeight*.42,340));g.style.left=g.style.right='0';g.style.height=h+'px';box.style.marginTop=h+'px';if(d==='r'||d==='l')bar.style.top=(top+h+(box.clientHeight)/2)+'px'}};
     box.classList.toggle('drawing',RD.tool!=='hand');renderBar();dockBar();setZoom(RD.zoom,false);
     /* الرسم على صفحة */
     const paint=el=>{const n=+el.dataset.n,cv=el.querySelector('.ink'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);((NOTES[n]||{}).s||[]).forEach(st=>rdStroke(cx,st,cv.width,cv.height))};
@@ -1668,24 +1766,35 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
           h.onpointermove=ev=>{nt.x=Math.min(.95,Math.max(0,o.x+(ev.clientX-sx)/r.width));nt.y=Math.min(.97,Math.max(0,o.y+(ev.clientY-sy)/r.height));k.style.left=nt.x*100+'%';k.style.top=nt.y*100+'%'};
           h.onpointerup=()=>{h.onpointermove=null;if(nt.x!==o.x||nt.y!==o.y){undo.push({n,k:'nm',v:nt,o});touch(n);renderBar()}}}})};
     /* تحميل الصور عند الاقتراب منها */
+    /* الصفحة صورة تُرسم على لوحة وعليها اسم القارئ. ١١٠٠ بكسل، وعند التكبير نسخة أوضح (p.hi) للصفحات الظاهرة فقط */
+    const paintImg=async(e,u)=>{const r=await fetch(u);if(!r.ok)throw 0;const bm=await createImageBitmap(await r.blob());
+      const cv=document.createElement('canvas');cv.className='pim';cv.width=bm.width;cv.height=bm.height;const cx=cv.getContext('2d');cx.drawImage(bm,0,0);bm.close&&bm.close();
+      cx.save();cx.globalAlpha=.1;cx.fillStyle='#1B3A32';cx.font=`700 ${Math.round(cv.width/48)}px "IBM Plex Sans Arabic",Tahoma,sans-serif`;cx.textAlign='center';cx.translate(cv.width/2,cv.height/2);cx.rotate(-Math.PI/6);
+      const st=cv.width/5;for(let y=-cv.height;y<cv.height;y+=st)for(let x=-cv.width;x<cv.width;x+=st*2.6)cx.fillText(mark,x+(y/st%2?st*1.3:0),y);cx.restore();
+      const old=e.querySelector('.pim');if(old)old.replaceWith(cv);else{const s_=e.querySelector('.bkld');if(s_)s_.remove();e.prepend(cv)}e.classList.add('ok')};
+    const urls=async(els,hi)=>{const path=n=>`${id}/${p.id}/${n<=(p.sample||0)?'s':'p'}${hi?'2':''}/${String(n).padStart(3,'0')}.jpg`;
+      const {data,error}=await sb.storage.from('books').createSignedUrls(els.map(e=>path(+e.dataset.n)),60);return error?null:data};
     const load=async els=>{els=els.filter(e=>!busy[e.dataset.n]);if(!els.length||!sb)return;els.forEach(e=>busy[e.dataset.n]=1);
-      const path=n=>`${id}/${p.id}/${n<=(p.sample||0)?'s':'p'}/${String(n).padStart(3,'0')}.jpg`;
-      const {data,error}=await sb.storage.from('books').createSignedUrls(els.map(e=>path(+e.dataset.n)),60);
-      if(error||!data){els.forEach(e=>{busy[e.dataset.n]=0;e.querySelector('.bkld').textContent='تعذّر التحميل'});return}
-      await Promise.all(els.map(async(e,k)=>{try{const u=data[k]&&data[k].signedUrl;if(!u)throw 0;const r=await fetch(u);if(!r.ok)throw 0;
-        const bm=await createImageBitmap(await r.blob());const cv=document.createElement('canvas');cv.className='pim';cv.width=bm.width;cv.height=bm.height;const cx=cv.getContext('2d');cx.drawImage(bm,0,0);bm.close&&bm.close();
-        cx.save();cx.globalAlpha=.1;cx.fillStyle='#1B3A32';cx.font=`700 ${Math.round(cv.width/48)}px "IBM Plex Sans Arabic",Tahoma,sans-serif`;cx.textAlign='center';cx.translate(cv.width/2,cv.height/2);cx.rotate(-Math.PI/6);
-        const st=cv.width/5;for(let y=-cv.height;y<cv.height;y+=st)for(let x=-cv.width;x<cv.width;x+=st*2.6)cx.fillText(mark,x+(y/st%2?st*1.3:0),y);cx.restore();
-        e.querySelector('.bkld').remove();e.prepend(cv);e.classList.add('ok')}catch(err){busy[e.dataset.n]=0;const s=e.querySelector('.bkld');if(s)s.textContent='تعذّر التحميل'}}))};
+      const data=await urls(els);
+      if(!data){els.forEach(e=>{busy[e.dataset.n]=0;const s_=e.querySelector('.bkld');if(s_)s_.textContent='تعذّر التحميل'});return}
+      await Promise.all(els.map(async(e,k)=>{try{const u=data[k]&&data[k].signedUrl;if(!u)throw 0;await paintImg(e,u)}catch(err){busy[e.dataset.n]=0;const s_=e.querySelector('.bkld');if(s_)s_.textContent='تعذّر التحميل'}}));
+      if(hiCheck)hiCheck(els)};
+    const needHi=()=>p.hi&&parseFloat(box.style.getPropertyValue('--pgw'))*(devicePixelRatio||1)>W*1.15;
+    const hiLoad=async els=>{els=els.filter(e=>e.classList.contains('ok')&&!e.dataset.hi);if(!els.length)return;els.forEach(e=>e.dataset.hi='1');
+      const data=await urls(els,true);if(!data)return;await Promise.all(els.map(async(e,k)=>{try{const u=data[k]&&data[k].signedUrl;if(!u)throw 0;await paintImg(e,u)}catch(err){e.dataset.hi='x'}}))};
+    hiCheck=els=>{if(!needHi())return;els=els||[...box.querySelectorAll('.bkpg.ok')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>-600&&r.top<innerHeight+600});hiLoad(els)};
     box.querySelectorAll('.bkpg').forEach(el=>{bindInk(el);paint(el);notesOf(el)});
     /* الصفحة الحالية، والانتقال إلى صفحة، والعلامات، والمتابعة من آخر صفحة */
     const pages=[...box.querySelectorAll('.bkpg')],lastK=`muin_bl_${id}_${p.id}`,bmb=$('#bkbm'),gp=$('#rdgo');
-    const goPage=n=>{const el=pages[Math.min(pages.length,Math.max(1,n))-1];if(el)box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-8;track()};
+    const goPage=n=>{let el=pages[Math.min(pages.length,Math.max(1,n))-1];if(el&&el.previousElementSibling&&el.previousElementSibling.classList.contains('lsb'))el=el.previousElementSibling;
+      if(el)box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-8;track()};
     const bmSync=()=>{const on=!!(NOTES[curN]||{}).bm;bmb.classList.toggle('on',on);bmb.setAttribute('aria-pressed',on);bmb.querySelector('span').textContent=on?'عليها علامة':'علامة';bmb.title=on?'أزل العلامة عن هذه الصفحة (B)':'ضع علامة على هذه الصفحة لتعود إليها (B)'};
     const pin_=$('#rdpi'),prv=$('#rdprev'),nxt=$('#rdnext');
     const track=()=>{if(!pages.length)return;const y=box.getBoundingClientRect().top+box.clientHeight*.35;let lo=0,hi=pages.length-1;
       while(lo<hi){const m=(lo+hi+1)>>1;if(pages[m].getBoundingClientRect().top<=y)lo=m;else hi=m-1}
-      const c=lo+1;if(c!==curN||!pin_.value){curN=c;if(document.activeElement!==pin_)pin_.value=AD(c+OFF);prv.disabled=c<=1;nxt.disabled=c>=pages.length&&!box.querySelector('.bkend');bmSync();try{localStorage.setItem(lastK,c)}catch(e){}}};
+      const c=lo+1;if(c!==curN||!pin_.value){curN=c;if(document.activeElement!==pin_)pin_.value=AD(c+OFF);prv.disabled=c<=1;nxt.disabled=c>=pages.length&&!box.querySelector('.bkend');bmSync();try{localStorage.setItem(lastK,c)}catch(e){}
+        const rk=id+'.'+p.id,R0=ROOT.bkr=ROOT.bkr||{},o=R0[rk]||{};R0[rk]={l:c,m:Math.max(o.m||0,c),n:N,at:Date.now()};clearTimeout(prT);prT=setTimeout(save,2000);
+        if(!own&&!endSent&&smp<N&&c>=smp-1){endSent=true;trackBook(id,'end')}}};
     box.addEventListener('scroll',track,{passive:true});
     /* الانتقال: رقم الصفحة المطبوع في الكتاب، وزرا السابقة والتالية، والضغط على موضوع في الفهرس */
     const lock=n=>{toast('صفحة '+AD(n+OFF)+' في النسخة الكاملة من الكتاب');const e=box.querySelector('.bkend');if(e)e.scrollIntoView({block:'center'})};
@@ -1699,18 +1808,55 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
     const toggleBm=()=>{if(!pages.length)return;const d=pg(curN);if(d.bm)delete d.bm;else d.bm=1;const el=pages[curN-1];if(el)el.classList.toggle('bm',!!d.bm);touch(curN);bmSync();toast(d.bm?'وُضعت علامة على صفحة '+AD(curN+OFF):'أُزيلت العلامة')};
     bmb.onclick=toggleBm;bmb.hidden=pn.hidden=!pages.length;$('#rdnav').hidden=!pages.length;
     const tp=TOC.length?TOC[0][0]:0;
-    pn.onclick=()=>{if(!gp.hidden){gp.hidden=true;return}const ks=Object.keys(NOTES).map(Number).filter(n=>n<=smp).sort((a,c)=>a-c);
-      const bms=ks.filter(n=>NOTES[n].bm),nts=ks.filter(n=>(NOTES[n].s||[]).length||(NOTES[n].n||[]).length);
-      const lst=(h,a)=>a.length?`<h4>${h}</h4><div class="rdgl">${a.map(n=>`<button data-gp="${n}">صفحة ${AD(n+OFF)}</button>`).join('')}</div>`:'';
-      gp.innerHTML=`${tp?`<button class="btn sec" data-gp="${tp}">${rsv('list')} افتح فهرس الكتاب</button><p class="muted mt8">اضغط أي موضوع في الفهرس لتنتقل إلى صفحته.</p>`:''}
-        ${lst('صفحات وضعت عليها علامة',bms)}${lst('صفحات فيها ملاحظاتك',nts)}${bms.length||nts.length?'':'<p class="muted mt8">ضع علامة على أي صفحة من زر «علامة» أعلى القارئ، فتجدها هنا.</p>'}`;
-      gp.hidden=false;gp.querySelectorAll('[data-gp]').forEach(x=>x.onclick=()=>{goPage(+x.dataset.gp);gp.hidden=true})};
-    box.addEventListener('pointerdown',()=>{gp.hidden=true});
-    api={refit:()=>{dockBar();setZoom(RD.zoom)},zoom:z=>setZoom(z),undo:doUndo,bm:toggleBm,step};
-    const last=+(localStorage.getItem(lastK)||0);if(last>1&&last<=smp){goPage(last);toast('تابعت من حيث توقفت: صفحة '+AD(last+OFF))}track();
+    /* لوحة «الفهرس»: الدروس والعلامات، والبحث في الكتاب، وكل ملاحظات الطالب في الكتاب */
+    const narrow=()=>ov.clientWidth<760;
+    const closePanel=()=>{if(gp.hidden)return;gp.hidden=true;pn.classList.remove('on');pn.setAttribute('aria-expanded','false');dockBar();setZoom(RD.zoom)};
+    const panel=async tab=>{gp.dataset.tab=tab;const was=gp.hidden;gp.hidden=false;pn.classList.add('on');pn.setAttribute('aria-expanded','true');
+      gp.innerHTML=`<div class="rdtabs" role="tablist">${[['toc','الفهرس'],['find','بحث'],['notes','ملاحظاتي']].map(([k,l])=>`<button role="tab" data-ptab="${k}" class="${k===tab?'on':''}" aria-selected="${k===tab}">${l}</button>`).join('')}<button class="rdpx" aria-label="إغلاق الفهرس" title="إغلاق">×</button></div><div id="rdpb" class="rdpb"></div>`;
+      gp.querySelectorAll('[data-ptab]').forEach(x=>x.onclick=()=>panel(x.dataset.ptab));gp.querySelector('.rdpx').onclick=closePanel;const pb=$('#rdpb');
+      if(was){dockBar();setZoom(RD.zoom)}
+      /* أي ضغطة تنقل إلى الموضوع، وتبقى اللوحة مفتوحة على الشاشة العريضة */
+      const goN=x=>{const n=+x.dataset.gp;if(narrow())closePanel();jump(n);markCur()};
+      const markCur=()=>{const l=bkLessonOf(p,curN);pb.querySelectorAll('.rdli.cur').forEach(e=>e.classList.remove('cur'));if(!l)return;const e=pb.querySelector(`.rdls.toc [data-gp="${l[0]}"]`);if(e)e.classList.add('cur')};
+      if(tab==='toc'){const ks=Object.keys(NOTES).map(Number).filter(n=>n<=smp&&NOTES[n].bm).sort((a,c)=>a-c);
+        let lu=null;const li=l=>{const u=tah?null:String(l[1]).split('.')[0],h=u&&u!==lu?`<div class="rdnl">الوحدة ${AD(u)}</div>`:'';lu=u||lu;
+          return h+`<button class="rdli" data-gp="${l[0]}"><b>${AD(l[1])}</b><span>${esc(l[2])}</span><em>${l[0]>smp?rsv('lock'):'ص '+AD(l[0]+OFF)}</em></button>`};
+        pb.innerHTML=`${LS.length?`<div class="rdls toc">${LS.map(li).join('')}</div>`:(tp?'':'<p class="muted">فهرس هذا الجزء يُضاف قريبًا.</p>')}
+          ${ks.length?`<h4 class="mt12">صفحات وضعت عليها علامة</h4><div class="rdgl">${ks.map(n=>`<button data-gp="${n}">صفحة ${AD(n+OFF)}</button>`).join('')}</div>`:''}
+          ${tp?`<button class="btn sec mt12" data-gp="${tp}">${rsv('list')} صفحة الفهرس في الكتاب</button>`:''}`;
+        pb.querySelectorAll('[data-gp]').forEach(x=>x.onclick=()=>goN(x));markCur();const c=pb.querySelector('.rdli.cur');if(c)c.scrollIntoView({block:'center'});return}
+      if(tab==='find'){pb.innerHTML=`<form class="rdsf"><input type="search" enterkeyhint="search" placeholder="كلمة أو أكثر، مثل: النسبة المئوية" aria-label="ابحث في ${esc(p.t)}" value="${esc(gp.dataset.q||'')}"><button class="btn">${rsv('srch')}</button></form><div class="rdsr" aria-live="polite"><p class="muted">ابحث في ${esc(p.t)} كله${own?'':'، وما كان خارج العينة يظهر لك لتعرف أين تجده'}.</p></div>`;
+        const f=pb.querySelector('form'),inp=f.querySelector('input'),out=pb.querySelector('.rdsr');setTimeout(()=>inp.focus(),30);
+        f.onsubmit=async e=>{e.preventDefault();const q=inp.value.trim();gp.dataset.q=q;if(!q)return;
+          if(!p.srch){out.innerHTML='<p class="muted">البحث في هذا الجزء يُضاف قريبًا.</p>';return}
+          out.innerHTML='<p class="muted">نبحث...</p>';const ck=id+'/'+p.id;
+          try{if(!BKIX[ck]){const {data}=await sb.storage.from('books').createSignedUrl(ck+'/idx.json',60);BKIX[ck]=await (await fetch(data.signedUrl)).json()}}catch(err){out.innerHTML='<p class="muted">تعذّر البحث. تحقق من اتصالك.</p>';return}
+          const hits=bkSearch(BKIX[ck],q);trackBook(id,'search');
+          if(!hits.length){out.innerHTML=`<p class="muted">لم نجد «${esc(q)}». جرّب كلمة أقصر أو مرادفًا.</p>`;return}
+          out.innerHTML=`<p class="muted">${AD(hits.length)} صفحة فيها «${esc(q)}»</p><div class="rdls">${hits.slice(0,80).map(n=>{const l=bkLessonOf(p,n);
+            return`<button class="rdli" data-gp="${n}"><b>${AD(n+OFF)}</b><span>${l?bkLsName(id,l)+': '+esc(l[2]):'صفحة '+AD(n+OFF)}</span><em>${n>smp?rsv('lock'):''}</em></button>`}).join('')}</div>`;
+          out.querySelectorAll('[data-gp]').forEach(x=>x.onclick=()=>goN(x))};
+        if(gp.dataset.q)f.requestSubmit();return}
+      if(tab==='notes'){pb.innerHTML='<p class="muted">نجمع ملاحظاتك...</p>';await flush();let rows=[];
+        if(remote){try{const {data}=await sb.from('book_notes').select('part_id,page,data').eq('book_id',id);rows=data||[]}catch(e){}}
+        else P.forEach(x=>{try{Object.entries(JSON.parse(localStorage.getItem(lkey(x.id))||'{}')).forEach(([n,d])=>rows.push({part_id:x.id,page:+n,data:d}))}catch(e){}});
+        if(gp.dataset.tab!=='notes')return;
+        rows=rows.filter(r=>{const d=r.data||{};return(d.s||[]).length||(d.n||[]).length||d.bm});
+        if(!rows.length){pb.innerHTML='<p class="muted">لم تكتب ملاحظات بعد. ظلّل أو اكتب بالقلم أو أضف ورقة ملاحظة على أي صفحة، فتجدها كلها هنا للمراجعة.</p>';return}
+        const html=P.map((x,k)=>{const R2=rows.filter(r=>r.part_id===x.id).sort((a,c)=>a.page-c.page);if(!R2.length)return'';let lastL=null;
+          return`<h4>${esc(x.t)}</h4>`+R2.map(r=>{const d=r.data,l=bkLessonOf(x,r.page),hl=(d.s||[]).filter(z=>z.t==='h').length,pn_=(d.s||[]).filter(z=>z.t!=='h').length,ts=(d.n||[]);
+            const head=l&&l!==lastL?`<div class="rdnl">${bkLsName(id,l)}: ${esc(l[2])}</div>`:'';lastL=l||lastL;
+            return head+`<button class="rdni" data-np="${k}" data-nn="${r.page}"><span class="rdnh"><b>صفحة ${AD(r.page+(x.off||0))}</b>${d.bm?' · علامة':''}${hl?' · '+AD(hl)+' تظليل':''}${pn_?' · '+AD(pn_)+' بالقلم':''}${ts.length?' · '+AD(ts.length)+' ورقة':''}</span>
+              ${ts.map(z=>z.m==='t'&&z.t?`<q style="--nc:${z.c}">${esc(z.t.slice(0,180))}</q>`:z.s&&z.s.length?`<q style="--nc:${z.c}">ورقة مكتوبة باليد</q>`:'').join('')}</button>`}).join('')}).join('');
+        pb.innerHTML=`<p class="muted">كل ما ظلّلته وكتبته في الكتاب، مرتبًا بالأجزاء والدروس. اضغط أي صفحة لتنتقل إليها.</p>${html}`;
+        pb.querySelectorAll('[data-np]').forEach(x=>x.onclick=()=>{gp.hidden=true;toPart(+x.dataset.np,+x.dataset.nn)})}};
+    if(gp.dataset.keep==='1'){gp.dataset.keep='';panel(gp.dataset.tab||'toc')}
+    pn.onclick=()=>{if(!gp.hidden){closePanel();return}panel('toc')};
+    api={closePanel,refit:()=>{dockBar();setZoom(RD.zoom)},zoom:z=>setZoom(z),zs:zStep,undo:doUndo,bm:toggleBm,step,jump};
+    const last=+(localStorage.getItem(lastK)||0);if(want){const w=want;want=0;jump(w)}else if(last>1&&last<=smp){goPage(last);toast('تابعت من حيث توقفت: صفحة '+AD(last+OFF))}track();
     let q=[],t=null;
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)q.push(en.target)});
-      clearTimeout(t);t=setTimeout(()=>{const x=q;q=[];load(x)},80)},{root:box,rootMargin:'900px 0px'});
+      clearTimeout(t);t=setTimeout(()=>{const x=q;q=[];load(x);if(hiCheck)hiCheck(x)},80)},{root:box,rootMargin:'900px 0px'});
     box.querySelectorAll('.bkpg').forEach(e=>obs.observe(e))};
   if(!P.length){ov.innerHTML='<div class="pdfh"><button class="xbtn" id="pdfx">×</button><span>الكتاب يُضاف قريبًا</span></div>';$('#pdfx').onclick=closePdf;return}
   draw()}
@@ -2408,11 +2554,11 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
       const inL=s===5&&st.li!=null&&d.learn&&d.learn[st.li];
       app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
-       ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p></div></section>
+       ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p><span data-bkl="tahsili|${a.id}|${(a.u|0)+1}"></span></div></section>
        <nav class="tsteps">${ORD.map((i,j)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(j+1)}</b>${TSTEPS[i]}</button>`).join('')}</nav>`}
        ${body}
        ${s===5&&st.li!=null?'':`<div class="row mt16">${pos>0?`<button class="btn sec" data-t="${ORD[pos-1]}">‹ ${TSTEPS[ORD[pos-1]]}</button>`:''}${pos<ORD.length-1?`<button class="btn" data-t="${ORD[pos+1]}">التالي: ${TSTEPS[ORD[pos+1]]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`}`;
-      app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p0=st.st,l0=st.li,n0=+b.dataset.t;if(NAVCUR&&n0!==p0){if(!NAVCUR.pre)NAVCUR.pre=()=>{st.st=p0;st.li=l0};navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=n0;st.li=null})}st.st=n0;st.li=n0===5?st.li:st.li;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
+      bookLinks();app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p0=st.st,l0=st.li,n0=+b.dataset.t;if(NAVCUR&&n0!==p0){if(!NAVCUR.pre)NAVCUR.pre=()=>{st.st=p0;st.li=l0};navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=n0;st.li=null})}st.st=n0;st.li=n0===5?st.li:st.li;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
       app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');st[k][i]=+b.dataset.n;const q=(d[k]||[])[i];if(q)logAns('t_'+a.id,d.id+'.'+k+'.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
       app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ls;st.lr[i]=(st.lr[i]||0)+1;save();draw(true)});
       if(s===5)learnWire(app,st,draw,d);
@@ -2744,11 +2890,11 @@ function lesson(a){const {u,i}=a;const L=U[u].ls[i];let k=a.k||0;
   C.push({k:'الخلاصة',t:'احفظ هذه',h:`<ul class="sum">${L.sum.map(x=>`<li>${x}</li>`).join('')}</ul>`});
   k=Math.min(k,C.length-1);const c=C[k];const last=k===C.length-1;
   const lid=(u+1)+'.'+(i+1);
-  app.innerHTML=`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><span class="qcount">الدرس ${AD(lid)} · ${L.t}</span>${CT.pdfs[SECS[SEC].pre+lid]?`<button class="pdfb" id="pdfb">${IC.book}ملخص الدرس</button>`:''}</div>
+  app.innerHTML=`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><span class="qcount">الدرس ${AD(lid)} · ${L.t}</span><span data-bkl="qudurat|${SEC==='v'?'verbal':'quant'}|${lid}"></span>${CT.pdfs[SECS[SEC].pre+lid]?`<button class="pdfb" id="pdfb">${IC.book}ملخص الدرس</button>`:''}</div>
   <div class="lnav">${C.map((_,n)=>`<i class="${n<k?'done':n===k?'on':''}"></i>`).join('')}</div>
   <section class="card lcard"><div class="lk">${c.k}</div><h2>${c.t}</h2>${c.h}</section>
   <div class="dock"><div class="row">${k?'<button class="btn sec" id="pv">السابق</button>':''}<button class="btn" id="nx">${last?'ابدأ التدريب':'التالي'}</button></div>${last?'':'<button class="skip" id="sk">انتقل إلى التدريب</button>'}</div>`;
-  app.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const o=b.previousElementSibling;const h=o.querySelector('li.hid');if(h)h.classList.remove('hid');if(!o.querySelector('li.hid'))b.remove()});
+  bookLinks();app.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const o=b.previousElementSibling;const h=o.querySelector('li.hid');if(h)h.classList.remove('hid');if(!o.querySelector('li.hid'))b.remove()});
   app.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{$('#fans').classList.remove('hide');b.remove()});
   if(c.err){const e=c.err;let done=false;app.querySelectorAll('ol.err li').forEach((li,n)=>li.onclick=()=>{if(done)return;
     if(n+1===e[2]){done=true;li.classList.add('bad');$('#efix').innerHTML=`<div class="fb ok"><h3>أحسنت، وجدت الخطأ</h3>${e[3]}</div>`}else{li.classList.add('good');toast('هذه الخطوة سليمة، ابحث في غيرها')}})}
@@ -3070,6 +3216,8 @@ async function admStore(){const x=$('#stx');if(!x)return;
     <div class="route mb8"><div><span>${esc(k.title)} · ${AD(P.length)} أجزاء · ${AD(P.reduce((a,p)=>a+(p.pages||0),0))} صفحة</span><b>${money(k.price_halalas)} ريال</b></div>
      <div><span>اشتراه</span><b>${AD(r.paid||0)}</b></div><div><span>مُنح هدية</span><b>${AD(r.gift||0)}</b></div><div><span>الإيراد</span><b>${money(r.rev||0)} ريال</b></div>
      <div><span>ينتظر النسخة المطبوعة</span><b>${AD(r.print_wait||0)}</b></div></div>
+    <div class="route mb8"><div><span>آخر ٣٠ يومًا</span><b></b></div><div><span>فتح العينة</span><b>${AD(r.open||0)}</b></div><div><span>وصل إلى آخر العينة</span><b>${AD(r.end||0)}</b></div>
+     <div><span>ضغط «اشترِ»</span><b>${AD(r.buy||0)}</b></div><div><span>بحث في الكتاب</span><b>${AD(r.search||0)}</b></div></div>
     ${P.length?'':'<p class="note mb8">لم تُرفع صفحات الكتاب بعد. ارفعها بالأمر: python publish.py books --go</p>'}
     <details><summary>عدّل الكتاب</summary><div class="cpf">
      <label class="lbl">العنوان</label><input class="w" data-k="title" maxlength="80" value="${esc(k.title)}">
@@ -3081,7 +3229,8 @@ async function admStore(){const x=$('#stx');if(!x)return;
     <details><summary>امنح الكتاب لحساب (بيع يدوي أو هدية)</summary><div class="cpf">
      <label class="lbl">بريد الحساب</label><input class="w" data-k="email" type="email" dir="ltr" autocomplete="off">
      <div class="row mt8"><button class="btn sec" type="button" data-bkg="1">امنح الكتاب</button><button class="btn sec" type="button" data-bkg="0">اسحب الهدية</button></div>
-     <p class="muted mt8" data-bkgm role="status"></p></div></details></div>`}).join('')||'<p class="muted">لا توجد كتب.</p>'}</div>`;
+     <p class="muted mt8" data-bkgm role="status"></p></div></details></div>`}).join('')||'<p class="muted">لا توجد كتب.</p>'}
+    ${(S2.shared||[]).length?`<h4 class="mt12 mb8">حسابات حاولت فتح كتاب من أكثر من جهازين (آخر ٣٠ يومًا)</h4><ul class="sum">${S2.shared.map(r=>`<li><span dir="ltr">${esc(r.email)}</span>: ${AD(r.tries)} محاولة من ${AD(r.devices)} ${r.devices>2?'أجهزة':'جهاز'} أخرى، آخرها ${fdAr(r.last)}</li>`).join('')}</ul><p class="muted">صاحب الكتاب يقرؤه على جهازين. كثرة المحاولات من أجهزة أخرى قد تعني أنه شارك حسابه.</p>`:'<p class="muted mt8">لا حسابات حاولت فتح كتاب من أكثر من جهازين.</p>'}</div>`;
   app.querySelectorAll('#stx [data-bks]').forEach(btn=>btn.onclick=async()=>{const w=btn.closest('[data-bk]'),g=k=>w.querySelector(`[data-k="${k}"]`),m=t=>{w.querySelector('[data-bkm]').textContent=t};
     const price=Math.round(+g('price').value*100),title=g('title').value.trim();if(!title)return m('اكتب العنوان.');if(!(price>=100&&price<=1e6))return m('السعر بين ١ و١٠٬٠٠٠ ريال.');
     const old=(b.data||[]).find(z=>z.id===w.dataset.bk);if(old&&old.price_halalas!==price&&!confirm(`سيصير سعر «${title}» ${money(price)} ريال لكل من يشتريه من الآن. هل تريد المتابعة؟`))return;
