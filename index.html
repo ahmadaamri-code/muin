@@ -111,7 +111,10 @@ svg[dir="ltr"] text{direction:ltr}
 .lflows{margin:10px 0;display:grid;gap:6px}.lflh{font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}.lflow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.lfv{min-width:38px;padding:6px 10px;border-radius:20px;background:#F2EDDF;border:1.5px solid #D8D2C0;font-weight:700;color:var(--navy);text-align:center}.lfv.q{background:#FFF4EA;border-color:#C0571F;color:#C0571F}.lfo{padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-align:center;line-height:1.2}.lfo small{display:block;font-size:10.5px;font-weight:500;opacity:.8}.lfa{color:var(--soft);font-weight:700}.lflow.bk .lfo{background:#C0571F}.lflow.bk .lfa{color:#C0571F}
 .lill{text-align:center;margin:10px 0}.lcap2{font-size:13px;color:var(--soft);margin-top:4px}
 .llist{display:grid;gap:10px;margin-top:10px}.tile.lli{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:start;padding:14px 16px}.lli>div{flex:1}.lli .n{font-weight:700;color:var(--teal2);font-size:20px;min-width:26px}.lli h3{margin:0}.lli p{margin:2px 0 0;color:var(--soft);font-size:13.5px}.lli .lmin{margin-inline-start:auto;color:var(--soft);font-size:13px;white-space:nowrap}.lli.dn .lmin{color:#1E8E5A;font-weight:700}
-.ldots{display:flex;gap:6px;justify-content:center;margin:12px 0 0}.ldots span{width:9px;height:9px;border-radius:50%;background:var(--line)}.ldots .d{background:var(--teal2)}.ldots .c{background:var(--acc);width:22px;border-radius:6px}
+.ldots{display:flex;gap:8px;justify-content:center;margin:12px 0 0;flex-wrap:wrap}.ldots span,.ldots button{width:12px;height:12px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer;transition:transform .15s}.ldots button:not(:disabled):hover{transform:scale(1.3)}.ldots button:disabled{cursor:not-allowed;opacity:.6}.ldots .d{background:var(--teal2)}.ldots .c{background:var(--acc);width:26px;border-radius:7px}
+.lyay{margin-top:14px;padding:10px 14px;border-radius:12px;background:#e7f4ec;color:#1d6b45;font-weight:700}
+.tdots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tdots i{width:11px;height:11px;border-radius:50%;background:var(--line)}.tdots i.h{background:var(--acc)}.tdots i.d{background:var(--teal2)}
+.tprog .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.tprog .row2 b{font-size:15px}.tprog .row2 span{color:var(--muted);font-size:13px}
 .lsm{font-size:13px;color:var(--soft);margin:6px 0;display:block}.lmc{margin:10px 0}.opt.pk{border-color:var(--teal2);background:#EAF3FB}.tw.u{background:#F3F5F8;border-color:var(--line)}
 .leq{font-size:18px;font-weight:700;color:#C0571F;text-align:center;margin:6px 0}.lrg{display:block;margin:8px 0}.lrg b{display:block;font-size:14px;color:var(--navy)}.lrg input{width:100%;accent-color:#C0571F}
 .ltask{background:#FFF6E8;border:1px dashed #E0B060;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
@@ -835,7 +838,7 @@ function videoHTML(key,label){const v=CT.videos[key];if(!v||!v.url)return'';cons
 const hasVid=k=>!!(CT.videos[k]&&CT.videos[k].url);
 /* lesson videos from private storage (lesson-videos): a short signed link, only for subscribers or a trial-unlocked lesson */
 async function lvLoad(v){const lid=v.dataset.lv;v.removeAttribute('data-lv');
-  const fail=t=>{const w=v.closest('.vid');if(w)w.outerHTML=`<p class="muted center mt8">${t}</p>`};
+  const fail=t=>{const vw=v.closest('.vwrap');if(vw)setTimeout(()=>vw.dispatchEvent(new Event('lvfail')),0);const w=v.closest('.vid');if(w)w.outerHTML=`<p class="muted center mt8">${t}</p>`};
   if(!sb||!UID)return fail('سجّل الدخول لمشاهدة فيديو الدرس.');
   try{const st=sb.storage.from('lesson-videos');const {data,error}=await st.createSignedUrl(lid+'.mp4',4*3600);if(error||!data)throw error||new Error('nourl');
     for(const [l,n] of [['ar','العربية'],['en','English']]){const r=await st.createSignedUrl(`${lid}.${l}.vtt`,4*3600);if(r.data){const t=document.createElement('track');t.kind='subtitles';t.srclang=l;t.label=n;t.src=r.data.signedUrl;v.appendChild(t)}}
@@ -1197,13 +1200,20 @@ function courses(){if(!S.user)return go('home');
 function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
   app.innerHTML=`<button class="muted mb8" data-go="${S.user?'courses':'home'}">‹ كل الاختبارات</button>
   <section class="chero" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><div><div class="kick">${c.en}</div><h1>${c.t}</h1><p>${c.about}</p></div></section>
+  ${c.secs.some(x=>x.tah)?`<section class="card mt12 tprog" id="tpAll"><span class="lbl">تقدّمك العام</span><p class="muted">كل نقطة درس أنهيته. افتح أي مادة لترى أين وصلت في كل وحدة.</p></section>`:''}
   <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const st=x.id==='verbal'?ROOT.v:ROOT;const qd=x.live&&st.diag&&st.diag.done;
     return`<div class="sec ${x.live?'lv':''}" style="--cc:${c.c}"><div class="sh"><h3>${x.t}</h3><span class="pth ${x.live||x.tah?'p2':'p1'}">${x.live||x.tah?'متاح':'قريبًا'}</span></div><p>${x.d}</p>
      ${x.live?(qd?`<div class="bar mt8"><i style="width:${st.mpct||0}%"></i></div><p class="muted mt8">إتقانك الحالي ${AD(st.mpct||0)}٪</p>`:`<p class="muted mt8">تشخيص قصير · خطة يومية · دروس مشروحة · تدريب يعيد عليك أخطاءك</p>`):''}
-     ${x.tah?`<div class="tpil mt8">${x.tah.t}</div><button class="btn mt12" data-p="${n}">ابدأ ${x.t}</button>`:''}
+     ${x.tah?`<div class="tpil mt8">${x.tah.t}</div><div class="tpg" data-tp="${esc(x.tah.id)}"></div><button class="btn mt12" data-p="${n}">ابدأ ${x.t}</button>`:''}
      <button class="btn ${x.live||x.tah?'sec':''} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':x.tah?'أبلغني بالجديد في التحصيلي':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?startSection(c,x):joinWait(c,x)});
-  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.p];enroll(c.id+'.'+x.id);go('tsubj',{c:c.id,id:x.tah.id})})}
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.p];enroll(c.id+'.'+x.id);go('tsubj',{c:c.id,id:x.tah.id})});
+  const T=c.secs.filter(x=>x.tah);if(T.length)Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{if(route!=='course')return;let L=0,ld=0;const rows=[];
+    let U=0,FU=0,F=0;Ds.forEach((d,i)=>{if(!d)return;const p=tuSubjProg(d),x=T[i];L+=p.L;ld+=p.ld;U+=p.n;FU+=p.fu;F+=p.f*p.n;const el=app.querySelector(`[data-tp="${x.tah.id}"]`);
+      const txt=`أنهيت ${AD(p.fu)} من ${AD(p.n)} وحدة${p.on?` · بدأت ${AD(p.on)}`:''}${p.L?` · ${AD(p.ld)} من ${AD(p.L)} درسًا`:''}`;
+      if(el)el.innerHTML=`<p class="muted mt8">${txt}</p>${p.dots}`;
+      rows.push(`<div class="row2"><b>${esc(x.t)}</b><span>${AD(Math.round(p.f*100))}٪</span></div><div class="bar mt8"><i style="width:${p.f*100}%"></i></div><p class="muted mt8">${txt}</p>${p.dots}`)});
+    const all=$('#tpAll');if(all&&rows.length)all.innerHTML=`<span class="lbl">تقدّمك العام في التحصيلي</span><div class="row2"><b>أنهيت ${AD(FU)} من ${AD(U)} وحدة${ld?` · ${AD(ld)} درسًا`:''}</b><span>${AD(U?Math.round(F*100/U):0)}٪</span></div><div class="bar mt8"><i style="width:${U?F*100/U:0}%"></i></div>${rows.join('')}<p class="muted mt12">كل نقطة وحدة: الخضراء أنهيتها، والصفراء بدأتها.</p>`})}
 
 /* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
 // Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
@@ -1633,7 +1643,7 @@ function slideInner(b,key,lk){const v=slideState(b,lk[key]),tn=lk[key+':t']||0,T
 function lSlide(b,key,lk){const v=slideState(b,lk[key]);return`<div class="lsl" data-slk="${key}"><div class="lslv">${slideInner(b,key,lk)}</div>
   ${Object.entries(b.p||{}).map(([n,[mn,mx,stp]])=>`<label class="lrg"><b dir="ltr">${n} = <span>${fmtN(v[n])}</span></b><input type="range" dir="ltr" min="${mn}" max="${mx}" step="${stp}" value="${v[n]}" data-sl="${key}" data-p="${n}"></label>`).join('')}</div>`}
 function lBlock(b,key,lk,lsn){switch(b.k){
-  case'vid':return`<div class="vwrap"><div class="vcap"><i>فيديو</i>شاهد شرح الدرس على السبورة، ثم انتقل إلى الأنشطة.</div><div class="vid"><video data-lv="${esc(b.id)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div></div>`;
+  case'vid':return`<div class="vwrap" data-vk="${key}"><div class="vcap"><i>فيديو</i>شاهد شرح الدرس على السبورة، ثم انتقل إلى الأنشطة.</div><div class="vid"><video data-lv="${esc(b.id)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div></div>`;
   case'plot':return lPlot(b);
   case'nl':return lNL(b);
   case'map':return lMap(b);
@@ -1671,7 +1681,7 @@ function lBlock(b,key,lk,lsn){switch(b.k){
      ${ok?`<div class="tw y"><b>أحسنت.</b> ${tx(b.why)}</div>`:tr.length?'<div class="tw n">هذا السطر صحيح. ابحث في سطر آخر.</div>':''}</div>`}
   default:return tuBlock(b)}}
 function lDone(b,key,lk){switch(b.k){
-  case'vid':return true;
+  case'vid':return lk[key]!=null;
   case'predict':case'recall':case'q':case'vline':case'fade':return lk[key]!=null;
   case'machine':return b.ask?lk[key+':a']!=null:(lk[key]||[]).length>=Math.min(3,b.ins.length);
   case'slide':return(lk[key+':t']||0)>=(b.tasks||[]).length;
@@ -1690,17 +1700,30 @@ function learnView(d,st){const L=d.learn,li=st.li;
   const B=lBeatsOf(l),bi=Math.min(st.lb[li]||0,B.length-1),beat=B[bi];
   const html=beat.b.map((b,j)=>b.k==='_check'?`<h3 class="mb8">تحقّق من فهمك</h3>`+lMC(l.check,`L${li}:c`,lk[`L${li}:c`]):lBlock(b,`L${li}:${bi}:${j}`,lk,l)).join('');
   const done=beat.b.every((b,j)=>b.k==='_check'?lk[`L${li}:c`]!=null:lDone(b,`L${li}:${bi}:${j}`,lk));
-  return lHead(l,li,L.length)+`<div class="ldots">${B.map((x,j)=>`<span class="${j<bi?'d':j===bi?'c':''}" title="${esc(x.n)}"></span>`).join('')}</div>
-   <section class="card mt8 tu ln"><span class="lbl">${tx(beat.n)}</span>${html}</section>
-   <div class="row mt12">${bi>0?`<button class="btn sec" data-bt="${bi-1}">‹ السابق</button>`:''}${bi<B.length-1?`<button class="btn" data-bt="${bi+1}" ${done?'':'disabled'}>${done?'التالي: '+tx(B[bi+1].n):'تفاعل مع النشاط أولًا'}</button>`:''}</div>`+(bi===B.length-1?lFoot(li,L.length,false,false,done):'')}
+  st.lm=st.lm||{};let lm=Math.max(st.lm[li]||0,bi);if(done)lm=Math.max(lm,bi+1);st.lm[li]=lm;
+  const act=beat.b.some(b=>LACT.has(b.k)),pk=li+':'+bi;
+  if(done&&act){st.lp=st.lp||{};if(!st.lp[pk]){st.lp[pk]=1;save();setTimeout(()=>toast(praise(li+bi)),80)}}
+  return lHead(l,li,L.length)+`<div class="ldots">${B.map((x,j)=>`<button class="${j===bi?'c':j<=lm?'d':''}" data-bd="${j}" title="${esc(x.n)}${j>lm?' · أنجز ما قبلها أولًا':''}" aria-label="${esc(x.n)}" ${j>lm?'disabled':''}></button>`).join('')}</div>
+   <section class="card mt8 tu ln"><span class="lbl">${tx(beat.n)}</span>${html}${done&&act?`<div class="lyay">✓ ${praise(li*3+bi)}</div>`:''}</section>
+   <div class="row mt12">${bi>0?`<button class="btn sec" data-bt="${bi-1}">‹ السابق</button>`:''}${bi<B.length-1?`<button class="btn" data-bt="${bi+1}" data-nn="${esc('التالي: '+B[bi+1].n)}" ${done?'':'disabled'}>${done?'التالي: '+tx(B[bi+1].n):B[bi].b.some(b=>b.k==='vid')?'شاهد الفيديو أولًا':'تفاعل مع النشاط أولًا'}</button>`:''}</div>`+(bi===B.length-1?lFoot(li,L.length,false,false,done):'')}
+const LACT=new Set(['vid','predict','recall','q','vline','fade','machine','slide','wex','pair','sort','err','_check']);
+const PRAISE=['أحسنت! أنجزت هذه الخطوة.','ممتاز، فهمت الفكرة. واصل.','رائع، تقدّمت خطوة جديدة.','عمل جميل! أنت على الطريق الصحيح.','أحسنت، كل خطوة تقرّبك من الإتقان.','ممتاز! هذا هو التفكير الصحيح.'];
+const praise=n=>PRAISE[Math.abs(n)%PRAISE.length];
 function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?' · '+AD(l.min)+' دقائق':''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>`}
 function lFoot(i,N,old,_,ok){return ok?`<div class="row mt12">${i<N-1?`<button class="btn" data-lf="${i}" data-nx="1">أنهيت الدرس: التالي ‹</button>`:`<button class="btn" data-lf="${i}">أنهيت الدروس</button>`}</div>`:''}
 function learnWire(app,st,draw,d){
   const sv=()=>{save()};
   app.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lo;st.li=i;sv();if(NAVCUR){NAVCUR.pre=NAVCUR.pre||(()=>{st.st=5;st.li=null});navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=5;st.li=i})}draw()});
   app.querySelectorAll('[data-lx]').forEach(b=>b.onclick=()=>{st.li=null;sv();draw()});
-  app.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{st.lb[st.li]=+b.dataset.bt;sv();draw()});
-  app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;st.ld[i]=1;st.li=b.dataset.nx&&i+1<d.learn.length?i+1:null;sv();draw()});
+  app.querySelectorAll('[data-bt],[data-bd]').forEach(b=>b.onclick=()=>{st.lb[st.li]=+(b.dataset.bt??b.dataset.bd);sv();draw()});
+  app.querySelectorAll('.vwrap[data-vk]').forEach(w=>{const k=w.dataset.vk;if(st.lk[k]!=null)return;
+    const ok=()=>{if(st.lk[k]!=null)return;st.lk[k]=1;st.lm=st.lm||{};st.lm[st.li]=Math.max(st.lm[st.li]||0,st.lb[st.li]+1);sv();
+      const nb=app.querySelector('[data-bt][data-nn]');if(nb){nb.disabled=false;nb.textContent=nb.dataset.nn}
+      const nd=app.querySelector(`[data-bd="${(st.lb[st.li]||0)+1}"]`);if(nd){nd.disabled=false;nd.classList.add('d')}
+      const p=praise(st.li+(st.lb[st.li]||0));toast(p);(st.lp=st.lp||{})[st.li+':'+(st.lb[st.li]||0)]=1;w.insertAdjacentHTML('beforeend',`<div class="lyay">✓ ${p}</div>`)};
+    w.addEventListener('lvfail',ok);const v=w.querySelector('video');
+    if(v){v.addEventListener('ended',ok);v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.85)ok()})}});
+  app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;if(!st.ld[i])toast('ممتاز! أنهيت درس «'+d.learn[i].t+'». '+(i+1<d.learn.length?'الدرس التالي بانتظارك.':'أنهيت كل دروس الوحدة.'));st.ld[i]=1;st.li=b.dataset.nx&&i+1<d.learn.length?i+1:null;sv();draw()});
   app.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{st.lk[b.dataset.mk]=+b.dataset.n;sv();draw(true)});
   app.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{const k=b.dataset.mi,a=st.lk[k]=st.lk[k]||[],n=+b.dataset.n;const i=a.indexOf(n);if(i>=0)a.splice(i,1);a.push(n);sv();draw(true)});
   app.querySelectorAll('[data-wx]').forEach(b=>b.onclick=()=>{const k=b.dataset.wx+':n';st.lk[k]=(st.lk[k]||0)+1;sv();draw(true)});
@@ -1735,6 +1758,12 @@ function tuQ(q,key,pick){const done=pick!=null,why=Array.isArray(q.why)?q.why:nu
    <div class="opts ${q.o.every(o=>o.length<=14&&!/[^؀-ۿ]{11,}/.test(o))?'g2':''}">${q.o.map((o,n)=>`<button class="opt ${done?(n===q.a?'ok':n===pick?'no':''):''}" data-n="${n}" ${done?'disabled':''}><i>${LET[n]}</i><span>${tx(o)}</span></button>`).join('')}</div>
    ${done?(why?`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة':'ليست هذه، الصحيحة ('+LET[q.a]+')'}</b> تفكير واضع السؤال في كل خيار:</div><ul class="tws">${q.o.map((o,n)=>`<li class="${n===q.a?'y':n===pick?'n':''}"><b>${LET[n]}</b><span>${tx(why[n])}</span></li>`).join('')}</ul>`
      :`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة.':'الصحيحة ('+LET[q.a]+').'}</b> ${tx(q.why)}</div>`):''}</section>`}
+/* تقدّم الطالب في التحصيلي: نقطة لكل درس (منجز أخضر، بدأه أصفر)، ونقطة لكل وحدة في لوحة المادة */
+function tuProg(u){const st=ROOT.tunit&&ROOT.tunit[u.id],L=(u.learn||[]).length,ld=st?Object.keys(st.ld||{}).filter(k=>st.ld[k]).length:0,fin=!!(st&&st.fin),N=L?6:5;
+  return{L,ld,fin,on:!!st,f:fin?1:st?Math.min(.95,((st.seen||[]).length-1+(L?ld/L:0))/N):0}}
+function tuLDots(u){const st=ROOT.tunit&&ROOT.tunit[u.id];return(u.learn||[]).length?`<div class="tdots" title="الدروس">${u.learn.map((l,i)=>`<i class="${st&&st.ld&&st.ld[i]?'d':st&&st.li===i||st&&st.lb&&st.lb[i]?'h':''}" title="${esc(l.t)}"></i>`).join('')}</div>`:''}
+function tuSubjProg(d){const P=d.units.map(tuProg),L=P.reduce((a,p)=>a+p.L,0),ld=P.reduce((a,p)=>a+p.ld,0),fu=P.filter(p=>p.fin||p.L&&p.ld>=p.L).length;
+  return{L,ld,fu,n:P.length,on:P.filter(p=>p.on).length,f:P.reduce((a,p)=>a+p.f,0)/P.length,dots:`<div class="tdots">${P.map((p,i)=>`<i class="${p.fin||p.L&&p.ld>=p.L?'d':p.on?'h':''}" title="${esc(d.units[i].t)}"></i>`).join('')}</div>`}}
 function tuScore(u){const st=ROOT.tunit&&ROOT.tunit[u.id];if(!st)return null;const a=Object.keys(st.pr).length,ok=u.pr.filter((q,i)=>st.pr[i]===q.a).length;return{a,ok,n:u.pr.length,fin:st.fin}}
 function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   if(sb&&!UID)return needFull('tsubj',a);
@@ -1746,7 +1775,7 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
      <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة. ${d.hint?tx(d.hint):'ابدأ من الأعلى، فأول الوحدات تجمع أكبر عدد من الأسئلة.'}</p></div></section>
      <section class="card mt12"><div class="tmh"><b>تقدّمك في المادة</b><span>${AD(done)} من ${AD(us.length)}</span></div><div class="bar mt8"><i style="width:${done*100/us.length}%"></i></div>
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
-     <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div></button>`}).join('')}</div>`;
+     <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div>${tuLDots(u)}</button>`}).join('')}</div>`;
     app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('tunit',{c:C.id,id:a.id,u:+b.dataset.u}))})}
 function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   if(sb&&!UID)return needFull('tunit',a);
