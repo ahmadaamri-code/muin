@@ -505,6 +505,14 @@ body.noscroll{overflow:hidden}
 .rdgo form{display:flex;gap:6px;align-items:center}.rdgo input{flex:1;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
 .rdgo .btn{width:auto;flex:none;padding:8px 16px;margin:0}.rdgo h4{margin:12px 0 6px;font-size:14px}.rdgl{display:flex;flex-wrap:wrap;gap:6px}.rdgl button{border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;background:#fff}.rdgl button:hover{border-color:var(--acc)}
 .pdfov.rdfs .pdfh,.pdfov.rdfs .bktabs{display:none}
+/* مكان شريط الأدوات: أعلى (الأصل) أو أسفل أو أحد الجانبين، ويُسحب من مقبضه */
+.rdgrip{cursor:grab;touch-action:none;color:#8FA39A!important;padding:7px 4px!important}.rdbar.drag{opacity:.85;transition:none}.rdbar.drag .rdgrip{cursor:grabbing}
+.rdbar.d-top,.rdbar.d-r,.rdbar.d-l{bottom:auto}.rdbar.d-bottom{flex-direction:column-reverse}
+.rdbar.d-r,.rdbar.d-l{left:auto;transform:translateY(-50%);flex-direction:row;align-items:center;max-width:none}.rdbar.d-r{right:8px}.rdbar.d-l{left:8px;flex-direction:row-reverse}
+.rdbar.d-r .rdt,.rdbar.d-l .rdt,.rdbar.d-r .rdo,.rdbar.d-l .rdo{flex-direction:column;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 150px)}
+.rdbar.d-r .rdt button span,.rdbar.d-l .rdt button span,.rdbar.d-r .rdhint,.rdbar.d-l .rdhint,.rdbar.d-r [data-act=fit],.rdbar.d-l [data-act=fit]{display:none}
+.rdbar.d-r .rdsep,.rdbar.d-l .rdsep{width:auto;height:1px;margin:3px 4px}.rdbar.d-r .rdt button,.rdbar.d-l .rdt button{padding:7px}.rdbar.d-r .rdt b,.rdbar.d-l .rdt b{min-width:0;font-size:11.5px}
+.rdr .pdfp[data-dock=top]{padding-top:76px;padding-bottom:60px}.rdr .pdfp[data-dock=r],.rdr .pdfp[data-dock=l]{padding-bottom:60px}
 .rdtt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rdnav{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex:none}
 .rdnav button,.rdhb{display:flex;align-items:center;gap:4px;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:5px 10px;font-size:13.5px;font-weight:600;flex:none;white-space:nowrap}
@@ -1515,11 +1523,11 @@ const RIC={hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',hl:'<path d="M9 15l-4 5h6l2-2"/><path d="M8 14l8-8 4 4-8 8z"/>',
   er:'<path d="M8 20h12"/><path d="M5 16l9-9 5 5-6 6H9z"/>',note:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
-  fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',pv:'<path d="M15 6l-6 6 6 6"/>',nx:'<path d="M9 6l6 6-6 6"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
+  fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',pv:'<path d="M15 6l-6 6 6 6"/>',nx:'<path d="M9 6l6 6-6 6"/>',grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
 const rsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${RIC[k]}</svg>`;
-let RD={tool:'hand',pc:0,hc:0,ps:1,hs:1,nc:0,zoom:1};
+let RD={tool:'hand',pc:0,hc:0,ps:1,hs:1,nc:0,zoom:1,dock:'top'};
 try{Object.assign(RD,JSON.parse(localStorage.getItem('muin_rd')||'{}'),{tool:'hand'})}catch(e){}
-const rdSaveCfg=()=>{try{localStorage.setItem('muin_rd',JSON.stringify({pc:RD.pc,hc:RD.hc,ps:RD.ps,hs:RD.hs,nc:RD.nc,zoom:RD.zoom}))}catch(e){}};
+const rdSaveCfg=()=>{try{localStorage.setItem('muin_rd',JSON.stringify({pc:RD.pc,hc:RD.hc,ps:RD.ps,hs:RD.hs,nc:RD.nc,zoom:RD.zoom,dock:RD.dock}))}catch(e){}};
 /* خط ناعم بنقاط وسطى */
 function rdStroke(cx,st,W,H){const P=st.pts;if(!P||!P.length)return;cx.save();
   if(st.t==='h'){cx.globalAlpha=.38;cx.globalCompositeOperation='multiply';cx.lineCap=P.length>1?'butt':'round'}else cx.lineCap='round';
@@ -1581,7 +1589,7 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
     if($('#bkbuy'))$('#bkbuy').onclick=()=>{closePdf();buyBook(id)};
     /* التكبير: عرض الصفحة = العرض المناسب × نسبة التكبير */
     const setZoom=(z,keep)=>{const r=box.scrollTop/(box.scrollHeight||1);RD.zoom=Math.min(3,Math.max(.5,Math.round(z*100)/100));
-      const bw=Math.min(box.clientWidth-16,820);box.style.setProperty('--pgw',Math.round(bw*RD.zoom)+'px');
+      const bw=Math.min(box.clientWidth-16-(RD.dock==='r'||RD.dock==='l'?Math.min(130,box.clientWidth*.3):0),820);box.style.setProperty('--pgw',Math.round(bw*RD.zoom)+'px');
       const zl=$('#rdz');if(zl)zl.textContent=AD(Math.round(RD.zoom*100))+'٪';if(keep!==false)box.scrollTop=r*box.scrollHeight;rdSaveCfg()};
     setZoom(RD.zoom,false);
     box.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(RD.zoom*(e.deltaY<0?1.1:.9))},{passive:false});
@@ -1592,17 +1600,27 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
     /* شريط الأدوات */
     const bar=$('#rdbar');
     const renderBar=()=>{const t=RD.tool,pal=t==='p'?RD_PEN:t==='h'?RD_HL:t==='note'?RD_NOTE:null,ci=t==='p'?RD.pc:t==='h'?RD.hc:RD.nc;
-      bar.innerHTML=`<div class="rdt">${[['hand','تصفّح'],['p','قلم'],['h','مظلّل'],['er','ممحاة'],['note','ورقة ملاحظة']].map(([k,l])=>`<button data-tl="${k}" class="${t===k?'on':''}" aria-pressed="${t===k}" title="${l}">${rsv(k==='p'?'pen':k==='h'?'hl':k)}<span>${l}</span></button>`).join('')}
+      bar.innerHTML=`<div class="rdt"><button class="rdgrip" title="اسحب الأدوات إلى أعلى الصفحة أو أسفلها أو أحد جانبيها" aria-label="انقل شريط الأدوات">${rsv('grip')}</button>${[['hand','تصفّح'],['p','قلم'],['h','مظلّل'],['er','ممحاة'],['note','ورقة ملاحظة']].map(([k,l])=>`<button data-tl="${k}" class="${t===k?'on':''}" aria-pressed="${t===k}" title="${l}">${rsv(k==='p'?'pen':k==='h'?'hl':k)}<span>${l}</span></button>`).join('')}
         <i class="rdsep"></i><button data-act="undo" title="تراجع"${undo.length?'':' disabled'}>${rsv('undo')}<span>تراجع</span></button>
         <i class="rdsep"></i><button data-act="zout" title="تصغير">${rsv('zout')}</button><b id="rdz">${AD(Math.round(RD.zoom*100))}٪</b><button data-act="zin" title="تكبير">${rsv('zin')}</button><button data-act="fit" title="بعرض الشاشة (0)">${rsv('fit')}</button><button data-act="fs" title="${fsOn()?'خروج من ملء الشاشة (F)':'ملء الشاشة (F)'}" aria-pressed="${fsOn()}">${rsv(fsOn()?'fsx':'fs')}</button></div>
        ${pal?`<div class="rdo">${pal.map((c,i)=>`<button class="rdc${i===ci?' on':''}" data-c="${i}" style="--c:${c}" aria-label="لون ${AD(i+1)}"></button>`).join('')}
         ${t==='p'||t==='h'?`<i class="rdsep"></i>${[0,1,2].map(i=>`<button class="rds${i===(t==='p'?RD.ps:RD.hs)?' on':''}" data-s="${i}" aria-label="سماكة ${AD(i+1)}"><i style="width:${[5,9,14][i]}px;height:${[5,9,14][i]}px;background:${pal[ci]}"></i></button>`).join('')}`:''}
         ${t==='note'?'<span class="rdhint">المس الصفحة حيث تريد الورقة</span>':''}</div>`:t==='er'?'<div class="rdo"><span class="rdhint">مرّر على الخط لتمسحه</span></div>':''}`;
+      /* السحب من المقبض: يتبع الإصبع، ثم يستقر عند أقرب حافة */
+      const g=bar.querySelector('.rdgrip');g.onpointerdown=e=>{e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}const R=ov.getBoundingClientRect(),br=bar.getBoundingClientRect(),dx=e.clientX-br.left,dy=e.clientY-br.top;let moved=false;
+        g.onpointermove=ev=>{if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<5)return;moved=true;bar.classList.add('drag');
+          bar.style.cssText=`left:${Math.max(0,Math.min(R.width-br.width,ev.clientX-dx-R.left))}px;top:${Math.max(0,Math.min(R.height-br.height,ev.clientY-dy-R.top))}px;right:auto;bottom:auto;transform:none`};
+        g.onpointerup=g.onpointercancel=ev=>{g.onpointermove=g.onpointerup=g.onpointercancel=null;bar.classList.remove('drag');
+          if(!moved){toast('اسحب هذا المقبض لتنقل الأدوات إلى أعلى الصفحة أو أسفلها أو أحد جانبيها');return}
+          const bb=box.getBoundingClientRect(),x=(ev.clientX-bb.left)/bb.width,y=(ev.clientY-bb.top)/bb.height;
+          RD.dock=[['top',y],['bottom',1-y],['l',x*1.6],['r',(1-x)*1.6]].sort((a,c)=>a[1]-c[1])[0][0];rdSaveCfg();dockBar();setZoom(RD.zoom)}};
       bar.querySelectorAll('[data-tl]').forEach(x=>x.onclick=()=>{RD.tool=x.dataset.tl;box.classList.toggle('drawing',RD.tool!=='hand');renderBar()});
       bar.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const i=+x.dataset.c;if(t==='p')RD.pc=i;else if(t==='h')RD.hc=i;else RD.nc=i;rdSaveCfg();renderBar()});
       bar.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const i=+x.dataset.s;if(t==='p')RD.ps=i;else RD.hs=i;rdSaveCfg();renderBar()});
       bar.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{const a=x.dataset.act;if(a==='zin')setZoom(RD.zoom*1.25);if(a==='zout')setZoom(RD.zoom/1.25);if(a==='fit')setZoom(1);if(a==='undo')doUndo();if(a==='fs')fsToggle()})};
-    box.classList.toggle('drawing',RD.tool!=='hand');renderBar();
+    const dockBar=()=>{const d=['top','bottom','r','l'].includes(RD.dock)?RD.dock:'top';bar.className='rdbar d-'+d;bar.style.cssText='';box.dataset.dock=d;
+      if(d==='top')bar.style.top=(box.offsetTop+8)+'px';else if(d!=='bottom')bar.style.top=(box.offsetTop+box.clientHeight/2)+'px'};
+    box.classList.toggle('drawing',RD.tool!=='hand');renderBar();dockBar();setZoom(RD.zoom,false);
     /* الرسم على صفحة */
     const paint=el=>{const n=+el.dataset.n,cv=el.querySelector('.ink'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);((NOTES[n]||{}).s||[]).forEach(st=>rdStroke(cx,st,cv.width,cv.height))};
     const doUndo=()=>{const u=undo.pop();if(!u)return renderBar();const d=pg(u.n);
@@ -1677,7 +1695,7 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
         ${lst('صفحات وضعت عليها علامة',bms)}${lst('صفحات فيها ملاحظاتك',nts)}${bms.length||nts.length?'':'<p class="muted mt8">ضع علامة على أي صفحة من زر «علامة» أعلى القارئ، فتجدها هنا.</p>'}`;
       gp.hidden=false;gp.querySelectorAll('[data-gp]').forEach(x=>x.onclick=()=>{goPage(+x.dataset.gp);gp.hidden=true})};
     box.addEventListener('pointerdown',()=>{gp.hidden=true});
-    api={refit:()=>setZoom(RD.zoom),zoom:z=>setZoom(z),undo:doUndo,bm:toggleBm,step};
+    api={refit:()=>{dockBar();setZoom(RD.zoom)},zoom:z=>setZoom(z),undo:doUndo,bm:toggleBm,step};
     const last=+(localStorage.getItem(lastK)||0);if(last>1&&last<=smp){goPage(last);toast('تابعت من حيث توقفت: صفحة '+AD(last+OFF))}track();
     let q=[],t=null;
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)q.push(en.target)});
