@@ -522,6 +522,29 @@ body.noscroll{overflow:hidden}
 /* لون الصفحة: دافئ أو ليلي (يُغيّر صورة الصفحة فقط، وتبقى ألوان القلم كما هي) */
 .pdfp[data-th=warm] .pim{filter:sepia(.32) brightness(.98)}.pdfp[data-th=dark] .pim{filter:invert(.9) hue-rotate(180deg) brightness(.95)}.pdfp[data-th=dark] .bkpg.ok{background:#1a1a1a}
 .rdgo{width:min(400px,calc(100% - 20px));max-height:78vh;padding:0;display:flex;flex-direction:column}.rdgo[hidden]{display:none}
+/* اختبار الوحدة بصفحة الكتاب */
+.xbar{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:16px;padding:10px 14px;margin-bottom:14px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.xbar .btn{margin-inline-start:auto;width:auto;padding:9px 18px}.xclk{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.xclk svg{width:22px;height:22px;color:#FFC233}
+.xclk.low{color:#FFB4A8;animation:pls2 1s ease-in-out infinite}@keyframes pls2{50%{opacity:.6}}.xcnt,.xmsg{color:#C9D9D1;font-size:14px}
+.xbar.fin{position:static;background:#fff;color:var(--ink);border:2px solid var(--navy)}.xres b{font-size:24px;color:var(--navy);display:block;line-height:1.1}.xres span{font-size:13px;color:var(--soft)}.xbar.fin .xmsg{color:var(--soft)}
+.xpage{background:#fff;color:#1A1D21;max-width:880px;margin:0 auto;padding:34px 42px 48px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 40px rgba(0,0,0,.1);border-radius:4px;font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif;font-size:16px;line-height:1.8}
+.xrh{display:flex;justify-content:space-between;font-size:12px;color:#5B6470;border-bottom:.5px solid #D5D9DE;padding-bottom:8px;margin-bottom:18px;font-family:"IBM Plex Sans Arabic",sans-serif}
+.xst{display:flex;align-items:baseline;gap:10px;font-size:22px;font-weight:700;padding-bottom:6px;border-bottom:1px solid #1A1D21;margin-bottom:12px;font-family:"IBM Plex Sans Arabic",sans-serif}.xst span{color:#C0571F;font-weight:500}.xst small{margin-inline-start:auto;font-size:13px;color:#5B6470;font-weight:400}
+.xintro ul{padding-inline-start:22px;margin-top:6px}.xintro li{margin-bottom:6px}
+.xqs{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;align-items:start}
+.xlv{grid-column:1/-1;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;color:#C0571F;font-size:14px;margin:14px 0 2px;border-bottom:.5px solid #E4E7EB;padding-bottom:3px}
+.xq{padding:10px 0 12px;border-bottom:.5px dashed #E4E7EB;scroll-margin-top:90px}.xq.open{grid-column:1/-1;background:#FBFAF6;border-radius:10px;padding:12px 14px;border:1px solid #E8E1CF}
+.xqt{display:flex;gap:8px}.xqt>b{color:#C0571F;font-family:"IBM Plex Sans Arabic",sans-serif;min-width:22px}
+.xos{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:6px 30px 0 0}.xos.four{grid-template-columns:repeat(4,auto);justify-content:start}.xos.one{grid-template-columns:1fr}
+.xo{display:flex;gap:5px;align-items:baseline;text-align:start;padding:4px 8px;border-radius:8px;border:1.5px solid transparent;font:inherit;color:inherit;line-height:1.6;background:none}
+.xo i{font-style:normal;font-weight:700;color:#5B6470}.xo:not(:disabled):hover{background:#F3F0E6}.xo.pk{border-color:var(--navy);background:#E8F3EE}.xo.pk i{color:var(--navy)}
+.xo.ok{background:#E3F5EA;border-color:#16A36B}.xo.ok i{color:#16A36B}.xo.no{background:#FDE8E6;border-color:#E04848;text-decoration:line-through;text-decoration-color:rgba(224,72,72,.5)}.xo:disabled{cursor:default}
+.xq.ok .xqt>b::after{content:" ✓";color:#16A36B}.xq.no .xqt>b::after{content:" ✗";color:#E04848}.xq.skip .xqt>b::after{content:" –";color:#8A939C}
+.xsb{margin:8px 30px 0 0;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13.5px;font-weight:700;color:var(--navy);background:#EEF4F1;border-radius:20px;padding:5px 14px}.xsb:hover{background:#DDEBE3}
+.xsol{margin:10px 30px 0 0;padding:12px 14px;background:#fff;border-radius:10px;border:1px solid #E4E7EB;font-size:15.5px}.xsol h5{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;margin:10px 0 4px;color:var(--navy)}
+.xans{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px}.xans b{color:#16A36B}.xwhy{list-style:none;padding:0;margin:0}.xwhy li{padding:5px 8px;border-radius:8px;margin-bottom:3px}.xwhy li.ok{background:#E3F5EA}.xwhy li.no{background:#FDE8E6}.xwhy i{font-style:normal;font-weight:700}
+.xmln{margin-inline-start:6px}
+@media (max-width:720px){.xpage{padding:20px 16px 32px;font-size:15.5px}.xqs{grid-template-columns:1fr}.xos{margin-inline-start:0;margin-right:22px}.xos.four{grid-template-columns:1fr 1fr}.xbar{top:4px}.xclk{font-size:19px}.xcnt{font-size:12.5px}}
 #bkback{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:55;display:flex;align-items:stretch;background:#14372B;color:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden;animation:bkin .25s ease-out}
 @keyframes bkin{from{transform:translateY(16px);opacity:0}}
 .bkbk{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;text-align:start}.bkbk svg{width:24px;height:24px;color:#F2C14E;flex:none}.bkbk span{display:flex;flex-direction:column;line-height:1.35}.bkbk b{font-size:14.5px}.bkbk small{font-size:12px;color:#BFD3CA}
@@ -978,7 +1001,7 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
   SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
   S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
-const OPEN_ROUTES=['store','checkout','home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag','growth','retest','tplan'];
+const OPEN_ROUTES=['store','checkout','home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag','growth','retest','tplan','texam'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
@@ -1213,7 +1236,7 @@ function openItem(x){if(x.k==='l')go('lesson',{u:x.u,i:x.i});else if(x.k==='s')g
 /* ---------- router ---------- */
 let route='home';
 const NAV={};let NAVN=0,NAVPOP=false,NAVCUR=null;
-const NOKEEP=['practice','diag','retest','result','login','newpass','unlock','nick','admin','pickDiag'];
+const NOKEEP=['texam','practice','diag','retest','result','login','newpass','unlock','nick','admin','pickDiag'];
 function navPush(r,arg,pre){if(!NOKEEP.includes(r))try{sessionStorage.setItem('muin_last',JSON.stringify({r,arg:arg||null}))}catch(e){}const same=NAVCUR&&NAVCUR.r===r&&JSON.stringify(NAVCUR.arg||null)===JSON.stringify(arg||null)&&!pre;const n=++NAVN;NAV[n]=NAVCUR={r,arg,pre};
   try{const url=location.pathname+(r==='admin'?'#admin':'');if(!history.state||!history.state.mu||same)history.replaceState({mu:n},'',url);else history.pushState({mu:n},'',url)}catch(e){}}
 window.addEventListener('popstate',e=>{const n=e.state&&e.state.mu,en=n&&NAV[n];if(!en){if(n)start();return}NAVCUR=en;NAVPOP=true;try{en.pre&&en.pre()}catch(_){}go(en.r,en.arg);NAVPOP=false});
@@ -1232,11 +1255,11 @@ function go(r,arg){
   renderAcct();renderFoot();renderPrev(r);
   const tabOf={dash:'dash',plan:'plan',setup:'plan',learn:'learn',unit:'learn',strat:'learn',strats:'learn',train:'train'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
-  $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto','store'].includes(r)));
+  $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj','texam'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto','store'].includes(r)));
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
   app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','retest','growth','practice','lesson','result','howto','setup','unlock','nick','tunit','checkout'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
-  ({store,checkout,home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj,pickDiag,growth,retest,tplan})[r](arg)}
+  ({store,checkout,home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj,pickDiag,growth,retest,tplan,texam})[r](arg)}
 let CRUMBS=[];
 function crumb(items){CRUMBS=items;return`<nav class="crumb mb8">${items.map((x,i)=>i<items.length-1&&x[1]?`<button data-cr="${i}">${tx(x[0])}</button><span>‹</span>`:`<b>${tx(x[0])}</b>`).join('')}</nav>`}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cr]');if(c){const f=CRUMBS[+c.dataset.cr];if(f&&f[1])f[1]();return}});
@@ -1271,7 +1294,7 @@ function renderAcct(){const a=$('#acct');if(!a)return;
     $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('pickDiag')}
 document.addEventListener('click',e=>{if(!e.target.closest('#acct'))closeMenu()});
 const QROUTES=['dash','plan','setup','learn','unit','strat','strats','train']; // صفحات القدرات التي يظهر فيها شريط الدورة
-const GOF={admin:'admin',home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing',checkout:'pricing',store:'store'};
+const GOF={texam:'courses',admin:'admin',home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing',checkout:'pricing',store:'store'};
 QROUTES.concat(['lesson','practice']).forEach(r=>GOF[r]='courses');
 function renderGnav(r){const g=$('#gnav');if(!g)return;
   const L=IS_ADMIN?(isPrev()?[['home','home','الرئيسية'],['courses','book','البرامج'],['store','bag','المتجر']]:[['admin','chart','لوحة المالك'],['home','home','الواجهة']]):S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['board','board','لوحتي'],['store','bag','المتجر']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات'],['store','bag','المتجر']];
@@ -1582,7 +1605,7 @@ const RD_W={p:[.0022,.0042,.0075],h:[.012,.02,.03]};
 const RIC={hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.5-1.7L8 16"/>',
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',hl:'<path d="M9 15l-4 5h6l2-2"/><path d="M8 14l8-8 4 4-8 8z"/>',
   er:'<path d="M8 20h12"/><path d="M5 16l9-9 5 5-6 6H9z"/>',note:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
-  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
+  clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
   fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',pv:'<path d="M15 6l-6 6 6 6"/>',nx:'<path d="M9 6l6 6-6 6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',play:'<path d="M7 5l12 7-12 7z"/>',qz:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
 const rsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${RIC[k]}</svg>`;
 let RD={tool:'hand',pc:0,hc:0,ps:1,hs:1,nc:0,zoom:1,dock:'top'};
@@ -1686,7 +1709,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     box.querySelectorAll('[data-dvr]').forEach(x=>x.onclick=async()=>{x.disabled=true;const {data}=await sb.rpc('book_device_remove',{p_device:x.dataset.dvr});
       if(data&&data.ok){toast('أُزيل الجهاز. يُفتح الكتاب كاملًا هنا.');openBook(id,P[pi].id,curN)}else{x.disabled=false;toast(data&&data.next?'يمكنك الاستبدال من جديد في '+fdAr(data.next):'تعذّر الإزالة. حاول مرة أخرى.')}});
     /* من الكتاب إلى الموقع: شرح الدرس وتدريبه */
-    const toSite=(code,prac)=>{closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});if(tah)return go('tunit',{c:'tahsili',id:p.id,u:+code-1});const [u,i]=code.split('.').map(n=>+n-1);
+    const toSite=(code,prac)=>{closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});if(tah)return go(prac?'texam':'tunit',{c:'tahsili',id:p.id,u:+code-1});const [u,i]=code.split('.').map(n=>+n-1);
       useSec(p.id==='verbal'?'v':'q').then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك.');if(prac&&FULL&&U[u]&&U[u].ls[i])go('practice',{kind:'lesson',u,i,refs:pickQs(u,i)});else go('lesson',{u,i})})};
     box.querySelectorAll('[data-lsv]').forEach(x=>x.onclick=()=>toSite(x.dataset.lsv,false));box.querySelectorAll('[data-lsq]').forEach(x=>x.onclick=()=>toSite(x.dataset.lsq,true));
     /* التكبير: عرض الصفحة = العرض المناسب × نسبة التكبير */
@@ -2541,6 +2564,65 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
      <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div>${tuLDots(u)}</button>`}).join('')}</div>`;
     $('#tpl').onclick=()=>go('tplan');
     app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('tunit',{c:C.id,id:a.id,u:+b.dataset.u}))})}
+/* ---------- اختبار الوحدة بصفحة الكتاب: الأسئلة بترتيب الكتاب وأرقامه، بمؤقت تنازلي، ولا تظهر الإجابات إلا بعد التسليم ---------- */
+const XM_SND={};          /* أصوات مسجلة لاحقًا: {5:'site-media/exam/5.mp3',1:'...',0:'...'}؛ وإلى ذلك صوت المتصفح */
+const XM_SAY={5:'بقيت خمس دقائق',1:'بقيت دقيقة واحدة',0:'انتهى الوقت'};
+let XM_T=null;
+function xmChime(){try{const A=window.AudioContext||window.webkitAudioContext;const c=new A(),t=c.currentTime;[880,660].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,t+i*.22);g.gain.exponentialRampToValueAtTime(.25,t+i*.22+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.22+.35);o.start(t+i*.22);o.stop(t+i*.22+.4)})}catch(e){}}
+function xmSay(k){toast(XM_SAY[k]);const u=XM_SND[k];
+  if(u){const a=new Audio(u);a.play().catch(()=>xmTTS(k));return}xmChime();setTimeout(()=>xmTTS(k),700)}
+function xmTTS(k){try{const ss=window.speechSynthesis;if(!ss)return;const m=new SpeechSynthesisUtterance(XM_SAY[k]);m.lang='ar-SA';const v=ss.getVoices().find(v=>/^ar/i.test(v.lang));if(v)m.voice=v;m.rate=.95;ss.cancel();ss.speak(m)}catch(e){}}
+const xmClock=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return AD(Math.floor(t/60))+':'+AD(String(t%60).padStart(2,'0'))};
+function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
+  app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الاختبار...</p></section>';
+  tuLoad(a.id).then(S0=>{if(route!=='texam')return;const d=S0&&S0.units[a.u|0];
+    if(!d){app.innerHTML='<section class="card center"><h2>تعذّر تحميل الاختبار</h2><p class="muted mt8">تحقق من اتصالك ثم حاول مرة أخرى.</p></section>';return}
+    const st=tuSt(d.id),n=(a.u|0)+1;
+    /* ترتيب الكتاب: حسب المستوى، وداخل المستوى كما في المصدر، فتطابق الأرقام أرقام الكتاب */
+    const Q=d.pr.map((q,i)=>({q,i})).sort((x,y)=>((x.q.lv||0)-(y.q.lv||0))||((x.q.hot?1:0)-(y.q.hot?1:0))||x.i-y.i);
+    const dur=Math.max(10,Math.ceil(Q.length/5)*5)*60000;
+    const LVN={1:'أسئلة مباشرة',2:'أسئلة فهم',3:'أسئلة تطبيقية',4:'أسئلة تحتاج إلى تفكير'};
+    let X=st.xm;if(!X||X.u!==n){X=st.xm={u:n,p:{},t0:0,dur,fin:0}}
+    let open=-1;
+    const left=()=>X.t0?X.dur-(Date.now()-X.t0):X.dur;
+    const finish=(auto)=>{if(X.fin)return;clearInterval(XM_T);X.fin=Date.now();X.used=Math.min(X.dur,X.fin-X.t0);
+      st.pr=Object.assign({},st.pr,X.p);save();if(auto)xmSay(0);draw();window.scrollTo({top:0,behavior:'smooth'})};
+    const tick=()=>{if(route!=='texam'||X.fin){clearInterval(XM_T);return}const l=left(),el=$('#xmclk');
+      if(el){el.textContent=xmClock(l);el.parentNode.classList.toggle('low',l<=300000)}
+      X.said=X.said||{};if(l<=300000&&l>240000&&!X.said[5]&&X.dur>300000){X.said[5]=1;xmSay(5)}if(l<=60000&&l>0&&!X.said[1]){X.said[1]=1;xmSay(1)}
+      if(l<=0)finish(true)};
+    const opt=(k,o,j)=>{const p=X.p[Q[k].i],fin=!!X.fin,a_=Q[k].q.a;
+      const cls=fin?(j===a_?'ok':j===p?'no':''):(j===p?'pk':'');
+      return`<button class="xo ${cls}" data-k="${k}" data-j="${j}" ${fin||!X.t0?'disabled':''}><i>${LET[j]})</i><span>${tx(o)}</span></button>`};
+    const sol=k=>{const q=Q[k].q,why=q.why,p=X.p[Q[k].i];
+      return`<div class="xsol"><div class="xans">الإجابة الصحيحة: <b>(${LET[q.a]}) ${tx(q.o[q.a])}</b>${p==null?' · لم تُجب عن هذا السؤال':p===q.a?' · إجابتك صحيحة':` · اخترت (${LET[p]})`}</div>
+        ${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}
+        ${Array.isArray(why)?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===p?'no':''}"><i>${LET[j]})</i> ${tx(why[j]||'')}</li>`).join('')}</ul>`
+          :`<h5>الحل والمبرر</h5><p>${tx(why||'')}</p>`}
+        ${q.vid?`<div class="vid mt8"><video data-lv="${esc(q.vid)}" controls preload="none" playsinline controlslist="nodownload"></video></div>`:''}</div>`};
+    const draw=()=>{const fin=!!X.fin,ans=Object.keys(X.p).length,ok=Q.filter(o=>X.p[o.i]===o.q.a).length,pc=Math.round(100*ok/Q.length);
+      let lv=0,body='';Q.forEach((o,k)=>{if(o.q.lv!==lv){lv=o.q.lv;body+=`<div class="xlv">${LVN[lv]||''}</div>`}
+        const p=X.p[o.i],cls=fin?(p===o.q.a?'ok':p==null?'skip':'no'):'';
+        body+=`<div class="xq ${cls} ${open===k?'open':''}" id="xq${k}"><div class="xqt"><b>${AD(k+1)}</b><div>${o.q.fig?tuFig(o.q.fig):''}${tx(o.q.q)}</div></div>
+          <div class="xos ${o.q.o.every(x=>String(x).length<=16)?'four':o.q.o.some(x=>String(x).length>34)?'one':''}">${o.q.o.map((x,j)=>opt(k,x,j)).join('')}</div>
+          ${fin?`<button class="xsb" data-s="${k}" aria-expanded="${open===k}">${open===k?'إخفاء الحل':'الحل الموسّع مع المبرر'}</button>${open===k?sol(k):''}`:''}</div>`});
+      app.innerHTML=`${crumb([['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
+       <div class="xbar ${fin?'fin':''}">${fin?`<div class="xres"><b>${AD(ok)} من ${AD(Q.length)}</b><span>${AD(pc)}٪ · في ${xmClock(X.used||0)} دقيقة</span></div><span class="xmsg">${pc>=70?'أحسنت. راجع حلول ما أخطأت فيه.':'افتح الحل الموسّع تحت كل سؤال أخطأت فيه، ثم أعد الاختبار.'}</span><button class="btn sec" id="xre">أعد الاختبار</button>`
+         :X.t0?`<div class="xclk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><b id="xmclk">${xmClock(left())}</b></div><span class="xcnt">أجبت عن ${AD(ans)} من ${AD(Q.length)}</span><button class="btn" id="xend">سلّم الإجابات</button>`
+         :`<div class="xclk"><b>${xmClock(X.dur)}</b></div><span class="xcnt">${AD(Q.length)} سؤالًا · تظهر الإجابات والحلول بعد التسليم</span><button class="btn" id="xgo">ابدأ الاختبار</button>`}</div>
+       <article class="xpage"><header class="xrh"><span>الوحدة ${AD(n)}: ${tx(d.t)}</span><span>${tx(S0.subj)}</span></header>
+        <h3 class="xst"><span>اختبار</span>تمارين الوحدة<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
+        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
+       </article>`;
+      if($('#xgo'))$('#xgo').onclick=()=>{X.t0=Date.now();X.p={};X.said={};save();xmTTS0();draw();clearInterval(XM_T);XM_T=setInterval(tick,1000)};
+      if($('#xend'))$('#xend').onclick=()=>{const m=Q.length-Object.keys(X.p).length;if(m&&!confirm(`لم تُجب عن ${AD(m)} ${m===1?'سؤال':'أسئلة'}. هل تسلّم الآن؟`))return;finish(false)};
+      if($('#xre'))$('#xre').onclick=()=>{X=st.xm={u:n,p:{},t0:0,dur,fin:0};open=-1;save();draw()};
+      app.querySelectorAll('.xo').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;X.p[Q[k].i]=j;save();
+        b.parentNode.querySelectorAll('.xo').forEach(x=>x.classList.toggle('pk',x===b));const c=$('.xcnt');if(c)c.textContent=`أجبت عن ${AD(Object.keys(X.p).length)} من ${AD(Q.length)}`});
+      app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;open=open===k?-1:k;const y=b.closest('.xq').getBoundingClientRect().top;draw();
+        const e=$('#xq'+k);if(e){const ny=e.getBoundingClientRect().top;window.scrollBy(0,ny-y)}});};
+    const xmTTS0=()=>{try{speechSynthesis&&speechSynthesis.getVoices()}catch(e){}};
+    draw();clearInterval(XM_T);if(X.t0&&!X.fin){if(left()<=0)finish(true);else XM_T=setInterval(tick,1000)}})}
 function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   if(sb&&!UID)return needFull('tunit',a);
   app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الوحدة...</p></section>';
@@ -2565,11 +2647,11 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
       const inL=s===5&&st.li!=null&&d.learn&&d.learn[st.li];
       app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
-       ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p><span data-bkl="tahsili|${a.id}|${(a.u|0)+1}"></span></div></section>
+       ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p><span data-bkl="tahsili|${a.id}|${(a.u|0)+1}"></span> <button class="bkln xmln" id="xmgo">${rsv('clock')} اختبار الوحدة بصفحة الكتاب</button></div></section>
        <nav class="tsteps">${ORD.map((i,j)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(j+1)}</b>${TSTEPS[i]}</button>`).join('')}</nav>`}
        ${body}
        ${s===5&&st.li!=null?'':`<div class="row mt16">${pos>0?`<button class="btn sec" data-t="${ORD[pos-1]}">‹ ${TSTEPS[ORD[pos-1]]}</button>`:''}${pos<ORD.length-1?`<button class="btn" data-t="${ORD[pos+1]}">التالي: ${TSTEPS[ORD[pos+1]]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`}`;
-      bookLinks();app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p0=st.st,l0=st.li,n0=+b.dataset.t;if(NAVCUR&&n0!==p0){if(!NAVCUR.pre)NAVCUR.pre=()=>{st.st=p0;st.li=l0};navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=n0;st.li=null})}st.st=n0;st.li=n0===5?st.li:st.li;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
+      bookLinks();if($('#xmgo'))$('#xmgo').onclick=()=>go('texam',{c:'tahsili',id:a.id,u:a.u|0});app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p0=st.st,l0=st.li,n0=+b.dataset.t;if(NAVCUR&&n0!==p0){if(!NAVCUR.pre)NAVCUR.pre=()=>{st.st=p0;st.li=l0};navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=n0;st.li=null})}st.st=n0;st.li=n0===5?st.li:st.li;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
       app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');st[k][i]=+b.dataset.n;const q=(d[k]||[])[i];if(q)logAns('t_'+a.id,d.id+'.'+k+'.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
       app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ls;st.lr[i]=(st.lr[i]||0)+1;save();draw(true)});
       if(s===5)learnWire(app,st,draw,d);
