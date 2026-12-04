@@ -921,7 +921,8 @@ function record(ref,ok,pick,it){const u=unitOf(ref);if(u!=null){const s=stat(u);
   save()}
 
 /* ---------- mastery ---------- */
-function diagScore(u){if(!S.diag)return null;return S.diag.ans.filter((a,k)=>DIAG[k].u===u&&a===1).length}
+const ready=()=>!!(S.diag&&S.diag.done||S.noDiag); // دخل المنصة: أنهى التشخيص أو اختار أن يؤجّله
+function diagScore(u){if(!S.diag||!S.diag.done)return null;return S.diag.ans.filter((a,k)=>DIAG[k].u===u&&a===1).length}
 function mastery(u){const d=diagScore(u);const s=S.stats[u]||{n:0,c:0};const prior=d==null?.5:d/3;return(prior*3+s.c)/(3+s.n)}
 function pathOf(u){const d=diagScore(u);return d==null?1:d>=3?2:d===2?1:0}
 const PATHN=['المسار الكامل','المسار المتوسط','المسار السريع'];
@@ -989,12 +990,12 @@ function go(r,arg){
     if(r==='lesson'&&isLocked(arg.u,arg.i))return go(TRIAL_LEFT>0?'unlock':'pricing',TRIAL_LEFT>0?arg:{why:'trial'});
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
   if(!NAVPOP)navPush(r,arg);route=r;window.scrollTo(0,0);closeMenu();
-  const inApp=!!(S.user&&S.diag&&S.diag.done&&!['admin','diag','retest','lesson','practice','login','newpass','tunit','tsubj'].includes(r));
+  const inApp=!!(S.user&&ready()&&!['admin','diag','retest','lesson','practice','login','newpass','tunit','tsubj'].includes(r));
   $('#tabs').classList.toggle('hide',!inApp);document.body.classList.toggle('inapp',inApp);document.body.classList.toggle('r-home',r==='home');
   renderAcct();renderFoot();
   const tabOf={dash:'dash',plan:'plan',learn:'learn',unit:'learn',lesson:'learn',strat:'learn',strats:'learn',train:'train',practice:'train',board:'board',growth:'board',retest:'board'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
-  $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj'].includes(r)||!!(S.user&&S.diag&&S.diag.done&&!['home','course','courses','privacy','quant','howto'].includes(r)));
+  $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto'].includes(r)));
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
   app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','retest','growth','practice','lesson','result','howto','setup','unlock','nick','tunit'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
@@ -1020,7 +1021,7 @@ function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}UID=nul
 function renderAcct(){const a=$('#acct');if(!a)return;
   if(S.user){const n=S.user.name||'طالب';
     a.innerHTML=`<button class="uchip" id="ub" aria-haspopup="true"><span class="av">${esc(n.trim()[0]||'م')}</span><span class="un">${esc(n)}</span></button>
-    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${S.diag&&S.diag.done?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="courses">${IC.book}دوراتي</button><button data-go="board">${IC.board}لوحتي</button>${S.diag&&S.diag.done?`<button data-go="plan">${IC.plan}خطتي</button>`:''}<button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
+    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${ready()?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="courses">${IC.book}دوراتي</button><button data-go="board">${IC.board}لوحتي</button>${ready()?`<button data-go="plan">${IC.plan}خطتي</button>`:''}<button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout}
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
@@ -1049,8 +1050,10 @@ function chalRef(){ // one question per day, from lessons already reached (or th
   let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))%100003;return pool[h%pool.length]}
 function ring(v,max,label,sub){const r=34,c=2*Math.PI*r,p=max?Math.max(0,Math.min(1,v/max)):0;
   return`<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" stroke="rgba(255,255,255,.14)" stroke-width="7" fill="none"/><circle cx="42" cy="42" r="${r}" stroke="#F29A38" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 42 42)"/></svg><div><b>${label}</b><span>${sub}</span></div></div>`}
+function diagNudge(){const at=S.diag?S.diag.ans.filter(a=>a!=null).length:0;
+  return`<section class="card nxd mb12"><div><b>خطتك الآن عامة</b><p class="muted">${at?`أجبت ${AD(at)} من ${AD(DIAG_N)} في التشخيص. أكمله`:`أجرِ التشخيص (نحو ${AD(DIAG_MIN)} دقيقة)`} لنعرف أي الوحدات تختصرها وأيها تحتاج وقتًا أطول، فنخصّص خطتك لك.</p></div><button class="btn sec" data-go="diagIntro">${at?'أكمل التشخيص':'ابدأ التشخيص'}</button></section>`}
 function dash(){
-  if(!S.user)return go('home');if(!S.diag||!S.diag.done)return go('diagIntro');if(!S.planStart)return go('setup');
+  if(!S.user)return go('home');if(!ready())return go('diagIntro');if(!S.planStart)return go('setup');
   visit();const P=buildPlan();const T=todayTask(P);const st=streakNow();const hr=new Date().getHours();
   const left=S.exam?Math.max(0,Math.ceil((parseD(S.exam)-new Date())/864e5)):null;const total=P.days;
   const dn=P.items.filter(itemDone).length;const open=S.mist.filter(m=>!m.fixed);const est=Math.round(overall()*100);S.mpct=est;
@@ -1070,6 +1073,7 @@ function dash(){
      <p class="muted">${nx.k==='l'?'الدرس '+AD((nx.u+1)+'.'+(nx.i+1))+' · '+U[nx.u].n:nx.k==='s'?'أسلوب حل':'اختبار شامل'}${T.next.length>1?' · و'+AD(T.next.length-1)+' '+(T.next.length-1===1?'مهمة أخرى':'مهام أخرى')+' اليوم':''}</p>
      <button class="btn mt12" id="go1">${nx.k==='t'?'ابدأ الاختبار':'ابدأ الآن'}</button>`:`<h2>أنهيت خطتك كلها</h2><p class="muted">أعد الاختبارات الشاملة، وراجع «أخطائي».</p><button class="btn mt12" data-go="train">إلى التدريب</button>`}
      <div class="bar mt12"><i style="width:${dn/P.items.length*100}%"></i></div><p class="muted mt8">أنجزت ${AD(dn)} من ${AD(P.items.length)} مهمة في خطتك · <a href="#" data-go="plan">اعرض الخطة</a></p></section>
+  ${S.diag&&S.diag.done?'':diagNudge()}
   ${answered<15?`<div class="tip"><b>هدفك هذا الأسبوع</b>أنجز ${AD(Math.max(3,Math.round(P.perDay*6)))} مهام من خطتك. درجتك المتوقعة تظهر بعد أن تحل ${AD(15)} سؤالًا في التدريب (حللت ${AD(answered)}).</div>`:`<div class="minis"><button class="mini" data-go="board"><span>درجتك المتوقعة الآن</span><b>${AD(est)}<small> من ١٠٠</small></b></button><button class="mini" data-go="plan"><span>إنجاز الخطة</span><b>${AD(Math.round(dn/P.items.length*100))}٪</b></button><button class="mini" data-go="train"><span>أخطاء مفتوحة</span><b>${AD(open.length)}</b></button></div>`}
   <section class="card chal"><div class="chh"><span class="lbl">${IC.bolt} تحدي اليوم</span><span class="muted">${cDone?(S.chal.ok?'أجبت صحيحًا ✓':'حاول غدًا من جديد'):'سؤال واحد، دقيقة واحدة'}</span></div><div id="cq"></div><div id="cf"></div></section>
   ${hasVid('weekly')?`<section class="card">${videoHTML('weekly','فيديو الأسبوع')}</section>`:''}
@@ -1111,7 +1115,7 @@ function myCourses(){const ks=new Set([...(S.courses||[]),...Object.keys(S.wait|
   return[...ks].map(k=>{const [c,x]=k.split('.');const C=COURSES.find(y=>y.id===c);const X=C&&C.secs.find(y=>y.id===x);return C&&X?{k,C,X}:null}).filter(Boolean)}
 function startSection(c,x){if(c.id!=='qudurat'||!x.live)return;enroll('qudurat.'+x.id);
   useSec(x.id==='verbal'?'v':'q').then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك ثم حاول مرة أخرى.');
-    if(!S.user)return go(S.diag&&S.diag.done?'result':'diagIntro');go(S.diag&&S.diag.done?'dash':'diagIntro')})}
+    if(!S.user)return go(S.diag&&S.diag.done?'result':'diagIntro');go(ready()?'dash':'diagIntro')})}
 const BH_TRAPS=[
  ['الصدى','خيار يعيد كلمات من النص، لكن في غير موضعها.','النص: «يهاجر الطائر جنوبًا حين يقلّ الطعام، لا حين يبرد الجو». لماذا يهاجر؟','لأن الجو يبرد','لأن الطعام يقلّ'],
  ['نصف الحقيقة','خيار صحيح في جزء منه، ناقص في الباقي.','النص: «يحتاج الخبز إلى دقيق وماء وخميرة». ما الذي يحتاج إليه؟','دقيق وماء','دقيق وماء وخميرة'],
@@ -1125,7 +1129,7 @@ const BH_TRAPS=[
  ['السلامة الظاهرة','خيار سليم لغةً، لكنه يكسر معنى الجملة.','«لم يكن غنيًّا، ...... كان كريمًا».','لذلك','لكنه']];
 const BH_CIRC='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 6 9, 38 3, 68 5 C 95 7, 99 29, 72 35 C 44 40, 6 35, 9 17"/></svg>';
 function home(){
-  if(S.user&&S.diag&&S.diag.done)return go('dash');
+  if(S.user&&ready())return go('dash');
   const live=COURSES.filter(liveCount),soon=COURSES.filter(c=>!liveCount(c));
   const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
@@ -1191,7 +1195,7 @@ function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats
   const head=why==='trial'?['أنهيت دروسك التجريبية','اشترك لتكمل خطتك كما هي، من حيث توقفت.']
     :why==='test'?['الاختبارات الشاملة للمشتركين','اشترك لتختبر نفسك بظروف الاختبار الحقيقي.']
     :['الاشتراك في مُعين','ابدأ بالتشخيص، وجرّب '+AD(TRIAL_N)+' دروس كاملة، ثم اختر باقتك.'];
-  app.innerHTML=`<button class="muted mb8" data-go="${S.user&&S.diag&&S.diag.done?'dash':'home'}">‹ الرئيسية</button>
+  app.innerHTML=`<button class="muted mb8" data-go="${S.user&&ready()?'dash':'home'}">‹ الرئيسية</button>
   <section class="hero center"><div class="kick">القدرات العامة · ${SN()}</div><h1>${head[0]}</h1><p>${head[1]}</p>
    ${why==='trial'&&answered?`<div class="facts pfacts"><span>حللت ${AD(answered)} سؤالًا</span><span>درجتك المتوقعة ${AD(Math.round(overall()*100))} من ١٠٠</span></div>`:''}</section>
   <div class="grid2 plans">${PLANS.map(p=>`<section class="card plan${p.best?' best':''}">${p.best?'<span class="chip o">الأنسب لأغلب الطلاب</span>':''}<h2>${p.t}</h2>
@@ -1896,7 +1900,7 @@ function nick(){const via=(window.OAUTH_VIA||'google');
     $('#go').disabled=true;try{await sb.from('profiles').upsert({id:UID,nickname:n,guardian_ok:true})}catch(e){}
     ROOT.user={name:n,via,since:today()};ROOT.uid=UID;save();visit();afterSignIn()}}
 function afterSignIn(){if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
-  go(S.diag&&S.diag.done?(S.planStart?'dash':'setup'):'diagIntro')}
+  go(ready()?(S.planStart?'dash':'setup'):'diagIntro')}
 function login(){
   if(!sb){app.innerHTML=`<section class="card"><h2>ابدأ</h2><p class="muted mb8">تعذّر الاتصال بالخادم، فسيُحفظ تقدّمك في هذا الجهاز فقط.</p>
     <label class="lbl" for="nm">اسم مستعار</label><div class="field"><input id="nm" maxlength="30" placeholder="مثال: نجم الكمي"></div><button class="btn" id="go">متابعة</button></section>`;
@@ -1945,9 +1949,9 @@ function newpass(){app.innerHTML=`<section class="card"><h2>كلمة مرور ج
   <button class="btn" id="sv2">احفظ</button><div id="er"></div></section>`;
   $('#sv2').onclick=async()=>{const p=$('#np').value;if(p.length<6){$('#er').innerHTML='<div class="note">كلمة المرور ٦ أحرف على الأقل.</div>';return}
     const {error}=await sb.auth.updateUser({password:p});if(error){$('#er').innerHTML='<div class="note">تعذّر الحفظ. اطلب رابطًا جديدًا.</div>';return}
-    toast('حُفظت كلمة المرور الجديدة');go(S.diag&&S.diag.done?'dash':'diagIntro')}}
+    toast('حُفظت كلمة المرور الجديدة');go(ready()?'dash':'diagIntro')}}
 function profile(){if(!S.user)return go('home');
-  const st=streakNow(),best=bestStreak(),ml=Object.values(S.done).filter(Boolean).length,dg=S.diag?S.diag.ans.filter(a=>a===1).length:null;
+  const st=streakNow(),best=bestStreak(),ml=Object.values(S.done).filter(Boolean).length,dg=S.diag&&S.diag.done?S.diag.ans.filter(a=>a===1).length:null;
   app.innerHTML=`<div class="prof"><section class="card phead"><span class="av big2">${esc((S.user.name||'م').trim()[0])}</span><div><h2>${esc(S.user.name)}</h2><p class="muted" id="pem">${sb&&UID?'...':'الحساب محفوظ على هذا الجهاز فقط'}</p><p class="muted">عضو منذ ${S.user.since?AD(S.user.since.split('-').reverse().join('/')):'—'}</p></div></section>
   <div class="minis"><div class="mini"><span>أيام متتالية</span><b>${AD(st)}</b></div><div class="mini"><span>أطول سلسلة</span><b>${AD(best)}</b></div><div class="mini"><span>دروس أتقنتها</span><b>${AD(ml)}</b></div></div>
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>دوراتي</h3><button class="chip" data-go="courses">أضف دورة</button></div><div class="mt12">${myCoursesHTML()||'<p class="muted">لم تسجّل في أي دورة بعد.</p>'}</div></section>
@@ -1974,7 +1978,7 @@ function privacy(){app.innerHTML=`<section class="card"><div class="lk">خصوص
    <div><b>${IC.home}</b><div><h3>الطلاب دون ١٨ سنة</h3><p>يسجّلون بعلم ولي الأمر.</p></div></div>
    <div><b>${IC.trash}</b><div><h3>بياناتك ملكك</h3><p>نحتفظ ببياناتك ما دام حسابك قائمًا. وتحذف حسابك وكل بياناته بنفسك من صفحة «ملفي» متى شئت، أو تطلب ذلك${CT.contact?` عبر <a href="mailto:${esc(CT.contact)}">${esc(CT.contact)}</a>`:' من بريدك المسجّل'}.</p></div></div>
   </div></section><button class="btn sec" id="bk">رجوع</button>`;
-  $('#bk').onclick=()=>go(S.user&&S.diag&&S.diag.done?'dash':'home')}
+  $('#bk').onclick=()=>go(S.user&&ready()?'dash':'home')}
 function howto(){app.innerHTML=`<section class="card"><h2 class="mb8">كيف يعمل مُعين؟</h2>${howtoHTML()}</section><button class="btn" data-go="plan">إلى خطتي</button>`}
 
 /* ---------- diagnostic ---------- */
@@ -2014,7 +2018,9 @@ function diagIntro(){
     <ul class="sum mt12"><li>${AD(DIAG_N)} سؤالًا: ثلاثة من كل وحدة من الوحدات ${AD(NU)}.</li><li>نحو ${AD(DIAG_MIN)} دقيقة، ولا مؤقت يضغط عليك.</li>
       <li>لن ترى التصحيح أثناء الحل، بل في النهاية مع شرح كل سؤال.</li><li>إن لم تعرف الحل فاضغط «لا أعرف» ولا تخمّن، فالتخمين يخفي موضع ضعفك.</li></ul>
     <p class="muted">${SEC==='v'?'اقرأ كل سؤال إلى آخره قبل أن تنظر في الخيارات.':'جهّز ورقة وقلمًا، ولا تستعمل الآلة الحاسبة.'}</p></section>
-  <button class="btn" id="st">${at?'أكمل من السؤال '+AD(at+1):'ابدأ التشخيص'}</button>`;
+  <button class="btn" id="st">${at?'أكمل من السؤال '+AD(at+1):'ابدأ التشخيص'}</button>
+  ${S.user?`<button class="skip" id="sk">${S.noDiag?'رجوع إلى دروسي':'لاحقًا: ادخل الدروس الآن بخطة عامة'}</button>`:''}`;
+  if($('#sk'))$('#sk').onclick=()=>{enroll('qudurat.'+(SEC==='v'?'verbal':'quant'));S.noDiag=true;S.planStart=S.planStart||today();save();go('dash')};
   $('#st').onclick=()=>{if(!S.diag){S.diag={ans:Array(DIAG_N).fill(null),pick:Array(DIAG_N).fill(-1),seed:Date.now()%99991,refs:diagRefs(),done:false};save()}go('diag')}}
 function diag(){const D=S.diag;const k=D.ans.findIndex(a=>a==null);if(k<0){D.done=true;D.date=today();S.dseen=[...new Set([...(S.dseen||[]),...DIAG.map((_,i)=>dref(i))])];save();return go('result')}
   if(qmode()==='page')return diagPage(D,k);
@@ -2040,9 +2046,9 @@ function fpHTML(mode){
   const rows=U.map((un,u)=>{const d=diagScore(u)||0;const m=Math.round(mastery(u)*100);
     const dots=mode==='diag'?[0,1,2].map(i=>`<i class="${i<d?'on':''}"></i>`).join(''):[0,1,2,3,4].map(i=>`<i class="${m>i*20+10?'on':''}"></i>`).join('');
     return`<div class="fprow"><span class="nm">${un.n}</span><span class="dots ${(mode==='diag'?d<2:m<50)?'w':''}">${dots}</span><span class="pc">${mode==='diag'?AD(d)+'/'+AD(3):AD(m)+'٪'}</span></div>`}).join('');
-  const tot=S.diag.ans.filter(a=>a===1).length;
+  const tot=S.diag&&S.diag.done?S.diag.ans.filter(a=>a===1).length:null;
   return`<div class="fp"><div class="fph"><b>${S.user?'بصمة '+esc(S.user.name)+' في '+SN():'بصمتك في '+SN()}</b><span>مُعين</span></div>${rows}
-  <div class="fpfoot"><div>صحيح التشخيص<b>${AD(tot)} / ${AD(DIAG_N)}</b></div><div>${mode==='diag'?'أضعف وحدة':'الإتقان الحالي'}<b>${mode==='diag'?U[weakest()].n:AD(Math.round(overall()*100))+'٪'}</b></div></div></div>`}
+  <div class="fpfoot"><div>صحيح التشخيص<b>${tot==null?'لم تُجرِه بعد':AD(tot)+' / '+AD(DIAG_N)}</b></div><div>${mode==='diag'?'أضعف وحدة':'الإتقان الحالي'}<b>${mode==='diag'?U[weakest()].n:AD(Math.round(overall()*100))+'٪'}</b></div></div></div>`}
 function shareCard(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   g.fillStyle='#1B3A32';g.fillRect(0,0,W,H);g.strokeStyle='rgba(127,195,234,.08)';g.lineWidth=2;
   for(let x=0;x<W;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
@@ -2078,7 +2084,7 @@ function setup(){
 
 /* ---------- خطتي ---------- */
 function plan(){
-  if(!S.user)return go('home');if(!S.diag||!S.diag.done)return go('diagIntro');if(!S.planStart){return go('setup')}
+  if(!S.user)return go('home');if(!ready())return go('diagIntro');if(!S.planStart){return go('setup')}
   visit();const P=buildPlan();const T=todayTask(P);const cw=curWeek(P);
   const total=P.items.length,dn=P.items.filter(itemDone).length;
   const exDays=Math.ceil((parseD(S.exam||dkey(new Date(P.start.getTime()+P.days*864e5)))-new Date())/864e5);
@@ -2326,7 +2332,7 @@ function board(a){a=a||{};if(!S.user){loginMode='in';return go('login')}visit();
   /* القدرات: القسم ← الوحدة ← الدرس */
   if(C.id==='qudurat'){useSec(QSEC[X.id]).then(ok=>{if(!live())return;
       if(!ok)return paint(top(X.t,'تعذّر تحميل القسم. تحقق من اتصالك ثم حاول مرة أخرى.'),'');
-      if(!S.diag||!S.diag.done)return paint(top(X.t,'ابدأ بالتشخيص القصير، فنبني خطتك ونعرض تقدّمك في كل وحدة ودرس.'),`<button class="btn" data-bk="${K(()=>startSection(C,X))}">ابدأ التشخيص</button>`);
+      if(!ready())return paint(top(X.t,'ابدأ بالتشخيص القصير، فنبني خطتك ونعرض تقدّمك في كل وحدة ودرس.'),`<button class="btn" data-bk="${K(()=>startSection(C,X))}">ابدأ التشخيص</button>`);
       if(a.u==null)return bQSecView(C,X,row,top,paint,K);
       const un=U[a.u];if(!un)return go('board',{c:a.c,s:a.s});
       cr.push([un.n,a.i!=null?()=>go('board',{c:a.c,s:a.s,u:a.u}):null]);
@@ -2377,12 +2383,12 @@ function bQSecView(C,X,row,top,paint,K){
     `<h3 class="mb8">وحدات ${X.t}</h3>`+U.map((un,u)=>{const L=un.ls,d=L.filter((l,i)=>S.done[u+'.'+i]).length;
       return row({t:un.n,f:unitProg(u),tag:u===wk?'تحتاج تركيزًا':'',tc:'p0',sub:`أتقنت ${AD(d)} من ${nn(L.length,'درس')} · ${bacc(S.stats[u],1)}`,go:()=>go('board',{c:C.id,s:X.id,u})})}).join(''),
     `<section class="card"><h3>ولي الأمر</h3><p class="muted mb8">أرسل له ملخص الأسبوع برسالة واحدة.</p><button class="btn sec" id="wa">أرسل الملخص عبر واتساب</button></section>
-     <section class="card"><h3 class="mb8">قبل وبعد</h3>${growthMini()}<button class="btn sec" data-go="growth">${lastG()?'اعرض المقارنة':'قِس تحسّنك'}</button></section>
-     <p class="center mt12"><button class="muted" id="rs" style="text-decoration:underline">إعادة التشخيص من البداية</button></p>`);
+     ${S.diag&&S.diag.done?`<section class="card"><h3 class="mb8">قبل وبعد</h3>${growthMini()}<button class="btn sec" data-go="growth">${lastG()?'اعرض المقارنة':'قِس تحسّنك'}</button></section>
+     <p class="center mt12"><button class="muted" id="rs" style="text-decoration:underline">إعادة التشخيص من البداية</button></p>`:`<section class="card"><h3 class="mb8">قبل وبعد</h3><p class="muted mb8">لتقيس تحسّنك تحتاج نقطة بداية: أجرِ التشخيص، ثم أعد القياس بعد أن تدرس.</p><button class="btn sec" data-go="diagIntro">ابدأ التشخيص</button></section>`}`);
   $('#wa').onclick=()=>{const w=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length,g=lastG();
     const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(w)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا${g?`\n• التشخيص الأول ${AD(dsum(S.diag))} ← آخر قياس ${AD(g.tot)} من ${AD(DIAG_N)}`:''}\n• تحتاج تركيزًا: ${U[wk].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
-  $('#rs').onclick=()=>{if(confirm('ستُحذف نتيجة التشخيص الحالية وقياسات «قبل وبعد»، وتُبنى خطتك من جديد. لتقيس تحسّنك دون حذف شيء استعمل «قبل وبعد». هل تريد المتابعة؟')){S.diag=null;S.planStart=null;S.growth=[];S.rt=null;save();go('diagIntro')}}}
+  if($('#rs'))$('#rs').onclick=()=>{if(confirm('ستُحذف نتيجة التشخيص الحالية وقياسات «قبل وبعد»، وتُبنى خطتك من جديد. لتقيس تحسّنك دون حذف شيء استعمل «قبل وبعد». هل تريد المتابعة؟')){S.diag=null;S.planStart=null;S.growth=[];S.rt=null;save();go('diagIntro')}}}
 
 /* ---------- قبل وبعد: قياس التحسن بتشخيص ثانٍ بأسئلة جديدة، دون مسح الأول ---------- */
 const unitScores=D=>U.map((_,u)=>D.ans.filter((a,k)=>DIAG[k].u===u&&a===1).length);
@@ -2503,7 +2509,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);CT={videos:{},notice:'',store:{url:'',price:''},contact:''};mergeCT(x);localStorage.setItem(CKEY,JSON.stringify(CT));toast('استُورد الملف');admTab='v';admin()}catch(err){toast('الملف غير صالح')}})}}
 
 /* ---------- start ---------- */
-function start(){if(location.hash==='#admin')return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&S.diag&&S.diag.done?'dash':'home')}
+function start(){if(location.hash==='#admin')return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&ready()?'dash':'home')}
 (async()=>{
   if(sb){try{const {data}=await sb.from('content').select('data').eq('id',1).maybeSingle();if(data)mergeCT(data.data)}catch(e){}
     try{const {data}=await sb.from('bank').select('data').eq('id','public').maybeSingle();if(data&&data.data&&data.data.units){PUBB=BANKS.q.pub=data.data;if(!FULL&&SEC==='q')setBank(PUBB,false)}}catch(e){}
