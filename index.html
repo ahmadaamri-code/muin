@@ -214,6 +214,13 @@ details.idea[open] summary::after{content:" ⌄"}
 .fpfoot b{color:#fff;font-size:18px;display:block;line-height:1.5}.fpfoot>div:last-child{text-align:left;max-width:60%}
 .route{display:grid;gap:8px}
 .route div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
+.sopts{display:grid;gap:10px;margin-bottom:16px}@media(min-width:700px){.sopts{grid-template-columns:1fr 1fr}}
+.sopt{display:flex;flex-direction:column;gap:4px;text-align:start;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;min-height:44px;transition:border-color .15s}
+.sopt b{font-size:17px;color:var(--navy)}.sopt span{font-size:13.5px;color:var(--soft)}
+.sopt:not(:disabled):hover{border-color:var(--teal2)}.sopt:disabled{cursor:default;opacity:.7}
+.sopt.rec{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent);grid-column:1/-1}.sopt.rec b::after{content:' · مقترح';font-size:13px;color:var(--acc)}
+.sopt.done span{color:var(--ok);font-weight:600}
+.nxd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1.5px solid var(--acc)}.nxd p{font-size:14px;margin-top:4px}
 .brow{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
 .brow:not(:disabled):hover{border-color:var(--teal2)}.brow:disabled{cursor:default}
 .brow .bt,.bhead .bt{display:flex;align-items:center;gap:8px}
@@ -751,7 +758,7 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
   SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
   S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
-const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board'];
+const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
@@ -978,7 +985,7 @@ function go(r,arg){
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
   app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','practice','lesson','result','howto','setup','unlock','nick','tunit'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
-  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj})[r](arg)}
+  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj,pickDiag})[r](arg)}
 let CRUMBS=[];
 function crumb(items){CRUMBS=items;return`<nav class="crumb mb8">${items.map((x,i)=>i<items.length-1&&x[1]?`<button data-cr="${i}">${tx(x[0])}</button><span>‹</span>`:`<b>${tx(x[0])}</b>`).join('')}</nav>`}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cr]');if(c){const f=CRUMBS[+c.dataset.cr];if(f&&f[1])f[1]();return}});
@@ -1004,7 +1011,7 @@ function renderAcct(){const a=$('#acct');if(!a)return;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout}
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
-    $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('course',{id:'qudurat'})}
+    $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('pickDiag')}
 document.addEventListener('click',e=>{if(!e.target.closest('#acct'))closeMenu()});
 $('#tabs').innerHTML=[['dash','home','الرئيسية'],['plan','plan','خطتي'],['learn','learn','تعلّم'],['train','train','تدرّب'],['board','board','لوحتي']].map(([r,i,t])=>`<button data-go="${r}">${IC[i]}<span>${t}</span></button>`).join('');
 function renderFoot(){const f=$('#foot');if(!f)return;const y=AD(new Date().getFullYear());
@@ -1112,7 +1119,7 @@ function home(){
    <div class="bh-say">
     <h1>افهم الفكرة<br>وهي <span class="bh-u">تتحرك<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 30 3, 52 16, 80 9 S 130 4, 158 11 S 188 13, 197 7"/></svg></span>.</h1>
     <p class="bh-lede">دروس للقدرات والتحصيلي تشرح بالحركة<span class="bh-lx">، وتسمّي كل خطأ تقع فيه، وتأخذك من مستواك أنت إلى مستوى الاختبار</span>.</p>
-    <div class="bh-acts"><button class="bh-cta" id="hStart">ابدأ تشخيص القدرات</button><button class="bh-alt" data-c="tahsili">ادخل التحصيلي</button></div>
+    <div class="bh-acts"><button class="bh-cta" id="hStart">ابدأ التشخيص</button><button class="bh-alt" data-c="tahsili">ادخل التحصيلي</button></div>
     <p class="bh-note">التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p>
    </div>
    <figure class="bh-mach" id="bhM">
@@ -1141,7 +1148,7 @@ function home(){
   ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
   <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${howtoHTML()}</section>
   <section class="bh-faq"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','اختبار القدرات متاح كاملًا بقسميه: الكمي، واللفظي بوحداته التسع ودروسه الستة والأربعين واختباره الشامل. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
-  bindCourses();$('#hStart').onclick=()=>go('course',{id:'qudurat'});
+  bindCourses();$('#hStart').onclick=()=>go('pickDiag');
   app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const c=COURSES.find(x=>x.id===b.dataset.w);if(c)joinWait(c,c.secs[0])});
   bhWire()}
 function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#bhOut'),H=$('#bhH'),done=[];let t=0;
@@ -1958,6 +1965,33 @@ function privacy(){app.innerHTML=`<section class="card"><div class="lk">خصوص
 function howto(){app.innerHTML=`<section class="card"><h2 class="mb8">كيف يعمل مُعين؟</h2>${howtoHTML()}</section><button class="btn" data-go="plan">إلى خطتي</button>`}
 
 /* ---------- diagnostic ---------- */
+/* ---------- ابدأ التشخيص: اختر الاختبار، ثم القسم ---------- */
+let DIAGQ=[];
+const secDiag=x=>{const st=x.id==='verbal'?ROOT.v:ROOT;return!!(st.diag&&st.diag.done)};
+function pickDiag(a){a=a||{};const C=a.c&&COURSES.find(x=>x.id===a.c);
+  if(!C){app.innerHTML=`<section class="card center"><span class="chip o">ابدأ التشخيص</span><h2 class="mt8">أي اختبار تستعد له؟</h2><p class="muted mt8">اختر الاختبار، ثم القسم الذي تريد أن تبدأ به.</p></section>
+    <div class="grid3 mt12">${COURSES.map(courseCard).join('')}</div>`;
+    app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go('pickDiag',{c:b.dataset.c}));return}
+  const D=C.secs.filter(x=>x.live),T=C.secs.filter(x=>x.tah),N=C.secs.filter(x=>!x.live&&!x.tah);
+  const opt=(k,t,d,cls,dis)=>`<button class="sopt ${cls||''}" data-o="${k}" ${dis?'disabled':''}><b>${t}</b><span>${d}</span></button>`;
+  let body='';
+  if(D.length){const left=D.filter(x=>!secDiag(x));
+    body+=`<h3 class="mb8">أي قسم تريد أن تُشخِّص؟</h3><div class="sopts">`
+      +(left.length>1?opt('all',left.map(x=>x.t).join(' و'),'نبدأ ب'+left[0].t+'، ثم ننقلك إلى '+left.slice(1).map(x=>x.t).join(' و')+' مباشرة. الأنسب لمن يستعد للاختبار كاملًا.','rec'):'')
+      +D.map(x=>opt('s:'+x.id,x.t+(left.length>1?' فقط':''),secDiag(x)?'✓ أنهيت تشخيصه · اعرض نتيجتك':x.d,secDiag(x)?'done':'')).join('')+`</div>`}
+  if(T.length)body+=`<h3 class="mb8">أي مادة تريد أن تبدأ بها؟</h3><p class="muted mb8">تشخيص ${C.t} قيد الإعداد. ابدأ الآن بوحدات المادة: كل وحدة فيها خريطة وتدريب متدرج يكشف لك مستواك.</p><div class="sopts">`
+      +T.map(x=>opt('t:'+x.id,x.t,x.tah.t.split(' لكل')[0].replace(/،$/,''))).join('')+`</div>`;
+  if(N.length&&!D.length&&!T.length)body+=`<p class="muted mb8">${C.t} قريبًا. اختر الأقسام التي تهمك، ونبلغك عند إطلاق تشخيصها.</p><div class="sopts">`
+      +N.map(x=>{const w=S.wait&&S.wait[C.id+'.'+x.id];return opt('w:'+x.id,x.t,w?'✓ سنبلغك عند الإطلاق':x.d+' · أبلغني عند الإطلاق','',w)}).join('')+`</div>`;
+  app.innerHTML=`<button class="muted mb8" data-back>‹ كل الاختبارات</button>
+  <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${C.en}</div><h1>${C.t}</h1><p>${C.sub}</p></div></section>
+  <section class="card mt12">${body}</section>`;
+  app.querySelector('[data-back]').onclick=()=>go('pickDiag');
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o,[k,id]=o.split(':'),x=C.secs.find(y=>y.id===id);
+    if(o==='all'){const left=D.filter(y=>!secDiag(y));DIAGQ=left.slice(1).map(y=>y.id);return startSection(C,left[0])}
+    DIAGQ=[];if(k==='s')return startSection(C,x);
+    if(k==='t'){if(S.user)enroll(C.id+'.'+x.id);return go('tsubj',{c:C.id,id:x.tah.id})}
+    if(k==='w')return joinWait(C,x)})}
 function diagIntro(){
   if(S.diag&&S.diag.done)return go(S.user?'result':'result');
   const at=S.diag?S.diag.ans.filter(a=>a!=null).length:0;
@@ -1994,13 +2028,15 @@ function shareCard(){const W=1080,H=1350,c=document.createElement('canvas');c.wi
   g.fillStyle='#fff';g.font='700 56px '+F;g.fillText(AD(S.diag.ans.filter(a=>a===1).length)+' من '+AD(DIAG_N),W-80,1200);
   g.fillStyle='#C3D6CD';g.font='500 32px '+F;g.fillText('اكتشف بصمتك أنت أيضًا',W-80,1260);return new Promise(r=>c.toBlob(r,'image/png'))}
 function result(){const D=S.diag;
-  app.innerHTML=`<span class="chip o">نتيجة التشخيص</span><h2 class="mt8 mb8">هذه بصمتك، ومنها نبني خطتك.</h2>${fpHTML('diag')}
+  const nxs=DIAGQ.length&&COURSES[0].secs.find(x=>x.id===DIAGQ[0]);
+  app.innerHTML=`<span class="chip o">نتيجة التشخيص</span><h2 class="mt8 mb8">هذه بصمتك، ومنها نبني خطتك.</h2>${nxs?`<section class="card nxd mb12"><div><b>بقي تشخيص ${nxs.t}</b><p class="muted">نتيجة ${SN()} جاهزة أدناه. أكمل الآن لتكتمل صورتك في القدرات.</p></div><button class="btn" id="nxd">ابدأ تشخيص ${nxs.t}</button></section>`:''}${fpHTML('diag')}
   ${S.user?`<div class="row mt12"><button class="btn sec" id="sh">شارك البطاقة</button><button class="btn" data-go="setup">ابنِ خطتي</button></div>`:`<section class="card mt12 save1"><h3>احفظ بصمتك وابنِ خطتك</h3><p class="muted mb8">أنشئ حسابًا باسم مستعار وبريد، فنحفظ نتيجتك ونبني خطتك حتى يوم اختبارك.</p><button class="btn" id="sv1">أنشئ حسابي واحفظ النتيجة</button><button class="skip" id="sh">شارك البطاقة</button></section>`}
   <section class="card mt16"><h3 class="mb8">ماذا تعني النتيجة؟</h3><div class="route">${U.map((un,u)=>`<div><span>${un.n}</span><span class="pth p${pathOf(u)}">${PATHN[pathOf(u)]}</span></div>`).join('')}</div>
   <div class="mt12">${[0,1,2].map(p=>`<p class="mt8"><span class="pth p${p}">${PATHN[p]}</span> ${PATHD[p]}</p>`).join('')}</div></section>
   <section class="card"><details class="idea"><summary>راجع أسئلة التشخيص وحلولها</summary><div class="mlist" style="padding-bottom:12px">${DIAG.map((_,k)=>{const q=getQ(dref(k));const ok=D.ans[k]===1;
     return`<div class="mi"><div class="mt"><b>${AD(k+1)}. ${U[q.u].n}</b><span class="pth ${ok?'p2':'p0'}">${ok?'صحيح':D.pick[k]<0?'لا أعرف':'خطأ'}</span></div><div class="mq">${qStem(q)}</div><div class="muted mt8"><b>الحل:</b> ${q.s}</div>${!ok&&q.f?`<div class="mf">الخطأ الشائع: ${q.f}</div>`:''}</div>`}).join('')}</div></details></section>`;
   if($('#sv1'))$('#sv1').onclick=()=>{loginMode='up';go('login')};
+  if($('#nxd'))$('#nxd').onclick=()=>{const x=COURSES[0].secs.find(y=>y.id===DIAGQ[0]);DIAGQ=DIAGQ.slice(1);startSection(COURSES[0],x)};
   $('#sh').onclick=async()=>{try{const b=await shareCard();const f=new File([b],'muin-fingerprint.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'بصمتي في القدرات '+SN()});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='muin-fingerprint.png';a.click();toast('حُفظت البطاقة صورةً')}}catch(e){toast('تعذّرت المشاركة من هذا المتصفح')}}}
