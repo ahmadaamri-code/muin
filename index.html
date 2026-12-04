@@ -803,7 +803,7 @@ body.r-home .notice{background:#FFF6EA;color:#7A4A12;border-color:#F6D7AE}
 .ckc{color:var(--teal2);font-weight:600;font-size:14.5px;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
 .ckrow{display:flex;gap:8px;margin-top:12px}.ckrow input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
 .ckrow .btn{width:auto;flex:none;min-height:48px;padding:0 20px;font-size:15px}.ckm{margin-top:6px;min-height:1.4em}.okc{color:var(--ok)!important}
-.cpf{padding:6px 0 14px}.cpf select{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}#cpx .vrow .row{margin-top:8px}#cpx .vrow .row .btn{min-height:40px;font-size:14px;width:auto;flex:none;padding:0 16px}.cpf .w{width:100%}
+.cpf{padding:6px 0 14px}.ntr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.ntr textarea{width:100%}.ntr select{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}.ntr.old{opacity:.6}.plf{padding:6px 0 12px}.pl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl2 .lbl{margin-top:8px}@media(max-width:560px){.pl2{grid-template-columns:1fr}}.cpf select{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}#cpx .vrow .row{margin-top:8px}#cpx .vrow .row .btn{min-height:40px;font-size:14px;width:auto;flex:none;padding:0 16px}.cpf .w{width:100%}
 </style>
 </head>
 <body>
@@ -847,13 +847,14 @@ function reloadBank(){FULL=false;fullP=null;return loadFull()}
 /* ---------- trial & plans ---------- */
 let PAID=false,TRIAL_LEFT=0;const TRIAL_N=3;
 // السعر الرسمي في جدول plans على الخادم (بالهللة)، وهذه القيم احتياط فقط إن تعذّر جلبه
-let PLANS=[{id:'month',t:'شهري',p:30,h:3000,days:30,per:'كل شهر',d:'تجدّده شهريًا، وتلغيه متى شئت.'},
+let PLANS=[{id:'month',t:'شهري',p:30,h:3000,days:30,per:'لمدة شهر',d:'اشتراك بدفعة واحدة لمدة شهر، بلا تجديد تلقائي.'},
              {id:'quarter',t:'حتى موعد اختبارك',p:79,h:7900,days:90,per:'لثلاثة أشهر',d:'تكفي أغلب الطلاب من التشخيص حتى يوم الاختبار.',best:true}];
 const PAY_READY=false; // becomes true once the payment gateway is connected
 const dayN=n=>n===1?'يوم واحد':n===2?'يومان':AD(n)+(n>=3&&n<=10?' أيام':' يومًا');
 const money=h=>{const r=h/100;return AD(Number.isInteger(r)?r:r.toFixed(2))};
-async function loadPlans(){if(!sb)return;try{const {data}=await sb.from('plans').select('id,title,price_halalas,days,sort').eq('active',true).order('sort');
-  if(data&&data.length){const old=Object.fromEntries(PLANS.map(p=>[p.id,p]));PLANS=data.map(x=>({...(old[x.id]||{per:'لمدة '+AD(x.days)+' يومًا',d:''}),id:x.id,t:x.title,p:x.price_halalas/100,h:x.price_halalas,days:x.days}))}}catch(e){}}
+async function loadPlans(){if(!sb)return;try{const {data}=await sb.from('plans').select('*').eq('active',true).order('sort');
+  if(data&&data.length){const old=Object.fromEntries(PLANS.map(p=>[p.id,p]));PLANS=data.map(x=>{const o=old[x.id]||{};return{id:x.id,t:x.title,p:x.price_halalas/100,h:x.price_halalas,days:x.days,
+    per:x.per||o.per||'لمدة '+dayN(x.days),d:x.note!=null?x.note:(o.d||''),best:'best' in x?!!x.best:!!o.best}})}}catch(e){}}
 /* رابط المسوّق: ?ref=CODE يُحفظ ٦٠ يومًا، ويُسجَّل مصدرًا للطالب مرة واحدة بعد دخوله (لا نستعمل ?code لأن Supabase يستعمله لتسجيل الدخول) */
 const REFK='muin_ref';
 (function(){try{const q=new URLSearchParams(location.search);if(!q.has('ref'))return;const c=(q.get('ref')||'').trim().toUpperCase();
@@ -937,9 +938,16 @@ function visit(){if(IS_ADMIN)return;const t=today();if(!S.visits.includes(t)){S.
 
 /* ---------- content managed from the admin panel (videos, notice, store) ---------- */
 // Published content lives in content.json next to index.html; drafts preview from this browser.
-let CT={videos:{},notice:'',store:{url:'',price:''},contact:'',pdfs:{}};
+let CT={videos:{},notice:'',notices:[],store:{url:'',price:''},contact:'',pdfs:{}};
+/* الإعلانات: notice القديم للجميع، وnotices قائمة موجّهة {t، to، until}. to = all أو برنامج (qudurat، tahsili) أو قسم (q، v، t_math...) */
+const ctData=()=>({videos:CT.videos,notice:CT.notice,notices:CT.notices||[],store:CT.store,contact:CT.contact,pdfs:CT.pdfs});
+const isoDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function ntTargets(){const t=[['all','الجميع'],['qudurat','القدرات: الكمي واللفظي'],['q','القدرات: الكمي'],['v','القدرات: اللفظي'],['tahsili','التحصيلي: كل المواد']];
+  (COURSES.find(c=>c.id==='tahsili')||{secs:[]}).secs.forEach(x=>{if(x.tah)t.push(['t_'+x.tah.id,'التحصيلي: '+x.t])});return t}
+function noticeHTML(tags,cls){const d=isoDay(),L=(CT.notice?[{t:CT.notice,to:'all'}]:[]).concat(Array.isArray(CT.notices)?CT.notices:[]);
+  return L.filter(n=>n&&n.t&&tags.includes(n.to||'all')&&!(n.until&&n.until<d)).map(n=>`<div class="notice${cls?' '+cls:''}">${IC.bolt}<span>${esc(n.t)}</span></div>`).join('')}
 const CKEY='muin_content_draft';
-function mergeCT(x){if(!x)return;CT.videos=Object.assign({},CT.videos,x.videos||{});if(x.notice!=null)CT.notice=x.notice;if(x.store)CT.store=Object.assign({},CT.store,x.store);if(x.contact!=null)CT.contact=x.contact;if(x.pdfs)CT.pdfs=Object.assign({},CT.pdfs,x.pdfs)}
+function mergeCT(x){if(!x)return;CT.videos=Object.assign({},CT.videos,x.videos||{});if(x.notice!=null)CT.notice=x.notice;if(Array.isArray(x.notices))CT.notices=x.notices;if(x.store)CT.store=Object.assign({},CT.store,x.store);if(x.contact!=null)CT.contact=x.contact;if(x.pdfs)CT.pdfs=Object.assign({},CT.pdfs,x.pdfs)}
 /* ---------- protected lesson PDF: private storage, short signed link, pages drawn on canvas with a name watermark ---------- */
 const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';let pdfLib=null;
 async function pdfBytes(lid){if(!sb||!UID)throw new Error('signin');
@@ -1200,7 +1208,7 @@ function dash(){
   const shownB=[...B.filter(b=>b[3]),...B.filter(b=>!b[3]).slice(0,3)];
   const cref=chalRef();const cDone=S.chal&&S.chal.d===today();
   const nxTitle=nx?(nx.k==='l'?(U[nx.u].ls[nx.i].w||U[nx.u].ls[nx.i].t):itemTitle(nx)):'';
-  app.innerHTML=`${CT.notice?`<div class="notice">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
+  app.innerHTML=`${noticeHTML(['all','qudurat',SEC])}
   
   <section class="dhero"><div class="dh1"><div class="kick">${hr<12?'صباح الخير':'مساء الخير'}، ${esc(S.user.name)}</div>
      <h1>${st>1?`${AD(st)} أيام متتالية. لا تقطع السلسلة اليوم.`:dn?'أهلًا بعودتك. خطوة اليوم تنتظرك.':'لنبدأ خطتك اليوم.'}</h1>
@@ -1311,7 +1319,7 @@ function home(){ // الصفحة الرئيسية للموقع، للزائر و
    <div class="bh-names">${BH_TRAPS.map((t,i)=>`<button class="bh-nm" data-t="${i}" aria-pressed="false" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2][i]}deg;--s:${[34,26,30,24,36,28,22,30,25,27][i]}px">${t[0]}</button>`).join('')}</div>
    <div class="bh-slate" id="bhS" aria-live="polite"><p class="bh-hint">اختر فخًّا من الأسماء أعلاه.</p></div>
    <button class="bh-next" id="bhWN">تتعلّمها كلها في دروس اللفظي ← ابدأ التشخيص</button></section>
-  ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
+  ${noticeHTML(['all'],'mt16')}
   <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${bhHowHTML()}</section>
   <section class="bh-faq"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','اختبار القدرات متاح كاملًا بقسميه: الكمي، واللفظي بوحداته التسع ودروسه الستة والأربعين واختباره الشامل. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP والرخص المهنية قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
   {const im=new Image();im.onload=()=>{const v=$('#bhV');if(v)v.hidden=false};im.src=MEDIA+'teaser.jpg'}
@@ -1416,7 +1424,7 @@ function courses(){if(!S.user&&!IS_ADMIN)return go('home');
   <h3 class="mt16 mb8">أضف دورة</h3><div class="grid3">${COURSES.map(courseCard).join('')}</div>`;bindCourses();bindMy()}
 function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
   app.innerHTML=`<button class="muted mb8" data-go="${S.user||isPrev()?'courses':'home'}">‹ ${isPrev()?'البرامج':'كل الاختبارات'}</button>
-  <section class="chero" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><div><div class="kick">${c.en}</div><h1>${c.t}</h1><p>${c.about}</p></div></section>
+  <section class="chero" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><div><div class="kick">${c.en}</div><h1>${c.t}</h1><p>${c.about}</p></div></section>${noticeHTML(['all',c.id],'mt12')}
   ${c.secs.some(x=>x.tah)?`<section class="card mt12 tprog" id="tpAll"><span class="lbl">تقدّمك العام</span><p class="muted">كل نقطة درس أنهيته. افتح أي مادة لترى أين وصلت في كل وحدة.</p></section>`:''}
   ${c.id==='tahsili'?`<section class="card mt12 nxd"><div><b>${ROOT.tp?'خطتي في التحصيلي':'ابنِ خطتك في التحصيلي'}</b><p class="muted">${ROOT.tp?'مهمة اليوم، وخطتك أسبوعًا بأسبوع حتى الاختبار.':'اختر المواد وموعد اختبارك، فنوزّع الوحدات على الأيام الباقية: مهمة كل يوم، ويوم مراجعة كل أسبوع.'}</p></div><button class="btn" id="tpb">${ROOT.tp?'افتح خطتي':'ابنِ خطتي'}</button></section>`:''}
   <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const st=x.id==='verbal'?ROOT.v:ROOT;const qd=x.live&&st.diag&&st.diag.done,sk=x.live&&!qd&&st.noDiag;
@@ -2057,7 +2065,7 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   tuLoad(a.id).then(d=>{if(route!=='tsubj')return;
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدات</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tsubj(a);return}
     const us=d.units,sc=us.map(tuScore),done=sc.filter(x=>x&&x.a===x.n).length,next=us.findIndex((u,i)=>!sc[i]||sc[i].a<sc[i].n);
-    app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[d.subj]])}
+    app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[d.subj]])}${noticeHTML(['all','tahsili','t_'+a.id],'mt12')}
      <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة. ${d.hint?tx(d.hint):'ابدأ من الأعلى، فأول الوحدات تجمع أكبر عدد من الأسئلة.'}</p></div></section>
      <section class="card mt12"><div class="tmh"><b>تقدّمك في المادة</b><button class="chip" id="tpl">${ROOT.tp?'خطتي في التحصيلي':'ابنِ خطتك'}</button></div><div class="tmh mt8"><span class="muted">الوحدات المنجزة</span><span>${AD(done)} من ${AD(us.length)}</span></div><div class="bar mt8"><i style="width:${done*100/us.length}%"></i></div>
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
@@ -2112,7 +2120,7 @@ function quant(){
     <p style="margin:10px 0 0;font-size:14px;color:#D3DDD6">لديك حساب؟ <a href="#" id="hl" style="color:var(--sky)">سجّل الدخول</a></p>
     <div class="facts"><span>جرّب ${AD(TRIAL_N)} دروس</span><span>${AD(U.reduce((a,x)=>a+x.ls.length,0))} درسًا مشروحًا</span><span>${AD(ST.length)} أسلوب حل</span><span>${AD(TESTS.length)} اختبارات شاملة</span></div>
   </section></div><div>
-  ${CT.notice?`<div class="notice">${esc(CT.notice)}</div>`:''}
+  ${noticeHTML(['all'])}
   ${videoHTML('intro','تعرّف على مُعين')?`<section class="card">${videoHTML('intro','تعرّف على مُعين')}</section>`:''}
   <section class="card"><h3 class="mb8">كيف يعمل مُعين؟</h3>${howtoHTML()}</section>
   <section class="card bookline"><div class="bk"></div><div><h3>مبني على كتاب «قدرات بعمق»</h3><p class="muted">الشرح والأمثلة والأسئلة وأساليب الحل من الكتاب، مقسّمة على أيام خطتك.</p></div></section></div></div>
@@ -2698,6 +2706,48 @@ function growth(){if(!S.user||!S.diag||!S.diag.done)return go('board');
   $('#rt').onclick=startRt;$('#bk').onclick=()=>go('board',{c:'qudurat',s:SEC==='v'?'verbal':'quant'})}
 
 /* ---------- أكواد الخصم (للمشرف): الكتابة محمية في الخادم بسياسة coupons_admin ---------- */
+/* الباقات من اللوحة: المالك يعدّل الاسم والسعر والمدة والوصف. السعر يُحفظ في جدول plans بالهللة، وصفحة الدفع تأخذه من الخادم ولا ترسل مبلغًا */
+async function admPlans(){const x=$('#plx');if(!x)return;
+  const [p,h]=await Promise.all([sb.from('plans').select('*').order('sort'),sb.from('plan_changes').select('*').order('at',{ascending:false}).limit(8)]);
+  if(!$('#plx'))return;if(p.error){$('#plx').textContent='تعذّر جلب الباقات. تأكد أن ملف SQL الجديد شُغّل.';return}
+  const fd=t=>new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',timeZone:'Asia/Riyadh'});
+  const chg=r=>{const nm=esc(((p.data||[]).find(z=>z.id===r.plan_id)||{}).title||r.plan_id);
+    if(r.action==='insert')return`${fd(r.at)}: أُضيفت باقة «${nm}» بسعر ${money(r.new_price)} ريال لمدة ${dayN(r.new_days)}`;
+    const a=[];if(r.old_price!==r.new_price)a.push(`السعر من ${money(r.old_price)} إلى ${money(r.new_price)} ريال`);
+    if(r.old_days!==r.new_days)a.push(`المدة من ${dayN(r.old_days)} إلى ${dayN(r.new_days)}`);
+    if(r.old_active!==r.new_active)a.push(r.new_active?'فُعّلت':'أُوقفت');return`${fd(r.at)}: «${nm}» ${a.join('، ')}`};
+  const f=(r,k)=>`<div class="plf" data-pl="${esc(r?r.id:'')}">
+    ${r?'':`<label class="lbl">رمز الباقة: حروف إنجليزية صغيرة وأرقام، لا يتغير بعد الحفظ</label><input class="w" data-k="id" dir="ltr" maxlength="20" placeholder="year">`}
+    <div class="pl2"><div><label class="lbl">الاسم</label><input class="w" data-k="title" maxlength="40" value="${esc(r?r.title:'')}"></div>
+     <div><label class="lbl">الوصف القصير بجانب السعر</label><input class="w" data-k="per" maxlength="40" value="${esc(r&&r.per||'')}" placeholder="لمدة شهر"></div></div>
+    <div class="pl2"><div><label class="lbl">السعر بالريال</label><input class="w" data-k="price" type="number" min="1" step="0.01" dir="ltr" value="${r?r.price_halalas/100:''}"></div>
+     <div><label class="lbl">المدة بالأيام</label><input class="w" data-k="days" type="number" min="1" max="400" step="1" dir="ltr" value="${r?r.days:''}"></div></div>
+    <label class="lbl mt8">سطر الشرح تحت السعر</label><input class="w" data-k="note" maxlength="200" value="${esc(r&&r.note||'')}">
+    <div class="row mt8"><label class="consent"><input type="checkbox" data-k="best"${r&&r.best?' checked':''}><span>«الأنسب لأغلب الطلاب»</span></label>
+     ${r?`<label class="consent"><input type="checkbox" data-k="active"${r.active?' checked':''}><span>ظاهرة للطلاب</span></label>`:''}
+     <label class="lbl" style="margin:0">الترتيب <input data-k="sort" type="number" step="1" dir="ltr" style="width:64px" value="${r?r.sort:((p.data||[]).length+1)}"></label></div>
+    <button class="btn ${r?'sec':''} mt8" type="button" data-pls>${r?'احفظ التعديل':'أضف الباقة'}</button><p class="muted mt8" data-plm role="status"></p></div>`;
+  $('#plx').outerHTML=`<div id="plx">
+   ${(p.data||[]).map(r=>`<details class="mb8"><summary><b>${esc(r.title)}</b> · ${money(r.price_halalas)} ريال · ${dayN(r.days)}${r.best?' · الأنسب':''}${r.active?'':' · <b>موقوفة</b>'}</summary>${f(r)}</details>`).join('')}
+   <details class="mb8"><summary>باقة جديدة</summary>${f(null)}</details>
+   <p class="muted mt8">تعديل السعر يسري على كل دفع جديد، ولا يغيّر ما دُفع من قبل. الباقة التي دُفع فيها لا تُحذف، بل توقَف فتختفي من صفحة الأسعار.</p>
+   ${h.data&&h.data.length?`<h4 class="mt12 mb8">آخر التعديلات</h4><ul class="sum">${h.data.map(r=>`<li>${chg(r)}</li>`).join('')}</ul>`:''}</div>`;
+  app.querySelectorAll('#plx [data-pls]').forEach(b=>b.onclick=async()=>{const w=b.closest('.plf'),id0=w.dataset.pl,g=k=>w.querySelector(`[data-k="${k}"]`),m=t=>{w.querySelector('[data-plm]').textContent=t};
+    const id=id0||g('id').value.trim(),title=g('title').value.trim(),price=Math.round(+g('price').value*100),days=+g('days').value,sort=Math.round(+g('sort').value||0);
+    if(!/^[a-z0-9_]{2,20}$/.test(id))return m('الرمز: حروف إنجليزية صغيرة وأرقام، من ٢ إلى ٢٠.');
+    if(!title)return m('اكتب اسم الباقة.');if(!(price>=100&&price<=1e6))return m('السعر بين ١ و١٠٬٠٠٠ ريال.');
+    if(!(Number.isInteger(days)&&days>=1&&days<=400))return m('المدة عدد صحيح من ١ إلى ٤٠٠ يوم.');
+    const row={title,price_halalas:price,days,per:g('per').value.trim()||null,note:g('note').value.trim()||null,best:g('best').checked,sort};
+    if(g('active'))row.active=g('active').checked;
+    const old=(p.data||[]).find(z=>z.id===id0);
+    if(old&&(old.price_halalas!==price||old.days!==days)&&!confirm(`سيصير سعر «${title}» ${money(price)} ريال لمدة ${dayN(days)} لكل من يشترك من الآن. هل تريد المتابعة؟`))return;
+    if(old&&old.active&&row.active===false&&!confirm(`ستختفي «${title}» من صفحة الأسعار. هل تريد المتابعة؟`))return;
+    b.disabled=true;m('نحفظ...');
+    const r=id0?await sb.from('plans').update(row).eq('id',id0):await sb.from('plans').insert({id,...row,active:true});
+    if(!r.error&&row.best)await sb.from('plans').update({best:false}).neq('id',id).eq('best',true);
+    b.disabled=false;
+    if(r.error)return m(r.error.code==='23505'?'هذا الرمز مستعمل لباقة أخرى.':r.error.code==='23514'?'راجع الحقول: قيمة خارج الحدود.':'تعذّر الحفظ: '+r.error.message);
+    await loadPlans();toast(id0?'حُفظت الباقة. تظهر للطلاب الآن.':'أُضيفت الباقة.');admPlans()})}
 async function admCoupons(){const x=$('#cpx');if(!x)return;
   const [c,s]=await Promise.all([sb.from('coupons').select('*').order('created_at',{ascending:false}),sb.rpc('admin_coupon_stats')]);
   if(!$('#cpx'))return;if(c.error){$('#cpx').textContent='تعذّر جلب الأكواد. تأكد أن ملف SQL الجديد شُغّل.';return}
@@ -2888,9 +2938,15 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
     else inner='<div id="pgx" class="muted">جارٍ التحميل...</div>';
     body=`${chips(COURSES.map(c=>[c.id,c.t]),C.id,'data-ap')}${C.id==='qudurat'||C.id==='tahsili'?chips(C.secs.map(x=>[x.id,x.t]),curSec,'data-as'):''}${SUBS.length?chips(SUBS,admSub,'data-asub'):''}<div class="mt12">${inner}</div>`}
   if(admTab==='stu')body=sb?`<div id="sux" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم.</p>`;
-  if(admTab==='c')body=sb?`<h3 class="mb8">الباقات</h3><div class="route mb12">${PLANS.map(p=>`<div><span>${esc(p.t)} · ${AD(p.days||0)} يومًا</span><b>${money(p.h)} ريال</b></div>`).join('')}</div><p class="muted mb12">السعر الرسمي في جدول plans في الخادم، ولا يُقبل مبلغ من المتصفح.</p>
-    <h3 class="mb8">روابط المسوّقين</h3><div id="mkx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">أكواد الخصم</h3><div id="cpx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة الأكواد.</p>`;
-  if(admTab==='n'){pub=true;body=`<label class="lbl">الإعلان</label><p class="muted mb8">يظهر أعلى صفحة الطالب الرئيسية وصفحة «خطتي». اتركه فارغًا لإخفائه.</p><textarea id="nt" rows="4" placeholder="مثال: أُضيف هذا الأسبوع فيديو شرح الكسور.">${esc(D.notice||'')}</textarea>
+  if(admTab==='c')body=sb?`<h3 class="mb8">الباقات والأسعار</h3><div id="plx" class="muted">جارٍ التحميل...</div>
+    <h3 class="mt16 mb8">روابط المسوّقين</h3><div id="mkx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">أكواد الخصم</h3><div id="cpx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة الأكواد.</p>`;
+  if(admTab==='n'){pub=true;if(D.notice){D.notices=[{t:D.notice,to:'all'},...(D.notices||[])];D.notice=''}D.notices=D.notices||[];const TG=ntTargets(),dd=isoDay();
+    body=`<h3 class="mb8">الإعلانات</h3><p class="muted mb8">كل إعلان يظهر لمن تختاره: الجميع، أو برنامج، أو قسم. إعلان «الجميع» يظهر في الصفحة الرئيسية وصفحات البرامج، وإعلان القسم يظهر في صفحته فقط. يختفي الإعلان بعد آخر يوم تحدده، أو احذفه.</p>
+    ${D.notices.map((n,i)=>`<div class="ntr${n.until&&n.until<dd?' old':''}" data-nr="${i}"><textarea rows="2" data-nt maxlength="300" placeholder="مثال: أُضيف هذا الأسبوع فيديو شرح الكسور.">${esc(n.t||'')}</textarea>
+      <div class="pl2"><div><label class="lbl">يظهر لـ</label><select class="w" data-nto>${TG.map(([v,t])=>`<option value="${v}"${(n.to||'all')===v?' selected':''}>${t}</option>`).join('')}</select></div>
+       <div><label class="lbl">آخر يوم يظهر فيه (اختياري)</label><input class="w" type="date" dir="ltr" data-ntu value="${esc(n.until||'')}"></div></div>
+      <div class="row mt8">${n.until&&n.until<dd?'<span class="muted">انتهت مدته، فلا يراه الطلاب.</span>':''}<button class="btn sec" type="button" data-ntd="${i}">احذف الإعلان</button></div></div>`).join('')||'<p class="muted mb8">لا توجد إعلانات.</p>'}
+    <button class="btn sec" type="button" id="ntadd">+ إعلان جديد</button>
     <h3 class="mt16 mb8">فيديوهات عامة</h3>${row('intro','فيديو التعريف بمُعين','يظهر في صفحة التعريف وصفحة تعلّم')}${row('weekly','فيديو الأسبوع','يظهر في الصفحة الرئيسية للطالب، غيّره كل أسبوع')}`}
   if(admTab==='s'){pub=true;body=`<label class="lbl">بريد التواصل</label><input class="w" id="ce2" dir="ltr" value="${esc(D.contact||'')}" placeholder="support@example.com"><p class="muted mt8">يظهر رابط «تواصل معنا» أسفل الموقع، ويُستعمل لطلبات حذف الحساب.</p>
     <h3 class="mt16 mb8">النسخة الاحتياطية</h3><p class="muted mb8">زر «نسخة احتياطية» أسفل الصفحة ينزّل الفيديوهات والإعلان والإعدادات في ملف واحد.</p><label class="lbl">استيراد نسخة احتياطية</label><input type="file" id="imp" accept="application/json,.json">
@@ -2899,13 +2955,15 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   <p class="muted mb8">البرامج والطلاب والمبيعات والمحتوى، مرتبة كما في الموقع.</p>${tabs}<section class="card">${body}</section>
   ${pub?`<div class="bar2">${sb?'<button class="btn" id="pub">انشر للطلاب</button><button class="btn sec" id="dl">نسخة احتياطية</button>':'<button class="btn sec" id="sv">حفظ ومعاينة</button><button class="btn" id="dl">تنزيل content.json</button>'}</div>`:''}</div>`;
   $('#admPrev').onclick=()=>{setPrev(true);go('courses')};
-  if(sb){if(admTab==='st')admOverview();if(admTab==='stu')admStudents();if(admTab==='c'){admRefs();admCoupons()}
+  if(sb){if(admTab==='st')admOverview();if(admTab==='stu')admStudents();if(admTab==='c'){admPlans();admRefs();admCoupons()}
     if(admTab==='pg'){const p=admProg();if(p==='qudurat'&&admSub==='perf')admPerfQ();else if(p==='tahsili')(admSub==='perf'?admPerfT:admContT)();else if(p!=='qudurat')admWait(COURSES.find(c=>c.id===p))}}
   const collect=()=>{app.querySelectorAll('[data-vu]').forEach(i=>{const k=i.dataset.vu,u=i.value.trim(),t=app.querySelector(`[data-vt="${k}"]`).value.trim();
       if(u){if(embed(u)===null&&!/^https?:\/\//.test(u))toast('رابط غير صالح: '+u);D.videos[k]={url:u,title:t}}else delete D.videos[k]});
-    if($('#nt'))D.notice=$('#nt').value.trim();if($('#ce2'))D.contact=$('#ce2').value.trim();
+    if(admTab==='n'&&app.querySelector('#ntadd')){D.notice='';D.notices=[...app.querySelectorAll('[data-nr]')].map(r=>({t:r.querySelector('[data-nt]').value.trim(),to:r.querySelector('[data-nto]').value,until:r.querySelector('[data-ntu]').value||null})).filter(n=>n.t);}if($('#ce2'))D.contact=$('#ce2').value.trim();
     CT=D;try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}};
   app.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{collect();admTab=b.dataset.at;admin()});
+  if($('#ntadd'))$('#ntadd').onclick=()=>{collect();D.notices.push({t:'',to:'all',until:null});CT=D;admin();const r=app.querySelectorAll('[data-nr]');if(r.length){const t=r[r.length-1].querySelector('[data-nt]');t.focus()}};
+  app.querySelectorAll('[data-ntd]').forEach(b=>b.onclick=()=>{collect();const i=+b.dataset.ntd;const all=[...app.querySelectorAll('[data-nr]')];D.notices=all.map(r=>({t:r.querySelector('[data-nt]').value.trim(),to:r.querySelector('[data-nto]').value,until:r.querySelector('[data-ntu]').value||null})).filter((_,k)=>k!==i);CT=D;try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}admin();toast('حُذف من المسودة. اضغط «انشر للطلاب» ليُحذف عندهم.')});
   app.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{collect();const c=COURSES.find(x=>x.id===b.dataset.ap);admGoProg(c.id,c.id==='qudurat'?(SEC==='v'?'verbal':'quant'):c.id==='tahsili'?admTSec:c.secs[0].id)});
   app.querySelectorAll('[data-as]').forEach(b=>b.onclick=async()=>{collect();const p=admProg(),x=b.dataset.as;
     if(p==='qudurat'){const k=x==='verbal'?'v':'q';if(k===SEC)return;b.disabled=true;if(!(await useSec(k))){b.disabled=false;return toast('تعذّر تحميل القسم')}}else admTSec=x;admin()});
@@ -2916,12 +2974,12 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
     const up=await sb.storage.from('lesson-pdfs').upload(k+'.pdf',f,{upsert:true,contentType:'application/pdf'});
     if(up.error){inp.disabled=false;return toast('تعذّر الرفع: '+up.error.message)}
     CT.pdfs=Object.assign({},CT.pdfs,{[k]:true}); // publish only the PDF list, keep the rest as already published
-    const {error}=await sb.from('content').update({data:{videos:CT.videos,notice:CT.notice,store:CT.store,contact:CT.contact,pdfs:CT.pdfs},updated_at:new Date().toISOString()}).eq('id',1);
+    const {error}=await sb.from('content').update({data:ctData(),updated_at:new Date().toISOString()}).eq('id',1);
     toast(error?'رُفع الملف، لكن تعذّر نشره: '+error.message:'رُفع الملخص. يراه الطلاب الآن.');admin()});
-  if($('#pub'))$('#pub').onclick=async()=>{collect();const {error}=await sb.from('content').update({data:{videos:CT.videos,notice:CT.notice,store:CT.store,contact:CT.contact,pdfs:CT.pdfs},updated_at:new Date().toISOString()}).eq('id',1);
+  if($('#pub'))$('#pub').onclick=async()=>{collect();const {error}=await sb.from('content').update({data:ctData(),updated_at:new Date().toISOString()}).eq('id',1);
     toast(error?'تعذّر النشر: '+error.message:'نُشر. يراه الطلاب الآن.')};
   if($('#sv'))$('#sv').onclick=()=>{collect();toast('حُفظ. تظهر التعديلات في هذا المتصفح، وتُنشر للطلاب بعد رفع content.json');admin()};
-  if($('#dl'))$('#dl').onclick=()=>{collect();const b=new Blob([JSON.stringify({videos:CT.videos,notice:CT.notice,contact:CT.contact,updated:today()},null,1)],{type:'application/json'});
+  if($('#dl'))$('#dl').onclick=()=>{collect();const b=new Blob([JSON.stringify({videos:CT.videos,notice:CT.notice,notices:CT.notices||[],contact:CT.contact,updated:today()},null,1)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='content.json';a.click();toast('نُزّلت النسخة الاحتياطية content.json')};
   if($('#bkf'))$('#bkf').onchange=e=>{const f=e.target.files[0];if(!f)return;const st=$('#bks');st.textContent='جارٍ الفحص...';
     f.text().then(async t=>{let b;try{b=JSON.parse(t)}catch(err){st.textContent='الملف ليس JSON صالحًا.';return}
@@ -2931,7 +2989,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
       const r=await sb.from('bank').upsert([{id:'full',data:b,updated_at:now},{id:'public',data:sk,updated_at:now}]);
       if(r.error){st.textContent='تعذّر الرفع: '+r.error.message;return}
       PUBB=sk;fullP=null;setBank(b,true);toast('حُدّث بنك الكمي. يراه الطلاب الآن.');admin()})};
-  if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);CT={videos:{},notice:'',store:{url:'',price:''},contact:''};mergeCT(x);localStorage.setItem(CKEY,JSON.stringify(CT));toast('استُورد الملف. راجعه ثم اضغط «انشر للطلاب»');admTab='s';admin()}catch(err){toast('الملف غير صالح')}})}}
+  if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);CT={videos:{},notice:'',notices:[],store:{url:'',price:''},contact:''};mergeCT(x);localStorage.setItem(CKEY,JSON.stringify(CT));toast('استُورد الملف. راجعه ثم اضغط «انشر للطلاب»');admTab='s';admin()}catch(err){toast('الملف غير صالح')}})}}
 
 /* ---------- start ---------- */
 function resume(){ // reload keeps the student on the page they were on (same tab only)
