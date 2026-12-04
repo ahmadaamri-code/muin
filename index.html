@@ -1029,7 +1029,7 @@ function renderAcct(){const a=$('#acct');if(!a)return;
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
     $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('pickDiag')}
 document.addEventListener('click',e=>{if(!e.target.closest('#acct'))closeMenu()});
-$('#tabs').innerHTML=[['dash','home','الرئيسية'],['plan','plan','خطتي'],['learn','learn','تعلّم'],['train','train','تدرّب'],['board','board','لوحتي']].map(([r,i,t])=>`<button data-go="${r}">${IC[i]}<span>${t}</span></button>`).join('');
+$('#tabs').innerHTML=[['dash','home','اليوم'],['plan','plan','خطتي'],['learn','learn','تعلّم'],['train','train','تدرّب'],['board','board','لوحتي']].map(([r,i,t])=>`<button data-go="${r}">${IC[i]}<span>${t}</span></button>`).join('');
 function renderFoot(){const f=$('#foot');if(!f)return;const y=AD(new Date().getFullYear());
   f.innerHTML=`<div class="ft"><div class="fb"><div class="logo"><i></i>مُعين</div><p>منصة للاستعداد للاختبارات الوطنية: القدرات، والتحصيلي، وSTEP. افهم الفكرة، ثم تدرّب عليها حتى تتقنها.</p></div>
    <div><h4>المنصة</h4><button data-go="${S.user?'courses':'home'}">الاختبارات</button><button data-go="howto">كيف يعمل مُعين</button><button data-go="pricing">الباقات</button><button data-go="strats">أساليب الحل</button>${CT.store.url?`<a href="${esc(CT.store.url)}" target="_blank" rel="noopener">كتاب «قدرات بعمق»</a>`:'<span>كتاب «قدرات بعمق» · قريبًا</span>'}</div>
@@ -1137,17 +1137,17 @@ const BH_TRAPS=[
  ['المعنى الشائع','الكلمة بمعناها المشهور، لا بمعناها في جملتها.','«شربنا من عين القرية». كلمة «عين» تعني:','عضو البصر','نبع الماء'],
  ['السلامة الظاهرة','خيار سليم لغةً، لكنه يكسر معنى الجملة.','«لم يكن غنيًّا، ...... كان كريمًا».','لذلك','لكنه']];
 const BH_CIRC='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 6 9, 38 3, 68 5 C 95 7, 99 29, 72 35 C 44 40, 6 35, 9 17"/></svg>';
-function home(){
-  if(S.user){ // للطالب المسجّل: رئيسيته هي لوحته اليومية، لا صفحة التعريف
-    if(ready())return go('dash');
-    const o=SEC==='v'?ROOT:ROOT.v;if(o&&(o.diag&&o.diag.done||o.noDiag)){useSec(SEC==='v'?'q':'v').then(ok=>go(ok?'dash':'courses'));return}
-    return go('courses')}
+function myHome(){ // مكان الطالب المسجّل: لوحته اليومية في القسم الذي بدأه، أو «دوراتي»
+  if(ready())return go('dash');
+  const o=SEC==='v'?ROOT:ROOT.v;if(o&&(o.diag&&o.diag.done||o.noDiag)){useSec(SEC==='v'?'q':'v').then(ok=>go(ok?'dash':'courses'));return}
+  go('courses')}
+function home(){ // الصفحة الرئيسية للموقع، للزائر وللطالب المسجّل
     const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
    <div class="bh-say">
     <h1>افهم الفكرة<br>وهي <span class="bh-u">تتحرك<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 30 3, 52 16, 80 9 S 130 4, 158 11 S 188 13, 197 7"/></svg></span>.</h1>
     <p class="bh-lede">دروس للقدرات والتحصيلي تشرح بالحركة<span class="bh-lx">، وتسمّي كل خطأ تقع فيه، وتأخذك من مستواك أنت إلى مستوى الاختبار</span>.</p>
-    <div class="bh-acts"><button class="bh-cta" id="hStart">ابدأ التشخيص</button></div>
+    <div class="bh-acts">${S.user?`<button class="bh-cta" id="hMe">أكمل من حيث توقفت</button><button class="bh-alt" id="hStart">ابدأ التشخيص</button>`:`<button class="bh-cta" id="hStart">ابدأ التشخيص</button>`}</div>
     <p class="bh-note">التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p>
    </div>
    <figure class="bh-mach" id="bhM">
@@ -1175,7 +1175,7 @@ function home(){
   ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
   <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${howtoHTML()}</section>
   <section class="bh-faq"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','اختبار القدرات متاح كاملًا بقسميه: الكمي، واللفظي بوحداته التسع ودروسه الستة والأربعين واختباره الشامل. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP والرخص المهنية قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
-  bindCourses();$('#hStart').onclick=()=>go('pickDiag');
+  bindCourses();$('#hStart').onclick=()=>go('pickDiag');if($('#hMe'))$('#hMe').onclick=myHome;
   bhWire()}
 function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#bhOut'),H=$('#bhH'),done=[];let t=0;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1204,7 +1204,7 @@ function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats
   const head=why==='trial'?['أنهيت دروسك التجريبية','اشترك لتكمل خطتك كما هي، من حيث توقفت.']
     :why==='test'?['الاختبارات الشاملة للمشتركين','اشترك لتختبر نفسك بظروف الاختبار الحقيقي.']
     :['الاشتراك في مُعين','ابدأ بالتشخيص، وجرّب '+AD(TRIAL_N)+' دروس كاملة، ثم اختر باقتك.'];
-  app.innerHTML=`<button class="muted mb8" data-go="${S.user&&ready()?'dash':'home'}">‹ الرئيسية</button>
+  app.innerHTML=`<button class="muted mb8" data-go="home">‹ الرئيسية</button>
   <section class="hero center"><div class="kick">القدرات العامة · ${SN()}</div><h1>${head[0]}</h1><p>${head[1]}</p>
    ${why==='trial'&&answered?`<div class="facts pfacts"><span>حللت ${AD(answered)} سؤالًا</span><span>درجتك المتوقعة ${AD(Math.round(overall()*100))} من ١٠٠</span></div>`:''}</section>
   <div class="grid2 plans">${PLANS.map(p=>`<section class="card plan${p.best?' best':''}">${p.best?'<span class="chip o">الأنسب لأغلب الطلاب</span>':''}<h2>${p.t}</h2>
