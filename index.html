@@ -214,6 +214,12 @@ details.idea[open] summary::after{content:" ⌄"}
 .fpfoot b{color:#fff;font-size:18px;display:block;line-height:1.5}.fpfoot>div:last-child{text-align:left;max-width:60%}
 .route{display:grid;gap:8px}
 .route div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
+.qseg{display:flex;width:max-content;margin:-4px auto 14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px}
+.qseg button{font:inherit;font-size:13.5px;font-weight:600;color:var(--soft);padding:6px 14px;border-radius:16px;min-height:32px}
+.qseg button.on{background:var(--navy);color:#fff}
+.qpage .qc{margin-bottom:14px}.qnum{display:flex;align-items:center;gap:8px}.qnum>b{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px}
+.qc .idk.on{color:var(--teal2);font-weight:700;text-decoration:none}.qc .idk.on::before{content:'✓ '}
+.pdock{display:flex;align-items:center;gap:12px}.pdock .btn{flex:1}.pgc{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
 .sopts{display:grid;gap:10px;margin-bottom:16px}@media(min-width:700px){.sopts{grid-template-columns:1fr 1fr}}
 .sopt{display:flex;flex-direction:column;gap:4px;text-align:start;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;min-height:44px;transition:border-color .15s}
 .sopt b{font-size:17px;color:var(--navy)}.sopt span{font-size:13.5px;color:var(--soft)}
@@ -801,7 +807,7 @@ async function pullRemote(){if(!sb||!UID)return;
 
 /* ---------- student state ---------- */
 /* one record per student (ROOT); the verbal section lives in ROOT.v and shares the account fields; S is the active section */
-const KEY='muin_q_v1',SHARED=['user','visits','uid','ts','courses','wait','exam'];let ROOT,S;
+const KEY='muin_q_v1',SHARED=['user','visits','uid','ts','courses','wait','exam','qmode'];let ROOT,S;
 function fresh(){return{user:null,diag:null,exam:null,visits:[],stats:{},mist:[],done:{},studied:{},sdone:{},tdone:{},sessions:0}}
 function link(){const v=Object.assign(fresh(),ROOT.v||{});SHARED.forEach(k=>{delete v[k];Object.defineProperty(v,k,{get:()=>ROOT[k],set:x=>{ROOT[k]=x},enumerable:false,configurable:true})});ROOT.v=v;S=SEC==='v'?v:ROOT}
 function resetState(){ROOT=fresh();link()}
@@ -2004,13 +2010,25 @@ function diagIntro(){
   <button class="btn" id="st">${at?'أكمل من السؤال '+AD(at+1):'ابدأ التشخيص'}</button>`;
   $('#st').onclick=()=>{if(!S.diag){S.diag={ans:Array(DIAG_N).fill(null),pick:Array(DIAG_N).fill(-1),seed:Date.now()%99991,refs:pickDiag(),done:false};save()}go('diag')}}
 function diag(){const D=S.diag;const k=D.ans.findIndex(a=>a==null);if(k<0){D.done=true;S.dseen=[...new Set([...(S.dseen||[]),...DIAG.map((_,i)=>dref(i))])];save();return go('result')}
+  if(qmode()==='page')return diagPage(D,k);
   const it=build(dref(k),D.seed+k);let pick=-1;
-  app.innerHTML=`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><div class="bar"><i style="width:${k/DIAG_N*100}%"></i></div><span class="qcount">${AD(k+1)} من ${AD(DIAG_N)}</span></div>
+  app.innerHTML=`${qhd(k,k+1,DIAG_N)}
   <section class="card"><span class="chip">${U[DIAG[k].u].n}</span><div class="mt12">${qHTML(it)}</div><button class="idk" id="idk">لا أعرف</button></section>
   <div class="dock"><button class="btn" id="nx" disabled>التالي</button></div>`;
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('#nx').disabled=false});
   const next=p=>{D.ans[k]=p===it.ans?1:0;D.pick[k]=p;save();go('diag')};
-  $('#nx').onclick=()=>next(pick);$('#idk').onclick=()=>next(-1);$('#x').onclick=()=>{toast('حُفظ تقدّمك، تكمل متى شئت');go('home')}}
+  $('#nx').onclick=()=>next(pick);$('#idk').onclick=()=>next(-1);$('#x').onclick=()=>{toast('حُفظ تقدّمك، تكمل متى شئت');go('home')};bindSeg(()=>go('diag'))}
+function diagPage(D,k){const P=pageFrom(k,DIAG_N,n=>qW(getQ(dref(n)))),last=P[P.length-1]+1>=DIAG_N;
+  app.innerHTML=`${qhd(k,P[P.length-1]+1,DIAG_N)}<div class="qpage">${P.map((n,j)=>{const it=build(dref(n),D.seed+n);
+    return`<section class="card qc" data-j="${j}"><div class="qnum"><b>${AD(n+1)}</b><span class="chip">${U[DIAG[n].u].n}</span></div><div class="mt8">${qHTML(it)}</div><button class="idk">لا أعرف</button></section>`}).join('')}</div>
+  <div class="dock pdock"><span class="pgc" id="pgc"></span><button class="btn" id="nx" disabled>${last?'أنهِ التشخيص':'الصفحة التالية'}</button></div>`;
+  const upd=()=>{const a=P.filter(n=>D.ans[n]!=null).length;$('#pgc').textContent=`أجبت ${AD(a)} من ${AD(P.length)}`;$('#nx').disabled=a<P.length};
+  app.querySelectorAll('.qc').forEach(card=>{const n=P[+card.dataset.j],it=build(dref(n),D.seed+n),opts=[...card.querySelectorAll('.opt')],idk=card.querySelector('.idk');
+    const mark=()=>{opts.forEach((x,i)=>x.classList.toggle('sel',D.ans[n]!=null&&D.pick[n]===i));idk.classList.toggle('on',D.ans[n]!=null&&D.pick[n]<0)};
+    const set=p=>{D.ans[n]=p===it.ans?1:0;D.pick[n]=p;save();mark();upd()};
+    opts.forEach(b=>b.onclick=()=>set(+b.dataset.i));idk.onclick=()=>set(-1);mark()});
+  $('#nx').onclick=()=>{window.scrollTo(0,0);go('diag')};
+  $('#x').onclick=()=>{toast('حُفظ تقدّمك، تكمل متى شئت');go('home')};bindSeg(()=>go('diag'));upd()}
 function fpHTML(mode){
   const rows=U.map((un,u)=>{const d=diagScore(u)||0;const m=Math.round(mastery(u)*100);
     const dots=mode==='diag'?[0,1,2].map(i=>`<i class="${i<d?'on':''}"></i>`).join(''):[0,1,2,3,4].map(i=>`<i class="${m>i*20+10?'on':''}"></i>`).join('');
@@ -2172,34 +2190,70 @@ function train(){const open=S.mist.filter(m=>!m.fixed&&getQ(m.ref));const P=buil
   $('#rm').onclick=()=>go('practice',{kind:'mist',refs:open.slice(0,SESSION_N).map(m=>m.ref)});
   app.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const [u,i]=b.dataset.rl.split('.').map(Number);go('lesson',{u,i,from:'unit'})});
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=+b.dataset.t;go('practice',{kind:'test',tk:k,refs:testRefs(k)})})}
-function practice(cfg){const test=cfg.kind==='test';let k=0,score=0;const log=[];
+/* ---------- طريقة عرض الأسئلة: سؤال بسؤال، أو صفحة كاملة (يختارها الطالب، وتُحفظ له) ---------- */
+const qmode=()=>ROOT.qmode==='page'?'page':'one';
+const qSeg=()=>`<div class="qseg" role="group" aria-label="طريقة عرض الأسئلة"><button data-qm="one" class="${qmode()==='one'?'on':''}">سؤال بسؤال</button><button data-qm="page" class="${qmode()==='page'?'on':''}">صفحة كاملة</button></div>`;
+function bindSeg(re){app.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{if(b.dataset.qm===qmode())return;ROOT.qmode=b.dataset.qm;save();re();window.scrollTo(0,0)})}
+// وزن السؤال في الصفحة: القصير ١، والطويل أو ذو الشكل أكثر؛ الصفحة حتى ٨ وحدات و١٠ أسئلة
+const qW=q=>1+Math.min(4,strip(qStem(q)).length/220)+(q.fig?1.5:0)+(q.c?.5:0);
+function pageFrom(n0,N,w){const P=[];let b=0;for(let n=n0;n<N&&P.length<10;n++){const x=w(n);if(P.length&&b+x>8)break;P.push(n);b+=x}return P}
+const qhd=(a,b,N,x)=>`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><div class="bar"><i style="width:${a/N*100}%"></i></div><span class="qcount">${b>a+1?`${AD(a+1)}–${AD(b)}`:AD(a+1)} من ${AD(N)}</span></div>${qSeg()}`;
+function practice(cfg){const test=cfg.kind==='test';let k=0,score=0,curDone=false;const log=[],picks={};
   cfg.refs=cfg.refs.filter(r=>getQ(r.split('|')[0])); // drop questions from lessons this account can't open
   if(!cfg.refs.length)return go('pricing',{why:'trial'});
   const items=cfg.refs.map((r,n)=>{const [ref,flag]=r.split('|');return Object.assign(build(ref,Date.now()%997+n),{rev:flag==='r'})});
-  function show(){if(k>=items.length)return end();
-    const it=items[k];let pick=-1,hintN=0,answered=false;const lo=lessonOf(it.ref);const L=lo&&!isLocked(lo[0],lo[1])?U[lo[0]].ls[lo[1]]:null;
+  function show(){return qmode()==='page'?showPage():showOne()}
+  const swap=()=>{if(curDone){k++;curDone=false}show()};
+  function showOne(){if(k>=items.length)return end();
+    const it=items[k];let pick=test&&picks[k]!=null?picks[k]:-1,hintN=0,answered=false;curDone=false;const lo=lessonOf(it.ref);const L=lo&&!isLocked(lo[0],lo[1])?U[lo[0]].ls[lo[1]]:null;
     const hints=test?[]:(it.q.h||(L?[L.trick]:it.ref[0]==='s'?[ST[+it.ref.split('.')[1]].think[0]]:[]));
     const tag=it.rev?'<span class="chip o">مراجعة من أخطائك</span>':test?'':it.ref[0]==='s'?'<span class="chip">'+ST[+it.ref.split('.')[1]].t+'</span>':unitOf(it.ref)!=null?'<span class="chip">'+U[unitOf(it.ref)].n+'</span>':'';
-    app.innerHTML=`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><div class="bar"><i style="width:${k/items.length*100}%"></i></div><span class="qcount">${AD(k+1)} من ${AD(items.length)}</span></div>
+    app.innerHTML=`${qhd(k,k+1,items.length)}
     <section class="card">${tag}<div class="mt12">${qHTML(it)}</div>${hints.length?`<div class="hints">${hints.map((h,n)=>`<button data-h="${n}" ${n?'disabled':''}>تلميح ${AD(n+1)}</button>`).join('')}</div><div id="hb"></div>`:''}<div id="fb"></div></section>
-    <div class="dock"><button class="btn" id="nx" disabled>${test?'التالي':'تحقّق'}</button></div>`;
-    const opts=[...app.querySelectorAll('.opt')];
-    opts.forEach(b=>b.onclick=()=>{if(answered)return;pick=+b.dataset.i;opts.forEach(x=>x.classList.toggle('sel',x===b));$('#nx').disabled=false});
+    <div class="dock"><button class="btn" id="nx" ${pick<0?'disabled':''}>${test?'التالي':'تحقّق'}</button></div>`;
+    const opts=[...app.querySelectorAll('.opt')];bindSeg(swap);if(pick>=0)opts[pick].classList.add('sel');
+    opts.forEach(b=>b.onclick=()=>{if(answered)return;pick=+b.dataset.i;if(test)picks[k]=pick;opts.forEach(x=>x.classList.toggle('sel',x===b));$('#nx').disabled=false});
     app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const n=+b.dataset.h;hintN=Math.max(hintN,n+1);b.disabled=true;const nb=app.querySelector(`[data-h="${n+1}"]`);if(nb)nb.disabled=false;
       $('#hb').insertAdjacentHTML('beforeend',`<div class="hbox"><b>التلميح ${AD(n+1)}</b>${hints[n]}</div>`)});
     $('#x').onclick=()=>go(test||cfg.kind==='mist'?'train':cfg.kind==='strat'?'strat':'plan',cfg.kind==='strat'?{n:cfg.n}:undefined);
     $('#nx').onclick=()=>{
       if(test){const ok=pick===it.ans;if(ok)score++;log.push({it,pick,ok});record(it.ref,ok,pick,it);k++;return show()}
-      if(!answered){answered=true;const ok=pick===it.ans;if(ok)score++;log.push({it,pick,ok,hintN});record(it.ref,ok,pick,it);
+      if(!answered){answered=true;curDone=true;const ok=pick===it.ans;if(ok)score++;log.push({it,pick,ok,hintN});record(it.ref,ok,pick,it);
         opts.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(i===it.ans)b.classList.add('ok');else if(i===pick)b.classList.add('no')});
         app.querySelectorAll('[data-h]').forEach(b=>b.disabled=true);
-        const common=!ok&&isCommon(it,pick);
-        let h=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(hintN?'إجابة صحيحة بعد تلميح':'إجابة صحيحة!'):'ليست هذه الإجابة'}</h3><div>${it.q.s}</div>`;
-        if(!ok&&it.q.f)h+=`<div class="why"><b>${common?'وقعت في الخطأ الشائع: ':'الخطأ الشائع هنا: '}</b>${it.q.f}</div>`;h+='</div>';
-        if(common&&L){const vk=vidKey('lesson',lo[0],lo[1]);h+=`<div class="deep"><h4>◆ عمق: لماذا يحدث هذا الخطأ؟</h4><div style="font-size:14.5px;color:#D3DDD6">${L.mis}</div>
-          <details class="idea" style="background:#fff;margin-top:10px"><summary>${hasVid(vk)?'شاهد شرح الفكرة':'اقرأ الفكرة بالصورة'}</summary><div class="ideabox">${hasVid(vk)?videoHTML(vk,''):''}${L.idea}</div></details></div>`}
-        $('#fb').innerHTML=h;$('#nx').textContent=k+1<items.length?'السؤال التالي':'أنهِ الجلسة';$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+        $('#fb').innerHTML=fbHTML(it,pick,ok,hintN,L,lo);$('#nx').textContent=k+1<items.length?'السؤال التالي':'أنهِ الجلسة';$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
       else{k++;show()}}}
+  const qctx=it=>{const lo=lessonOf(it.ref);const L=lo&&!isLocked(lo[0],lo[1])?U[lo[0]].ls[lo[1]]:null;
+    const hints=test?[]:(it.q.h||(L?[L.trick]:it.ref[0]==='s'?[ST[+it.ref.split('.')[1]].think[0]]:[]));
+    const tag=it.rev?'<span class="chip o">مراجعة من أخطائك</span>':test?'':it.ref[0]==='s'?'<span class="chip">'+ST[+it.ref.split('.')[1]].t+'</span>':unitOf(it.ref)!=null?'<span class="chip">'+U[unitOf(it.ref)].n+'</span>':'';
+    return{lo,L,hints,tag}};
+  function fbHTML(it,pick,ok,hintN,L,lo){const common=!ok&&isCommon(it,pick);
+    let h=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(hintN?'إجابة صحيحة بعد تلميح':'إجابة صحيحة!'):'ليست هذه الإجابة'}</h3><div>${it.q.s}</div>`;
+    if(!ok&&it.q.f)h+=`<div class="why"><b>${common?'وقعت في الخطأ الشائع: ':'الخطأ الشائع هنا: '}</b>${it.q.f}</div>`;h+='</div>';
+    if(common&&L){const vk=vidKey('lesson',lo[0],lo[1]);h+=`<div class="deep"><h4>◆ عمق: لماذا يحدث هذا الخطأ؟</h4><div style="font-size:14.5px;color:#D3DDD6">${L.mis}</div>
+      <details class="idea" style="background:#fff;margin-top:10px"><summary>${hasVid(vk)?'شاهد شرح الفكرة':'اقرأ الفكرة بالصورة'}</summary><div class="ideabox">${hasVid(vk)?videoHTML(vk,''):''}${L.idea}</div></details></div>`}
+    return h}
+  // صفحة كاملة: عدة أسئلة في صفحة واحدة، ثم «الصفحة التالية»
+  function showPage(){if(k>=items.length)return end();
+    const P=pageFrom(k,items.length,n=>qW(items[n].q)),last=P[P.length-1]+1>=items.length;
+    const st=P.map(n=>({pick:test&&picks[n]!=null?picks[n]:-1,done:false,hintN:0,ok:false}));
+    app.innerHTML=`${qhd(k,P[P.length-1]+1,items.length)}<div class="qpage">${P.map((n,j)=>{const it=items[n],c=qctx(it);
+      return`<section class="card qc" data-j="${j}"><div class="qnum"><b>${AD(n+1)}</b>${c.tag}</div><div class="mt8">${qHTML(it)}</div>${c.hints.length?`<div class="hints">${c.hints.map((h,m)=>`<button data-h="${m}" ${m?'disabled':''}>تلميح ${AD(m+1)}</button>`).join('')}</div><div class="hb"></div>`:''}${test?'':'<button class="btn sec chk mt12" disabled>تحقّق</button>'}<div class="fb1"></div></section>`}).join('')}</div>
+    <div class="dock pdock"><span class="pgc" id="pgc"></span><button class="btn" id="nx" disabled>${last?(test?'أنهِ الاختبار':'أنهِ الجلسة'):'الصفحة التالية'}</button></div>`;
+    bindSeg(()=>{if(!test){const D=P.filter((n,j)=>st[j].done),R=P.filter((n,j)=>!st[j].done);const seg=[...D,...R].map(n=>items[n]);items.splice(k,P.length,...seg);k+=D.length}show()});
+    const upd=()=>{const a=st.filter(x=>test?x.pick>=0:x.done).length;$('#pgc').textContent=`${test?'أجبت':'أنهيت'} ${AD(a)} من ${AD(P.length)}`;$('#nx').disabled=a<P.length};
+    app.querySelectorAll('.qc').forEach(card=>{const j=+card.dataset.j,n=P[j],it=items[n],c=qctx(it),S0=st[j],opts=[...card.querySelectorAll('.opt')],chk=card.querySelector('.chk');
+      if(S0.pick>=0)opts[S0.pick].classList.add('sel');
+      opts.forEach(b=>b.onclick=()=>{if(S0.done)return;S0.pick=+b.dataset.i;if(test)picks[n]=S0.pick;opts.forEach(x=>x.classList.toggle('sel',x===b));if(chk)chk.disabled=false;upd()});
+      card.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const m=+b.dataset.h;S0.hintN=Math.max(S0.hintN,m+1);b.disabled=true;const nb=card.querySelector(`[data-h="${m+1}"]`);if(nb)nb.disabled=false;
+        card.querySelector('.hb').insertAdjacentHTML('beforeend',`<div class="hbox"><b>التلميح ${AD(m+1)}</b>${c.hints[m]}</div>`)});
+      if(chk)chk.onclick=()=>{if(S0.done||S0.pick<0)return;S0.done=true;const ok=S0.ok=S0.pick===it.ans;if(ok)score++;log.push({it,pick:S0.pick,ok,hintN:S0.hintN});record(it.ref,ok,S0.pick,it);
+        opts.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(i===it.ans)b.classList.add('ok');else if(i===S0.pick)b.classList.add('no')});
+        card.querySelectorAll('[data-h]').forEach(b=>b.disabled=true);chk.remove();card.querySelector('.fb1').innerHTML=fbHTML(it,S0.pick,ok,S0.hintN,c.L,c.lo);upd()}});
+    $('#x').onclick=()=>go(test||cfg.kind==='mist'?'train':cfg.kind==='strat'?'strat':'plan',cfg.kind==='strat'?{n:cfg.n}:undefined);
+    $('#nx').onclick=()=>{if(test)P.forEach((n,j)=>{const it=items[n],ok=st[j].pick===it.ans;if(ok)score++;log.push({it,pick:st[j].pick,ok});record(it.ref,ok,st[j].pick,it)});
+      k+=P.length;window.scrollTo(0,0);show()};
+    upd()}
   function end(){
     if(cfg.kind==='lesson'){const id=cfg.u+'.'+cfg.i;const was=S.done[id];S.done[id]=was||score>=Math.ceil(items.length*.6);if(S.done[id]&&!was)markDone({k:'l',u:cfg.u,i:cfg.i})}
     if(cfg.kind==='strat'&&score>=Math.ceil(items.length*.6)&&!S.sdone[cfg.n]){S.sdone[cfg.n]=true;markDone({k:'s',n:cfg.n})}
