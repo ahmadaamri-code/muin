@@ -21,6 +21,8 @@ input{font:inherit}
 @media(min-width:900px){.tgrid{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.tgrid aside{position:sticky;top:76px}.home2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}}
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+#prevbar{background:#FFF6DB;border-bottom:1px solid #F3D68A;color:#5A4300;font-size:13.5px}#prevbar .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}#prevbar svg{width:20px;height:20px;flex:none}#prevbar span{flex:1}#prevbar button{flex:none;background:#1B3A32;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}
+@media(max-width:640px){#prevbar .wrap{flex-wrap:wrap}#prevbar span{flex-basis:calc(100% - 34px)}}
 .top .wrap{display:flex;align-items:center;gap:10px;height:58px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px}
 .logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);position:relative;display:inline-block}
@@ -889,6 +891,10 @@ const plural=(n,one,few,many)=>n===1?one:n===2?(few.two||few):n>=3&&n<=10?few:ma
 /* ---------- Supabase ---------- */
 const SB_URL='https://wgcmtdipoxnwzjjgbzzx.supabase.co', SB_KEY='sb_publishable_UM6vtfcKJy3a-CUpGHXaTQ_xVOy3xyg';
 let sb=null, UID=null, IS_ADMIN=false;
+/* المالك: لا يسجّل في دورة. يدخل إلى لوحة المالك، و«المعاينة» تفتح له المنصة كما يراها الطالب وكل المحتوى مفتوح، ولا يُحسب نشاطه في الإحصاءات */
+const PREVK='muin_prev';const isPrev=()=>{try{return IS_ADMIN&&sessionStorage.getItem(PREVK)==='1'}catch(e){return false}};
+function setPrev(on){try{on?sessionStorage.setItem(PREVK,'1'):sessionStorage.removeItem(PREVK)}catch(e){}}
+const OWN_OPEN=['home','admin','login','newpass','privacy','howto','pricing','checkout','profile','nick'];
 const MEDIA=SB_URL+'/storage/v1/object/public/site-media/'; // وسائط عامة للصفحة الرئيسية (publish.py media)
 try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
 trackRef();
@@ -920,7 +926,7 @@ function resetState(){ROOT=fresh();link()}
 function load(){try{ROOT=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){ROOT=fresh()}link()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ROOT))}catch(e){}pushRemote()}
 load();
-function visit(){const t=today();if(!S.visits.includes(t)){S.visits.push(t);save()}
+function visit(){if(IS_ADMIN)return;const t=today();if(!S.visits.includes(t)){S.visits.push(t);save()}
   if(sb&&UID&&visit.last!==t){visit.last=t;sb.from('visits').upsert({user_id:UID,day:iso(new Date())},{onConflict:'user_id,day',ignoreDuplicates:true}).then(()=>{},()=>{})}}
 
 /* ---------- content managed from the admin panel (videos, notice, store) ---------- */
@@ -955,7 +961,7 @@ async function openPdf(lid,title){closePdf();
 function closePdf(){const o=$('#pdfov');if(o)o.remove();document.body.classList.remove('noscroll')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePdf();if($('#pdfov')&&(e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
 function loadDraft(){try{const d=JSON.parse(localStorage.getItem(CKEY));if(d)mergeCT(d)}catch(e){}}
-function vidKey(kind,a,b){return kind==='intro'?'intro':kind==='strat'?'s'+(a+1):kind==='unit'?'u'+(a+1):'l'+(a+1)+'.'+(b+1)}
+function vidKey(kind,a,b){if(kind==='intro')return'intro';const p=SECS[SEC].pre||'';return p+(kind==='strat'?'s'+(a+1):kind==='unit'?'u'+(a+1):'l'+(a+1)+'.'+(b+1))}
 function embed(url){url=(url||'').trim();if(!url)return'';
   let m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
   if(m)return`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" title="فيديو"></iframe>`;
@@ -1015,7 +1021,7 @@ function stat(u){return S.stats[u]||(S.stats[u]={n:0,c:0})}
 /* ---------- سجل الإجابات: سطر لكل إجابة إلى جدول answers على دفعات. pick = رقم الخيار في السؤال الأصلي (٠ الصحيح)، و-١ «لا أعرف» ---------- */
 let AQ=[],AQT=null,AKIND='practice',AT0=Date.now();
 const opick=(it,p)=>p==null||p<0?-1:it&&it.opts&&it.opts[p]?it.opts[p].i:p;
-function logAns(sec,ref,kind,ok,pick){if(!sb||!UID||!/^[a-z0-9_]{1,16}$/.test(sec))return;if(!/^[a-z]{2,12}$/.test(kind))kind='practice';const now=Date.now(),ms=now-AT0;AT0=now;
+function logAns(sec,ref,kind,ok,pick){if(!sb||!UID||IS_ADMIN||!/^[a-z0-9_]{1,16}$/.test(sec))return;if(!/^[a-z]{2,12}$/.test(kind))kind='practice';const now=Date.now(),ms=now-AT0;AT0=now;
   AQ.push({user_id:UID,sec,ref:String(ref).slice(0,60),kind,ok:!!ok,pick:pick==null?null:Math.max(-1,Math.min(20,pick|0)),ms:ms>0&&ms<18e5?ms:null});
   clearTimeout(AQT);if(AQ.length>=20)flushAns();else AQT=setTimeout(flushAns,5000)}
 function flushAns(){clearTimeout(AQT);if(!AQ.length||!sb)return;const b=AQ.splice(0,100);
@@ -1099,10 +1105,11 @@ function go(r,arg){
   if(FULL&&!PAID){ // trial: 3 lessons, then the plans page
     if(r==='lesson'&&isLocked(arg.u,arg.i))return go(TRIAL_LEFT>0?'unlock':'pricing',TRIAL_LEFT>0?arg:{why:'trial'});
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
+  if(IS_ADMIN){if(r==='admin')setPrev(false);else if(!OWN_OPEN.includes(r))setPrev(true)}
   if(!NAVPOP)navPush(r,arg);route=r;window.scrollTo(0,0);closeMenu();
   const inApp=!!(S.user&&ready()&&QROUTES.includes(r));
   $('#tabs').classList.toggle('hide',!inApp);$('#secbar').classList.toggle('hide',!inApp);if(inApp)$('#sbl').innerHTML=secLabel();renderGnav(r);document.body.classList.toggle('inapp',inApp);document.body.classList.toggle('r-home',r==='home');
-  renderAcct();renderFoot();
+  renderAcct();renderFoot();renderPrev(r);
   const tabOf={dash:'dash',plan:'plan',setup:'plan',learn:'learn',unit:'learn',strat:'learn',strats:'learn',train:'train'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
   $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto'].includes(r)));
@@ -1127,23 +1134,27 @@ const IC={eye:sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><c
  out:sv('<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 17l-5-5 5-5M5 12h11"/>'),gear:sv('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12a7 7 0 00.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>'),
  x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),check:sv('<path d="M5 12l5 5 9-10"/>')};
 function closeMenu(){const m=$('#umenu');if(m)m.classList.remove('open')}
-function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}UID=null;IS_ADMIN=false;resetBanks();resetState();try{localStorage.removeItem(KEY)}catch(e){}go('home')})()}
+function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}setPrev(false);UID=null;IS_ADMIN=false;resetBanks();resetState();try{localStorage.removeItem(KEY)}catch(e){}go('home')})()}
+function renderPrev(r){let b=$('#prevbar');if(!isPrev()||r==='admin'){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='prevbar';$('.top').after(b)}
+  b.innerHTML=`<div class="wrap">${IC.eye}<span><b>وضع المعاينة:</b> المنصة كما يراها الطالب، وكل المحتوى مفتوح لك. نشاطك هنا لا يُحسب في الإحصاءات.</span><button id="prevx">ارجع إلى لوحة المالك</button></div>`;
+  $('#prevx').onclick=()=>{setPrev(false);admTab='st';go('admin')}}
 function renderAcct(){const a=$('#acct');if(!a)return;
   if(S.user){const n=S.user.name||'طالب';
-    const own=IS_ADMIN?(route==='admin'?`<button class="ownb" id="ownb" title="ادخل المنصة كما يراها الطالب، وكل المحتوى مفتوح لك">${IC.eye}<span>المنصة</span></button>`:`<button class="ownb" id="ownb" title="لوحة المالك">${IC.chart}<span>لوحة المالك</span></button>`):'';
+    const own=IS_ADMIN?(isPrev()?`<button class="ownb" id="ownb" title="اخرج من المعاينة إلى لوحة المالك">${IC.chart}<span>لوحة المالك</span></button>`:`<button class="ownb" id="ownb" title="معاينة: المنصة كما يراها الطالب، وكل المحتوى مفتوح لك">${IC.eye}<span>معاينة</span></button>`):'';
     a.innerHTML=own+`<button class="uchip" id="ub" aria-haspopup="true"><span class="av">${esc(n.trim()[0]||'م')}</span><span class="un">${esc(n)}</span></button>
-    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${ready()?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المالك</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
+    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${IS_ADMIN?'المالك'+(isPrev()?' · وضع المعاينة':''):ready()?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المالك</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout;
-    if($('#ownb'))$('#ownb').onclick=()=>route==='admin'?go('courses'):(admTab='st',go('admin'))}
+    if($('#ownb'))$('#ownb').onclick=()=>{if(isPrev()){setPrev(false);admTab='st';go('admin')}else{setPrev(true);go('courses')}}}
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
     $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('pickDiag')}
 document.addEventListener('click',e=>{if(!e.target.closest('#acct'))closeMenu()});
 const QROUTES=['dash','plan','setup','learn','unit','strat','strats','train']; // صفحات القدرات التي يظهر فيها شريط الدورة
-const GOF={home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing',checkout:'pricing'};
+const GOF={admin:'admin',home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing',checkout:'pricing'};
 QROUTES.concat(['lesson','practice']).forEach(r=>GOF[r]='courses');
 function renderGnav(r){const g=$('#gnav');if(!g)return;
-  const L=S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['board','board','لوحتي']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات']];
+  const L=IS_ADMIN?(isPrev()?[['home','home','الرئيسية'],['courses','book','البرامج']]:[['admin','chart','لوحة المالك'],['home','home','الواجهة']]):S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['board','board','لوحتي']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات']];
   g.classList.toggle('gv',!S.user);
   g.innerHTML=L.map(([x,i,t])=>`<button data-go="${x}"${GOF[r]===x?' class="on" aria-current="page"':''}>${IC[i]}<span>${t}</span></button>`).join('')}
 function secLabel(){return`<span class="ci">${IC.bolt}</span><span>القدرات العامة</span><div class="ssw" role="group" aria-label="القسم">${['q','v'].map(k=>`<button data-sec="${k}"${SEC===k?' class="on"':''}>${SECS[k].name}</button>`).join('')}</div>`}
@@ -1393,11 +1404,12 @@ function myCoursesHTML(){const M=myCourses();if(!M.length)return'';
   return`<div class="mycs">${M.map(m=>{const live=m.X.live;const st=m.X.id==='verbal'?ROOT.v:ROOT;const p=st.mpct||0;
     return`<button class="myc ${live?'lv':''}" style="--cc:${m.C.c}" data-mc="${m.k}"><span class="ci">${IC[m.C.ic]}</span><div><b>${m.C.t} · ${m.X.t}</b><span>${live?(st.diag&&st.diag.done?'إتقانك '+AD(p)+'٪':'لم تبدأ التشخيص'):'قريبًا · سنبلغك عند الإطلاق'}</span>${live&&st.diag&&st.diag.done?`<i class="pg"><i style="width:${p}%"></i></i>`:''}</div><em>${live?'افتح ←':'في الانتظار'}</em></button>`}).join('')}</div>`}
 function bindMy(){app.querySelectorAll('[data-mc]').forEach(b=>b.onclick=()=>{const [c,x]=b.dataset.mc.split('.');const C=COURSES.find(y=>y.id===c);const X=C.secs.find(y=>y.id===x);X.live?startSection(C,X):go('course',{id:c})})}
-function courses(){if(!S.user)return go('home');
+function courses(){if(!S.user&&!IS_ADMIN)return go('home');
+  if(isPrev()){app.innerHTML=`<h2 class="mb8">البرامج</h2><p class="muted mb12">كل البرامج والأقسام مفتوحة لك في المعاينة، دون تسجيل ولا تشخيص.</p><div class="grid3">${COURSES.map(courseCard).join('')}</div>`;bindCourses();return}
   app.innerHTML=`<h2 class="mb8">دوراتي</h2>${myCoursesHTML()||'<p class="muted mb8">لم تسجّل في أي دورة بعد.</p>'}
   <h3 class="mt16 mb8">أضف دورة</h3><div class="grid3">${COURSES.map(courseCard).join('')}</div>`;bindCourses();bindMy()}
 function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
-  app.innerHTML=`<button class="muted mb8" data-go="${S.user?'courses':'home'}">‹ كل الاختبارات</button>
+  app.innerHTML=`<button class="muted mb8" data-go="${S.user||isPrev()?'courses':'home'}">‹ ${isPrev()?'البرامج':'كل الاختبارات'}</button>
   <section class="chero" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><div><div class="kick">${c.en}</div><h1>${c.t}</h1><p>${c.about}</p></div></section>
   ${c.secs.some(x=>x.tah)?`<section class="card mt12 tprog" id="tpAll"><span class="lbl">تقدّمك العام</span><p class="muted">كل نقطة درس أنهيته. افتح أي مادة لترى أين وصلت في كل وحدة.</p></section>`:''}
   ${c.id==='tahsili'?`<section class="card mt12 nxd"><div><b>${ROOT.tp?'خطتي في التحصيلي':'ابنِ خطتك في التحصيلي'}</b><p class="muted">${ROOT.tp?'مهمة اليوم، وخطتك أسبوعًا بأسبوع حتى الاختبار.':'اختر المواد وموعد اختبارك، فنوزّع الوحدات على الأيام الباقية: مهمة كل يوم، ويوم مراجعة كل أسبوع.'}</p></div><button class="btn" id="tpb">${ROOT.tp?'افتح خطتي':'ابنِ خطتي'}</button></section>`:''}
@@ -1405,9 +1417,9 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
     return`<div class="sec ${x.live?'lv':''}" style="--cc:${c.c}"><div class="sh"><h3>${x.t}</h3><span class="pth ${x.live||x.tah?'p2':'p1'}">${x.live||x.tah?'متاح':'قريبًا'}</span></div><p>${x.d}</p>
      ${x.live?(qd?`<div class="bar mt8"><i style="width:${st.mpct||0}%"></i></div><p class="muted mt8">إتقانك الحالي ${AD(st.mpct||0)}٪</p>`:`<p class="muted mt8">تشخيص قصير · خطة يومية · دروس مشروحة · تدريب يعيد عليك أخطاءك</p>`):''}
      ${x.tah?`<div class="tpil mt8">${x.tah.t}</div><div class="tpg" data-tp="${esc(x.tah.id)}"></div><button class="btn mt12" data-p="${n}">ابدأ ${x.t}</button>`:''}
-     ${x.live&&!qd&&!sk?`<button class="btn mt12" data-k="${n}">ابدأ الدروس مباشرة</button><p class="muted mt8 center">أو شخّص مستواك أولًا (نحو ${AD(DIAG_MIN)} دقيقة) لتكون خطتك على مقاسك.</p>`:''}
-     <button class="btn ${x.live||x.tah?'sec':''} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd||sk?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':x.tah?'أبلغني بالجديد في التحصيلي':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
-  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?startSection(c,x):joinWait(c,x)});
+     ${x.live&&!qd&&!sk&&!isPrev()?`<button class="btn mt12" data-k="${n}">ابدأ الدروس مباشرة</button><p class="muted mt8 center">أو شخّص مستواك أولًا (نحو ${AD(DIAG_MIN)} دقيقة) لتكون خطتك على مقاسك.</p>`:''}
+     <button class="btn ${x.live||x.tah?'sec':''} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(isPrev()?'افتح القسم':qd||sk?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':x.tah?'أبلغني بالجديد في التحصيلي':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?(isPrev()?skipSection(c,x):startSection(c,x)):isPrev()?toast('هذا القسم لم يُطلق بعد، ولا محتوى فيه'):joinWait(c,x)});
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>skipSection(c,c.secs[+b.dataset.k]));
   if($('#tpb'))$('#tpb').onclick=()=>go('tplan');
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.p];enroll(c.id+'.'+x.id);go('tsubj',{c:c.id,id:x.tah.id})});
@@ -2137,7 +2149,8 @@ function nick(){const via=(window.OAUTH_VIA||'google');
     if(n.length<2)return err('اكتب اسمًا مستعارًا من حرفين على الأقل.');if(!$('#ok').checked)return err('ضع علامة على خانة الموافقة.');
     $('#go').disabled=true;try{await sb.from('profiles').upsert({id:UID,nickname:n,guardian_ok:true})}catch(e){}
     ROOT.user={name:n,via,since:today()};ROOT.uid=UID;save();visit();afterSignIn()}}
-function afterSignIn(){if(intent&&intent.skip){const sec=intent.skip;intent=null;return skipSection(COURSES[0],COURSES[0].secs.find(x=>x.id===(sec==='v'?'verbal':'quant')))}
+function afterSignIn(){if(IS_ADMIN){intent=null;setPrev(false);return go('admin')}
+  if(intent&&intent.skip){const sec=intent.skip;intent=null;return skipSection(COURSES[0],COURSES[0].secs.find(x=>x.id===(sec==='v'?'verbal':'quant')))}
   if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
   go(ready()?(S.planStart?'dash':'setup'):'diagIntro')}
 function login(){
@@ -2759,6 +2772,8 @@ async function admOwner(){const x=$('#stx');if(!x)return;const sec=ownSec=SEC===
   app.querySelectorAll('[data-os]').forEach(b=>b.onclick=async()=>{const k=b.dataset.os;if(k===ownSec)return;b.disabled=true;
     if(!(await useSec(k))){b.disabled=false;return toast('تعذّر تحميل القسم')}ownSec=k;admin()})}
 
+/* مبدّل القسم في تبويبات المحتوى: كل فيديو وملخص يُحفظ بمفتاح قسمه */
+const secSw=()=>`<div class="ohd"><b>القدرات · ${SECS[SEC].name}</b><div class="seg2">${[['q','الكمي'],['v','اللفظي']].map(([k,t])=>`<button data-os="${k}" class="${SEC===k?'on':''}">${t}</button>`).join('')}</div></div>`;
 /* ---------- لوحة المحتوى (admin) ---------- */
 let admTab='st',ownSec='q';
 function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin');
@@ -2767,16 +2782,16 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
     if($('#rc'))$('#rc').onclick=async()=>{try{const a=await sb.from('admins').select('user_id').eq('user_id',UID).maybeSingle();IS_ADMIN=!!a.data}catch(e){}if(IS_ADMIN)admin();else toast('لم يُضف هذا الحساب مشرفًا بعد')};return}
   const D=JSON.parse(JSON.stringify(CT));const nV=Object.values(D.videos).filter(v=>v&&v.url).length;
   const row=(key,label,sub)=>{const v=D.videos[key]||{};return`<div class="vrow ${v.url?'has':''}"><div class="vt">${label}<span>${sub||''}</span></div><div class="two2"><input data-vu="${key}" dir="ltr" placeholder="رابط يوتيوب أو Vimeo أو ملف mp4" value="${esc(v.url||'')}"><input data-vt="${key}" placeholder="عنوان الفيديو" value="${esc(v.title||'')}"></div></div>`};
-  const tabs=`<div class="tabs2">${[['st','لوحة المالك'],['v','الفيديوهات'],['f','ملخصات PDF'],['n','الإعلان'],['s','المتجر والتواصل'],['c','أكواد الخصم'],['b','بنك الأسئلة'],['p','النشر']].map(([k,t])=>`<button data-at="${k}" class="${admTab===k?'on':''}">${t}</button>`).join('')}</div>`;
+  const tabs=`<div class="tabs2">${[['st','لوحة المالك'],['v','الفيديوهات'],['f','ملخصات PDF'],['n','الإعلان'],['c','أكواد الخصم'],['b','بنك الأسئلة'],['s','الإعدادات'],['p','النشر']].map(([k,t])=>`<button data-at="${k}" class="${admTab===k?'on':''}">${t}</button>`).join('')}</div>`;
   let body='';
-  if(admTab==='v')body=`<p class="muted mb8">${AD(nV)} فيديو مضاف. الصق رابط الفيديو بجانب الدرس، فيظهر للطالب أول بطاقة في شرح الدرس، وعند خطأ المفهوم في التدريب.</p>
+  if(admTab==='v')body=`${secSw()}<p class="muted mb8">${AD(nV)} فيديو مضاف في كل الأقسام. الصق رابط الفيديو بجانب الدرس، فيظهر للطالب أول بطاقة في شرح الدرس، وعند خطأ المفهوم في التدريب.</p>
     <details open><summary>عام</summary>${row('intro','فيديو التعريف بمُعين','يظهر في صفحة التعريف وصفحة تعلّم')}${row('weekly','فيديو الأسبوع','يظهر في الصفحة الرئيسية للطالب، غيّره كل أسبوع')}</details>
     <details><summary>أساليب الحل (${AD(ST.length)})</summary>${ST.map((s,n)=>row(vidKey('strat',n),`الأسلوب ${AD(n+1)}: ${s.t}`)).join('')}</details>
     ${U.map((un,u)=>`<details><summary>الوحدة ${AD(u+1)}: ${un.n} <span class="muted">(${AD(un.ls.filter((_,i)=>D.videos[vidKey('lesson',u,i)]&&D.videos[vidKey('lesson',u,i)].url).length)} من ${AD(un.ls.length)})</span></summary>${row(vidKey('unit',u),'مقدمة الوحدة')}${un.ls.map((L,i)=>row(vidKey('lesson',u,i),`${AD((u+1)+'.'+(i+1))} ${L.t}`,L.w?strip(L.w):'')).join('')}</details>`).join('')}`;
-  if(admTab==='f')body=sb?`<p class="muted mb8">${AD(Object.keys(D.pdfs||{}).length)} ملخص مرفوع. ارفع ملف PDF بجانب الدرس، فيظهر زر «ملخص الدرس» داخل الدرس. يُحفظ في مخزن خاص، ولا يفتحه إلا المشترك أو من فتح الدرس في تجربته، ويظهر عليه اسمه وبريده. تصنع الملف بالأمر: python make_lesson_pdf.py 1.1</p>
-    ${U.map((un,u)=>`<details${u?'':' open'}><summary>الوحدة ${AD(u+1)}: ${un.n} <span class="muted">(${AD(un.ls.filter((_,i)=>D.pdfs[(u+1)+'.'+(i+1)]).length)} من ${AD(un.ls.length)})</span></summary>${un.ls.map((L,i)=>{const k=(u+1)+'.'+(i+1);return`<div class="vrow ${D.pdfs[k]?'has':''}"><div class="vt">${AD(k)} ${L.t}<span>${D.pdfs[k]?'✓ مرفوع':'لا يوجد ملف'}</span></div><input type="file" accept="application/pdf,.pdf" data-pf="${k}"></div>`}).join('')}</details>`).join('')}`:`<p class="muted">تحتاج الاتصال بالخادم لرفع الملفات.</p>`;
+  if(admTab==='f')body=sb?`${secSw()}<p class="muted mb8">${AD(Object.keys(D.pdfs||{}).filter(k=>SEC==='v'?k[0]==='v':k[0]!=='v').length)} ملخص مرفوع في ${SECS[SEC].name}. ارفع ملف PDF بجانب الدرس، فيظهر زر «ملخص الدرس» داخل الدرس. يُحفظ في مخزن خاص، ولا يفتحه إلا المشترك أو من فتح الدرس في تجربته، ويظهر عليه اسمه وبريده. تصنع الملف بالأمر: python make_lesson_pdf.py 1.1</p>
+    ${U.map((un,u)=>`<details${u?'':' open'}><summary>الوحدة ${AD(u+1)}: ${un.n} <span class="muted">(${AD(un.ls.filter((_,i)=>D.pdfs[SECS[SEC].pre+(u+1)+'.'+(i+1)]).length)} من ${AD(un.ls.length)})</span></summary>${un.ls.map((L,i)=>{const n=(u+1)+'.'+(i+1),k=SECS[SEC].pre+n;return`<div class="vrow ${D.pdfs[k]?'has':''}"><div class="vt">${AD(n)} ${L.t}<span>${D.pdfs[k]?'✓ مرفوع':'لا يوجد ملف'}</span></div><input type="file" accept="application/pdf,.pdf" data-pf="${k}"></div>`}).join('')}</details>`).join('')}`:`<p class="muted">تحتاج الاتصال بالخادم لرفع الملفات.</p>`;
   if(admTab==='n')body=`<p class="muted mb8">يظهر أعلى صفحة الطالب الرئيسية وصفحة «خطتي». اتركه فارغًا لإخفائه.</p><textarea id="nt" rows="4" placeholder="مثال: أُضيف هذا الأسبوع فيديو شرح الكسور.">${esc(D.notice||'')}</textarea>`;
-  if(admTab==='s')body=`<p class="muted mb8">رابط صفحة الكتاب في متجرك (سلة أو رابط دفع). يظهر زر «اشترِ الكتاب» في لوحة الطالب.</p><label class="lbl">رابط الشراء</label><input class="w" id="su" dir="ltr" value="${esc(D.store.url||'')}" placeholder="https://..."><label class="lbl mt12">السعر كما يظهر</label><input class="w" id="sp" value="${esc(D.store.price||'')}" placeholder="مثال: ٤٩ ريالًا"><label class="lbl mt12">بريد التواصل</label><input class="w" id="ce2" dir="ltr" value="${esc(D.contact||'')}" placeholder="support@example.com"><p class="muted mt8">يظهر رابط «تواصل معنا» أسفل الموقع، ويُستعمل لطلبات حذف الحساب.</p>`;
+  if(admTab==='s')body=`<label class="lbl">بريد التواصل</label><input class="w" id="ce2" dir="ltr" value="${esc(D.contact||'')}" placeholder="support@example.com"><p class="muted mt8">يظهر رابط «تواصل معنا» أسفل الموقع، ويُستعمل لطلبات حذف الحساب.</p>`;
   if(admTab==='st')body=sb?`<div id="stx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لعرض لوحة المالك.</p>`;
   if(admTab==='c')body=sb?`<div id="cpx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة الأكواد.</p>`;
   if(admTab==='b')body=sb?`<p class="mb8">بنك الأسئلة محفوظ في قاعدة البيانات، ولا يظهر في صفحة الموقع. يراه الطالب بعد تسجيل الدخول فقط، أما التشخيص وعناوين الدروس فتظهر للجميع.</p>
@@ -2785,15 +2800,17 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   if(admTab==='p'&&sb)body=`<p>التعديلات تُنشر للطلاب مباشرة حين تضغط «انشر للطلاب». ويمكنك تنزيل نسخة احتياطية من المحتوى.</p><label class="lbl mt12">استيراد نسخة احتياطية</label><input type="file" id="imp" accept="application/json,.json">`;
   else if(admTab==='p')body=`<div class="howto">
     <div><b>${AD(1)}</b><p><strong>احفظ ما أضفته.</strong> زر «حفظ ومعاينة» يعرض التعديلات في هذا المتصفح فقط، لتراجعها قبل نشرها.</p></div>
-    <div><b>${AD(2)}</b><p><strong>نزّل ملف المحتوى.</strong> زر «تنزيل content.json» ينزّل ملفًا فيه كل الفيديوهات والإعلان ورابط المتجر.</p></div>
+    <div><b>${AD(2)}</b><p><strong>نزّل ملف المحتوى.</strong> زر «تنزيل content.json» ينزّل ملفًا فيه كل الفيديوهات والإعلان.</p></div>
     <div><b>${AD(3)}</b><p><strong>ارفعه إلى المستودع.</strong> في مستودع muin: Add file ← Upload files، ارفع content.json بجانب index.html، ثم Commit changes. يظهر للطلاب خلال دقيقة أو دقيقتين.</p></div></div>
     <p class="muted mt12">لتعديل محتوى منشور: افتح هذه اللوحة من الموقع نفسه، فتجد المحتوى الحالي محمّلًا، عدّل ثم نزّل الملف وارفعه من جديد.</p>
     <label class="lbl mt12">استيراد ملف content.json</label><input type="file" id="imp" accept="application/json,.json">`;
   app.innerHTML=`<div class="adm"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>لوحة المالك</h2><button class="muted" data-go="courses">‹ المنصة</button></div>
-  <p class="muted mb8">لإدارة الفيديوهات والإعلان ورابط المتجر.</p>${tabs}<section class="card">${body}</section>
+  <p class="muted mb8">أرقام المنصة، والمحتوى، والأكواد، والإعدادات.</p>${tabs}<section class="card">${body}</section>
   ${admTab==='st'||admTab==='c'?'':`<div class="bar2">${sb?'<button class="btn" id="pub">انشر للطلاب</button><button class="btn sec" id="dl">نسخة احتياطية</button>':'<button class="btn sec" id="sv">حفظ ومعاينة</button><button class="btn" id="dl">تنزيل content.json</button>'}</div>`}</div>`;
   if(admTab==='c'&&sb)admCoupons();
   if(admTab==='st'&&sb)admOwner();
+  if(admTab==='v'||admTab==='f')app.querySelectorAll('[data-os]').forEach(b=>b.onclick=async()=>{const k=b.dataset.os;if(k===SEC)return;collect();b.disabled=true;
+    if(!(await useSec(k))){b.disabled=false;return toast('تعذّر تحميل القسم')}admin()});
   app.querySelectorAll('[data-pf]').forEach(inp=>inp.onchange=async()=>{const k=inp.dataset.pf,f=inp.files[0];if(!f)return;
     if(f.type&&f.type!=='application/pdf')return toast('اختر ملف PDF');if(f.size>15e6)return toast('الملف أكبر من ١٥ ميجابايت');
     inp.disabled=true;toast('جارٍ رفع ملخص '+AD(k)+'...');
@@ -2806,7 +2823,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
     toast(error?'تعذّر النشر: '+error.message:'نُشر. يراه الطلاب الآن.')};
   const collect=()=>{app.querySelectorAll('[data-vu]').forEach(i=>{const k=i.dataset.vu,u=i.value.trim(),t=app.querySelector(`[data-vt="${k}"]`).value.trim();
       if(u){if(embed(u)===null&&!/^https?:\/\//.test(u))toast('رابط غير صالح: '+u);D.videos[k]={url:u,title:t}}else delete D.videos[k]});
-    if($('#nt'))D.notice=$('#nt').value.trim();if($('#su'))D.store={url:$('#su').value.trim(),price:$('#sp').value.trim()};if($('#ce2'))D.contact=$('#ce2').value.trim();
+    if($('#nt'))D.notice=$('#nt').value.trim();if($('#ce2'))D.contact=$('#ce2').value.trim();
     CT=D;try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}};
   app.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{collect();admTab=b.dataset.at;admin()});
   if($('#sv'))$('#sv').onclick=()=>{collect();toast('حُفظ. تظهر التعديلات في هذا المتصفح، وتُنشر للطلاب بعد رفع content.json');admin()};
@@ -2825,9 +2842,9 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
 /* ---------- start ---------- */
 function resume(){ // reload keeps the student on the page they were on (same tab only)
   let L=null;try{L=JSON.parse(sessionStorage.getItem('muin_last')||'null')}catch(e){}
-  if(L&&L.r&&!window.NEED_NICK&&location.hash!=='#admin'&&!NOKEEP.includes(L.r)&&(OPEN_ROUTES.includes(L.r)||(S.user&&ready())))try{return go(L.r,L.arg||undefined)}catch(e){}
+  if(L&&L.r&&!window.NEED_NICK&&location.hash!=='#admin'&&!(IS_ADMIN&&!isPrev())&&!NOKEEP.includes(L.r)&&(OPEN_ROUTES.includes(L.r)||(S.user&&ready())))try{return go(L.r,L.arg||undefined)}catch(e){}
   start()}
-function start(){if(location.hash==='#admin')return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&ready()?'dash':'home')}
+function start(){if(location.hash==='#admin'||IS_ADMIN&&!isPrev())return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&ready()?'dash':'home')}
 (async()=>{
   if(sb){try{const {data}=await sb.from('content').select('data').eq('id',1).maybeSingle();if(data)mergeCT(data.data)}catch(e){}
     await loadPlans();
