@@ -646,9 +646,11 @@ body.r-home h1,body.r-home h2,body.r-home h3{color:var(--chalk);font-family:Taja
 @media(hover:hover) and (pointer:fine){.bh-keys button:hover{border-color:var(--amber);background:rgba(255,209,102,.1)}}.bh-keys button:active{transform:scale(.95)}
 .bh-hist{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;color:var(--cmute);font-size:17px;min-height:28px;margin-top:14px;font-weight:700}
 @media(min-width:900px){.bh-in,.bh-out{width:88px;height:88px;font-size:38px}.bh-box{font-size:40px;padding:20px 28px}.bh-mach{padding:30px 28px 18px}}
-.bh-trap,.bh-wall,.bh-tests,.bh-how,.bh-faq{padding:56px 0;border-top:2px dashed rgba(27,58,50,.16)}
+.bh-trap,.bh-wall,.bh-tests,.bh-how,.bh-faq,.bh-vid{padding:56px 0;border-top:2px dashed rgba(27,58,50,.16)}
 body.r-home h2{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.25;margin-bottom:14px}
 .bh-trap{display:grid;gap:28px;align-items:start}@media(min-width:900px){.bh-trap{grid-template-columns:1fr 1.15fr}}
+.bh-vid{display:grid;gap:22px;align-items:center}@media(min-width:900px){.bh-vid{grid-template-columns:1fr 1.4fr}}.bh-vid[hidden]{display:none}
+.bh-vbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:var(--navy);box-shadow:0 18px 40px -18px rgba(27,58,50,.45)}
 .bh-say2 p{color:var(--cmute);font-size:17.5px;max-width:38ch}
 .bh-ask{color:var(--cmute);font-size:16px;margin-bottom:6px}
 .bh-qs{font-size:30px;font-weight:800;text-align:center;margin-bottom:16px}
@@ -680,6 +682,7 @@ body.r-home h2{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.25;m
 .bh-x{color:var(--cmute)}.bh-x .bh-tn{font-size:1.1em}.bh-v{color:var(--cmute)}.bh-v b{color:var(--cgreen);font-size:1.1em}
 .bh-hint{color:var(--cmute);text-align:center;padding-top:70px}
 .bh-wall>.bh-next{display:block;margin:18px auto 0}
+.bh-wall.bh-cont{border-top:0;padding-top:4px}.bh-cont .bh-say2 h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:6px}
 .bh-panels{display:grid;gap:8px 0}@media(min-width:760px){.bh-panels{grid-template-columns:1fr 1fr}.bh-panel:nth-child(even){border-inline-start:2px dashed rgba(27,58,50,.28)}.bh-panel:nth-child(n+3){border-top:2px dashed rgba(27,58,50,.2)}}
 .bh-panel.soon h3,.bh-panel.soon .bh-secs{opacity:.72}.bh-tag{font-style:normal;font-size:14px;font-weight:700;color:var(--amber);border:1.5px solid currentColor;border-radius:20px;padding:1px 10px;vertical-align:middle;margin-inline-start:6px}
 .bh-panel{font:inherit;text-align:start;color:var(--chalk);background:none;border:0;border-radius:0;padding:22px 28px 22px 28px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:transform 160ms var(--eo)}
@@ -817,6 +820,7 @@ const plural=(n,one,few,many)=>n===1?one:n===2?(few.two||few):n>=3&&n<=10?few:ma
 /* ---------- Supabase ---------- */
 const SB_URL='https://wgcmtdipoxnwzjjgbzzx.supabase.co', SB_KEY='sb_publishable_UM6vtfcKJy3a-CUpGHXaTQ_xVOy3xyg';
 let sb=null, UID=null, IS_ADMIN=false;
+const MEDIA=SB_URL+'/storage/v1/object/public/site-media/'; // وسائط عامة للصفحة الرئيسية (publish.py media)
 try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
 let RECOVERY=false;
 try{if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){RECOVERY=true;setTimeout(()=>go('newpass'),60)}})}catch(e){}
@@ -1074,7 +1078,7 @@ function chalRef(){ // one question per day, from lessons already reached (or th
   for(let u=0;u<=Math.min(NU-1,lim);u++)U[u].ls.forEach((L,i)=>L.q.forEach((q,j)=>{if(q.l>=2)pool.push(u+'.'+i+'.'+j)}));
   let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))%100003;return pool[h%pool.length]}
 function ring(v,max,label,sub){const r=34,c=2*Math.PI*r,p=max?Math.max(0,Math.min(1,v/max)):0;
-  return`<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" stroke="rgba(255,255,255,.14)" stroke-width="7" fill="none"/><circle cx="42" cy="42" r="${r}" stroke="#F29A38" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 42 42)"/></svg><div><b>${label}</b><span>${sub}</span></div></div>`}
+  return`<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" stroke="rgba(255,255,255,.14)" stroke-width="7" fill="none"/><circle cx="42" cy="42" r="${r}" stroke="#FFC233" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 42 42)"/></svg><div><b>${label}</b><span>${sub}</span></div></div>`}
 function diagNudge(){const at=S.diag?S.diag.ans.filter(a=>a!=null).length:0;
   return`<section class="card nxd mb12"><div><b>خطتك الآن عامة</b><p class="muted">${at?`أجبت ${AD(at)} من ${AD(DIAG_N)} في التشخيص. أكمله`:`أجرِ التشخيص (نحو ${AD(DIAG_MIN)} دقيقة)`} لنعرف أي الوحدات تختصرها وأيها تحتاج وقتًا أطول، فنخصّص خطتك لك.</p></div><button class="btn sec" data-go="diagIntro">${at?'أكمل التشخيص':'ابدأ التشخيص'}</button></section>`}
 function dash(){
@@ -1087,7 +1091,7 @@ function dash(){
   const cref=chalRef();const cDone=S.chal&&S.chal.d===today();
   const nxTitle=nx?(nx.k==='l'?(U[nx.u].ls[nx.i].w||U[nx.u].ls[nx.i].t):itemTitle(nx)):'';
   app.innerHTML=`${CT.notice?`<div class="notice">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
-  <div class="ctx"><span class="ci" style="--cc:#F29A38">${IC.bolt}</span><span>القدرات العامة · <b>${SN()}</b></span><button data-go="courses">دوراتي (${AD(myCourses().length)}) ⌄</button></div>
+  <div class="ctx"><span class="ci" style="--cc:#FFC233">${IC.bolt}</span><span>القدرات العامة · <b>${SN()}</b></span><button data-go="courses">دوراتي (${AD(myCourses().length)}) ⌄</button></div>
   <section class="dhero"><div class="dh1"><div class="kick">${hr<12?'صباح الخير':'مساء الخير'}، ${esc(S.user.name)}</div>
      <h1>${st>1?`${AD(st)} أيام متتالية. لا تقطع السلسلة اليوم.`:dn?'أهلًا بعودتك. خطوة اليوم تنتظرك.':'لنبدأ خطتك اليوم.'}</h1>
      <div class="dstats"><span>${IC.fire}<b>${AD(st)}</b> ${st===1?'يوم':'أيام'} متتالية</span><span>${IC.star}<b>${AD(got)}</b> من ${AD(B.length)} إنجازات</span></div></div>
@@ -1117,16 +1121,16 @@ function dash(){
 
 /* ---------- course catalog: القدرات (كمي/لفظي) · التحصيلي · STEP ---------- */
 const COURSES=[
- {id:'qudurat',t:'القدرات العامة',en:'GAT',c:'#F29A38',ic:'bolt',sub:'يقيس قدرتك على التحليل والاستدلال، لا ما تحفظه.',
+ {id:'qudurat',t:'القدرات العامة',en:'GAT',c:'#FFC233',ic:'bolt',sub:'يقيس قدرتك على التحليل والاستدلال، لا ما تحفظه.',
   about:'اختبار القدرات العامة من هيئة تقويم التعليم والتدريب، وله قسمان: كمي يقيس التفكير بالأرقام والأشكال، ولفظي يقيس فهم اللغة والعلاقات بين الكلمات.',
   secs:[{id:'quant',t:'الكمي',d:'الحساب، والكسور، والنسبة، والجبر، والهندسة، والإحصاء، والمقارنة.',live:true},{id:'verbal',t:'اللفظي',d:'التناظر اللفظي، والمفردة الشاذة، وإكمال الجمل، والخطأ السياقي، واستيعاب المقروء.',live:true}]},
- {id:'tahsili',t:'التحصيلي',en:'SAAT',c:'#2BB5A0',ic:'learn',sub:'يقيس ما حصّلته من مفاهيم المواد العلمية في المرحلة الثانوية.',
+ {id:'tahsili',t:'التحصيلي',en:'SAAT',c:'#1E7A55',ic:'learn',sub:'يقيس ما حصّلته من مفاهيم المواد العلمية في المرحلة الثانوية.',
   about:'الاختبار التحصيلي من هيئة تقويم التعليم والتدريب، ويغطي المفاهيم الأساسية في مواد المرحلة الثانوية العلمية.',
   secs:[{id:'math',t:'الرياضيات',d:'',live:false,tah:{id:'math',t:'وحدات الرياضيات لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'phys',t:'الفيزياء',d:'',live:false,tah:{id:'phys',t:'وحدات الفيزياء لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'chem',t:'الكيمياء',d:'',live:false,tah:{id:'chem',t:'وحدات الكيمياء، لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'bio',t:'الأحياء',d:'',live:false,tah:{id:'bio',t:'وحدات الأحياء وعلم البيئة لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}}]},
- {id:'step',t:'اختبار STEP',en:'STEP',c:'#8B7CF6',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
+ {id:'step',t:'اختبار STEP',en:'STEP',c:'#2FA77A',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
   about:'اختبار STEP من هيئة تقويم التعليم والتدريب، ويقيس كفايتك في اللغة الإنجليزية: القراءة، والتراكيب، والاستماع، وتحليل الكتابة.',
   secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]},
- {id:'rukhas',t:'الرخص المهنية',en:'Teaching License',c:'#E0607E',ic:'shield',sub:'اختبارات الرخصة المهنية للمعلمين.',
+ {id:'rukhas',t:'الرخص المهنية',en:'Teaching License',c:'#B7791F',ic:'shield',sub:'اختبارات الرخصة المهنية للمعلمين.',
   about:'اختبارات الرخصة المهنية من هيئة تقويم التعليم والتدريب، وتقيس معارف المعلم التربوية العامة ومعارف تخصصه.',
   secs:[{id:'edu',t:'الاختبار التربوي العام',d:'المعارف والمهارات التربوية المشتركة لكل المعلمين.',live:false},{id:'spec',t:'الاختبار التخصصي',d:'معارف التخصص الذي تدرّسه.',live:false}]}];
 function liveCount(c){return c.secs.filter(x=>x.live||x.tah).length}
@@ -1181,6 +1185,8 @@ function home(){ // الصفحة الرئيسية للموقع، للزائر و
     <p class="bh-hist" id="bhH" dir="ltr" aria-live="polite"></p>
     <button class="bh-next" data-c="tahsili">هكذا تُشرح الدوال في التحصيلي ←</button>
    </figure></section>
+  <section class="bh-vid" id="bhV" hidden><div class="bh-say2"><h2>شاهد كيف نشرح.</h2><p>نصف دقيقة من درس «مجال الدالة» في التحصيلي: آلة الجذر تتعطّل أمامك، فتفهم بنفسك لماذا يكون للدالة مجال.</p></div>
+   <div class="bh-vbox"><video controls playsinline preload="none" poster="${MEDIA}teaser.jpg" src="${MEDIA}teaser.mp4" aria-label="مقطع من درس مجال الدالة"></video></div></section>
   <section class="bh-tests"><h2>البرامج التدريبية</h2>
    <div class="bh-panels">${COURSES.map(c=>{const on=liveCount(c);return`<button class="bh-panel ${on?'':'soon'}" data-c="${c.id}"><h3>${c.t}${on?'':' <em class="bh-tag">قريبًا</em>'}</h3><p>${c.sub}</p><span class="bh-secs">${c.secs.map(x=>x.t).join(' · ')}</span><span class="bh-go">${on?'ابدأ ←':'أبلغني عند الإطلاق ←'}</span></button>`}).join('')}</div></section>
   <section class="bh-trap">
@@ -1190,14 +1196,15 @@ function home(){ // الصفحة الرئيسية للموقع، للزائر و
     <div class="bh-opts">${[['نار : دخان','ok','<b class="bh-tok">صحيح.</b> السحاب يُنتج المطر، والنار تُنتج الدخان.'],['مطر : سحاب','bad',tn('المرآة')+' الكلمتان صحيحتان لكن الترتيب معكوس: المطر لا يُنتج السحاب.'],['ماء : نهر','bad',tn('الجار')+' الموضوع قريب، لكن العلاقة غيرها: النهر يتكوّن من الماء، ولا يُنتجه الماء.'],['سماء : غيم','bad',tn('الجار')+' الكلمتان من الموضوع نفسه، لكن العلاقة مكان: الغيم يكون في السماء.']].map(([t,k,w])=>`<button class="bh-op" data-k="${k}" aria-pressed="false"><span>${t}</span><em>${w}</em></button>`).join('')}</div>
     <p class="bh-live" id="bhQL" aria-live="polite"></p>
     <button class="bh-next" id="bhQN" hidden>هذا من درس «الاتجاه وفخ المرآة» ← ابدأ تشخيص اللفظي</button></div></section>
-  <section class="bh-wall" id="bhW"><div class="bh-say2"><h2>الفخاخ العشرة، بأسمائها.</h2>
-    <p>كل خيار خاطئ في اللفظي يقع في واحد من عشرة فخاخ. المس اسمًا لترى مثالًا عليه.</p></div>
+  <section class="bh-wall bh-cont" id="bhW"><div class="bh-say2"><h3>والفخاخ العشرة كلها، بأسمائها</h3>
+    <p>كل خيار خاطئ في اللفظي يقع في واحد منها. المس اسمًا لترى مثالًا عليه.</p></div>
    <div class="bh-names">${BH_TRAPS.map((t,i)=>`<button class="bh-nm" data-t="${i}" aria-pressed="false" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2][i]}deg;--s:${[34,26,30,24,36,28,22,30,25,27][i]}px">${t[0]}</button>`).join('')}</div>
    <div class="bh-slate" id="bhS" aria-live="polite"><p class="bh-hint">اختر فخًّا من الأسماء أعلاه.</p></div>
-   <button class="bh-next" data-c="qudurat">تتعلّمها كلها في دروس اللفظي ← ابدأ التشخيص</button></section>
+   <button class="bh-next" id="bhWN">تتعلّمها كلها في دروس اللفظي ← ابدأ التشخيص</button></section>
   ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
-  <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${howtoHTML()}</section>
+  <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${bhHowHTML()}</section>
   <section class="bh-faq"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','اختبار القدرات متاح كاملًا بقسميه: الكمي، واللفظي بوحداته التسع ودروسه الستة والأربعين واختباره الشامل. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP والرخص المهنية قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+  {const im=new Image();im.onload=()=>{const v=$('#bhV');if(v)v.hidden=false};im.src=MEDIA+'teaser.jpg'}
   bindCourses();$('#hStart').onclick=()=>go('pickDiag');if($('#hMe'))$('#hMe').onclick=myHome;
   bhWire()}
 function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#bhOut'),H=$('#bhH'),done=[];let t=0;
@@ -1214,7 +1221,7 @@ function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#b
     if(b.dataset.k!=='ok')ok.classList.add('rv');
     $('#bhQL').textContent=b.querySelector('em').textContent+(b.dataset.k!=='ok'?' والصحيح: نار : دخان.':'');
     $('#bhQN').hidden=false});
-  $('#bhQN').onclick=()=>go('course',{id:'qudurat'});
+  $('#bhQN').onclick=$('#bhWN').onclick=()=>go('pickDiag',{c:'qudurat'});
   const W=$('#bhW'),SL=$('#bhS');let wt=0;
   W.querySelectorAll('.bh-nm').forEach(b=>b.onclick=()=>{const [n,d,q,w,c]=BH_TRAPS[+b.dataset.t];
     W.querySelectorAll('.bh-nm').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -1972,6 +1979,12 @@ function quant(){
   <div class="grid3">${[['plan','خطة حتى يوم اختبارك','مهمة واحدة كل يوم، بترتيب يبني كل وحدة على ما قبلها، ويوم مراجعة كل أسبوع.'],['learn','شرح يجيب عن «لماذا»','الفكرة بالصورة والفيديو، ثم ثلاثة أمثلة متدرجة، و«اكتشف الخطأ» في حل طالب آخر.'],['train','تدريب يتذكّر أخطاءك','تلميحات متدرجة، وكل سؤال تخطئ فيه يعود إليك حتى تحله، واختبارات شاملة بظروف الاختبار.']].map(([i,t,p])=>`<div class="tile feat"><span class="fi">${IC[i]}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
   <section class="card mt16"><h3 class="mb8">أسئلة شائعة</h3>${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['هل يناسبني إن كنت في المسار النظري؟','نعم. أسئلة الجبر تخص القسم العلمي، ويخبرك الشرح بذلك، وتبقى بقية الوحدات مشتركة.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
   $('#hl').onclick=e=>{e.preventDefault();loginMode='in';go('login')};$('#bkq').onclick=()=>go('course',{id:'qudurat'})}
+function bhHowHTML(){return`<div class="howto">${[
+  ['اختر اختبارك، ونعرف من أين تبدأ.','في القدرات تشخيص قصير يكشف مستواك في كل وحدة ويبني خطتك حتى يوم اختبارك. وفي التحصيلي تبدأ من المادة والوحدة التي تريدها.'],
+  ['تفهم الفكرة وهي تتحرك.','الدرس يُريك الفكرة بالصورة والحركة، ثم تتفاعل معها خطوة خطوة بأمثلة متدرجة، قبل أن تتدرب.'],
+  ['نسمّي كل خطأ ونعيده عليك.','تلميحات متدرجة، ولكل خيار خاطئ اسم يشرح لماذا وقعت فيه، وكل سؤال تخطئ فيه يعود إليك حتى تحله.'],
+  ['ترى أين وصلت.','«لوحتي» تعرض تقدّمك في كل اختبار، ثم في كل قسم ووحدة ودرس، فتعرف ما أتقنته وما يحتاج وقتًا.']]
+  .map((x,n)=>`<div><b>${AD(n+1)}</b><p><strong>${x[0]}</strong> ${x[1]}</p></div>`).join('')}</div>`}
 function howtoHTML(){return`<div class="howto">
   <div><b>${AD(1)}</b><p><strong>نشخّص مستواك.</strong> ${AD(DIAG_N)} سؤالًا، ثلاثة من كل وحدة. لا لنحكم عليك، بل لنعرف من أين نبدأ وأين نختصر.</p></div>
   <div><b>${AD(2)}</b><p><strong>نبني خطتك حتى يوم اختبارك.</strong> الوحدات بترتيب يبني كل منها على ما قبلها، والوحدة التي تتقنها تمر عليها سريعًا.</p></div>
