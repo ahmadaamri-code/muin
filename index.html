@@ -504,7 +504,7 @@ body.noscroll{overflow:hidden}
 .rdgo{position:absolute;top:52px;inset-inline-end:10px;z-index:5;width:min(300px,calc(100% - 20px));max-height:70%;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .rdgo form{display:flex;gap:6px;align-items:center}.rdgo input{flex:1;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
 .rdgo .btn{width:auto;flex:none;padding:8px 16px;margin:0}.rdgo h4{margin:12px 0 6px;font-size:14px}.rdgl{display:flex;flex-wrap:wrap;gap:6px}.rdgl button{border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;background:#fff}.rdgl button:hover{border-color:var(--acc)}
-.pdfov.rdfs .pdfh,.pdfov.rdfs .bktabs{display:none}
+.pdfov.rdfs .pdfh,.pdfov.rdfs .bktabs>button{display:none}
 /* مكان شريط الأدوات: أعلى (الأصل) أو أسفل أو أحد الجانبين، ويُسحب من مقبضه */
 .rdgrip{cursor:grab;touch-action:none;color:#8FA39A!important;padding:7px 4px!important}.rdbar.drag{opacity:.85;transition:none}.rdbar.drag .rdgrip{cursor:grabbing}
 .rdbar.d-top,.rdbar.d-r,.rdbar.d-l{bottom:auto}.rdbar.d-bottom{flex-direction:column-reverse}
@@ -512,7 +512,12 @@ body.noscroll{overflow:hidden}
 .rdbar.d-r .rdt,.rdbar.d-l .rdt,.rdbar.d-r .rdo,.rdbar.d-l .rdo{flex-direction:column;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 150px)}
 .rdbar.d-r .rdt button span,.rdbar.d-l .rdt button span,.rdbar.d-r .rdhint,.rdbar.d-l .rdhint,.rdbar.d-r [data-act=fit],.rdbar.d-l [data-act=fit]{display:none}
 .rdbar.d-r .rdsep,.rdbar.d-l .rdsep{width:auto;height:1px;margin:3px 4px}.rdbar.d-r .rdt button,.rdbar.d-l .rdt button{padding:7px}.rdbar.d-r .rdt b,.rdbar.d-l .rdt b{min-width:0;font-size:11.5px}
-.rdr .pdfp[data-dock=top]{padding-top:76px;padding-bottom:60px}.rdr .pdfp[data-dock=r],.rdr .pdfp[data-dock=l]{padding-bottom:60px}
+.rdr .pdfp[data-dock=top]{padding-bottom:60px}
+.bktabs{flex-wrap:wrap;align-items:center;overflow:visible;position:relative;z-index:4;row-gap:6px}
+.bktabs .rdbar{position:relative;left:auto;bottom:auto;top:auto;transform:none;margin-inline-start:auto;max-width:100%;flex:none}
+.bktabs .rdbar{flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:flex-start;gap:6px}
+.bktabs .rdt,.bktabs .rdo{box-shadow:none;background:#0F1714}
+@media (max-width:1280px){.bktabs .rdt button span{display:none}.bktabs .rdt button{padding:7px}}.rdr .pdfp[data-dock=r],.rdr .pdfp[data-dock=l]{padding-bottom:60px}
 .rdtt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rdnav{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex:none}
 .rdnav button,.rdhb{display:flex;align-items:center;gap:4px;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:5px 10px;font-size:13.5px;font-weight:600;flex:none;white-space:nowrap}
@@ -1589,7 +1594,7 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
     if($('#bkbuy'))$('#bkbuy').onclick=()=>{closePdf();buyBook(id)};
     /* التكبير: عرض الصفحة = العرض المناسب × نسبة التكبير */
     const setZoom=(z,keep)=>{const r=box.scrollTop/(box.scrollHeight||1);RD.zoom=Math.min(3,Math.max(.5,Math.round(z*100)/100));
-      const bw=Math.min(box.clientWidth-16-(RD.dock==='r'||RD.dock==='l'?Math.min(130,box.clientWidth*.3):0),820);box.style.setProperty('--pgw',Math.round(bw*RD.zoom)+'px');
+      const cs=getComputedStyle(box),bw=Math.min(box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),820);box.style.setProperty('--pgw',Math.round(bw*RD.zoom)+'px');
       const zl=$('#rdz');if(zl)zl.textContent=AD(Math.round(RD.zoom*100))+'٪';if(keep!==false)box.scrollTop=r*box.scrollHeight;rdSaveCfg()};
     setZoom(RD.zoom,false);
     box.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(RD.zoom*(e.deltaY<0?1.1:.9))},{passive:false});
@@ -1607,19 +1612,25 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
         ${t==='p'||t==='h'?`<i class="rdsep"></i>${[0,1,2].map(i=>`<button class="rds${i===(t==='p'?RD.ps:RD.hs)?' on':''}" data-s="${i}" aria-label="سماكة ${AD(i+1)}"><i style="width:${[5,9,14][i]}px;height:${[5,9,14][i]}px;background:${pal[ci]}"></i></button>`).join('')}`:''}
         ${t==='note'?'<span class="rdhint">المس الصفحة حيث تريد الورقة</span>':''}</div>`:t==='er'?'<div class="rdo"><span class="rdhint">مرّر على الخط لتمسحه</span></div>':''}`;
       /* السحب من المقبض: يتبع الإصبع، ثم يستقر عند أقرب حافة */
-      const g=bar.querySelector('.rdgrip');g.onpointerdown=e=>{e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}const R=ov.getBoundingClientRect(),br=bar.getBoundingClientRect(),dx=e.clientX-br.left,dy=e.clientY-br.top;let moved=false;
-        g.onpointermove=ev=>{if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<5)return;moved=true;bar.classList.add('drag');
-          bar.style.cssText=`left:${Math.max(0,Math.min(R.width-br.width,ev.clientX-dx-R.left))}px;top:${Math.max(0,Math.min(R.height-br.height,ev.clientY-dy-R.top))}px;right:auto;bottom:auto;transform:none`};
-        g.onpointerup=g.onpointercancel=ev=>{g.onpointermove=g.onpointerup=g.onpointercancel=null;bar.classList.remove('drag');
-          if(!moved){toast('اسحب هذا المقبض لتنقل الأدوات إلى أعلى الصفحة أو أسفلها أو أحد جانبيها');return}
+      const g=bar.querySelector('.rdgrip');g.onpointerdown=e=>{e.preventDefault();const R=ov.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let moved=false,dx=0,dy=0,bw0=0,bh0=0;
+        const mv=ev=>{if(!moved){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;moved=true;const br=bar.getBoundingClientRect();dx=sx-br.left;dy=sy-br.top;
+            ov.appendChild(bar);bar.className='rdbar drag';const b2=bar.getBoundingClientRect();bw0=b2.width;bh0=b2.height}
+          bar.style.cssText=`left:${Math.max(0,Math.min(R.width-bw0,ev.clientX-dx-R.left))}px;top:${Math.max(0,Math.min(R.height-bh0,ev.clientY-dy-R.top))}px;right:auto;bottom:auto;transform:none`};
+        const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+          if(!moved){toast('اسحب هذا المقبض لتنقل الأدوات: إلى الأعلى بجانب التبويبات، أو إلى أحد الجانبين فتصير طولية، أو إلى الأسفل');return}
           const bb=box.getBoundingClientRect(),x=(ev.clientX-bb.left)/bb.width,y=(ev.clientY-bb.top)/bb.height;
-          RD.dock=[['top',y],['bottom',1-y],['l',x*1.6],['r',(1-x)*1.6]].sort((a,c)=>a[1]-c[1])[0][0];rdSaveCfg();dockBar();setZoom(RD.zoom)}};
+          RD.dock=y<.12?'top':x<.25?'l':x>.75?'r':y>.7?'bottom':y<.5?'top':'bottom';rdSaveCfg();dockBar();setZoom(RD.zoom)};
+        window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)};
       bar.querySelectorAll('[data-tl]').forEach(x=>x.onclick=()=>{RD.tool=x.dataset.tl;box.classList.toggle('drawing',RD.tool!=='hand');renderBar()});
       bar.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const i=+x.dataset.c;if(t==='p')RD.pc=i;else if(t==='h')RD.hc=i;else RD.nc=i;rdSaveCfg();renderBar()});
       bar.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const i=+x.dataset.s;if(t==='p')RD.ps=i;else RD.hs=i;rdSaveCfg();renderBar()});
       bar.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{const a=x.dataset.act;if(a==='zin')setZoom(RD.zoom*1.25);if(a==='zout')setZoom(RD.zoom/1.25);if(a==='fit')setZoom(1);if(a==='undo')doUndo();if(a==='fs')fsToggle()})};
-    const dockBar=()=>{const d=['top','bottom','r','l'].includes(RD.dock)?RD.dock:'top';bar.className='rdbar d-'+d;bar.style.cssText='';box.dataset.dock=d;
-      if(d==='top')bar.style.top=(box.offsetTop+8)+'px';else if(d!=='bottom')bar.style.top=(box.offsetTop+box.clientHeight/2)+'px'};
+    /* أعلى: داخل صف التبويبات على اليسار، فلا يغطي الصفحة. الجانبان: طولي، ويُترك له مكان فتبتعد الصفحة عنه. أسفل: عائم */
+    const dockBar=()=>{const d=['top','bottom','r','l'].includes(RD.dock)?RD.dock:'top',tabs=ov.querySelector('.bktabs');
+      if(d==='top'&&tabs){if(bar.parentNode!==tabs)tabs.appendChild(bar)}else if(bar.parentNode!==ov)ov.appendChild(bar);
+      bar.className='rdbar d-'+d;bar.style.cssText='';box.dataset.dock=d;
+      const sp=Math.min(116,Math.round(box.clientWidth*.3))+'px';box.style.paddingLeft=d==='l'?sp:'';box.style.paddingRight=d==='r'?sp:'';
+      if(d==='r'||d==='l')bar.style.top=(box.offsetTop+box.clientHeight/2)+'px'};
     box.classList.toggle('drawing',RD.tool!=='hand');renderBar();dockBar();setZoom(RD.zoom,false);
     /* الرسم على صفحة */
     const paint=el=>{const n=+el.dataset.n,cv=el.querySelector('.ink'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);((NOTES[n]||{}).s||[]).forEach(st=>rdStroke(cx,st,cv.width,cv.height))};
