@@ -679,7 +679,8 @@ body.r-home h2{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.25;m
 .bh-x{color:var(--cmute)}.bh-x .bh-tn{font-size:1.1em}.bh-v{color:var(--cmute)}.bh-v b{color:var(--cgreen);font-size:1.1em}
 .bh-hint{color:var(--cmute);text-align:center;padding-top:70px}
 .bh-wall>.bh-next{display:block;margin:18px auto 0}
-.bh-panels{display:grid;gap:8px 0}@media(min-width:760px){.bh-panels{grid-template-columns:1fr 1fr}.bh-panel+.bh-panel{border-inline-start:2px dashed rgba(244,241,230,.28)}}
+.bh-panels{display:grid;gap:8px 0}@media(min-width:760px){.bh-panels{grid-template-columns:1fr 1fr}.bh-panel:nth-child(even){border-inline-start:2px dashed rgba(244,241,230,.28)}.bh-panel:nth-child(n+3){border-top:2px dashed rgba(244,241,230,.2)}}
+.bh-panel.soon h3,.bh-panel.soon .bh-secs{opacity:.72}.bh-tag{font-style:normal;font-size:14px;font-weight:700;color:var(--amber);border:1.5px solid currentColor;border-radius:20px;padding:1px 10px;vertical-align:middle;margin-inline-start:6px}
 .bh-panel{font:inherit;text-align:start;color:var(--chalk);background:none;border:0;border-radius:0;padding:22px 28px 22px 28px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:transform 160ms var(--eo)}
 @media(max-width:759px){.bh-panel{padding:18px 4px}.bh-panel+.bh-panel{border-top:2px dashed rgba(244,241,230,.2)}}
 .bh-panel:active{transform:scale(.98)}
@@ -1100,7 +1101,10 @@ const COURSES=[
   secs:[{id:'math',t:'الرياضيات',d:'',live:false,tah:{id:'math',t:'وحدات الرياضيات لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'phys',t:'الفيزياء',d:'',live:false,tah:{id:'phys',t:'وحدات الفيزياء لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'chem',t:'الكيمياء',d:'',live:false,tah:{id:'chem',t:'وحدات الكيمياء، لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'bio',t:'الأحياء',d:'',live:false,tah:{id:'bio',t:'وحدات الأحياء وعلم البيئة لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}}]},
  {id:'step',t:'اختبار STEP',en:'STEP',c:'#8B7CF6',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
   about:'اختبار STEP من هيئة تقويم التعليم والتدريب، ويقيس كفايتك في اللغة الإنجليزية: القراءة، والتراكيب، والاستماع، وتحليل الكتابة.',
-  secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]}];
+  secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]},
+ {id:'rukhas',t:'الرخص المهنية',en:'Teaching License',c:'#E0607E',ic:'shield',sub:'اختبارات الرخصة المهنية للمعلمين.',
+  about:'اختبارات الرخصة المهنية من هيئة تقويم التعليم والتدريب، وتقيس معارف المعلم التربوية العامة ومعارف تخصصه.',
+  secs:[{id:'edu',t:'الاختبار التربوي العام',d:'المعارف والمهارات التربوية المشتركة لكل المعلمين.',live:false},{id:'spec',t:'الاختبار التخصصي',d:'معارف التخصص الذي تدرّسه.',live:false}]}];
 function liveCount(c){return c.secs.filter(x=>x.live||x.tah).length}
 function courseCard(c){const l=liveCount(c);
   return`<button class="crs" data-c="${c.id}" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><span class="cen">${c.en}</span><h3>${c.t}</h3><p>${c.sub}</p>
@@ -1130,13 +1134,12 @@ const BH_TRAPS=[
 const BH_CIRC='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 6 9, 38 3, 68 5 C 95 7, 99 29, 72 35 C 44 40, 6 35, 9 17"/></svg>';
 function home(){
   if(S.user&&ready())return go('dash');
-  const live=COURSES.filter(liveCount),soon=COURSES.filter(c=>!liveCount(c));
-  const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
+    const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
    <div class="bh-say">
     <h1>افهم الفكرة<br>وهي <span class="bh-u">تتحرك<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 30 3, 52 16, 80 9 S 130 4, 158 11 S 188 13, 197 7"/></svg></span>.</h1>
     <p class="bh-lede">دروس للقدرات والتحصيلي تشرح بالحركة<span class="bh-lx">، وتسمّي كل خطأ تقع فيه، وتأخذك من مستواك أنت إلى مستوى الاختبار</span>.</p>
-    <div class="bh-acts"><button class="bh-cta" id="hStart">ابدأ التشخيص</button><button class="bh-alt" data-c="tahsili">ادخل التحصيلي</button></div>
+    <div class="bh-acts"><button class="bh-cta" id="hStart">ابدأ التشخيص</button></div>
     <p class="bh-note">التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p>
    </div>
    <figure class="bh-mach" id="bhM">
@@ -1147,6 +1150,8 @@ function home(){
     <p class="bh-hist" id="bhH" dir="ltr" aria-live="polite"></p>
     <button class="bh-next" data-c="tahsili">هكذا تُشرح الدوال في التحصيلي ←</button>
    </figure></section>
+  <section class="bh-tests"><h2>البرامج التدريبية</h2>
+   <div class="bh-panels">${COURSES.map(c=>{const on=liveCount(c);return`<button class="bh-panel ${on?'':'soon'}" data-c="${c.id}"><h3>${c.t}${on?'':' <em class="bh-tag">قريبًا</em>'}</h3><p>${c.sub}</p><span class="bh-secs">${c.secs.map(x=>x.t).join(' · ')}</span><span class="bh-go">${on?'ابدأ ←':'أبلغني عند الإطلاق ←'}</span></button>`}).join('')}</div></section>
   <section class="bh-trap">
    <div class="bh-say2"><h2>لكل خيار خاطئ اسم.</h2>
     <p>لا نكتفي بقول «خطأ». نسمّي الفخ الذي وقعت فيه ونشرحه، فلا تقع فيه مرة أخرى. جرّب هذا السؤال من اللفظي.</p></div>
@@ -1159,14 +1164,10 @@ function home(){
    <div class="bh-names">${BH_TRAPS.map((t,i)=>`<button class="bh-nm" data-t="${i}" aria-pressed="false" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2][i]}deg;--s:${[34,26,30,24,36,28,22,30,25,27][i]}px">${t[0]}</button>`).join('')}</div>
    <div class="bh-slate" id="bhS" aria-live="polite"><p class="bh-hint">اختر فخًّا من الأسماء أعلاه.</p></div>
    <button class="bh-next" data-c="qudurat">تتعلّمها كلها في دروس اللفظي ← ابدأ التشخيص</button></section>
-  <section class="bh-tests"><h2>اختر اختبارك</h2>
-   <div class="bh-panels">${live.map(c=>`<button class="bh-panel" data-c="${c.id}"><h3>${c.t}</h3><p>${c.sub}</p><span class="bh-secs">${c.secs.map(x=>x.t).join(' · ')}</span><span class="bh-go">ابدأ ←</span></button>`).join('')}</div>
-   ${soon.map(c=>`<p class="bh-soon">قريبًا على مُعين: <b>${c.t}</b> (${c.secs.map(x=>x.t).join('، ')}). <button data-w="${c.id}">أبلغني عند الإطلاق ←</button></p>`).join('')}</section>
   ${CT.notice?`<div class="notice mt16">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
   <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${howtoHTML()}</section>
-  <section class="bh-faq"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','اختبار القدرات متاح كاملًا بقسميه: الكمي، واللفظي بوحداته التسع ودروسه الستة والأربعين واختباره الشامل. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+  <section class="bh-faq"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كم سعر الاشتراك؟',`التشخيص وخطتك و${AD(TRIAL_N)} دروس كاملة قبل أن تشترك. بعدها: ${priceLine()}.`],['ما المتاح الآن؟','اختبار القدرات متاح كاملًا بقسميه: الكمي، واللفظي بوحداته التسع ودروسه الستة والأربعين واختباره الشامل. وفي التحصيلي: الرياضيات والكيمياء والأحياء والفيزياء كلها متاحة. واختبار STEP والرخص المهنية قريبًا.'],['كم من الوقت أحتاج يوميًا؟','نحو ٢٠ إلى ٣٠ دقيقة، وتتوزع المهام على الأيام الباقية حتى اختبارك.'],['هل أحتاج اسمي الحقيقي أو رقم جوالي؟','لا. يكفي اسم مستعار وبريد إلكتروني.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
   bindCourses();$('#hStart').onclick=()=>go('pickDiag');
-  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const c=COURSES.find(x=>x.id===b.dataset.w);if(c)joinWait(c,c.secs[0])});
   bhWire()}
 function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#bhOut'),H=$('#bhH'),done=[];let t=0;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
