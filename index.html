@@ -768,7 +768,7 @@ body.r-home .notice{background:#FFF6EA;color:#7A4A12;border-color:#F6D7AE}
  body.inapp .ctx{display:none}
 }
 @media (max-width:760px){
- .secbar .sbl{display:none}
+ .secbar{background:#fff;border-bottom:1px solid var(--line)}.secbar .wrap{display:flex;align-items:center;height:46px}.secbar .ssw{margin-inline-start:auto}
  .gnav{margin-inline-start:8px}.gnav button{padding:6px 9px;font-size:13px}
  .gnav.gv{display:none}
 }
@@ -1135,7 +1135,7 @@ function dash(){
   const cref=chalRef();const cDone=S.chal&&S.chal.d===today();
   const nxTitle=nx?(nx.k==='l'?(U[nx.u].ls[nx.i].w||U[nx.u].ls[nx.i].t):itemTitle(nx)):'';
   app.innerHTML=`${CT.notice?`<div class="notice">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
-  <div class="ctx sbl">${secLabel()}</div>
+  
   <section class="dhero"><div class="dh1"><div class="kick">${hr<12?'صباح الخير':'مساء الخير'}، ${esc(S.user.name)}</div>
      <h1>${st>1?`${AD(st)} أيام متتالية. لا تقطع السلسلة اليوم.`:dn?'أهلًا بعودتك. خطوة اليوم تنتظرك.':'لنبدأ خطتك اليوم.'}</h1>
      <div class="dstats"><span>${IC.fire}<b>${AD(st)}</b> ${st===1?'يوم':'أيام'} متتالية</span><span>${IC.star}<b>${AD(got)}</b> من ${AD(B.length)} إنجازات</span></div></div>
