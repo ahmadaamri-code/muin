@@ -1138,7 +1138,10 @@ const BH_TRAPS=[
  ['السلامة الظاهرة','خيار سليم لغةً، لكنه يكسر معنى الجملة.','«لم يكن غنيًّا، ...... كان كريمًا».','لذلك','لكنه']];
 const BH_CIRC='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 6 9, 38 3, 68 5 C 95 7, 99 29, 72 35 C 44 40, 6 35, 9 17"/></svg>';
 function home(){
-  if(S.user&&ready())return go('dash');
+  if(S.user){ // للطالب المسجّل: رئيسيته هي لوحته اليومية، لا صفحة التعريف
+    if(ready())return go('dash');
+    const o=SEC==='v'?ROOT:ROOT.v;if(o&&(o.diag&&o.diag.done||o.noDiag)){useSec(SEC==='v'?'q':'v').then(ok=>go(ok?'dash':'courses'));return}
+    return go('courses')}
     const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
    <div class="bh-say">
@@ -1857,7 +1860,7 @@ function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){log
     const wrong=D.flatMap(o=>o.d.units.map((u,ui)=>({x:o.x,ui,u,n:tpWrong(u)}))).filter(o=>o.n).sort((p,q)=>q.n-p.n),wn=wrong.reduce((s,o)=>s+o.n,0);
     const rows=D.map(o=>{const p=tuSubjProg(o.d),m=Math.round(p.f*100);return`<div class="fprow"><span class="nm">${o.x.t}</span><span class="dots ${m<50?'w':''}">${[0,1,2,3,4].map(i=>`<i class="${m>i*20+10?'on':''}"></i>`).join('')}</span><span class="pc">${AD(m)}٪</span></div>`}).join('');
     const avg=Math.round(D.reduce((s,o)=>s+tuSubjProg(o.d).f,0)/D.length*100);
-    app.innerHTML=`${crumb([['الرئيسية',()=>go(S.user?'courses':'home')],['التحصيلي',()=>go('course',{id:'tahsili'})],['خطتي']])}<div class="tgrid"><div>
+    app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],['التحصيلي',()=>go('course',{id:'tahsili'})],['خطتي']])}<div class="tgrid"><div>
     <p class="muted">أهلًا ${esc(S.user.name)} · ${exDays==null?'لم تحدد موعد اختبارك':exDays>=0?'باقي '+AD(exDays)+' يومًا على اختبارك':'مضى موعد اختبارك'}</p>
     <section class="card"><span class="lbl">مهمة اليوم</span>
      ${next.length?`<div class="task">${next.map((x,n)=>`<button class="l" data-it="${n}"><b>${tpAbbr(x.x)}${AD(x.ui+1)}</b><div>${tx(x.u.t)}<small>${x.x.t} · الوحدة ${AD(x.ui+1)} · ${stage(x)}</small></div></button>`).join('')}</div>`:'<p class="mt8">أنهيت الخطة كلها. راجع بطاقات المراجعة، وأعد أخطاءك.</p>'}
@@ -1883,7 +1886,7 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   tuLoad(a.id).then(d=>{if(route!=='tsubj')return;
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدات</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tsubj(a);return}
     const us=d.units,sc=us.map(tuScore),done=sc.filter(x=>x&&x.a===x.n).length,next=us.findIndex((u,i)=>!sc[i]||sc[i].a<sc[i].n);
-    app.innerHTML=`${crumb([['الرئيسية',()=>go(S.user?'courses':'home')],[C.t,()=>go('course',{id:C.id})],[d.subj]])}
+    app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[d.subj]])}
      <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة. ${d.hint?tx(d.hint):'ابدأ من الأعلى، فأول الوحدات تجمع أكبر عدد من الأسئلة.'}</p></div></section>
      <section class="card mt12"><div class="tmh"><b>تقدّمك في المادة</b><button class="chip" id="tpl">${ROOT.tp?'خطتي في التحصيلي':'ابنِ خطتك'}</button></div><div class="tmh mt8"><span class="muted">الوحدات المنجزة</span><span>${AD(done)} من ${AD(us.length)}</span></div><div class="bar mt8"><i style="width:${done*100/us.length}%"></i></div>
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
@@ -1913,7 +1916,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
         <section class="card mt12"><span class="lbl">فخاخ الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
       const inL=s===5&&st.li!=null&&d.learn&&d.learn[st.li];
-      app.innerHTML=`${crumb([['الرئيسية',()=>go(S.user?'courses':'home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
+      app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
        ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p></div></section>
        <nav class="tsteps">${ORD.map((i,j)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(j+1)}</b>${TSTEPS[i]}</button>`).join('')}</nav>`}
        ${body}
