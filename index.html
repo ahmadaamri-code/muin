@@ -522,6 +522,12 @@ body.noscroll{overflow:hidden}
 /* لون الصفحة: دافئ أو ليلي (يُغيّر صورة الصفحة فقط، وتبقى ألوان القلم كما هي) */
 .pdfp[data-th=warm] .pim{filter:sepia(.32) brightness(.98)}.pdfp[data-th=dark] .pim{filter:invert(.9) hue-rotate(180deg) brightness(.95)}.pdfp[data-th=dark] .bkpg.ok{background:#1a1a1a}
 .rdgo{width:min(400px,calc(100% - 20px));max-height:78vh;padding:0;display:flex;flex-direction:column}.rdgo[hidden]{display:none}
+#bkback{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:55;display:flex;align-items:stretch;background:#14372B;color:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden;animation:bkin .25s ease-out}
+@keyframes bkin{from{transform:translateY(16px);opacity:0}}
+.bkbk{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;text-align:start}.bkbk svg{width:24px;height:24px;color:#F2C14E;flex:none}.bkbk span{display:flex;flex-direction:column;line-height:1.35}.bkbk b{font-size:14.5px}.bkbk small{font-size:12px;color:#BFD3CA}
+.bkbk:hover{background:rgba(255,255,255,.08)}.bkbx{color:#9FB5AC;font-size:20px;padding:0 12px;border-inline-start:1px solid rgba(255,255,255,.14)}.bkbx:hover{color:#fff}
+@media (max-width:640px){#bkback{bottom:calc(78px + env(safe-area-inset-bottom));inset-inline-start:12px}}
+@media print{#bkback{display:none}}
 .rdgo.side,.rdgo.stop{inset-inline-end:auto;max-height:none;border-radius:0;box-shadow:0 0 24px rgba(0,0,0,.35);z-index:3}.rdgo.side{bottom:0}.rdgo.stop{border-bottom:3px solid #F2C14E}
 .rdpx{flex:none!important;font-size:20px!important;line-height:1;padding:4px 10px!important;color:var(--soft)}.rdgo .rdpb{flex:1;min-height:0}
 .rdls.toc .rdnl{margin:10px 4px 4px}.rdls.toc .rdnl:first-child{margin-top:0}.rdli.cur{background:#E8F3EE;box-shadow:inset 3px 0 0 #1F7A5A}.rdli.cur b{color:#14372B}#bkpn.on{background:#F2C14E;color:#16201C}
@@ -1067,6 +1073,11 @@ async function openPdf(lid,title){closePdf();
       cx.translate(cv.width/2,cv.height/2);cx.rotate(-Math.PI/6);const step=150*dpr;
       for(let y=-cv.height;y<cv.height;y+=step)for(let x=-cv.width;x<cv.width;x+=step*2.4)cx.fillText(mark,x+(y/step%2?step*1.2:0),y);cx.restore()}}
   catch(e){if(!$('#pdfov'))return;box.innerHTML=`<section class="card center mt16"><h3>تعذّر فتح الملخص</h3><p class="muted mt8">${e&&e.message==='signin'?'سجّل الدخول أولًا.':'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.'}</p></section>`}}
+/* زر «عُد إلى الكتاب» يظهر في الموقع بعد الخروج من الكتاب إلى شرح درس، ويعيد الطالب إلى الصفحة نفسها */
+function bkBack(x){let el=$('#bkback');if(!x){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='bkback';document.body.appendChild(el)}
+  el.innerHTML=`<button class="bkbk" aria-label="عُد إلى ${esc(x.t)}، ${esc(x.pt)}، صفحة ${AD(x.pg)}">${rsv('book')}<span><b>عُد إلى الكتاب</b><small>${esc(x.pt)} · صفحة ${AD(x.pg)}</small></span></button><button class="bkbx" aria-label="إخفاء">×</button>`;
+  el.querySelector('.bkbk').onclick=()=>{bkBack();openBook(x.id,x.part,x.n)};el.querySelector('.bkbx').onclick=()=>bkBack()}
 function closePdf(){const o=$('#pdfov');if(o){if(o._close)o._close();o.remove()}document.body.classList.remove('noscroll')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePdf();if($('#pdfov')&&(e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
 function loadDraft(){try{const d=JSON.parse(localStorage.getItem(CKEY));if(d)mergeCT(d)}catch(e){}}
@@ -1571,7 +1582,7 @@ const RD_W={p:[.0022,.0042,.0075],h:[.012,.02,.03]};
 const RIC={hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.5-1.7L8 16"/>',
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',hl:'<path d="M9 15l-4 5h6l2-2"/><path d="M8 14l8-8 4 4-8 8z"/>',
   er:'<path d="M8 20h12"/><path d="M5 16l9-9 5 5-6 6H9z"/>',note:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
-  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
   fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',pv:'<path d="M15 6l-6 6 6 6"/>',nx:'<path d="M9 6l6 6-6 6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',play:'<path d="M7 5l12 7-12 7z"/>',qz:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
 const rsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${RIC[k]}</svg>`;
 let RD={tool:'hand',pc:0,hc:0,ps:1,hs:1,nc:0,zoom:1,dock:'top'};
@@ -1610,7 +1621,7 @@ async function bookLinks(){const els=[...app.querySelectorAll('[data-bkl]')];if(
   els.forEach(el=>{if(!el.isConnected)return;const [b,pt,code]=el.dataset.bkl.split('|'),B=BOOKS.find(x=>x.id===b),Pp=B&&(B.parts||[]).find(x=>x.id===pt),l=Pp&&(Pp.ls||[]).find(x=>x[1]===code);if(!l)return;
     el.outerHTML=`<button class="pdfb bkln" data-bko="${esc(b)}|${esc(pt)}|${l[0]}" title="${esc(B.title)}">${IC.book}${b==='tahsili'?'الوحدة':'الدرس'} في الكتاب</button>`});
   app.querySelectorAll('[data-bko]').forEach(x=>x.onclick=()=>{const [b,pt,n]=x.dataset.bko.split('|');openBook(b,pt,+n)})}
-async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)return;const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
+async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)return;bkBack();const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
   closePdf();let own=ownsBook(id),dev=null;
   /* صاحب الكتاب يقرؤه على جهازين؛ من جهاز ثالث يرى العينة ومعها طريقة استبدال جهاز */
   if(own&&sb&&UID&&!IS_ADMIN){dev=await bookDevice();if(!dev.ok)own=false}
@@ -1675,7 +1686,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     box.querySelectorAll('[data-dvr]').forEach(x=>x.onclick=async()=>{x.disabled=true;const {data}=await sb.rpc('book_device_remove',{p_device:x.dataset.dvr});
       if(data&&data.ok){toast('أُزيل الجهاز. يُفتح الكتاب كاملًا هنا.');openBook(id,P[pi].id,curN)}else{x.disabled=false;toast(data&&data.next?'يمكنك الاستبدال من جديد في '+fdAr(data.next):'تعذّر الإزالة. حاول مرة أخرى.')}});
     /* من الكتاب إلى الموقع: شرح الدرس وتدريبه */
-    const toSite=(code,prac)=>{closePdf();if(tah)return go('tunit',{c:'tahsili',id:p.id,u:+code-1});const [u,i]=code.split('.').map(n=>+n-1);
+    const toSite=(code,prac)=>{closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});if(tah)return go('tunit',{c:'tahsili',id:p.id,u:+code-1});const [u,i]=code.split('.').map(n=>+n-1);
       useSec(p.id==='verbal'?'v':'q').then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك.');if(prac&&FULL&&U[u]&&U[u].ls[i])go('practice',{kind:'lesson',u,i,refs:pickQs(u,i)});else go('lesson',{u,i})})};
     box.querySelectorAll('[data-lsv]').forEach(x=>x.onclick=()=>toSite(x.dataset.lsv,false));box.querySelectorAll('[data-lsq]').forEach(x=>x.onclick=()=>toSite(x.dataset.lsq,true));
     /* التكبير: عرض الصفحة = العرض المناسب × نسبة التكبير */
@@ -1821,7 +1832,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       if(tab==='toc'){const ks=Object.keys(NOTES).map(Number).filter(n=>n<=smp&&NOTES[n].bm).sort((a,c)=>a-c);
         let lu=null;const li=l=>{const u=tah?null:String(l[1]).split('.')[0],h=u&&u!==lu?`<div class="rdnl">الوحدة ${AD(u)}</div>`:'';lu=u||lu;
           return h+`<button class="rdli" data-gp="${l[0]}"><b>${AD(l[1])}</b><span>${esc(l[2])}</span><em>${l[0]>smp?rsv('lock'):'ص '+AD(l[0]+OFF)}</em></button>`};
-        pb.innerHTML=`${LS.length?`<div class="rdls toc">${LS.map(li).join('')}</div>`:(tp?'':'<p class="muted">فهرس هذا الجزء يُضاف قريبًا.</p>')}
+        pb.innerHTML=`${LS.length?`<div class="rdls toc">${LS.map(li).join('')}</div>`:`<p class="muted">قائمة مواضيع ${esc(p.t)} تظهر هنا قريبًا.${tp?' وإلى ذلك افتح صفحة الفهرس في الكتاب، واضغط أي موضوع فيها لتنتقل إليه.':''}</p>`}
           ${ks.length?`<h4 class="mt12">صفحات وضعت عليها علامة</h4><div class="rdgl">${ks.map(n=>`<button data-gp="${n}">صفحة ${AD(n+OFF)}</button>`).join('')}</div>`:''}
           ${tp?`<button class="btn sec mt12" data-gp="${tp}">${rsv('list')} صفحة الفهرس في الكتاب</button>`:''}`;
         pb.querySelectorAll('[data-gp]').forEach(x=>x.onclick=()=>goN(x));markCur();const c=pb.querySelector('.rdli.cur');if(c)c.scrollIntoView({block:'center'});return}
