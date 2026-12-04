@@ -212,6 +212,13 @@ details.idea[open] summary::after{content:" ⌄"}
 .fprow .pc{font-weight:600;text-align:left;color:#fff}
 .fpfoot{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#C3D6CD}
 .fpfoot b{color:#fff;font-size:18px;display:block;line-height:1.5}.fpfoot>div:last-child{text-align:left;max-width:60%}
+.fprow.gr{grid-template-columns:130px 1fr 1fr 38px}
+.fprow.grh{font-size:12px;color:var(--sky);margin-bottom:2px}
+.dots.b i.on{background:rgba(255,255,255,.5)}
+.dl{font-weight:700;text-align:left}.dl.up{color:#A8DCC0}.dl.dn{color:var(--acc)}.dl.eq{color:#C3D6CD}
+.gh{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}
+.gh .gb{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.gh .gb i{display:block;height:100%;background:var(--sky)}
+@media(max-width:420px){.fprow.gr{grid-template-columns:96px 1fr 1fr 32px;gap:7px}}
 .route{display:grid;gap:8px}
 .route div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
 .qseg{display:flex;width:max-content;margin:-4px auto 14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px}
@@ -764,7 +771,7 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
   SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
   S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
-const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag'];
+const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag','growth','retest'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
@@ -879,7 +886,7 @@ function getQ(ref){const p=ref.split('.');
 /* varied questions: each student gets one question per diagnostic slot (the original or an alternative of the same unit and level),
    and a retaken comprehensive test is rebuilt with unseen questions of the same unit and level */
 const dref=k=>(S.diag&&S.diag.refs&&S.diag.refs[k])||'d.'+k;
-function pickDiag(){const seen=new Set(S.dseen||[]);
+function diagRefs(){const seen=new Set(S.dseen||[]);
   return DIAG.map((q,k)=>{const all=['d.'+k,...(q.alt||[]).map((_,m)=>'d.'+k+'.'+m)];const fresh=all.filter(r=>!seen.has(r));const L=fresh.length?fresh:all;return L[Math.random()*L.length|0]})}
 function testRefs(k){const base=TESTS[k].map((_,j)=>'t.'+k+'.'+j);
   if(S['t'+k]!=null){const seen=new Set(S.tseen||[]);const all=[];TESTS.forEach((t,a)=>t.forEach((q,b)=>{if(q)all.push('t.'+a+'.'+b)}));const used=new Set();
@@ -982,16 +989,16 @@ function go(r,arg){
     if(r==='lesson'&&isLocked(arg.u,arg.i))return go(TRIAL_LEFT>0?'unlock':'pricing',TRIAL_LEFT>0?arg:{why:'trial'});
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
   if(!NAVPOP)navPush(r,arg);route=r;window.scrollTo(0,0);closeMenu();
-  const inApp=!!(S.user&&S.diag&&S.diag.done&&!['admin','diag','lesson','practice','login','newpass','tunit','tsubj'].includes(r));
+  const inApp=!!(S.user&&S.diag&&S.diag.done&&!['admin','diag','retest','lesson','practice','login','newpass','tunit','tsubj'].includes(r));
   $('#tabs').classList.toggle('hide',!inApp);document.body.classList.toggle('inapp',inApp);document.body.classList.toggle('r-home',r==='home');
   renderAcct();renderFoot();
-  const tabOf={dash:'dash',plan:'plan',learn:'learn',unit:'learn',lesson:'learn',strat:'learn',strats:'learn',train:'train',practice:'train',board:'board'};
+  const tabOf={dash:'dash',plan:'plan',learn:'learn',unit:'learn',lesson:'learn',strat:'learn',strats:'learn',train:'train',practice:'train',board:'board',growth:'board',retest:'board'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
-  $('#foot').classList.toggle('hide',['diag','practice','lesson','login','newpass','tunit','tsubj'].includes(r)||!!(S.user&&S.diag&&S.diag.done&&!['home','course','courses','privacy','quant','howto'].includes(r)));
+  $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj'].includes(r)||!!(S.user&&S.diag&&S.diag.done&&!['home','course','courses','privacy','quant','howto'].includes(r)));
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
-  app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','practice','lesson','result','howto','setup','unlock','nick','tunit'].includes(r));
+  app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','retest','growth','practice','lesson','result','howto','setup','unlock','nick','tunit'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
-  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj,pickDiag})[r](arg)}
+  ({home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj,pickDiag,growth,retest})[r](arg)}
 let CRUMBS=[];
 function crumb(items){CRUMBS=items;return`<nav class="crumb mb8">${items.map((x,i)=>i<items.length-1&&x[1]?`<button data-cr="${i}">${tx(x[0])}</button><span>‹</span>`:`<b>${tx(x[0])}</b>`).join('')}</nav>`}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cr]');if(c){const f=CRUMBS[+c.dataset.cr];if(f&&f[1])f[1]();return}});
@@ -2008,8 +2015,8 @@ function diagIntro(){
       <li>لن ترى التصحيح أثناء الحل، بل في النهاية مع شرح كل سؤال.</li><li>إن لم تعرف الحل فاضغط «لا أعرف» ولا تخمّن، فالتخمين يخفي موضع ضعفك.</li></ul>
     <p class="muted">${SEC==='v'?'اقرأ كل سؤال إلى آخره قبل أن تنظر في الخيارات.':'جهّز ورقة وقلمًا، ولا تستعمل الآلة الحاسبة.'}</p></section>
   <button class="btn" id="st">${at?'أكمل من السؤال '+AD(at+1):'ابدأ التشخيص'}</button>`;
-  $('#st').onclick=()=>{if(!S.diag){S.diag={ans:Array(DIAG_N).fill(null),pick:Array(DIAG_N).fill(-1),seed:Date.now()%99991,refs:pickDiag(),done:false};save()}go('diag')}}
-function diag(){const D=S.diag;const k=D.ans.findIndex(a=>a==null);if(k<0){D.done=true;S.dseen=[...new Set([...(S.dseen||[]),...DIAG.map((_,i)=>dref(i))])];save();return go('result')}
+  $('#st').onclick=()=>{if(!S.diag){S.diag={ans:Array(DIAG_N).fill(null),pick:Array(DIAG_N).fill(-1),seed:Date.now()%99991,refs:diagRefs(),done:false};save()}go('diag')}}
+function diag(){const D=S.diag;const k=D.ans.findIndex(a=>a==null);if(k<0){D.done=true;D.date=today();S.dseen=[...new Set([...(S.dseen||[]),...DIAG.map((_,i)=>dref(i))])];save();return go('result')}
   if(qmode()==='page')return diagPage(D,k);
   const it=build(dref(k),D.seed+k);let pick=-1;
   app.innerHTML=`${qhd(k,k+1,DIAG_N)}
@@ -2370,11 +2377,61 @@ function bQSecView(C,X,row,top,paint,K){
     `<h3 class="mb8">وحدات ${X.t}</h3>`+U.map((un,u)=>{const L=un.ls,d=L.filter((l,i)=>S.done[u+'.'+i]).length;
       return row({t:un.n,f:unitProg(u),tag:u===wk?'تحتاج تركيزًا':'',tc:'p0',sub:`أتقنت ${AD(d)} من ${nn(L.length,'درس')} · ${bacc(S.stats[u],1)}`,go:()=>go('board',{c:C.id,s:X.id,u})})}).join(''),
     `<section class="card"><h3>ولي الأمر</h3><p class="muted mb8">أرسل له ملخص الأسبوع برسالة واحدة.</p><button class="btn sec" id="wa">أرسل الملخص عبر واتساب</button></section>
+     <section class="card"><h3 class="mb8">قبل وبعد</h3>${growthMini()}<button class="btn sec" data-go="growth">${lastG()?'اعرض المقارنة':'قِس تحسّنك'}</button></section>
      <p class="center mt12"><button class="muted" id="rs" style="text-decoration:underline">إعادة التشخيص من البداية</button></p>`);
-  $('#wa').onclick=()=>{const w=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length;
-    const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(w)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا\n• تحتاج تركيزًا: ${U[wk].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
+  $('#wa').onclick=()=>{const w=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length,g=lastG();
+    const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(w)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا${g?`\n• التشخيص الأول ${AD(dsum(S.diag))} ← آخر قياس ${AD(g.tot)} من ${AD(DIAG_N)}`:''}\n• تحتاج تركيزًا: ${U[wk].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
-  $('#rs').onclick=()=>{if(confirm('ستُحذف نتيجة التشخيص الحالية وتُبنى خطتك من جديد. هل تريد المتابعة؟')){S.diag=null;S.planStart=null;save();go('diagIntro')}}}
+  $('#rs').onclick=()=>{if(confirm('ستُحذف نتيجة التشخيص الحالية وقياسات «قبل وبعد»، وتُبنى خطتك من جديد. لتقيس تحسّنك دون حذف شيء استعمل «قبل وبعد». هل تريد المتابعة؟')){S.diag=null;S.planStart=null;S.growth=[];S.rt=null;save();go('diagIntro')}}}
+
+/* ---------- قبل وبعد: قياس التحسن بتشخيص ثانٍ بأسئلة جديدة، دون مسح الأول ---------- */
+const unitScores=D=>U.map((_,u)=>D.ans.filter((a,k)=>DIAG[k].u===u&&a===1).length);
+const dsum=D=>D.ans.filter(a=>a===1).length;
+const fdate=d=>d?AD(d.split('-').reverse().join('/')):'—';
+function lastG(){const g=S.growth||[];return g.length?g[g.length-1]:null}
+function growthMini(){const g=lastG();
+  if(!g)return`<p class="muted mb8">بعد أن تدرس، أعد التشخيص بأسئلة جديدة لم ترها، وقارن نتيجتك بنتيجتك الأولى وحدةً وحدة.</p>`;
+  const b=dsum(S.diag),d=g.tot-b;
+  return`<p class="mb8">التشخيص الأول <b>${AD(b)}</b> ← آخر قياس <b>${AD(g.tot)}</b> من ${AD(DIAG_N)} <span class="pth ${d>0?'p2':d<0?'p0':'p1'}" dir="ltr">${d>0?'+':d<0?'−':''}${AD(Math.abs(d))}</span></p>`}
+function startRt(){if(!S.rt||S.rt.done)S.rt={ans:Array(DIAG_N).fill(null),pick:Array(DIAG_N).fill(-1),seed:Date.now()%99991,refs:diagRefs(),done:false};save();go('retest')}
+function retest(){const D=S.rt;if(!D)return go('growth');const k=D.ans.findIndex(a=>a==null);
+  if(k<0){S.dseen=[...new Set([...(S.dseen||[]),...D.refs])];
+    (S.growth=S.growth||[]).push({d:today(),u:unitScores(D),tot:dsum(D),refs:D.refs,ans:D.ans,pick:D.pick});S.rt=null;save();return go('growth')}
+  const it=build(D.refs[k],D.seed+k);let pick=-1;
+  app.innerHTML=`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><div class="bar"><i style="width:${k/DIAG_N*100}%"></i></div><span class="qcount">${AD(k+1)} من ${AD(DIAG_N)}</span></div>
+  <section class="card"><span class="chip">${U[DIAG[k].u].n}</span><div class="mt12">${qHTML(it)}</div><button class="idk" id="idk">لا أعرف</button></section>
+  <div class="dock"><button class="btn" id="nx" disabled>التالي</button></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('#nx').disabled=false});
+  const next=p=>{D.ans[k]=p===it.ans?1:0;D.pick[k]=p;save();go('retest')};
+  $('#nx').onclick=()=>next(pick);$('#idk').onclick=()=>next(-1);$('#x').onclick=()=>{toast('حُفظ تقدّمك، تكمل متى شئت');go('growth')}}
+function growth(){if(!S.user||!S.diag||!S.diag.done)return go('board');
+  const G=S.growth||[],g=lastG(),B=unitScores(S.diag),b0=dsum(S.diag),d0=S.diag.date||S.planStart,A=g?g.u:null;
+  const ip=S.rt&&!S.rt.done?S.rt.ans.filter(a=>a!=null).length:0;
+  const dots=(n,c)=>`<span class="dots ${c}">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+  const rows=U.map((un,u)=>{const b=B[u],a=A?A[u]:null,dd=a==null?null:a-b;
+    return`<div class="fprow gr"><span class="nm">${un.n}</span>${dots(b,'b')}${a==null?dots(0,''):dots(a,a<2?'w':'')}<span class="dl ${dd>0?'up':dd<0?'dn':'eq'}" dir="ltr">${dd==null?'—':(dd>0?'+':dd<0?'−':'')+AD(Math.abs(dd))}</span></div>`}).join('');
+  const gap=g&&d0?Math.round((parseD(g.d)-parseD(d0))/864e5):null;
+  const card=`<div class="fp"><div class="fph"><b>${esc(S.user.name)} في ${SN()}: قبل وبعد</b><span>مُعين</span></div>
+    <div class="fprow gr grh"><span></span><span>قبل · ${fdate(d0)}</span><span>بعد · ${g?fdate(g.d):'لم تقس بعد'}</span><span>الفرق</span></div>${rows}
+    <div class="fpfoot"><div>التشخيص الأول<b>${AD(b0)} / ${AD(DIAG_N)}</b></div><div>${g?'آخر قياس':'القياس الثاني'}<b>${g?AD(g.tot)+' / '+AD(DIAG_N):'—'}</b></div></div></div>`;
+  let read='';
+  if(g){const up=U.filter((_,u)=>A[u]>B[u]).map(x=>x.n),dn=U.filter((_,u)=>A[u]<B[u]).map(x=>x.n),d=g.tot-b0;
+    const nf=[...Array(NU).keys()].sort((x,y)=>A[x]-A[y]||(A[x]-B[x])-(A[y]-B[y]))[0];
+    read=`<section class="card mt12"><h3 class="mb8">ماذا تقول المقارنة؟</h3>
+      <p>${d>0?`تحسّنت ${AD(d)} ${d===1?'سؤالًا':d===2?'سؤالين':d<11?'أسئلة':'سؤالًا'} في المجموع`:d<0?`نقصت ${AD(-d)} في المجموع`:'مجموعك ثابت'}${gap!=null?` خلال ${AD(gap)} ${gap===1?'يوم':gap===2?'يومين':gap<11?'أيام':'يومًا'}`:''}.</p>
+      ${up.length?`<p class="mt8"><span class="pth p2">تحسّنت</span> ${up.join('، ')}</p>`:''}
+      ${dn.length?`<p class="mt8"><span class="pth p0">تراجعت</span> ${dn.join('، ')}. راجع ملخصها، ثم أعد أخطاءها.</p>`:''}
+      <p class="mt8"><b>ركّز الآن على:</b> ${U[nf].n}</p>
+      <p class="muted mt8">في كل وحدة ثلاثة أسئلة فقط، ففرقُ وحدةٍ واحدة مؤشر لا حكم. والفرق في المجموع أدق.</p></section>`}
+  const hist=G.length?`<section class="card"><h3 class="mb8">سجل القياسات</h3>${[{d:d0,tot:b0,t:'التشخيص الأول'},...G.map((x,i)=>({d:x.d,tot:x.tot,t:'القياس '+AD(i+2)}))].map(x=>`<div class="gh"><span>${x.t}<br><span class="muted">${fdate(x.d)}</span></span><div class="gb"><i style="width:${x.tot/DIAG_N*100}%"></i></div><b>${AD(x.tot)}/${AD(DIAG_N)}</b></div>`).join('')}</section>`:'';
+  const rev=g&&g.refs?`<section class="card"><details class="idea"><summary>راجع أسئلة آخر قياس وحلولها</summary><div class="mlist" style="padding-bottom:12px">${g.refs.map((r,k)=>{const q=getQ(r);const ok=g.ans[k]===1;
+    return`<div class="mi"><div class="mt"><b>${AD(k+1)}. ${U[q.u].n}</b><span class="pth ${ok?'p2':'p0'}">${ok?'صحيح':g.pick[k]<0?'لا أعرف':'خطأ'}</span></div><div class="mq">${qStem(q)}</div><div class="muted mt8"><b>الحل:</b> ${q.s}</div>${!ok&&q.f?`<div class="mf">الخطأ الشائع: ${q.f}</div>`:''}</div>`}).join('')}</div></details></section>`:'';
+  app.innerHTML=`<button class="muted mb8" id="bk">‹ لوحتي</button><h2 class="mb8">قبل وبعد</h2>
+  ${g?'':`<section class="card"><h3>هل تحسّنت فعلًا؟</h3><p class="mt8">أعد التشخيص بعد أن تدرس، ونقارن نتيجتك بنتيجتك الأولى وحدةً وحدة.</p>
+    <ul class="sum mt12"><li>${AD(DIAG_N)} سؤالًا بمستوى التشخيص الأول نفسه: ثلاثة من كل وحدة.</li><li>أسئلة لم ترها في التشخيص الأول ما أمكن، فيقيس فهمك لا ذاكرتك.</li>
+    <li>لا يمسح نتيجتك الأولى ولا يغيّر خطتك، بل يضيف نقطة قياس.</li><li>أنسب وقت له بعد أن تنهي وحدة أو أكثر.</li></ul></section>`}
+  ${card}${read}<button class="btn mt12" id="rt">${ip?'أكمل القياس من السؤال '+AD(ip+1):g?'قِس مرة أخرى':'ابدأ القياس'}</button>${hist}${rev}`;
+  $('#rt').onclick=startRt;$('#bk').onclick=()=>go('board',{c:'qudurat',s:SEC==='v'?'verbal':'quant'})}
 
 /* ---------- لوحة المحتوى (admin) ---------- */
 let admTab='v';
