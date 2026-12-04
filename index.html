@@ -496,8 +496,15 @@ body.noscroll{overflow:hidden}
 .rdc{width:28px;height:28px;border-radius:50%;background:var(--c);border:2px solid transparent;box-shadow:inset 0 0 0 2px #16201C;flex:none}.rdc.on{border-color:#fff}
 .rds{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;flex:none}.rds i{border-radius:50%}.rds.on{background:rgba(255,255,255,.16)}
 .rdhint{color:#C9D6D0;font-size:13px;padding:0 8px;white-space:nowrap}
-@media (max-width:640px){.rdt button span{display:none}.rdt button{padding:6px}.rdt button svg{width:20px;height:20px}.rdt b{min-width:36px;font-size:12px}.rdt [data-act=fit]{display:none}.rdsep{margin:4px 1px}.rdbar{bottom:8px}.stk{width:30cqw}}.bkpg.ok{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+@media (max-width:640px){.rdt button span{display:none}.rdt button{padding:5px}.rdt button svg{width:20px;height:20px}.rdt b{min-width:36px;font-size:12px}.rdt [data-act=fit]{display:none}.rdsep{margin:4px 1px}.rdbar{bottom:8px}.stk{width:30cqw}}.bkpg.ok{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .bkend{flex:none;width:min(100%,820px)}
+.pdfh button.bkpn{border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:3px 10px}.pdfh button.bkpn:hover{background:rgba(255,255,255,.1)}
+.bkbm{color:#C3D6CD;width:32px;height:32px;display:grid;place-items:center;border-radius:9px}.bkbm svg{width:20px;height:20px}.bkbm.on{color:#F2C14E}.bkbm.on svg{fill:#F2C14E}
+.bkpg.bm::after{content:'';position:absolute;top:0;inset-inline-start:7%;width:3.4cqw;height:6.5cqw;background:#D93025;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);z-index:2;pointer-events:none}
+.rdgo{position:absolute;top:52px;inset-inline-end:10px;z-index:5;width:min(300px,calc(100% - 20px));max-height:70%;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.rdgo form{display:flex;gap:6px;align-items:center}.rdgo input{flex:1;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+.rdgo .btn{width:auto;flex:none;padding:8px 16px;margin:0}.rdgo h4{margin:12px 0 6px;font-size:14px}.rdgl{display:flex;flex-wrap:wrap;gap:6px}.rdgl button{border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;background:#fff}.rdgl button:hover{border-color:var(--acc)}
+.pdfov.rdfs .pdfh,.pdfov.rdfs .bktabs{display:none}
 @media (max-width:560px){.bkrow{flex-direction:column;align-items:center}.bkc{width:150px}.bkparts{grid-template-columns:1fr}}
 @media print{body.noscroll{display:none!important}}
 .ll em.lk2{color:var(--soft)}.ll em.lk2 svg{width:16px;height:16px;vertical-align:middle}
@@ -1497,7 +1504,7 @@ const RIC={hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',hl:'<path d="M9 15l-4 5h6l2-2"/><path d="M8 14l8-8 4 4-8 8z"/>',
   er:'<path d="M8 20h12"/><path d="M5 16l9-9 5 5-6 6H9z"/>',note:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
-  fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
+  fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
 const rsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${RIC[k]}</svg>`;
 let RD={tool:'hand',pc:0,hc:0,ps:1,hs:1,nc:0,zoom:1};
 try{Object.assign(RD,JSON.parse(localStorage.getItem('muin_rd')||'{}'),{tool:'hand'})}catch(e){}
@@ -1515,28 +1522,43 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
   const ov=document.createElement('div');ov.className='pdfov rdr';ov.id='pdfov';
   ov.oncontextmenu=e=>e.preventDefault();ov.addEventListener('dragstart',e=>e.preventDefault());ov.addEventListener('copy',e=>{if(!e.target.closest('textarea'))e.preventDefault()});
   document.body.appendChild(ov);document.body.classList.add('noscroll');
-  let obs=null,NOTES={},dirty={},saveT=null,undo=[];
+  let obs=null,NOTES={},dirty={},saveT=null,undo=[],curN=1,api=null;
+  /* ملء الشاشة: القارئ كله بأدواته يملأ الشاشة، والخروج بالزر نفسه أو بمفتاح Esc، فيبقى كل شيء كما هو.
+     حيث لا يتيح المتصفح ملء الشاشة (الآيفون) يُخفى الرأس والتبويبات ليتسع مكان الصفحة. */
+  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const fsOn=()=>!!fsEl()||ov.classList.contains('rdfs');
+  const fsSync=()=>{const x=ov.querySelector('[data-act=fs]');if(x){const on=fsOn();x.innerHTML=rsv(on?'fsx':'fs');x.title=on?'خروج من ملء الشاشة (F)':'ملء الشاشة (F)';x.setAttribute('aria-pressed',on)}if(api)setTimeout(api.refit,60)};
+  const fsToggle=async()=>{if(fsOn()){if(fsEl()){try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}ov.classList.remove('rdfs')}
+    else{const rq=ov.requestFullscreen||ov.webkitRequestFullscreen;let ok=false;if(rq){try{await rq.call(ov);ok=true}catch(e){}}if(!ok)ov.classList.add('rdfs')}fsSync()};
+  const onKey=e=>{if($('#pdfov')!==ov||!api)return;if(e.target&&e.target.closest&&e.target.closest('textarea,input'))return;const c=e.code;
+    if((e.ctrlKey||e.metaKey)&&c==='KeyZ'){e.preventDefault();api.undo();return}if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(c==='Equal'||c==='NumpadAdd')api.zoom(RD.zoom*1.25);else if(c==='Minus'||c==='NumpadSubtract')api.zoom(RD.zoom/1.25);else if(c==='Digit0'||c==='Numpad0')api.zoom(1);
+    else if(c==='KeyF')fsToggle();else if(c==='KeyB')api.bm();else if(c==='Escape'){if($('#rdgo')&&!$('#rdgo').hidden)$('#rdgo').hidden=true;else if(ov.classList.contains('rdfs')){ov.classList.remove('rdfs');fsSync()}}};
+  const onRs=()=>{if(api)api.refit()};
+  document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);document.addEventListener('keydown',onKey);window.addEventListener('resize',onRs);
   const remote=!!(sb&&UID);const lkey=pid=>`muin_bn_${id}_${pid}`;
   const loadNotes=async pid=>{NOTES={};if(remote){try{const {data}=await sb.from('book_notes').select('page,data').eq('book_id',id).eq('part_id',pid);(data||[]).forEach(r=>NOTES[r.page]=r.data||{})}catch(e){}}
     else{try{NOTES=JSON.parse(localStorage.getItem(lkey(pid))||'{}')}catch(e){NOTES={}}}};
   const flush=async()=>{clearTimeout(saveT);const pid=P[pi].id,ks=Object.keys(dirty);dirty={};if(!ks.length)return;
-    if(remote){const up=[],del=[];ks.forEach(n=>{const d=NOTES[n]||{};((d.s||[]).length||(d.n||[]).length?up:del).push(+n)});
+    if(remote){const up=[],del=[];ks.forEach(n=>{const d=NOTES[n]||{};((d.s||[]).length||(d.n||[]).length||d.bm?up:del).push(+n)});
       try{if(up.length)await sb.from('book_notes').upsert(up.map(n=>({user_id:UID,book_id:id,part_id:pid,page:n,data:NOTES[n],updated_at:new Date().toISOString()})));
         if(del.length)await sb.from('book_notes').delete().eq('book_id',id).eq('part_id',pid).in('page',del)}catch(e){toast('تعذّر حفظ ملاحظاتك. تحقق من اتصالك')}}
     else{try{localStorage.setItem(lkey(pid),JSON.stringify(NOTES))}catch(e){}}};
   const touch=n=>{dirty[n]=1;clearTimeout(saveT);saveT=setTimeout(flush,900)};
   const pg=n=>NOTES[n]=NOTES[n]||{s:[],n:[]};
-  ov._close=()=>{flush()};
+  ov._close=()=>{flush();document.removeEventListener('fullscreenchange',fsSync);document.removeEventListener('webkitfullscreenchange',fsSync);document.removeEventListener('keydown',onKey);window.removeEventListener('resize',onRs);
+    if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}};
   const draw=async()=>{const p=P[pi];if(obs)obs.disconnect();
     const N=p.pages||0,smp=own?N:Math.min(p.sample||0,N),W=p.w||1100,H=p.h||1556;
-    ov.innerHTML=`<div class="pdfh"><button class="xbtn" id="pdfx" aria-label="إغلاق">×</button><span>${esc(b.title)}${own?'':' · عينة'}</span><span class="bkpn" id="bkpn"></span></div>
+    ov.innerHTML=`<div class="pdfh"><button class="xbtn" id="pdfx" aria-label="إغلاق">×</button><span>${esc(b.title)}${own?'':' · عينة'}</span><button class="bkpn" id="bkpn" title="اذهب إلى صفحة" aria-haspopup="dialog"></button><button class="bkbm" id="bkbm" title="علامة على هذه الصفحة (B)" aria-pressed="false">${rsv('bm')}</button></div>
+     <div class="rdgo" id="rdgo" role="dialog" aria-label="اذهب إلى صفحة" hidden></div>
      <div class="bktabs" role="tablist">${P.map((x,i)=>`<button role="tab" aria-selected="${i===pi}" class="${i===pi?'on':''}" data-pi="${i}">${esc(x.t)}</button>`).join('')}</div>
      <div class="pdfp" id="pdfp"><p class="muted center mt16">جارٍ التحميل...</p></div>
      <div class="rdbar" id="rdbar"></div>`;
-    $('#pdfx').onclick=closePdf;ov.querySelectorAll('[data-pi]').forEach(x=>x.onclick=async()=>{await flush();pi=+x.dataset.pi;undo=[];draw()});
+    $('#pdfx').onclick=closePdf;ov.querySelectorAll('[data-pi]').forEach(x=>x.onclick=async()=>{await flush();pi=+x.dataset.pi;undo=[];curN=1;api=null;draw()});
     await loadNotes(p.id);if(!$('#pdfov'))return;
     const box=$('#pdfp'),pn=$('#bkpn'),busy={};
-    box.innerHTML=N?Array.from({length:smp},(_,i)=>`<div class="bkpg" data-n="${i+1}" style="aspect-ratio:${W}/${H}"><span class="bkld">${AD(i+1)}</span><canvas class="ink" width="${W}" height="${H}"></canvas><div class="nts"></div></div>`).join('')
+    box.innerHTML=N?Array.from({length:smp},(_,i)=>`<div class="bkpg${(NOTES[i+1]||{}).bm?' bm':''}" data-n="${i+1}" style="aspect-ratio:${W}/${H}"><span class="bkld">${AD(i+1)}</span><canvas class="ink" width="${W}" height="${H}"></canvas><div class="nts"></div></div>`).join('')
       +(!own&&N>smp?`<section class="card center bkend"><h3>انتهت العينة</h3><p class="muted mt8">في ${esc(p.t)} ${AD(N-smp)} صفحة أخرى، وفي الكتاب كله ${AD(P.reduce((a,x)=>a+(x.pages||0),0))} صفحة.</p><button class="btn mt12" id="bkbuy">اشترِ الكتاب · ${money(b.price_halalas)} ريالًا</button></section>`:'')
       :'<p class="muted center mt16">هذا الجزء يُضاف قريبًا.</p>';
     if($('#bkbuy'))$('#bkbuy').onclick=()=>{closePdf();buyBook(id)};
@@ -1555,14 +1577,14 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
     const renderBar=()=>{const t=RD.tool,pal=t==='p'?RD_PEN:t==='h'?RD_HL:t==='note'?RD_NOTE:null,ci=t==='p'?RD.pc:t==='h'?RD.hc:RD.nc;
       bar.innerHTML=`<div class="rdt">${[['hand','تصفّح'],['p','قلم'],['h','مظلّل'],['er','ممحاة'],['note','ورقة ملاحظة']].map(([k,l])=>`<button data-tl="${k}" class="${t===k?'on':''}" aria-pressed="${t===k}" title="${l}">${rsv(k==='p'?'pen':k==='h'?'hl':k)}<span>${l}</span></button>`).join('')}
         <i class="rdsep"></i><button data-act="undo" title="تراجع"${undo.length?'':' disabled'}>${rsv('undo')}<span>تراجع</span></button>
-        <i class="rdsep"></i><button data-act="zout" title="تصغير">${rsv('zout')}</button><b id="rdz">${AD(Math.round(RD.zoom*100))}٪</b><button data-act="zin" title="تكبير">${rsv('zin')}</button><button data-act="fit" title="ملء العرض">${rsv('fit')}</button></div>
+        <i class="rdsep"></i><button data-act="zout" title="تصغير">${rsv('zout')}</button><b id="rdz">${AD(Math.round(RD.zoom*100))}٪</b><button data-act="zin" title="تكبير">${rsv('zin')}</button><button data-act="fit" title="بعرض الشاشة (0)">${rsv('fit')}</button><button data-act="fs" title="${fsOn()?'خروج من ملء الشاشة (F)':'ملء الشاشة (F)'}" aria-pressed="${fsOn()}">${rsv(fsOn()?'fsx':'fs')}</button></div>
        ${pal?`<div class="rdo">${pal.map((c,i)=>`<button class="rdc${i===ci?' on':''}" data-c="${i}" style="--c:${c}" aria-label="لون ${AD(i+1)}"></button>`).join('')}
         ${t==='p'||t==='h'?`<i class="rdsep"></i>${[0,1,2].map(i=>`<button class="rds${i===(t==='p'?RD.ps:RD.hs)?' on':''}" data-s="${i}" aria-label="سماكة ${AD(i+1)}"><i style="width:${[5,9,14][i]}px;height:${[5,9,14][i]}px;background:${pal[ci]}"></i></button>`).join('')}`:''}
         ${t==='note'?'<span class="rdhint">المس الصفحة حيث تريد الورقة</span>':''}</div>`:t==='er'?'<div class="rdo"><span class="rdhint">مرّر على الخط لتمسحه</span></div>':''}`;
       bar.querySelectorAll('[data-tl]').forEach(x=>x.onclick=()=>{RD.tool=x.dataset.tl;box.classList.toggle('drawing',RD.tool!=='hand');renderBar()});
       bar.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const i=+x.dataset.c;if(t==='p')RD.pc=i;else if(t==='h')RD.hc=i;else RD.nc=i;rdSaveCfg();renderBar()});
       bar.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const i=+x.dataset.s;if(t==='p')RD.ps=i;else RD.hs=i;rdSaveCfg();renderBar()});
-      bar.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{const a=x.dataset.act;if(a==='zin')setZoom(RD.zoom*1.25);if(a==='zout')setZoom(RD.zoom/1.25);if(a==='fit')setZoom(1);if(a==='undo')doUndo()})};
+      bar.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{const a=x.dataset.act;if(a==='zin')setZoom(RD.zoom*1.25);if(a==='zout')setZoom(RD.zoom/1.25);if(a==='fit')setZoom(1);if(a==='undo')doUndo();if(a==='fs')fsToggle()})};
     box.classList.toggle('drawing',RD.tool!=='hand');renderBar();
     /* الرسم على صفحة */
     const paint=el=>{const n=+el.dataset.n,cv=el.querySelector('.ink'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);((NOTES[n]||{}).s||[]).forEach(st=>rdStroke(cx,st,cv.width,cv.height))};
@@ -1610,8 +1632,29 @@ async function openBook(id,part){const b=BOOKS.find(x=>x.id===id);if(!b)return;c
         const st=cv.width/5;for(let y=-cv.height;y<cv.height;y+=st)for(let x=-cv.width;x<cv.width;x+=st*2.6)cx.fillText(mark,x+(y/st%2?st*1.3:0),y);cx.restore();
         e.querySelector('.bkld').remove();e.prepend(cv);e.classList.add('ok')}catch(err){busy[e.dataset.n]=0;const s=e.querySelector('.bkld');if(s)s.textContent='تعذّر التحميل'}}))};
     box.querySelectorAll('.bkpg').forEach(el=>{bindInk(el);paint(el);notesOf(el)});
+    /* الصفحة الحالية، والانتقال إلى صفحة، والعلامات، والمتابعة من آخر صفحة */
+    const pages=[...box.querySelectorAll('.bkpg')],lastK=`muin_bl_${id}_${p.id}`,bmb=$('#bkbm'),gp=$('#rdgo');
+    const goPage=n=>{const el=pages[Math.min(pages.length,Math.max(1,n))-1];if(el)box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-8;track()};
+    const bmSync=()=>{const on=!!(NOTES[curN]||{}).bm;bmb.classList.toggle('on',on);bmb.setAttribute('aria-pressed',on);bmb.title=on?'أزل العلامة عن هذه الصفحة (B)':'علامة على هذه الصفحة (B)'};
+    const track=()=>{if(!pages.length)return;const y=box.getBoundingClientRect().top+box.clientHeight*.35;let lo=0,hi=pages.length-1;
+      while(lo<hi){const m=(lo+hi+1)>>1;if(pages[m].getBoundingClientRect().top<=y)lo=m;else hi=m-1}
+      const c=lo+1;if(c!==curN||!pn.textContent){curN=c;pn.textContent='صفحة '+AD(c)+' من '+AD(N);bmSync();try{localStorage.setItem(lastK,c)}catch(e){}}};
+    box.addEventListener('scroll',track,{passive:true});
+    const toggleBm=()=>{if(!pages.length)return;const d=pg(curN);if(d.bm)delete d.bm;else d.bm=1;const el=pages[curN-1];if(el)el.classList.toggle('bm',!!d.bm);touch(curN);bmSync();toast(d.bm?'وُضعت علامة على صفحة '+AD(curN):'أُزيلت العلامة')};
+    bmb.onclick=toggleBm;bmb.hidden=!pages.length;pn.hidden=!pages.length;
+    pn.onclick=()=>{if(!gp.hidden){gp.hidden=true;return}const ks=Object.keys(NOTES).map(Number).filter(n=>n<=smp).sort((a,c)=>a-c);
+      const bms=ks.filter(n=>NOTES[n].bm),nts=ks.filter(n=>(NOTES[n].s||[]).length||(NOTES[n].n||[]).length);
+      const lst=(h,a)=>a.length?`<h4>${h}</h4><div class="rdgl">${a.map(n=>`<button data-gp="${n}">${AD(n)}</button>`).join('')}</div>`:'';
+      gp.innerHTML=`<form id="rdgf"><input type="number" min="1" max="${smp}" dir="ltr" inputmode="numeric" placeholder="رقم الصفحة من ١ إلى ${AD(smp)}" aria-label="رقم الصفحة"><button class="btn">اذهب</button></form>
+        ${lst('صفحات عليها علامة',bms)}${lst('صفحات فيها ملاحظاتك',nts)}${bms.length||nts.length?'':'<p class="muted mt8">ضع علامة على أي صفحة من زر العلامة أعلى القارئ لتعود إليها من هنا.</p>'}`;
+      gp.hidden=false;const inp=gp.querySelector('input');setTimeout(()=>inp.focus(),30);
+      gp.querySelector('form').onsubmit=e=>{e.preventDefault();const v=+String(inp.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(v>=1&&v<=smp){goPage(v);gp.hidden=true}else toast('اكتب رقمًا من ١ إلى '+AD(smp))};
+      gp.querySelectorAll('[data-gp]').forEach(x=>x.onclick=()=>{goPage(+x.dataset.gp);gp.hidden=true})};
+    box.addEventListener('pointerdown',()=>{gp.hidden=true});
+    api={refit:()=>setZoom(RD.zoom),zoom:z=>setZoom(z),undo:doUndo,bm:toggleBm};
+    const last=+(localStorage.getItem(lastK)||0);if(last>1&&last<=smp){goPage(last);toast('تابعت من حيث توقفت: صفحة '+AD(last))}track();
     let q=[],t=null;
-    obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){q.push(en.target);if(pn)pn.textContent='صفحة '+AD(en.target.dataset.n)+' من '+AD(N)}});
+    obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)q.push(en.target)});
       clearTimeout(t);t=setTimeout(()=>{const x=q;q=[];load(x)},80)},{root:box,rootMargin:'900px 0px'});
     box.querySelectorAll('.bkpg').forEach(e=>obs.observe(e))};
   if(!P.length){ov.innerHTML='<div class="pdfh"><button class="xbtn" id="pdfx">×</button><span>الكتاب يُضاف قريبًا</span></div>';$('#pdfx').onclick=closePdf;return}
