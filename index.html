@@ -231,6 +231,11 @@ details.idea[open] summary::after{content:" ⌄"}
 .ol2{position:relative;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.ol2 i{position:absolute;top:0;bottom:0;right:0;border-radius:6px}
 .o1{background:var(--sky)}.o2{background:var(--teal2)}.olg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin:0 2px 0 6px}
 .ohd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.pgc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.pgh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.pgh b{flex:1;font-size:15.5px}.pgi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}.pgi svg{width:17px;height:17px}
+.pgr{display:block;width:100%;text-align:right;white-space:normal;line-height:1.6;padding:8px 0;border-top:1px solid var(--line);background:none;font:inherit;cursor:pointer}.pgr b{display:block;font-size:14px;color:var(--ink)}.pgr span{display:block;font-size:12.5px}.pgr:hover b{color:var(--teal2)}
+.pgchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.pgchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--soft)}.pgchips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pgchips+.pgchips button{font-size:12.5px;padding:4px 11px}.pgchips+.pgchips+.pgchips button.on{background:var(--acc);border-color:var(--acc);color:#13231C}
 .seg2{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}.seg2 button{border:0;background:none;padding:5px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;color:var(--soft)}.seg2 button.on{background:var(--teal);color:#fff}
 @media(max-width:640px){.ofn,.oln{grid-template-columns:1fr 48px}.ofn .gb,.oln .ol2{grid-column:1/-1;order:3}.ofn>span.muted,.oln>span.muted{grid-column:1/-1;order:4}}
 @media(max-width:420px){.fprow.gr{grid-template-columns:96px 1fr 1fr 32px;gap:7px}}
@@ -2729,115 +2734,191 @@ async function admCoupons(){const x=$('#cpx');if(!x)return;
     const {error}=await sb.from('coupons').update({active:!on}).eq('code',b.dataset.cpa);if(error){b.disabled=false;return toast('تعذّر التعديل')}
     toast(on?'أُوقف الكود':'فُعّل الكود');admCoupons()})}
 
-/* ---------- لوحة المالك: أرقام مجمّعة من دوال admin_* في الخادم (لا يفتح بيانات طالب بعينه) ---------- */
-async function admOwner(){const x=$('#stx');if(!x)return;const sec=ownSec=SEC==='v'?'v':'q';
-  const [o,ls,hq]=await Promise.all([sb.rpc('admin_overview'),sb.rpc('admin_lessons',{p_sec:sec}),sb.rpc('admin_hard_questions',{p_sec:sec,p_days:90,p_min:5})]);
+/* ---------- لوحة المالك: مرتبة كما الموقع (البرنامج ثم القسم). الأرقام مجمّعة من دوال admin_* في الخادم، ولا تفتح بيانات طالب بعينه ---------- */
+let admTab='st',admSub='perf',admTSec='math',admOther='step';
+const ADM_TABS=[['st','نظرة عامة'],['pg','البرامج'],['stu','الطلاب'],['c','المبيعات والتسويق'],['n','الإعلانات'],['s','الإعدادات']];
+const TSEC=['math','phys','chem','bio'];
+const admPc=(a,b)=>b?AD(Math.round(a/b*100))+'٪':'—';
+const admKpi=(k,v,sub,hi)=>`<div class="kpi"${hi?' style="border:2px solid var(--acc)"':''}><div class="k">${k}</div><div class="v">${v}</div><div class="k">${sub}</div></div>`;
+const admErr=t=>`<p class="muted">${t} تأكد أن ملف SQL الجديد شُغّل (python publish.py sql --go).</p>`;
+const admProg=()=>admTab==='pg'?(window.ADMP||'qudurat'):'qudurat';
+/* جاهزية محتوى قسم من القدرات: من البنك المحمّل، والفيديوهات والملخصات بمفاتيح قسمها */
+function qCount(sec){const B=BANKS[sec],b=sec===SEC?BANK:(B.cur&&B.cur.bank)||B.pub;if(!b)return null;
+  const vre=sec==='v'?/^vl\d/:/^l\d/,pre=sec==='v'?/^v\d/:/^\d/,full=b.units.some(u=>u.ls.some(l=>l.q));
+  return{u:b.units.length,l:b.units.reduce((a,u)=>a+u.ls.length,0),q:full?b.units.reduce((a,u)=>a+u.ls.reduce((x,l)=>x+(l.q||[]).length,0),0):null,d:(b.diag||[]).length,t:(b.tests||[]).length,
+    vid:Object.keys(CT.videos).filter(k=>vre.test(k)&&CT.videos[k]&&CT.videos[k].url).length,pdf:Object.keys(CT.pdfs||{}).filter(k=>pre.test(k)).length}}
+function tCount(d){if(!d)return null;let L=0,V=0,Q=0;d.units.forEach(u=>{L+=(u.learn||[]).length;V+=(u.vid?1:0)+(u.learn||[]).filter(l=>l.vid).length;Q+=(u.ex||[]).length+(u.pr||[]).length});return{u:d.units.length,l:L,v:V,q:Q}}
+const secKey=(c,x)=>c.id==='qudurat'?(x.id==='verbal'?'v':'q'):c.id==='tahsili'?'t_'+x.id:null;
+const progTag=c=>c.id==='qudurat'?'<span class="pth p2">مطلق</span>':c.secs.some(x=>x.tah)?'<span class="pth p2">متاح</span>':'<span class="pth p1">قريبًا</span>';
+
+/* ١) نظرة عامة */
+async function admOverview(){if(!$('#stx'))return;
+  const [o,p]=await Promise.all([sb.rpc('admin_overview'),sb.rpc('admin_programs')]);
+  try{await pubBank('v')}catch(e){}const T=await Promise.all(TSEC.map(id=>tuLoad(id).catch(()=>null)));
   if(!$('#stx')||admTab!=='st')return;
-  if(o.error||!o.data){$('#stx').textContent='تعذّر جلب الأرقام. تأكد أن ملف SQL الجديد شُغّل (python publish.py sql --go).';return}
-  const D=o.data,pc=(a,b)=>b?AD(Math.round(a/b*100))+'٪':'—',kpi=(k,v,sub,hi)=>`<div class="kpi"${hi?' style="border:2px solid var(--acc)"':''}><div class="k">${k}</div><div class="v">${v}</div><div class="k">${sub}</div></div>`;
-  const days=D.days||[];
+  if(o.error||!o.data){$('#stx').outerHTML=admErr('تعذّر جلب الأرقام.');return}
+  const D=o.data,P=(p.data||{}),ST=P.started||{},A7=P.active7||{},W=D.wait||{},days=D.days||[];
   const spark=(key,t,col)=>{const mx=Math.max(1,...days.map(d=>d[key]||0)),tot=days.reduce((a,d)=>a+(d[key]||0),0);
     return`<div class="osp"><div class="ost"><b>${t}</b><span class="muted">${AD(tot)} في ٣٠ يومًا · أعلى يوم ${AD(mx)}</span></div><div class="osb">${days.map(d=>`<i title="${fdate(d.d)}: ${AD(d[key]||0)}" style="height:${Math.max(2,(d[key]||0)/mx*100)}%;background:${col}"></i>`).join('')}</div></div>`};
-  const F=[['سجّلوا',D.users],['دخلوا الخطة (شخّصوا أو أجّلوا)',D.f_started],['أجابوا ١٠ أسئلة فأكثر',D.f_10ans],['فتحوا درسًا من التجربة',D.f_trial],['مشتركون الآن',D.subs_active]];
-  const funnel=F.map(([t,n],i)=>`<div class="ofn"><span>${t}</span><div class="gb"><i style="width:${D.users?Math.max(1,n/D.users*100):0}%"></i></div><b>${AD(n||0)}</b><span class="muted">${i?pc(n,F[i-1][1])+' من السابق':''}</span></div>`).join('');
-  const refs=(D.refs||[]).filter(r=>r.clicks||r.signups||r.paid);
-  const refT=refs.length?`<div class="otw"><table class="otb"><thead><tr><th>الكود</th><th>صاحبه</th><th>زيارات ٣٠ يومًا</th><th>سجّلوا</th><th>دفعوا</th><th>التحويل</th></tr></thead><tbody>${refs.map(r=>`<tr><td><bdi dir="ltr">${esc(r.code)}</bdi></td><td>${esc(r.owner||'—')}</td><td>${AD(r.clicks)}</td><td>${AD(r.signups)}</td><td>${AD(r.paid)}</td><td>${pc(r.paid,r.signups)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لا زيارات ولا تسجيلات من روابط المسوّقين بعد. انسخ رابط أي كود من تبويب «أكواد الخصم».</p>';
-  // الدروس بترتيبها في البنك: كم فتح كل درس وكم أتقنه، فيظهر أين يتوقف الطلاب
+  const F=[['سجّلوا',D.users],['دخلوا خطة (شخّصوا أو أجّلوا)',D.f_started],['أجابوا ١٠ أسئلة فأكثر',D.f_10ans],['فتحوا درسًا من التجربة',D.f_trial],['مشتركون الآن',D.subs_active]];
+  const funnel=F.map(([t,n],i)=>`<div class="ofn"><span>${t}</span><div class="gb"><i style="width:${D.users?Math.max(1,n/D.users*100):0}%"></i></div><b>${AD(n||0)}</b><span class="muted">${i?admPc(n,F[i-1][1])+' من السابق':''}</span></div>`).join('');
+  const cards=COURSES.map(c=>`<div class="pgc"><div class="pgh"><span class="pgi" style="background:${c.c}">${IC[c.ic]||''}</span><b>${c.t}</b>${progTag(c)}</div>${c.secs.map((x,n)=>{const k=secKey(c,x);let m;
+      if(c.id==='qudurat'){const q=qCount(k);m=`بدأه ${AD(ST[k]||0)} · نشط هذا الأسبوع ${AD(A7[k]||0)}${q?` · ${AD(q.u)} وحدات، ${AD(q.l)} درسًا، ${AD(q.vid)} فيديو، ${AD(q.pdf)} ملخص`:''}`}
+      else if(c.id==='tahsili'){const t=tCount(T[TSEC.indexOf(x.id)]);m=`بدأه ${AD(ST[k]||0)} · نشط هذا الأسبوع ${AD(A7[k]||0)}${t?` · ${AD(t.u)} وحدة، ${AD(t.l)} درسًا، ${AD(t.q)} سؤالًا، ${AD(t.v)} فيديو`:''}`}
+      else m=`لم يُطلق · قائمة الانتظار ${AD(W[c.id+'.'+x.id]||0)}`;
+      return`<button class="pgr" data-gp="${c.id}|${x.id}"><b>${x.t}</b><span class="muted">${m}</span></button>`}).join('')}</div>`).join('');
+  $('#stx').outerHTML=`<div id="stx">
+    <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      ${admKpi('الطلاب المسجّلون',AD(D.users),AD(D.new_7d)+' جديد هذا الأسبوع · '+AD(D.new_30d)+' في ٣٠ يومًا')}
+      ${admKpi('النشطون',AD(D.active_today)+' اليوم',AD(D.active_7d)+' في ٧ أيام · '+AD(D.active_30d)+' في ٣٠ يومًا')}
+      ${admKpi('العودة في الأسبوع الثاني',admPc(D.d7_returned,D.d7_eligible),AD(D.d7_returned)+' من '+AD(D.d7_eligible)+' عادوا بين اليوم ٧ و١٤',1)}
+      ${admKpi('المشتركون الآن',AD(D.subs_active),AD(D.subs_soon)+' ينتهي اشتراكهم خلال ٧ أيام')}
+      ${admKpi('الإيراد في ٣٠ يومًا',money(D.rev_30d)+' ريال',AD(D.paid_30d)+' دفعة · الإجمالي '+money(D.rev_all)+' ريال'+(D.refunds_30d?' · استرجاع '+AD(D.refunds_30d):''))}
+      ${admKpi('الإجابات هذا الأسبوع',AD(D.ans_7d),(D.ans_acc_7d!=null?'الدقة '+AD(D.ans_acc_7d)+'٪ · ':'')+'المسجّل كله '+AD(D.ans_total))}
+    </div>
+    <p class="muted mb8">العودة في الأسبوع الثاني هي مقياس النجاح الرئيسي. الأرقام كلها تستثني حسابات المشرفين.</p>
+    <h3 class="mt16 mb8">البرامج</h3><p class="muted mb8">اضغط أي قسم لتفتح أداءه ومحتواه.</p><div class="pgs">${cards}</div>
+    <h3 class="mt16 mb8">آخر ٣٠ يومًا</h3>${spark('new','التسجيلات','var(--teal2)')}${spark('act','النشطون','var(--navy2)')}${spark('ans','الإجابات','var(--acc)')}
+    <h3 class="mt16 mb8">قمع التحويل</h3><p class="muted mb8">من كل من سجّل، كم وصل إلى كل خطوة.</p>${funnel}</div>`;
+  app.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{const [c,x]=b.dataset.gp.split('|');admGoProg(c,x)})}
+
+/* فتح برنامج وقسم في صفحة «البرامج» */
+async function admGoProg(c,x){window.ADMP=c;admTab='pg';admSub='perf';
+  if(c==='qudurat'){const k=x==='verbal'?'v':'q';if(k!==SEC&&!(await useSec(k)))return toast('تعذّر تحميل القسم')}
+  else if(c==='tahsili')admTSec=x;else admOther=x;admin()}
+
+/* أداء قسم من القدرات: أين يتوقف الطلاب، وأصعب الأسئلة */
+async function admPerfQ(){const sec=SEC==='v'?'v':'q';
+  const [ls,hq]=await Promise.all([sb.rpc('admin_lessons',{p_sec:sec}),sb.rpc('admin_hard_questions',{p_sec:sec,p_days:90,p_min:5})]);
+  if(!$('#pgx')||admTab!=='pg')return;
   const LM=Object.fromEntries((ls.data||[]).map(r=>[r.lesson,r]));const mo=Math.max(1,...(ls.data||[]).map(r=>+r.opened||0));
-  const lessons=ls.error?'<p class="muted">تعذّر جلب الدروس.</p>':U.map((un,u)=>`<details${u?'':' open'}><summary>الوحدة ${AD(u+1)}: ${un.n}</summary>${un.ls.map((L,i)=>{const r=LM[u+'.'+i]||{};const op=+r.opened||0,ms=+r.mastered||0;
+  const lessons=ls.error?admErr('تعذّر جلب الدروس.'):U.map((un,u)=>`<details${u?'':' open'}><summary>الوحدة ${AD(u+1)}: ${un.n}</summary>${un.ls.map((L,i)=>{const r=LM[u+'.'+i]||{};const op=+r.opened||0,ms=+r.mastered||0;
       return`<div class="oln"><span>${AD((u+1)+'.'+(i+1))} ${L.t}</span><div class="ol2"><i class="o1" style="width:${op/mo*100}%"></i><i class="o2" style="width:${ms/mo*100}%"></i></div><b>${AD(op)}</b><span class="muted">أتقنه ${AD(ms)}${r.answers?' · دقة '+AD(r.acc)+'٪ في '+AD(r.answers)+' إجابة':''}</span></div>`}).join('')}</details>`).join('');
   const qOf=ref=>{try{return getQ(ref)}catch(e){return null}};
-  const hard=hq.error?'<p class="muted">تعذّر جلب الأسئلة.</p>':!(hq.data||[]).length?'<p class="muted">لا يكفي عدد الإجابات بعد. يظهر السؤال هنا بعد أن يجيب عنه ٥ طلاب على الأقل.</p>':
+  const hard=hq.error?admErr('تعذّر جلب الأسئلة.'):!(hq.data||[]).length?'<p class="muted">لا يكفي عدد الإجابات بعد. يظهر السؤال هنا بعد أن يجيب عنه ٥ طلاب على الأقل.</p>':
     (hq.data||[]).map(r=>{const q=qOf(r.ref),wo=q&&q.o&&r.top_pick!=null?q.o[r.top_pick]:null,tr=q&&Array.isArray(q.f)&&r.top_pick>0?q.f[r.top_pick-1]:null,lo=lessonOf(r.ref);
       return`<div class="mi"><div class="mt"><b>${lo?'الدرس '+AD((lo[0]+1)+'.'+(lo[1]+1)):r.ref[0]==='d'?'التشخيص':r.ref[0]==='t'?'اختبار شامل':''} <bdi dir="ltr" class="muted">${esc(r.ref)}</bdi></b><span class="pth p0">${AD(r.pct)}٪ خطأ من ${AD(r.n)}</span></div>
         <div class="mq">${q?qStem(q):'(نص السؤال يظهر بعد تحميل البنك الكامل)'}</div>${wo?`<div class="mf">أكثر خيار خاطئ (${AD(r.top_n)}): ${wo}${tr?' · فخ '+esc(tr):''}</div>`:''}${r.idk?`<div class="muted mt8">«لا أعرف»: ${AD(r.idk)}</div>`:''}</div>`}).join('');
-  $('#stx').outerHTML=`<div id="stx">
-    <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-      ${kpi('الطلاب المسجّلون',AD(D.users),AD(D.new_7d)+' جديد هذا الأسبوع · '+AD(D.new_30d)+' في ٣٠ يومًا')}
-      ${kpi('النشطون',AD(D.active_today)+' اليوم',AD(D.active_7d)+' في ٧ أيام · '+AD(D.active_30d)+' في ٣٠ يومًا')}
-      ${kpi('العودة في الأسبوع الثاني',pc(D.d7_returned,D.d7_eligible),AD(D.d7_returned)+' من '+AD(D.d7_eligible)+' عادوا بين اليوم ٧ و١٤',1)}
-      ${kpi('المشتركون الآن',AD(D.subs_active),AD(D.subs_soon)+' ينتهي اشتراكهم خلال ٧ أيام')}
-      ${kpi('الإيراد في ٣٠ يومًا',money(D.rev_30d)+' ريال',AD(D.paid_30d)+' دفعة · الإجمالي '+money(D.rev_all)+' ريال'+(D.refunds_30d?' · استرجاع '+AD(D.refunds_30d):''))}
-      ${kpi('الإجابات هذا الأسبوع',AD(D.ans_7d),(D.ans_acc_7d!=null?'الدقة '+AD(D.ans_acc_7d)+'٪ · ':'')+'المسجّل كله '+AD(D.ans_total))}
-    </div>
-    <p class="muted mb8">العودة في الأسبوع الثاني هي مقياس النجاح الرئيسي: كلما ارتفعت، كانت المنصة مفيدة فعلًا.</p>
-    <h3 class="mt16 mb8">آخر ٣٠ يومًا</h3>${spark('new','التسجيلات','var(--teal2)')}${spark('act','النشطون','var(--navy2)')}${spark('ans','الإجابات','var(--acc)')}
-    <h3 class="mt16 mb8">قمع التحويل</h3><p class="muted mb8">من كل من سجّل، كم وصل إلى كل خطوة.</p>${funnel}
-    <h3 class="mt16 mb8">روابط المسوّقين</h3>${refT}
-    <div class="ohd mt16"><h3>الدروس: أين يتوقف الطلاب</h3><div class="seg2">${[['q','الكمي'],['v','اللفظي']].map(([k,t])=>`<button data-os="${k}" class="${sec===k?'on':''}">${t}</button>`).join('')}</div></div>
-    <p class="muted mb8"><i class="olg o1"></i> فتح الدرس <i class="olg o2"></i> أتقنه. الدرس الذي يهبط عنده العدد فجأة يستحق المراجعة.</p>${lessons}
-    <h3 class="mt16 mb8">أصعب الأسئلة (${sec==='v'?'اللفظي':'الكمي'}، آخر ٩٠ يومًا)</h3><p class="muted mb8">أعلى نسبة خطأ، وأكثر خيار خاطئ اختاره الطلاب. يصلح لتحسين الشرح، أو لاكتشاف سؤال ملتبس.</p><div class="mlist">${hard}</div>
-    ${D.wait&&Object.keys(D.wait).length?`<h3 class="mt16 mb8">قوائم الانتظار</h3><p class="muted mb8">عدد من طلب إبلاغه عند إطلاق كل قسم.</p><div class="route">${COURSES.flatMap(c=>c.secs.filter(x=>!x.live).map(x=>`<div><span>${c.t} · ${x.t}</span><b>${AD((D.wait||{})[c.id+'.'+x.id]||0)}</b></div>`)).join('')}</div>`:''}
-  </div>`;
-  app.querySelectorAll('[data-os]').forEach(b=>b.onclick=async()=>{const k=b.dataset.os;if(k===ownSec)return;b.disabled=true;
-    if(!(await useSec(k))){b.disabled=false;return toast('تعذّر تحميل القسم')}ownSec=k;admin()})}
+  $('#pgx').outerHTML=`<div id="pgx"><h3 class="mb8">أين يتوقف الطلاب</h3><p class="muted mb8"><i class="olg o1"></i> فتح الدرس <i class="olg o2"></i> أتقنه. الدرس الذي يهبط عنده العدد فجأة يستحق المراجعة.</p>${lessons}
+    <h3 class="mt16 mb8">أصعب الأسئلة (آخر ٩٠ يومًا)</h3><p class="muted mb8">أعلى نسبة خطأ، وأكثر خيار خاطئ اختاره الطلاب. يصلح لتحسين الشرح، أو لاكتشاف سؤال ملتبس.</p><div class="mlist">${hard}</div></div>`}
 
-/* مبدّل القسم في تبويبات المحتوى: كل فيديو وملخص يُحفظ بمفتاح قسمه */
-const secSw=()=>`<div class="ohd"><b>القدرات · ${SECS[SEC].name}</b><div class="seg2">${[['q','الكمي'],['v','اللفظي']].map(([k,t])=>`<button data-os="${k}" class="${SEC===k?'on':''}">${t}</button>`).join('')}</div></div>`;
-/* ---------- لوحة المحتوى (admin) ---------- */
-let admTab='st',ownSec='q';
+/* أداء مادة من التحصيلي: أصعب أسئلة الوحدات (أين يتوقف الطلاب في كل وحدة يأتي في المرحلة ج) */
+async function admPerfT(){const id=admTSec;const [hq,d]=await Promise.all([sb.rpc('admin_hard_questions',{p_sec:'t_'+id,p_days:90,p_min:5}),tuLoad(id).catch(()=>null)]);
+  if(!$('#pgx')||admTab!=='pg')return;
+  const qOf=ref=>{const [uid,k,i]=ref.split('.');const u=d&&d.units.find(x=>x.id===uid);return u&&u[k]&&u[k][+i]?{u,q:u[k][+i]}:null};
+  const hard=hq.error?admErr('تعذّر جلب الأسئلة.'):!(hq.data||[]).length?'<p class="muted">لا يكفي عدد الإجابات بعد. يظهر السؤال هنا بعد أن يجيب عنه ٥ طلاب على الأقل.</p>':
+    (hq.data||[]).map(r=>{const x=qOf(r.ref),q=x&&x.q,wo=q&&q.o&&r.top_pick!=null?q.o[r.top_pick]:null;
+      return`<div class="mi"><div class="mt"><b>${x?tx(x.u.t.split(':')[0]):''} <bdi dir="ltr" class="muted">${esc(r.ref)}</bdi></b><span class="pth p0">${AD(r.pct)}٪ خطأ من ${AD(r.n)}</span></div>
+        <div class="mq">${q?tx(q.q):'(السؤال غير موجود في الوحدة الحالية)'}</div>${wo?`<div class="mf">أكثر خيار خاطئ (${AD(r.top_n)}): ${tx(wo)}</div>`:''}</div>`}).join('');
+  $('#pgx').outerHTML=`<div id="pgx"><p class="muted mb8">«أين يتوقف الطلاب في كل وحدة ومرحلتها» يُضاف في المرحلة ج.</p><h3 class="mb8">أصعب الأسئلة (آخر ٩٠ يومًا)</h3><div class="mlist">${hard}</div></div>`}
+
+/* محتوى مادة من التحصيلي ووسائطها: تُبنى من ملفات الوحدات وتُرفع بالأمر publish.py */
+async function admContT(){const d=await tuLoad(admTSec).catch(()=>null);if(!$('#pgx')||admTab!=='pg')return;
+  if(!d){$('#pgx').outerHTML='<p class="muted">تعذّر تحميل وحدات المادة.</p>';return}const t=tCount(d),ok='<span class="pth p2">✓</span>',no='<span class="muted">—</span>';
+  $('#pgx').outerHTML=admSub==='vid'?`<div id="pgx"><p class="muted mb8">${AD(t.v)} فيديو. فيديوهات التحصيلي تُضاف في ملف الوحدة (حقل vid)، وتُرفع بالأمر: python publish.py videos</p>
+    ${d.units.map((u,i)=>`<details${i?'':' open'}><summary>الوحدة ${AD(i+1)}: ${tx(u.t.split(':')[0])} <span class="muted">(${AD((u.vid?1:0)+(u.learn||[]).filter(l=>l.vid).length)} فيديو)</span></summary>
+      <div class="vrow"><div class="vt">مقدمة الوحدة<span>${u.vid?esc(u.vid):'لا يوجد'}</span></div></div>${(u.learn||[]).map((l,j)=>`<div class="vrow ${l.vid?'has':''}"><div class="vt">${AD(j+1)}. ${tx(l.t)}<span>${l.vid?esc(l.vid):'لا يوجد'}</span></div></div>`).join('')}</details>`).join('')}</div>`
+   :`<div id="pgx"><div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${admKpi('الوحدات',AD(t.u),'')}${admKpi('دروس الشرح',AD(t.l),'')}${admKpi('الأسئلة',AD(t.q),'أمثلة وتدريب')}${admKpi('الفيديوهات',AD(t.v),'')}</div>
+    <div class="otw"><table class="otb"><thead><tr><th>الوحدة</th><th>الشرح</th><th>أمثلة</th><th>تدريب</th><th>فيديو المقدمة</th></tr></thead><tbody>${d.units.map((u,i)=>`<tr><td>${AD(i+1)}. ${tx(u.t.split(':')[0])}</td><td>${(u.learn||[]).length?AD(u.learn.length)+' درس':no}</td><td>${AD((u.ex||[]).length)}</td><td>${AD((u.pr||[]).length)}</td><td>${u.vid?ok:no}</td></tr>`).join('')}</tbody></table></div>
+    <p class="muted mt8">المحتوى يُبنى من مجلد «الدورات/التحصيلي/مصادر-الوحدات»، ويُرفع بالأمر: python publish.py bank</p></div>`}
+
+/* برنامج غير مطلق: قائمة الانتظار */
+async function admWait(c){const o=await sb.rpc('admin_overview');if(!$('#pgx')||admTab!=='pg')return;const W=(o.data&&o.data.wait)||{};
+  $('#pgx').outerHTML=`<div id="pgx"><p class="mb8">لم يُطلق «${c.t}» بعد، ولا محتوى فيه. يرى الطالب أقسامه بعلامة «قريبًا»، ويستطيع طلب إبلاغه عند الإطلاق.</p>
+    <h3 class="mb8">قائمة الانتظار</h3><div class="route">${c.secs.map(x=>`<div><span>${x.t}</span><b>${AD(W[c.id+'.'+x.id]||0)}</b></div>`).join('')}</div></div>`}
+
+/* ٣) الطلاب: أرقام مجمّعة فقط */
+async function admStudents(){const [p,o]=await Promise.all([sb.rpc('admin_programs'),sb.rpc('admin_overview')]);if(!$('#sux')||admTab!=='stu')return;
+  if(p.error||!p.data){$('#sux').outerHTML=admErr('تعذّر جلب الأرقام.');return}
+  const P=p.data,ST=P.started||{},A7=P.active7||{},N7=P.ans7||{},users=(o.data&&o.data.users)||0;
+  const rows=COURSES.flatMap(c=>c.secs.map(x=>({c,x,k:secKey(c,x)}))).filter(r=>r.k);const mx=Math.max(1,...rows.map(r=>ST[r.k]||0));
+  const hist=(H,n,t)=>{const tot=H.reduce((a,h)=>a+h.n,0);if(!tot)return`<p class="muted">لم يُكمل أحد تشخيص ${t} بعد.</p>`;const m=Math.max(1,...H.map(h=>h.n));const M=Object.fromEntries(H.map(h=>[h.t,h.n]));const top=Math.max(n||0,...H.map(h=>h.t));
+    return`<p class="muted mb8">${AD(tot)} أكملوا التشخيص. الدرجة من ${AD(top)}.</p><div class="osb" style="height:90px">${Array.from({length:top+1},(_,i)=>`<i title="${AD(i)}: ${AD(M[i]||0)}" style="height:${Math.max(2,(M[i]||0)/m*100)}%;background:var(--teal2)"></i>`).join('')}</div><div class="ost muted" style="direction:ltr"><span>٠</span><span>${AD(top)}</span></div>`};
+  $('#sux').outerHTML=`<div id="sux"><p class="muted mb8">أرقام مجمّعة فقط، بلا أسماء. ${AD(users)} طالبًا مسجّلًا.</p>
+    <h3 class="mb8">الطلاب في كل قسم</h3>${rows.map(r=>`<div class="ofn"><span>${r.c.t} · ${r.x.t}</span><div class="gb"><i style="width:${(ST[r.k]||0)/mx*100}%"></i></div><b>${AD(ST[r.k]||0)}</b><span class="muted">نشط ${AD(A7[r.k]||0)} · ${AD(N7[r.k]||0)} إجابة هذا الأسبوع</span></div>`).join('')}
+    <h3 class="mt16 mb8">نتائج تشخيص الكمي</h3>${hist(P.diag_q||[],BANKS.q.pub&&BANKS.q.pub.diag.length,'الكمي')}
+    <h3 class="mt16 mb8">نتائج تشخيص اللفظي</h3>${hist(P.diag_v||[],BANKS.v.pub&&BANKS.v.pub.diag.length,'اللفظي')}</div>`}
+
+/* ٤) المبيعات والتسويق: الباقات، وروابط المسوّقين، والأكواد */
+async function admRefs(){const o=await sb.rpc('admin_overview');if(!$('#mkx')||admTab!=='c')return;
+  const refs=((o.data&&o.data.refs)||[]).filter(r=>r.clicks||r.signups||r.paid);
+  $('#mkx').outerHTML=refs.length?`<div class="otw" id="mkx"><table class="otb"><thead><tr><th>الكود</th><th>صاحبه</th><th>زيارات ٣٠ يومًا</th><th>سجّلوا</th><th>دفعوا</th><th>التحويل</th></tr></thead><tbody>${refs.map(r=>`<tr><td><bdi dir="ltr">${esc(r.code)}</bdi></td><td>${esc(r.owner||'—')}</td><td>${AD(r.clicks)}</td><td>${AD(r.signups)}</td><td>${AD(r.paid)}</td><td>${admPc(r.paid,r.signups)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted" id="mkx">لا زيارات ولا تسجيلات من روابط المسوّقين بعد. انسخ رابط أي كود من القائمة أدناه.</p>'}
+
 function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin');
-  if(sb&&!IS_ADMIN){app.innerHTML=`<section class="card"><h2>لوحة المحتوى</h2><p class="muted mt8">${UID?'هذا الحساب ليس حساب مشرف.':'سجّل الدخول بحساب المشرف أولًا.'}</p>${UID?'<button class="btn mt12" id="rc">تحقق مرة أخرى</button>':'<button class="btn mt12" id="al">تسجيل الدخول</button>'}</section>`;
+  if(sb&&!IS_ADMIN){app.innerHTML=`<section class="card"><h2>لوحة المالك</h2><p class="muted mt8">${UID?'هذا الحساب ليس حساب مشرف.':'سجّل الدخول بحساب المشرف أولًا.'}</p>${UID?'<button class="btn mt12" id="rc">تحقق مرة أخرى</button>':'<button class="btn mt12" id="al">تسجيل الدخول</button>'}</section>`;
     if($('#al'))$('#al').onclick=()=>{loginMode='in';go('login')};
     if($('#rc'))$('#rc').onclick=async()=>{try{const a=await sb.from('admins').select('user_id').eq('user_id',UID).maybeSingle();IS_ADMIN=!!a.data}catch(e){}if(IS_ADMIN)admin();else toast('لم يُضف هذا الحساب مشرفًا بعد')};return}
-  const D=JSON.parse(JSON.stringify(CT));const nV=Object.values(D.videos).filter(v=>v&&v.url).length;
+  if(!ADM_TABS.some(t=>t[0]===admTab))admTab='st';
+  const D=JSON.parse(JSON.stringify(CT));
   const row=(key,label,sub)=>{const v=D.videos[key]||{};return`<div class="vrow ${v.url?'has':''}"><div class="vt">${label}<span>${sub||''}</span></div><div class="two2"><input data-vu="${key}" dir="ltr" placeholder="رابط يوتيوب أو Vimeo أو ملف mp4" value="${esc(v.url||'')}"><input data-vt="${key}" placeholder="عنوان الفيديو" value="${esc(v.title||'')}"></div></div>`};
-  const tabs=`<div class="tabs2">${[['st','لوحة المالك'],['v','الفيديوهات'],['f','ملخصات PDF'],['n','الإعلان'],['c','أكواد الخصم'],['b','بنك الأسئلة'],['s','الإعدادات'],['p','النشر']].map(([k,t])=>`<button data-at="${k}" class="${admTab===k?'on':''}">${t}</button>`).join('')}</div>`;
-  let body='';
-  if(admTab==='v')body=`${secSw()}<p class="muted mb8">${AD(nV)} فيديو مضاف في كل الأقسام. الصق رابط الفيديو بجانب الدرس، فيظهر للطالب أول بطاقة في شرح الدرس، وعند خطأ المفهوم في التدريب.</p>
-    <details open><summary>عام</summary>${row('intro','فيديو التعريف بمُعين','يظهر في صفحة التعريف وصفحة تعلّم')}${row('weekly','فيديو الأسبوع','يظهر في الصفحة الرئيسية للطالب، غيّره كل أسبوع')}</details>
-    <details><summary>أساليب الحل (${AD(ST.length)})</summary>${ST.map((s,n)=>row(vidKey('strat',n),`الأسلوب ${AD(n+1)}: ${s.t}`)).join('')}</details>
-    ${U.map((un,u)=>`<details><summary>الوحدة ${AD(u+1)}: ${un.n} <span class="muted">(${AD(un.ls.filter((_,i)=>D.videos[vidKey('lesson',u,i)]&&D.videos[vidKey('lesson',u,i)].url).length)} من ${AD(un.ls.length)})</span></summary>${row(vidKey('unit',u),'مقدمة الوحدة')}${un.ls.map((L,i)=>row(vidKey('lesson',u,i),`${AD((u+1)+'.'+(i+1))} ${L.t}`,L.w?strip(L.w):'')).join('')}</details>`).join('')}`;
-  if(admTab==='f')body=sb?`${secSw()}<p class="muted mb8">${AD(Object.keys(D.pdfs||{}).filter(k=>SEC==='v'?k[0]==='v':k[0]!=='v').length)} ملخص مرفوع في ${SECS[SEC].name}. ارفع ملف PDF بجانب الدرس، فيظهر زر «ملخص الدرس» داخل الدرس. يُحفظ في مخزن خاص، ولا يفتحه إلا المشترك أو من فتح الدرس في تجربته، ويظهر عليه اسمه وبريده. تصنع الملف بالأمر: python make_lesson_pdf.py 1.1</p>
-    ${U.map((un,u)=>`<details${u?'':' open'}><summary>الوحدة ${AD(u+1)}: ${un.n} <span class="muted">(${AD(un.ls.filter((_,i)=>D.pdfs[SECS[SEC].pre+(u+1)+'.'+(i+1)]).length)} من ${AD(un.ls.length)})</span></summary>${un.ls.map((L,i)=>{const n=(u+1)+'.'+(i+1),k=SECS[SEC].pre+n;return`<div class="vrow ${D.pdfs[k]?'has':''}"><div class="vt">${AD(n)} ${L.t}<span>${D.pdfs[k]?'✓ مرفوع':'لا يوجد ملف'}</span></div><input type="file" accept="application/pdf,.pdf" data-pf="${k}"></div>`}).join('')}</details>`).join('')}`:`<p class="muted">تحتاج الاتصال بالخادم لرفع الملفات.</p>`;
-  if(admTab==='n')body=`<p class="muted mb8">يظهر أعلى صفحة الطالب الرئيسية وصفحة «خطتي». اتركه فارغًا لإخفائه.</p><textarea id="nt" rows="4" placeholder="مثال: أُضيف هذا الأسبوع فيديو شرح الكسور.">${esc(D.notice||'')}</textarea>`;
-  if(admTab==='s')body=`<label class="lbl">بريد التواصل</label><input class="w" id="ce2" dir="ltr" value="${esc(D.contact||'')}" placeholder="support@example.com"><p class="muted mt8">يظهر رابط «تواصل معنا» أسفل الموقع، ويُستعمل لطلبات حذف الحساب.</p>`;
+  const tabs=`<div class="tabs2">${ADM_TABS.map(([k,t])=>`<button data-at="${k}" class="${admTab===k?'on':''}">${t}</button>`).join('')}</div>`;
+  const chips=(L,cur,attr)=>`<div class="pgchips">${L.map(([k,t])=>`<button ${attr}="${k}" class="${cur===k?'on':''}">${t}</button>`).join('')}</div>`;
+  let body='',pub=false;
   if(admTab==='st')body=sb?`<div id="stx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لعرض لوحة المالك.</p>`;
-  if(admTab==='c')body=sb?`<div id="cpx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة الأكواد.</p>`;
-  if(admTab==='b')body=sb?`<p class="mb8">بنك الأسئلة محفوظ في قاعدة البيانات، ولا يظهر في صفحة الموقع. يراه الطالب بعد تسجيل الدخول فقط، أما التشخيص وعناوين الدروس فتظهر للجميع.</p>
-    <p class="muted mb8">الموجود الآن: ${AD(U.length)} وحدات، و${AD(U.reduce((a,u)=>a+u.ls.length,0))} درسًا، و${AD(DIAG.length)} سؤال تشخيص، و${AD(TESTS.length)} اختبارات شاملة.${FULL?'':' (المحتوى الكامل لم يُحمَّل بعد في هذا المتصفح)'}</p>
-    <label class="lbl mt12">ارفع ملف bank.json لتحديث البنك</label><input type="file" id="bkf" accept="application/json,.json"><div id="bks" class="muted mt8"></div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة بنك الأسئلة.</p>`;
-  if(admTab==='p'&&sb)body=`<p>التعديلات تُنشر للطلاب مباشرة حين تضغط «انشر للطلاب». ويمكنك تنزيل نسخة احتياطية من المحتوى.</p><label class="lbl mt12">استيراد نسخة احتياطية</label><input type="file" id="imp" accept="application/json,.json">`;
-  else if(admTab==='p')body=`<div class="howto">
-    <div><b>${AD(1)}</b><p><strong>احفظ ما أضفته.</strong> زر «حفظ ومعاينة» يعرض التعديلات في هذا المتصفح فقط، لتراجعها قبل نشرها.</p></div>
-    <div><b>${AD(2)}</b><p><strong>نزّل ملف المحتوى.</strong> زر «تنزيل content.json» ينزّل ملفًا فيه كل الفيديوهات والإعلان.</p></div>
-    <div><b>${AD(3)}</b><p><strong>ارفعه إلى المستودع.</strong> في مستودع muin: Add file ← Upload files، ارفع content.json بجانب index.html، ثم Commit changes. يظهر للطلاب خلال دقيقة أو دقيقتين.</p></div></div>
-    <p class="muted mt12">لتعديل محتوى منشور: افتح هذه اللوحة من الموقع نفسه، فتجد المحتوى الحالي محمّلًا، عدّل ثم نزّل الملف وارفعه من جديد.</p>
-    <label class="lbl mt12">استيراد ملف content.json</label><input type="file" id="imp" accept="application/json,.json">`;
-  app.innerHTML=`<div class="adm"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>لوحة المالك</h2><button class="muted" data-go="courses">‹ المنصة</button></div>
-  <p class="muted mb8">أرقام المنصة، والمحتوى، والأكواد، والإعدادات.</p>${tabs}<section class="card">${body}</section>
-  ${admTab==='st'||admTab==='c'?'':`<div class="bar2">${sb?'<button class="btn" id="pub">انشر للطلاب</button><button class="btn sec" id="dl">نسخة احتياطية</button>':'<button class="btn sec" id="sv">حفظ ومعاينة</button><button class="btn" id="dl">تنزيل content.json</button>'}</div>`}</div>`;
-  if(admTab==='c'&&sb)admCoupons();
-  if(admTab==='st'&&sb)admOwner();
-  if(admTab==='v'||admTab==='f')app.querySelectorAll('[data-os]').forEach(b=>b.onclick=async()=>{const k=b.dataset.os;if(k===SEC)return;collect();b.disabled=true;
-    if(!(await useSec(k))){b.disabled=false;return toast('تعذّر تحميل القسم')}admin()});
-  app.querySelectorAll('[data-pf]').forEach(inp=>inp.onchange=async()=>{const k=inp.dataset.pf,f=inp.files[0];if(!f)return;
-    if(f.type&&f.type!=='application/pdf')return toast('اختر ملف PDF');if(f.size>15e6)return toast('الملف أكبر من ١٥ ميجابايت');
-    inp.disabled=true;toast('جارٍ رفع ملخص '+AD(k)+'...');
-    const up=await sb.storage.from('lesson-pdfs').upload(k+'.pdf',f,{upsert:true,contentType:'application/pdf'});
-    if(up.error){inp.disabled=false;return toast('تعذّر الرفع: '+up.error.message)}
-    CT.pdfs=Object.assign({},CT.pdfs,{[k]:true}); // publish only the PDF list, keep the rest as already published
-    const {error}=await sb.from('content').update({data:{videos:CT.videos,notice:CT.notice,store:CT.store,contact:CT.contact,pdfs:CT.pdfs},updated_at:new Date().toISOString()}).eq('id',1);
-    toast(error?'رُفع الملف، لكن تعذّر نشره: '+error.message:'رُفع ملخص الدرس '+AD(k)+'. يراه الطلاب الآن.');admin()});
-  if($('#pub'))$('#pub').onclick=async()=>{collect();const {error}=await sb.from('content').update({data:{videos:CT.videos,notice:CT.notice,store:CT.store,contact:CT.contact,pdfs:CT.pdfs},updated_at:new Date().toISOString()}).eq('id',1);
-    toast(error?'تعذّر النشر: '+error.message:'نُشر. يراه الطلاب الآن.')};
+  if(admTab==='pg'){const C=COURSES.find(c=>c.id===admProg())||COURSES[0];
+    const curSec=C.id==='qudurat'?(SEC==='v'?'verbal':'quant'):C.id==='tahsili'?admTSec:null;
+    const SUBS=C.id==='qudurat'?[['perf','الأداء'],['content','المحتوى'],['vid','الفيديوهات'],['pdf','الملخصات']]:C.id==='tahsili'?[['perf','الأداء'],['content','المحتوى'],['vid','الفيديوهات']]:[];
+    if(SUBS.length&&!SUBS.some(s=>s[0]===admSub))admSub='perf';
+    let inner='';
+    if(!sb)inner='<p class="muted">تحتاج الاتصال بالخادم.</p>';
+    else if(C.id==='qudurat'){const q=qCount(SEC);
+      if(admSub==='perf')inner='<div id="pgx" class="muted">جارٍ التحميل...</div>';
+      if(admSub==='content')inner=`<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${admKpi('الوحدات',AD(q.u),'')}${admKpi('الدروس',AD(q.l),'')}${admKpi('أسئلة التدريب',q.q==null?'—':AD(q.q),q.q==null?'يظهر بعد تحميل البنك الكامل':'')}${admKpi('التشخيص والاختبارات',AD(q.d)+' · '+AD(q.t),'سؤال تشخيص · اختبار شامل')}${admKpi('الأساليب',AD(ST.length),'')}</div>
+        <div class="otw"><table class="otb"><thead><tr><th>الوحدة</th><th>الدروس</th><th>الأسئلة</th><th>فيديو</th><th>ملخص</th></tr></thead><tbody>${U.map((un,u)=>`<tr><td>${AD(u+1)}. ${un.n}</td><td>${AD(un.ls.length)}</td><td>${un.ls.some(l=>l.q)?AD(un.ls.reduce((a,l)=>a+(l.q||[]).length,0)):'—'}</td><td>${AD(un.ls.filter((_,i)=>D.videos[vidKey('lesson',u,i)]&&D.videos[vidKey('lesson',u,i)].url).length)}</td><td>${AD(un.ls.filter((_,i)=>D.pdfs[SECS[SEC].pre+(u+1)+'.'+(i+1)]).length)}</td></tr>`).join('')}</tbody></table></div>
+        ${SEC==='q'?`<label class="lbl mt12">ارفع ملف bank.json لتحديث بنك الكمي</label><input type="file" id="bkf" accept="application/json,.json"><div id="bks" class="muted mt8"></div><p class="muted mt8">أو بالأمر: python publish.py bank</p>`:`<p class="muted mt12">بنك اللفظي يُبنى من «مصادر-الدروس» ويُرفع بالأمر: python publish.py bank</p>`}`;
+      if(admSub==='vid'){pub=true;inner=`<p class="muted mb8">${AD(q.vid)} فيديو في ${SECS[SEC].name}. الصق رابط الفيديو بجانب الدرس، فيظهر للطالب أول بطاقة في شرح الدرس، وعند خطأ المفهوم في التدريب. ثم اضغط «انشر للطلاب».</p>
+        ${ST.length?`<details><summary>أساليب الحل (${AD(ST.length)})</summary>${ST.map((s,n)=>row(vidKey('strat',n),`الأسلوب ${AD(n+1)}: ${s.t}`)).join('')}</details>`:''}
+        ${U.map((un,u)=>`<details><summary>الوحدة ${AD(u+1)}: ${un.n} <span class="muted">(${AD(un.ls.filter((_,i)=>D.videos[vidKey('lesson',u,i)]&&D.videos[vidKey('lesson',u,i)].url).length)} من ${AD(un.ls.length)})</span></summary>${row(vidKey('unit',u),'مقدمة الوحدة')}${un.ls.map((L,i)=>row(vidKey('lesson',u,i),`${AD((u+1)+'.'+(i+1))} ${L.t}`,L.w?strip(L.w):'')).join('')}</details>`).join('')}`}
+      if(admSub==='pdf')inner=`<p class="muted mb8">${AD(q.pdf)} ملخص في ${SECS[SEC].name}. ارفع ملف PDF بجانب الدرس، فيظهر زر «ملخص الدرس» داخل الدرس، ويُنشر فورًا. يُحفظ في مخزن خاص، ولا يفتحه إلا المشترك أو من فتح الدرس في تجربته، ويظهر عليه اسمه وبريده. تصنع الملف بالأمر: python make_lesson_pdf.py ${SEC==='v'?'v1.1':'1.1'}</p>
+        ${U.map((un,u)=>`<details${u?'':' open'}><summary>الوحدة ${AD(u+1)}: ${un.n} <span class="muted">(${AD(un.ls.filter((_,i)=>D.pdfs[SECS[SEC].pre+(u+1)+'.'+(i+1)]).length)} من ${AD(un.ls.length)})</span></summary>${un.ls.map((L,i)=>{const n=(u+1)+'.'+(i+1),k=SECS[SEC].pre+n;return`<div class="vrow ${D.pdfs[k]?'has':''}"><div class="vt">${AD(n)} ${L.t}<span>${D.pdfs[k]?'✓ مرفوع':'لا يوجد ملف'}</span></div><input type="file" accept="application/pdf,.pdf" data-pf="${k}"></div>`}).join('')}</details>`).join('')}`}
+    else if(C.id==='tahsili')inner='<div id="pgx" class="muted">جارٍ التحميل...</div>';
+    else inner='<div id="pgx" class="muted">جارٍ التحميل...</div>';
+    body=`${chips(COURSES.map(c=>[c.id,c.t]),C.id,'data-ap')}${C.id==='qudurat'||C.id==='tahsili'?chips(C.secs.map(x=>[x.id,x.t]),curSec,'data-as'):''}${SUBS.length?chips(SUBS,admSub,'data-asub'):''}<div class="mt12">${inner}</div>`}
+  if(admTab==='stu')body=sb?`<div id="sux" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم.</p>`;
+  if(admTab==='c')body=sb?`<h3 class="mb8">الباقات</h3><div class="route mb12">${PLANS.map(p=>`<div><span>${esc(p.t)} · ${AD(p.days||0)} يومًا</span><b>${money(p.h)} ريال</b></div>`).join('')}</div><p class="muted mb12">السعر الرسمي في جدول plans في الخادم، ولا يُقبل مبلغ من المتصفح.</p>
+    <h3 class="mb8">روابط المسوّقين</h3><div id="mkx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">أكواد الخصم</h3><div id="cpx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة الأكواد.</p>`;
+  if(admTab==='n'){pub=true;body=`<label class="lbl">الإعلان</label><p class="muted mb8">يظهر أعلى صفحة الطالب الرئيسية وصفحة «خطتي». اتركه فارغًا لإخفائه.</p><textarea id="nt" rows="4" placeholder="مثال: أُضيف هذا الأسبوع فيديو شرح الكسور.">${esc(D.notice||'')}</textarea>
+    <h3 class="mt16 mb8">فيديوهات عامة</h3>${row('intro','فيديو التعريف بمُعين','يظهر في صفحة التعريف وصفحة تعلّم')}${row('weekly','فيديو الأسبوع','يظهر في الصفحة الرئيسية للطالب، غيّره كل أسبوع')}`}
+  if(admTab==='s'){pub=true;body=`<label class="lbl">بريد التواصل</label><input class="w" id="ce2" dir="ltr" value="${esc(D.contact||'')}" placeholder="support@example.com"><p class="muted mt8">يظهر رابط «تواصل معنا» أسفل الموقع، ويُستعمل لطلبات حذف الحساب.</p>
+    <h3 class="mt16 mb8">النسخة الاحتياطية</h3><p class="muted mb8">زر «نسخة احتياطية» أسفل الصفحة ينزّل الفيديوهات والإعلان والإعدادات في ملف واحد.</p><label class="lbl">استيراد نسخة احتياطية</label><input type="file" id="imp" accept="application/json,.json">
+    <h3 class="mt16 mb8">ما يُدار بالأوامر</h3><ul class="sum"><li>بنوك الأسئلة: python publish.py bank</li><li>ملخصات PDF: python publish.py pdfs</li><li>الفيديوهات المسجّلة: python publish.py videos</li><li>الموقع نفسه: python publish.py site</li></ul>`}
+  app.innerHTML=`<div class="adm"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>لوحة المالك</h2><button class="muted" id="admPrev">👁 معاينة المنصة</button></div>
+  <p class="muted mb8">البرامج والطلاب والمبيعات والمحتوى، مرتبة كما في الموقع.</p>${tabs}<section class="card">${body}</section>
+  ${pub?`<div class="bar2">${sb?'<button class="btn" id="pub">انشر للطلاب</button><button class="btn sec" id="dl">نسخة احتياطية</button>':'<button class="btn sec" id="sv">حفظ ومعاينة</button><button class="btn" id="dl">تنزيل content.json</button>'}</div>`:''}</div>`;
+  $('#admPrev').onclick=()=>{setPrev(true);go('courses')};
+  if(sb){if(admTab==='st')admOverview();if(admTab==='stu')admStudents();if(admTab==='c'){admRefs();admCoupons()}
+    if(admTab==='pg'){const p=admProg();if(p==='qudurat'&&admSub==='perf')admPerfQ();else if(p==='tahsili')(admSub==='perf'?admPerfT:admContT)();else if(p!=='qudurat')admWait(COURSES.find(c=>c.id===p))}}
   const collect=()=>{app.querySelectorAll('[data-vu]').forEach(i=>{const k=i.dataset.vu,u=i.value.trim(),t=app.querySelector(`[data-vt="${k}"]`).value.trim();
       if(u){if(embed(u)===null&&!/^https?:\/\//.test(u))toast('رابط غير صالح: '+u);D.videos[k]={url:u,title:t}}else delete D.videos[k]});
     if($('#nt'))D.notice=$('#nt').value.trim();if($('#ce2'))D.contact=$('#ce2').value.trim();
     CT=D;try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}};
   app.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{collect();admTab=b.dataset.at;admin()});
+  app.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{collect();const c=COURSES.find(x=>x.id===b.dataset.ap);admGoProg(c.id,c.id==='qudurat'?(SEC==='v'?'verbal':'quant'):c.id==='tahsili'?admTSec:c.secs[0].id)});
+  app.querySelectorAll('[data-as]').forEach(b=>b.onclick=async()=>{collect();const p=admProg(),x=b.dataset.as;
+    if(p==='qudurat'){const k=x==='verbal'?'v':'q';if(k===SEC)return;b.disabled=true;if(!(await useSec(k))){b.disabled=false;return toast('تعذّر تحميل القسم')}}else admTSec=x;admin()});
+  app.querySelectorAll('[data-asub]').forEach(b=>b.onclick=()=>{collect();admSub=b.dataset.asub;admin()});
+  app.querySelectorAll('[data-pf]').forEach(inp=>inp.onchange=async()=>{const k=inp.dataset.pf,f=inp.files[0];if(!f)return;
+    if(f.type&&f.type!=='application/pdf')return toast('اختر ملف PDF');if(f.size>15e6)return toast('الملف أكبر من ١٥ ميجابايت');
+    inp.disabled=true;toast('جارٍ رفع الملخص...');
+    const up=await sb.storage.from('lesson-pdfs').upload(k+'.pdf',f,{upsert:true,contentType:'application/pdf'});
+    if(up.error){inp.disabled=false;return toast('تعذّر الرفع: '+up.error.message)}
+    CT.pdfs=Object.assign({},CT.pdfs,{[k]:true}); // publish only the PDF list, keep the rest as already published
+    const {error}=await sb.from('content').update({data:{videos:CT.videos,notice:CT.notice,store:CT.store,contact:CT.contact,pdfs:CT.pdfs},updated_at:new Date().toISOString()}).eq('id',1);
+    toast(error?'رُفع الملف، لكن تعذّر نشره: '+error.message:'رُفع الملخص. يراه الطلاب الآن.');admin()});
+  if($('#pub'))$('#pub').onclick=async()=>{collect();const {error}=await sb.from('content').update({data:{videos:CT.videos,notice:CT.notice,store:CT.store,contact:CT.contact,pdfs:CT.pdfs},updated_at:new Date().toISOString()}).eq('id',1);
+    toast(error?'تعذّر النشر: '+error.message:'نُشر. يراه الطلاب الآن.')};
   if($('#sv'))$('#sv').onclick=()=>{collect();toast('حُفظ. تظهر التعديلات في هذا المتصفح، وتُنشر للطلاب بعد رفع content.json');admin()};
-  if($('#dl'))$('#dl').onclick=()=>{collect();const b=new Blob([JSON.stringify({videos:CT.videos,notice:CT.notice,store:CT.store,updated:today()},null,1)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='content.json';a.click();toast('نُزّل content.json. ارفعه إلى المستودع بجانب index.html')};
+  if($('#dl'))$('#dl').onclick=()=>{collect();const b=new Blob([JSON.stringify({videos:CT.videos,notice:CT.notice,contact:CT.contact,updated:today()},null,1)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='content.json';a.click();toast('نُزّلت النسخة الاحتياطية content.json')};
   if($('#bkf'))$('#bkf').onchange=e=>{const f=e.target.files[0];if(!f)return;const st=$('#bks');st.textContent='جارٍ الفحص...';
     f.text().then(async t=>{let b;try{b=JSON.parse(t)}catch(err){st.textContent='الملف ليس JSON صالحًا.';return}
       const bad=['units','diag','tests','strats','chart'].filter(k=>!Array.isArray(b[k]));if(bad.length||!b.units.length){st.textContent='الملف ناقص: '+(bad.join('، ')||'لا توجد وحدات');return}
-      if(!confirm(`سيُستبدل البنك الحالي بهذا الملف: ${AD(b.units.length)} وحدات و${AD(b.units.reduce((a,u)=>a+u.ls.length,0))} درسًا. هل تريد المتابعة؟`)){st.textContent='';return}
+      if(!confirm(`سيُستبدل بنك الكمي الحالي بهذا الملف: ${AD(b.units.length)} وحدات و${AD(b.units.reduce((a,u)=>a+u.ls.length,0))} درسًا. هل تريد المتابعة؟`)){st.textContent='';return}
       st.textContent='جارٍ الرفع...';const now=new Date().toISOString(),sk=skeleton(b);
       const r=await sb.from('bank').upsert([{id:'full',data:b,updated_at:now},{id:'public',data:sk,updated_at:now}]);
       if(r.error){st.textContent='تعذّر الرفع: '+r.error.message;return}
-      PUBB=sk;fullP=null;setBank(b,true);toast('حُدّث بنك الأسئلة. يراه الطلاب الآن.');admin()})};
-  if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);CT={videos:{},notice:'',store:{url:'',price:''},contact:''};mergeCT(x);localStorage.setItem(CKEY,JSON.stringify(CT));toast('استُورد الملف');admTab='v';admin()}catch(err){toast('الملف غير صالح')}})}}
+      PUBB=sk;fullP=null;setBank(b,true);toast('حُدّث بنك الكمي. يراه الطلاب الآن.');admin()})};
+  if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);CT={videos:{},notice:'',store:{url:'',price:''},contact:''};mergeCT(x);localStorage.setItem(CKEY,JSON.stringify(CT));toast('استُورد الملف. راجعه ثم اضغط «انشر للطلاب»');admTab='s';admin()}catch(err){toast('الملف غير صالح')}})}}
 
 /* ---------- start ---------- */
 function resume(){ // reload keeps the student on the page they were on (same tab only)
