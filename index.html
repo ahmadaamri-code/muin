@@ -1117,6 +1117,10 @@ function joinWait(c,x){if(!S.user){intent={c:c.id,s:x.id};loginMode='up';toast('
 function enroll(k){S.courses=S.courses||[];if(!S.courses.includes(k)){S.courses.push(k);save()}}
 function myCourses(){const ks=new Set([...(S.courses||[]),...Object.keys(S.wait||{}).filter(k=>S.wait[k])]);if(ROOT.diag)ks.add('qudurat.quant');if(ROOT.v&&ROOT.v.diag)ks.add('qudurat.verbal');
   return[...ks].map(k=>{const [c,x]=k.split('.');const C=COURSES.find(y=>y.id===c);const X=C&&C.secs.find(y=>y.id===x);return C&&X?{k,C,X}:null}).filter(Boolean)}
+function skipSection(c,x){const sec=x.id==='verbal'?'v':'q';
+  if(!S.user){intent={skip:sec};loginMode='up';toast('أنشئ حسابك أولًا لنحفظ تقدّمك');return go('login')}
+  useSec(sec).then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك ثم حاول مرة أخرى.');enroll('qudurat.'+x.id);
+    if(!(S.diag&&S.diag.done)){S.noDiag=true;S.planStart=S.planStart||today();save()}go('dash')})}
 function startSection(c,x){if(c.id!=='qudurat'||!x.live)return;enroll('qudurat.'+x.id);
   useSec(x.id==='verbal'?'v':'q').then(ok=>{if(!ok)return toast('تعذّر تحميل القسم. تحقق من اتصالك ثم حاول مرة أخرى.');
     if(!S.user)return go(S.diag&&S.diag.done?'result':'diagIntro');go(ready()?'dash':'diagIntro')})}
@@ -1239,12 +1243,14 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
   app.innerHTML=`<button class="muted mb8" data-go="${S.user?'courses':'home'}">‹ كل الاختبارات</button>
   <section class="chero" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><div><div class="kick">${c.en}</div><h1>${c.t}</h1><p>${c.about}</p></div></section>
   ${c.secs.some(x=>x.tah)?`<section class="card mt12 tprog" id="tpAll"><span class="lbl">تقدّمك العام</span><p class="muted">كل نقطة درس أنهيته. افتح أي مادة لترى أين وصلت في كل وحدة.</p></section>`:''}
-  <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const st=x.id==='verbal'?ROOT.v:ROOT;const qd=x.live&&st.diag&&st.diag.done;
+  <h3 class="mt16 mb8">اختر القسم</h3><div class="grid2">${c.secs.map((x,n)=>{const w=S.wait&&S.wait[c.id+'.'+x.id];const st=x.id==='verbal'?ROOT.v:ROOT;const qd=x.live&&st.diag&&st.diag.done,sk=x.live&&!qd&&st.noDiag;
     return`<div class="sec ${x.live?'lv':''}" style="--cc:${c.c}"><div class="sh"><h3>${x.t}</h3><span class="pth ${x.live||x.tah?'p2':'p1'}">${x.live||x.tah?'متاح':'قريبًا'}</span></div><p>${x.d}</p>
      ${x.live?(qd?`<div class="bar mt8"><i style="width:${st.mpct||0}%"></i></div><p class="muted mt8">إتقانك الحالي ${AD(st.mpct||0)}٪</p>`:`<p class="muted mt8">تشخيص قصير · خطة يومية · دروس مشروحة · تدريب يعيد عليك أخطاءك</p>`):''}
      ${x.tah?`<div class="tpil mt8">${x.tah.t}</div><div class="tpg" data-tp="${esc(x.tah.id)}"></div><button class="btn mt12" data-p="${n}">ابدأ ${x.t}</button>`:''}
-     <button class="btn ${x.live||x.tah?'sec':''} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':x.tah?'أبلغني بالجديد في التحصيلي':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
+     ${x.live&&!qd&&!sk?`<button class="btn mt12" data-k="${n}">ابدأ الدروس مباشرة</button><p class="muted mt8 center">أو شخّص مستواك أولًا (نحو ${AD(DIAG_MIN)} دقيقة) لتكون خطتك على مقاسك.</p>`:''}
+     <button class="btn ${x.live||x.tah?'sec':''} mt12" data-s="${n}" ${w?'disabled':''}>${x.live?(qd||sk?'أكمل خطتك':'ابدأ التشخيص'):w?'✓ سنبلغك عند الإطلاق':x.tah?'أبلغني بالجديد في التحصيلي':'أبلغني عند الإطلاق'}</button></div>`}).join('')}</div>`;
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.s];x.live?startSection(c,x):joinWait(c,x)});
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>skipSection(c,c.secs[+b.dataset.k]));
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const x=c.secs[+b.dataset.p];enroll(c.id+'.'+x.id);go('tsubj',{c:c.id,id:x.tah.id})});
   const T=c.secs.filter(x=>x.tah);if(T.length)Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{if(route!=='course')return;let L=0,ld=0;const rows=[];
     let U=0,FU=0,F=0;Ds.forEach((d,i)=>{if(!d)return;const p=tuSubjProg(d),x=T[i];L+=p.L;ld+=p.ld;U+=p.n;FU+=p.fu;F+=p.f*p.n;const el=app.querySelector(`[data-tp="${x.tah.id}"]`);
@@ -1900,12 +1906,13 @@ function nick(){const via=(window.OAUTH_VIA||'google');
     if(n.length<2)return err('اكتب اسمًا مستعارًا من حرفين على الأقل.');if(!$('#ok').checked)return err('ضع علامة على خانة الموافقة.');
     $('#go').disabled=true;try{await sb.from('profiles').upsert({id:UID,nickname:n,guardian_ok:true})}catch(e){}
     ROOT.user={name:n,via,since:today()};ROOT.uid=UID;save();visit();afterSignIn()}}
-function afterSignIn(){if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
+function afterSignIn(){if(intent&&intent.skip){const sec=intent.skip;intent=null;return skipSection(COURSES[0],COURSES[0].secs.find(x=>x.id===(sec==='v'?'verbal':'quant')))}
+  if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
   go(ready()?(S.planStart?'dash':'setup'):'diagIntro')}
 function login(){
   if(!sb){app.innerHTML=`<section class="card"><h2>ابدأ</h2><p class="muted mb8">تعذّر الاتصال بالخادم، فسيُحفظ تقدّمك في هذا الجهاز فقط.</p>
     <label class="lbl" for="nm">اسم مستعار</label><div class="field"><input id="nm" maxlength="30" placeholder="مثال: نجم الكمي"></div><button class="btn" id="go">متابعة</button></section>`;
-    $('#go').onclick=()=>{S.user={name:$('#nm').value.trim()||'طالب',via:'local',since:today()};save();visit();go('diagIntro')};return}
+    $('#go').onclick=()=>{S.user={name:$('#nm').value.trim()||'طالب',via:'local',since:today()};save();visit();afterSignIn()};return}
   const up=loginMode==='up';
   app.innerHTML=`<button class="muted mb8" data-go="home">‹ الرئيسية</button><section class="card">
     <div class="tabs2 adm" style="display:flex;gap:6px;margin-bottom:14px"><button class="btn ${up?'':'sec'}" style="min-height:42px;font-size:15px" data-m="up">حساب جديد</button><button class="btn ${up?'sec':''}" style="min-height:42px;font-size:15px" data-m="in">تسجيل الدخول</button></div>
