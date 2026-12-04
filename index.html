@@ -744,14 +744,47 @@ body.r-home ::selection{background:#FFC233;color:#13231C}
 body.r-home #foot{background:#1B3A32;--chalk:#fff;--cmute:#C3D6CD;--amber:#FFC233;border-top:0;box-shadow:none}
 body.r-home #foot::before{display:none}
 body.r-home .notice{background:#FFF6EA;color:#7A4A12;border-color:#F6D7AE}
+
+/* nav v5: global bar (all pages) + course bar (inside القدرات only) */
+.gnav{display:flex;gap:2px;margin-inline-start:14px}
+.gnav button{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:14px;color:#C3D6CD}
+.gnav button svg{width:17px;height:17px}.gnav button:hover{color:#fff}
+.gnav button.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.acct{margin-inline-start:auto!important}
+.sbl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.sbl .ci{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:var(--navy)}.sbl .ci svg{width:15px;height:15px}
+.ssw{display:flex;background:var(--bg);border-radius:20px;padding:3px;gap:2px}
+.ssw button{padding:3px 12px;border-radius:16px;font-size:13.5px;color:var(--soft)}
+.ssw button.on{background:#fff;color:var(--navy);font-weight:700;box-shadow:0 1px 3px rgba(27,58,50,.15)}
+@media (min-width:761px){
+ .secbar{position:sticky;top:58px;z-index:19;background:#fff;border-bottom:1px solid var(--line)}
+ .secbar .wrap{display:flex;align-items:center;gap:12px;height:50px}
+ .secbar .tabs{margin-inline-start:auto}
+ .secbar .tabs button{color:var(--soft);padding:7px 13px}
+ .secbar .tabs button:hover{color:var(--navy)}
+ .secbar .tabs button.on{background:rgba(30,122,85,.1);color:var(--navy);font-weight:700}
+ .secbar .tabs button.on svg{color:var(--teal2)}
+ body.inapp .tgrid aside{top:126px}
+ body.inapp .ctx{display:none}
+}
+@media (max-width:760px){
+ .secbar .sbl{display:none}
+ .gnav{margin-inline-start:8px}.gnav button{padding:6px 9px;font-size:13px}
+ .gnav.gv{display:none}
+}
+.ctx .ssw{margin-inline-start:auto;background:#fff;border:1px solid var(--line)}
+.ctx .ssw button{border:0;margin:0;padding:4px 14px;background:none;border-radius:16px;font-size:13.5px;color:var(--soft);font-weight:500}
+.ctx .ssw button.on{background:rgba(30,122,85,.12);color:var(--navy);font-weight:700;box-shadow:none}
+@media (max-width:420px){.gnav button svg{display:none}.gnav button{padding:6px 7px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#" data-go="home"><i></i>مُعين</a>
-  <nav class="tabs hide" id="tabs"></nav>
+  <nav class="gnav" id="gnav" aria-label="القائمة الرئيسية"></nav>
   <div class="acct" id="acct"></div>
 </div></header>
+<div class="secbar hide" id="secbar"><div class="wrap"><div class="sbl" id="sbl"></div><nav class="tabs hide" id="tabs" aria-label="أقسام الدورة"></nav></div></div>
 <main><div class="wrap" id="app"></div></main>
 <footer id="foot"></footer>
 <div class="toast" id="toast"></div>
@@ -1007,11 +1040,12 @@ function openItem(x){if(x.k==='l')go('lesson',{u:x.u,i:x.i});else if(x.k==='s')g
 /* ---------- router ---------- */
 let route='home';
 const NAV={};let NAVN=0,NAVPOP=false,NAVCUR=null;
-function navPush(r,arg,pre){const same=NAVCUR&&NAVCUR.r===r&&JSON.stringify(NAVCUR.arg||null)===JSON.stringify(arg||null)&&!pre;const n=++NAVN;NAV[n]=NAVCUR={r,arg,pre};
+const NOKEEP=['practice','diag','retest','result','login','newpass','unlock','nick','admin','pickDiag'];
+function navPush(r,arg,pre){if(!NOKEEP.includes(r))try{sessionStorage.setItem('muin_last',JSON.stringify({r,arg:arg||null}))}catch(e){}const same=NAVCUR&&NAVCUR.r===r&&JSON.stringify(NAVCUR.arg||null)===JSON.stringify(arg||null)&&!pre;const n=++NAVN;NAV[n]=NAVCUR={r,arg,pre};
   try{const url=location.pathname+(r==='admin'?'#admin':'');if(!history.state||!history.state.mu||same)history.replaceState({mu:n},'',url);else history.pushState({mu:n},'',url)}catch(e){}}
 window.addEventListener('popstate',e=>{const n=e.state&&e.state.mu,en=n&&NAV[n];if(!en){if(n)start();return}NAVCUR=en;NAVPOP=true;try{en.pre&&en.pre()}catch(_){}go(en.r,en.arg);NAVPOP=false});
 function go(r,arg){
-  if(!FULL&&!OPEN_ROUTES.includes(r)){
+  if(!FULL&&!OPEN_ROUTES.includes(r)){renderGnav(r);$('#secbar').classList.add('hide');$('#tabs').classList.add('hide');
     if(sb&&UID){app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الدروس...</p></section>';loadFull().then(ok=>ok?go(r,arg):needFull(r,arg));return}
     return needFull(r,arg)}
   if((r==='lesson'||(r==='practice'&&arg&&arg.kind==='lesson'))&&arg&&isSoon(arg.u,arg.i))return toast('هذا الدرس يُضاف قريبًا');
@@ -1019,10 +1053,10 @@ function go(r,arg){
     if(r==='lesson'&&isLocked(arg.u,arg.i))return go(TRIAL_LEFT>0?'unlock':'pricing',TRIAL_LEFT>0?arg:{why:'trial'});
     if(r==='practice'&&(arg.kind==='test'||(arg.kind==='lesson'&&isLocked(arg.u,arg.i))))return go('pricing',{why:arg.kind==='test'?'test':'trial'})}
   if(!NAVPOP)navPush(r,arg);route=r;window.scrollTo(0,0);closeMenu();
-  const inApp=!!(S.user&&ready()&&!['admin','diag','retest','lesson','practice','login','newpass','tunit','tsubj'].includes(r));
-  $('#tabs').classList.toggle('hide',!inApp);document.body.classList.toggle('inapp',inApp);document.body.classList.toggle('r-home',r==='home');
+  const inApp=!!(S.user&&ready()&&QROUTES.includes(r));
+  $('#tabs').classList.toggle('hide',!inApp);$('#secbar').classList.toggle('hide',!inApp);if(inApp)$('#sbl').innerHTML=secLabel();renderGnav(r);document.body.classList.toggle('inapp',inApp);document.body.classList.toggle('r-home',r==='home');
   renderAcct();renderFoot();
-  const tabOf={dash:'dash',plan:'plan',learn:'learn',unit:'learn',lesson:'learn',strat:'learn',strats:'learn',train:'train',practice:'train',board:'board',growth:'board',retest:'board'};
+  const tabOf={dash:'dash',plan:'plan',setup:'plan',learn:'learn',unit:'learn',strat:'learn',strats:'learn',train:'train'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
   $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto'].includes(r)));
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
@@ -1050,13 +1084,23 @@ function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}UID=nul
 function renderAcct(){const a=$('#acct');if(!a)return;
   if(S.user){const n=S.user.name||'طالب';
     a.innerHTML=`<button class="uchip" id="ub" aria-haspopup="true"><span class="av">${esc(n.trim()[0]||'م')}</span><span class="un">${esc(n)}</span></button>
-    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${ready()?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="courses">${IC.book}دوراتي</button><button data-go="board">${IC.board}لوحتي</button>${ready()?`<button data-go="plan">${IC.plan}خطتي</button>`:''}<button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
+    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${ready()?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout}
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
     $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('pickDiag')}
 document.addEventListener('click',e=>{if(!e.target.closest('#acct'))closeMenu()});
-$('#tabs').innerHTML=[['dash','home','اليوم'],['plan','plan','خطتي'],['learn','learn','تعلّم'],['train','train','تدرّب'],['board','board','لوحتي']].map(([r,i,t])=>`<button data-go="${r}">${IC[i]}<span>${t}</span></button>`).join('');
+const QROUTES=['dash','plan','setup','learn','unit','strat','strats','train']; // صفحات القدرات التي يظهر فيها شريط الدورة
+const GOF={home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing'};
+QROUTES.concat(['lesson','practice']).forEach(r=>GOF[r]='courses');
+function renderGnav(r){const g=$('#gnav');if(!g)return;
+  const L=S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['board','board','لوحتي']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات']];
+  g.classList.toggle('gv',!S.user);
+  g.innerHTML=L.map(([x,i,t])=>`<button data-go="${x}"${GOF[r]===x?' class="on" aria-current="page"':''}>${IC[i]}<span>${t}</span></button>`).join('')}
+function secLabel(){return`<span class="ci">${IC.bolt}</span><span>القدرات العامة</span><div class="ssw" role="group" aria-label="القسم">${['q','v'].map(k=>`<button data-sec="${k}"${SEC===k?' class="on"':''}>${SECS[k].name}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;const k=b.dataset.sec;if(k===SEC)return;
+  const r=route;useSec(k).then(ok=>{if(!ok)return toast('تعذّر فتح القسم. تحقق من اتصالك ثم حاول مرة أخرى');go(ready()?(r==='unit'||r==='strat'?'learn':r):'dash')})});
+$('#tabs').innerHTML=[['dash','home','اليوم'],['plan','plan','خطتي'],['learn','learn','تعلّم'],['train','train','تدرّب']].map(([r,i,t])=>`<button data-go="${r}">${IC[i]}<span>${t}</span></button>`).join('');
 function renderFoot(){const f=$('#foot');if(!f)return;const y=AD(new Date().getFullYear());
   f.innerHTML=`<div class="ft"><div class="fb"><div class="logo"><i></i>مُعين</div><p>منصة للاستعداد للاختبارات الوطنية: القدرات، والتحصيلي، وSTEP. افهم الفكرة، ثم تدرّب عليها حتى تتقنها.</p></div>
    <div><h4>المنصة</h4><button data-go="${S.user?'courses':'home'}">الاختبارات</button><button data-go="howto">كيف يعمل مُعين</button><button data-go="pricing">الباقات</button><button data-go="strats">أساليب الحل</button>${CT.store.url?`<a href="${esc(CT.store.url)}" target="_blank" rel="noopener">كتاب «قدرات بعمق»</a>`:'<span>كتاب «قدرات بعمق» · قريبًا</span>'}</div>
@@ -1091,7 +1135,7 @@ function dash(){
   const cref=chalRef();const cDone=S.chal&&S.chal.d===today();
   const nxTitle=nx?(nx.k==='l'?(U[nx.u].ls[nx.i].w||U[nx.u].ls[nx.i].t):itemTitle(nx)):'';
   app.innerHTML=`${CT.notice?`<div class="notice">${IC.bolt}<span>${esc(CT.notice)}</span></div>`:''}
-  <div class="ctx"><span class="ci" style="--cc:#FFC233">${IC.bolt}</span><span>القدرات العامة · <b>${SN()}</b></span><button data-go="courses">دوراتي (${AD(myCourses().length)}) ⌄</button></div>
+  <div class="ctx sbl">${secLabel()}</div>
   <section class="dhero"><div class="dh1"><div class="kick">${hr<12?'صباح الخير':'مساء الخير'}، ${esc(S.user.name)}</div>
      <h1>${st>1?`${AD(st)} أيام متتالية. لا تقطع السلسلة اليوم.`:dn?'أهلًا بعودتك. خطوة اليوم تنتظرك.':'لنبدأ خطتك اليوم.'}</h1>
      <div class="dstats"><span>${IC.fire}<b>${AD(st)}</b> ${st===1?'يوم':'أيام'} متتالية</span><span>${IC.star}<b>${AD(got)}</b> من ${AD(B.length)} إنجازات</span></div></div>
@@ -2625,6 +2669,10 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   if($('#imp'))$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);CT={videos:{},notice:'',store:{url:'',price:''},contact:''};mergeCT(x);localStorage.setItem(CKEY,JSON.stringify(CT));toast('استُورد الملف');admTab='v';admin()}catch(err){toast('الملف غير صالح')}})}}
 
 /* ---------- start ---------- */
+function resume(){ // reload keeps the student on the page they were on (same tab only)
+  let L=null;try{L=JSON.parse(sessionStorage.getItem('muin_last')||'null')}catch(e){}
+  if(L&&L.r&&!window.NEED_NICK&&location.hash!=='#admin'&&!NOKEEP.includes(L.r)&&(OPEN_ROUTES.includes(L.r)||(S.user&&ready())))try{return go(L.r,L.arg||undefined)}catch(e){}
+  start()}
 function start(){if(location.hash==='#admin')return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&ready()?'dash':'home')}
 (async()=>{
   if(sb){try{const {data}=await sb.from('content').select('data').eq('id',1).maybeSingle();if(data)mergeCT(data.data)}catch(e){}
@@ -2639,7 +2687,7 @@ function start(){if(location.hash==='#admin')return go('admin');if(window.NEED_N
       if(back&&back.sec==='v')await useSec('v');
       await loadFull();if(ROOT.user)visit()}}catch(e){}}
   else{try{const r=await fetch('content.json',{cache:'no-store'});if(r.ok)mergeCT(await r.json())}catch(e){}loadDraft()}
-  if(RECOVERY)return go('newpass');start()})();
+  if(RECOVERY)return go('newpass');resume()})();
 
 </script>
 </body>
