@@ -231,6 +231,7 @@ details.idea[open] summary::after{content:" ⌄"}
 .ol2{position:relative;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.ol2 i{position:absolute;top:0;bottom:0;right:0;border-radius:6px}
 .o1{background:var(--sky)}.o2{background:var(--teal2)}.olg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin:0 2px 0 6px}
 .ohd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tfn{display:grid;gap:5px;margin-top:8px}.tfn>div{display:grid;grid-template-columns:90px 1fr 40px;align-items:center;gap:10px;font-size:13px}
 .pgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.pgc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
 .pgh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.pgh b{flex:1;font-size:15.5px}.pgi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}.pgi svg{width:17px;height:17px}
 .pgr{display:block;width:100%;text-align:right;white-space:normal;line-height:1.6;padding:8px 0;border-top:1px solid var(--line);background:none;font:inherit;cursor:pointer}.pgr b{display:block;font-size:14px;color:var(--ink)}.pgr span{display:block;font-size:12.5px}.pgr:hover b{color:var(--teal2)}
@@ -2802,15 +2803,27 @@ async function admPerfQ(){const sec=SEC==='v'?'v':'q';
   $('#pgx').outerHTML=`<div id="pgx"><h3 class="mb8">أين يتوقف الطلاب</h3><p class="muted mb8"><i class="olg o1"></i> فتح الدرس <i class="olg o2"></i> أتقنه. الدرس الذي يهبط عنده العدد فجأة يستحق المراجعة.</p>${lessons}
     <h3 class="mt16 mb8">أصعب الأسئلة (آخر ٩٠ يومًا)</h3><p class="muted mb8">أعلى نسبة خطأ، وأكثر خيار خاطئ اختاره الطلاب. يصلح لتحسين الشرح، أو لاكتشاف سؤال ملتبس.</p><div class="mlist">${hard}</div></div>`}
 
-/* أداء مادة من التحصيلي: أصعب أسئلة الوحدات (أين يتوقف الطلاب في كل وحدة يأتي في المرحلة ج) */
-async function admPerfT(){const id=admTSec;const [hq,d]=await Promise.all([sb.rpc('admin_hard_questions',{p_sec:'t_'+id,p_days:90,p_min:5}),tuLoad(id).catch(()=>null)]);
+/* أداء مادة من التحصيلي: أين يتوقف الطلاب في كل وحدة ومرحلتها، وأصعب أسئلتها */
+async function admPerfT(){const id=admTSec;const d=await tuLoad(id).catch(()=>null);
+  const sizes=d?Object.fromEntries(d.units.map(u=>[u.id,[(u.learn||[]).length,(u.pr||[]).length]])):{};
+  const [tu,hq]=await Promise.all([sb.rpc('admin_tunits',{p_subj:id,p_sizes:sizes}),sb.rpc('admin_hard_questions',{p_sec:'t_'+id,p_days:90,p_min:5})]);
   if(!$('#pgx')||admTab!=='pg')return;
-  const qOf=ref=>{const [uid,k,i]=ref.split('.');const u=d&&d.units.find(x=>x.id===uid);return u&&u[k]&&u[k][+i]?{u,q:u[k][+i]}:null};
+  if(!d){$('#pgx').outerHTML='<p class="muted" id="pgx">تعذّر تحميل وحدات المادة.</p>';return}
+  const TM=Object.fromEntries((tu.data||[]).map(r=>[r.unit,r]));const mx=Math.max(1,...(tu.data||[]).map(r=>+r.started||0));
+  const units=tu.error?admErr('تعذّر جلب الوحدات.'):d.units.map((u,i)=>{const r=TM[u.id]||{started:0,seen:[0,0,0,0,0,0]},L=(u.learn||[]).length,ord=L?[0,5,1,2,3,4]:[0,1,2,3,4];
+      const steps=ord.map(k=>({t:TSTEPS[k],n:+(r.seen||[])[k]||0}));let drop=null;
+      steps.forEach((x,k)=>{if(k&&steps[k-1].n>=3){const f=(steps[k-1].n-x.n)/steps[k-1].n;if(f>=.3&&(!drop||f>drop.f))drop={f,t:x.t}}});
+      return`<details${i?'':' open'}><summary>الوحدة ${AD(i+1)}: ${tx(u.t.split(':')[0])} <span class="muted">· بدأها ${AD(r.started)}${r.fin?' · أنهاها '+AD(r.fin):''}</span></summary>
+        <div class="tfn">${steps.map(x=>`<div><span>${x.t}</span><div class="ol2"><i class="o1" style="width:${x.n/mx*100}%"></i></div><b>${AD(x.n)}</b></div>`).join('')}</div>
+        <p class="muted mt8">${L?`أنهى كل دروس الشرح (${AD(L)}) ${AD(r.learn_all||0)} · `:''}أجاب عن كل أسئلة التدريب (${AD((u.pr||[]).length)}) ${AD(r.pr_all||0)} · أنهى الوحدة ${AD(r.fin||0)}${r.answers?` · دقة التدريب ${AD(r.acc)}٪ في ${AD(r.answers)} إجابة`:''}</p>
+        ${drop?`<p class="mf">أكبر هبوط عند «${drop.t}»: ترك ${AD(Math.round(drop.f*100))}٪ ممن وصلوا قبلها.</p>`:''}</details>`}).join('');
+  const qOf=ref=>{const [uid,k,i]=ref.split('.');const u=d.units.find(x=>x.id===uid);return u&&u[k]&&u[k][+i]?{u,q:u[k][+i]}:null};
   const hard=hq.error?admErr('تعذّر جلب الأسئلة.'):!(hq.data||[]).length?'<p class="muted">لا يكفي عدد الإجابات بعد. يظهر السؤال هنا بعد أن يجيب عنه ٥ طلاب على الأقل.</p>':
     (hq.data||[]).map(r=>{const x=qOf(r.ref),q=x&&x.q,wo=q&&q.o&&r.top_pick!=null?q.o[r.top_pick]:null;
       return`<div class="mi"><div class="mt"><b>${x?tx(x.u.t.split(':')[0]):''} <bdi dir="ltr" class="muted">${esc(r.ref)}</bdi></b><span class="pth p0">${AD(r.pct)}٪ خطأ من ${AD(r.n)}</span></div>
         <div class="mq">${q?tx(q.q):'(السؤال غير موجود في الوحدة الحالية)'}</div>${wo?`<div class="mf">أكثر خيار خاطئ (${AD(r.top_n)}): ${tx(wo)}</div>`:''}</div>`}).join('');
-  $('#pgx').outerHTML=`<div id="pgx"><p class="muted mb8">«أين يتوقف الطلاب في كل وحدة ومرحلتها» يُضاف في المرحلة ج.</p><h3 class="mb8">أصعب الأسئلة (آخر ٩٠ يومًا)</h3><div class="mlist">${hard}</div></div>`}
+  $('#pgx').outerHTML=`<div id="pgx"><h3 class="mb8">أين يتوقف الطلاب</h3><p class="muted mb8">لكل وحدة: كم طالبًا وصل إلى كل مرحلة بترتيبها. المرحلة التي يهبط عندها العدد كثيرًا تستحق المراجعة.</p>${units}
+    <h3 class="mt16 mb8">أصعب الأسئلة (آخر ٩٠ يومًا)</h3><div class="mlist">${hard}</div></div>`}
 
 /* محتوى مادة من التحصيلي ووسائطها: تُبنى من ملفات الوحدات وتُرفع بالأمر publish.py */
 async function admContT(){const d=await tuLoad(admTSec).catch(()=>null);if(!$('#pgx')||admTab!=='pg')return;
