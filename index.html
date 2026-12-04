@@ -214,6 +214,18 @@ details.idea[open] summary::after{content:" ⌄"}
 .fpfoot b{color:#fff;font-size:18px;display:block;line-height:1.5}.fpfoot>div:last-child{text-align:left;max-width:60%}
 .route{display:grid;gap:8px}
 .route div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14.5px}
+.brow{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s}
+.brow:not(:disabled):hover{border-color:var(--teal2)}.brow:disabled{cursor:default}
+.brow .bt,.bhead .bt{display:flex;align-items:center;gap:8px}
+.brow .bt{margin-bottom:8px}.brow .bt b{flex:1;font-size:16px;display:flex;align-items:center;gap:8px}
+.brow:not(:disabled) .bt b::after{content:'‹';color:var(--soft);font-weight:400;margin-inline-start:2px}
+.bhead .bt h2{flex:1}.bp{font-weight:700;color:var(--navy);font-size:16px}
+.brow .bar,.bhead .bar,.blv .bar{display:block;width:100%;flex:none;height:8px}.blv .bar{flex:1;width:auto}
+.brow p{font-size:13.5px;margin-top:6px}.brow .tdots{margin-top:8px}
+.bci{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--cc) 16%,transparent);color:var(--cc)}.bci svg{width:18px;height:18px}
+.bsteps{display:flex;flex-wrap:wrap;gap:8px}.bsteps span{font-size:13.5px;padding:5px 12px;border-radius:20px;background:var(--bg);color:var(--soft)}.bsteps span.ok{background:#E2F3EA;color:#1E6E48;font-weight:600}
+.bcan{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.bcan i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--bg);color:var(--soft)}.bcan.ok i{background:var(--ok);color:#fff}
+.blv{display:flex;align-items:center;gap:10px;margin:8px 0}.blv span{width:56px;font-size:14px}.blv b{width:44px;text-align:end;font-size:14px}
 .pth{font-size:12.5px;font-weight:600;border-radius:20px;padding:1px 10px}
 .pth.p0{background:#FCE4E1;color:#A3312A}.pth.p1{background:#FDEBD6;color:#A85A12}.pth.p2{background:#E2F3EA;color:#1E6E48}
 /* board */
@@ -739,7 +751,7 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
   SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
   S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
-const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj'];
+const OPEN_ROUTES=['home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
@@ -882,6 +894,7 @@ function qHTML(it){const q=it.q;let h='';
 function qStem(q){return q.c?'قارن: '+q.c[0]+' ، '+q.c[1]:q.q}
 function stat(u){return S.stats[u]||(S.stats[u]={n:0,c:0})}
 function record(ref,ok,pick,it){const u=unitOf(ref);if(u!=null){const s=stat(u);s.n++;if(ok)s.c++}
+  const lo=lessonOf(ref);if(lo){S.lst=S.lst||{};const k=lo.join('.'),L=S.lst[k]||(S.lst[k]={n:0,c:0,l:{}}),v=it&&it.q&&it.q.l;L.n++;if(ok)L.c++;if(v){const z=L.l[v]||(L.l[v]={n:0,c:0});z.n++;if(ok)z.c++}}
   if(ref[0]!=='d'){const m=S.mist.find(x=>x.ref===ref);
     if(!ok){if(m){m.n++;m.last=today();m.fixed=false}else S.mist.unshift({ref,n:1,last:today(),fixed:false})}
     else if(m&&!m.fixed&&m.last!==today()&&m.okDay!==today()){m.okN=(m.okN||0)+1;m.okDay=today();if(m.okN>=2)m.fixed=true}}
@@ -987,7 +1000,7 @@ function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}UID=nul
 function renderAcct(){const a=$('#acct');if(!a)return;
   if(S.user){const n=S.user.name||'طالب';
     a.innerHTML=`<button class="uchip" id="ub" aria-haspopup="true"><span class="av">${esc(n.trim()[0]||'م')}</span><span class="un">${esc(n)}</span></button>
-    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${S.diag&&S.diag.done?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="courses">${IC.book}دوراتي</button>${S.diag&&S.diag.done?`<button data-go="board">${IC.board}لوحتي</button><button data-go="plan">${IC.plan}خطتي</button>`:''}<button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
+    <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${S.diag&&S.diag.done?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="courses">${IC.book}دوراتي</button><button data-go="board">${IC.board}لوحتي</button>${S.diag&&S.diag.done?`<button data-go="plan">${IC.plan}خطتي</button>`:''}<button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المحتوى</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout}
   else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
@@ -2164,24 +2177,112 @@ function practice(cfg){const test=cfg.kind==='test';let k=0,score=0;const log=[]
     if($('#rl'))$('#rl').onclick=()=>go('lesson',{u:cfg.u,i:cfg.i})}
   show()}
 
-/* ---------- لوحتي ---------- */
-function board(){if(!S.user||!S.diag||!S.diag.done)return go('home');visit();
+/* ---------- لوحتي: كل الدورات، ثم القسم، ثم الوحدة، ثم الدرس ---------- */
+const BLV={1:'أساسي',2:'متوسط',3:'متقدم'};
+const BNN={درس:['درس واحد','درسين','دروس','درسًا'],وحدة:['وحدة واحدة','وحدتين','وحدات','وحدة'],سؤال:['سؤال واحد','سؤالين','أسئلة','سؤالًا']};
+const nn=(n,w)=>n===1||n===2?BNN[w][n-1]:AD(n)+' '+(n>=3&&n<=10?BNN[w][2]:BNN[w][3]);
+const bpc=f=>AD(Math.round((f||0)*100))+'٪';
+const bacc=(s,h)=>s&&s.n?`دقتك ${bpc(s.c/s.n)} في ${nn(s.n,'سؤال')}`:`لم تتدرب ${h?'عليها':'عليه'} بعد`;
+const QSEC={quant:'q',verbal:'v'};
+// بيانات قسم من القدرات دون تبديل القسم النشط: وحداته وحالته
+async function bQSec(x){const k=QSEC[x],st=k==='v'?ROOT.v:ROOT;let units=null;
+  if(SEC===k)units=U;else{const c=BANKS[k].cur;units=c&&c.bank?c.bank.units:((await pubBank(k))||{}).units}
+  const tot=units?units.reduce((a,u)=>a+u.ls.filter(l=>!l.soon).length,0):0,dn=Object.keys(st.done||{}).filter(z=>st.done[z]).length;
+  return{st,units,tot,dn,f:tot?dn/tot:0,on:!!(st.diag&&st.diag.done),m:SEC===k&&st.diag&&st.diag.done?Math.round(overall()*100):(st.mpct||0)}}
+async function bCourse(c){
+  if(c.id==='qudurat'){const P=await Promise.all(c.secs.map(x=>bQSec(x.id)));const tot=P.reduce((a,p)=>a+p.tot,0),dn=P.reduce((a,p)=>a+p.dn,0);
+    return{f:tot?dn/tot:0,sub:`أتقنت ${AD(dn)} من ${nn(tot,'درس')} · ${P.filter(p=>p.on).length?c.secs.filter((x,i)=>P[i].on).map(x=>x.t).join(' و'):'لم تبدأ بعد'}`}}
+  if(c.secs.some(x=>x.tah)){const T=c.secs.filter(x=>x.tah),Ds=await Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null)));let n=0,F=0,fu=0,ld=0;
+    Ds.forEach(d=>{if(!d)return;const p=tuSubjProg(d);n+=p.n;F+=p.f*p.n;fu+=p.fu;ld+=p.ld});
+    return{f:n?F/n:0,sub:`أنهيت ${AD(fu)} من ${nn(n,'وحدة')}${ld?` · الدروس المنجزة: ${AD(ld)}`:''}`}}
+  return{f:null,sub:'سنبلغك عند الإطلاق',soon:true}}
+function myCourseIds(){const s=new Set(myCourses().map(x=>x.C.id));if(ROOT.tunit&&Object.keys(ROOT.tunit).length)s.add('tahsili');return COURSES.filter(c=>s.has(c.id))}
+function board(a){a=a||{};if(!S.user){loginMode='in';return go('login')}visit();
+  const tok=board.tok=(board.tok||0)+1,live=()=>route==='board'&&board.tok===tok;
+  const NX=[],K=f=>NX.push(f);
+  const row=o=>`<button class="brow" ${o.go?`data-bk="${K(o.go)}"`:'disabled'}><div class="bt"><b>${o.t}</b>${o.tag?`<span class="pth ${o.tc||'p1'}">${o.tag}</span>`:''}${o.f==null?'':`<span class="bp">${bpc(o.f)}</span>`}</div>${o.f==null?'':`<div class="bar"><i style="width:${Math.round(o.f*100)}%"></i></div>`}${o.sub?`<p class="muted">${o.sub}</p>`:''}${o.dots||''}</button>`;
+  const C=a.c&&COURSES.find(x=>x.id===a.c),X=C&&a.s&&C.secs.find(x=>x.id===a.s);
+  const cr=[['لوحتي',a.c?()=>go('board'):null]];
+  if(C)cr.push([C.t,a.s?()=>go('board',{c:a.c}):null]);
+  const paint=(head,body,aside)=>{if(!live())return;app.innerHTML=`${C?crumb(cr):''}${head}${aside?`<div class="tgrid"><div>${body}</div><aside>${aside}</aside></div>`:body}`;
+    app.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>NX[b.dataset.bk-1]());return true};
+  const wait=()=>{app.innerHTML=`${C?crumb(cr):''}<section class="card center"><p class="muted">جارٍ حساب تقدّمك...</p></section>`};
+  const top=(t,p,f,sub)=>`<section class="card bhead"><div class="bt"><h2>${t}</h2>${f==null?'':`<span class="bp">${bpc(f)}</span>`}</div>${f==null?'':`<div class="bar mt8"><i style="width:${Math.round(f*100)}%"></i></div>`}${sub?`<p class="muted mt8">${sub}</p>`:''}${p?`<p class="muted mt8">${p}</p>`:''}</section>`;
+  wait();
+  /* المستوى ١: كل دوراتي */
+  if(!C){const cs=myCourseIds();
+    Promise.all(cs.map(bCourse)).then(P=>{const st=streakNow(),wk=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length;
+      paint(`<h2 class="mb8">لوحتي</h2><p class="muted mb8">تقدّمك في كل دوراتك. اضغط أي دورة لترى أقسامها، ثم ادخل أعمق حتى الدرس.</p>
+        <div class="kpis"><div class="kpi"><div class="k">أيام متتالية</div><div class="v">${AD(st)}</div></div><div class="kpi"><div class="k">أيام دراستك هذا الأسبوع</div><div class="v">${AD(wk)}<small> من ${AD(7)}</small></div></div></div>`,
+        (cs.length?cs.map((c,i)=>row({t:`<span class="bci" style="--cc:${c.c}">${IC[c.ic]}</span>${c.t}`,f:P[i].f,sub:P[i].sub,tag:P[i].soon?'قريبًا':'',go:P[i].soon?null:()=>go('board',{c:c.id})})).join(''):`<section class="card center"><p class="muted">لم تسجّل في أي دورة بعد.</p></section>`)
+        +`<button class="btn sec mt8" data-go="courses">+ أضف دورة</button>`)});return}
+  /* المستوى ٢: أقسام الدورة */
+  if(!X){if(C.id==='qudurat'){Promise.all(C.secs.map(x=>bQSec(x.id))).then(P=>{const tot=P.reduce((s,p)=>s+p.tot,0),dn=P.reduce((s,p)=>s+p.dn,0);
+        paint(top(C.t,'',tot?dn/tot:0,`أتقنت ${AD(dn)} من ${nn(tot,'درس')} في القسمين`),C.secs.map((x,i)=>{const p=P[i];
+          return row({t:x.t,f:p.f,tag:p.on?'':'لم تبدأ',tc:'p1',sub:p.on?`أتقنت ${AD(p.dn)} من ${nn(p.tot,'درس')} · إتقانك المتوقع ${AD(p.m)}٪`:'ابدأ بالتشخيص لنبني خطتك في هذا القسم',go:()=>go('board',{c:C.id,s:x.id})})}).join(''))});return}
+    const T=C.secs.filter(x=>x.tah);
+    if(!T.length){paint(top(C.t,'هذه الدورة قريبًا. سنبلغك عند إطلاقها، وتظهر هنا أقسامها وتقدّمك فيها.'),C.secs.map(x=>row({t:x.t,sub:x.d,tag:'قريبًا'})).join(''));return}
+    Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{let n=0,F=0;const rows=T.map((x,i)=>{const d=Ds[i];if(!d)return row({t:x.t,sub:'تعذّر تحميل المادة. تحقق من اتصالك.'});
+        const p=tuSubjProg(d);n+=p.n;F+=p.f*p.n;return row({t:x.t,f:p.f,sub:`أنهيت ${AD(p.fu)} من ${nn(p.n,'وحدة')}${p.on?` · بدأت ${AD(p.on)}`:''}${p.L?` · ${AD(p.ld)} من ${nn(p.L,'درس')}`:''}`,dots:p.dots,go:()=>go('board',{c:C.id,s:x.id})})});
+      paint(top(C.t,'كل نقطة وحدة: الخضراء أنهيتها، والصفراء بدأتها.',n?F/n:0),rows.join(''))});return}
+  cr.push([X.t,a.u!=null?()=>go('board',{c:a.c,s:a.s}):null]);
+  /* القدرات: القسم ← الوحدة ← الدرس */
+  if(C.id==='qudurat'){useSec(QSEC[X.id]).then(ok=>{if(!live())return;
+      if(!ok)return paint(top(X.t,'تعذّر تحميل القسم. تحقق من اتصالك ثم حاول مرة أخرى.'),'');
+      if(!S.diag||!S.diag.done)return paint(top(X.t,'ابدأ بالتشخيص القصير، فنبني خطتك ونعرض تقدّمك في كل وحدة ودرس.'),`<button class="btn" data-bk="${K(()=>startSection(C,X))}">ابدأ التشخيص</button>`);
+      if(a.u==null)return bQSecView(C,X,row,top,paint,K);
+      const un=U[a.u];if(!un)return go('board',{c:a.c,s:a.s});
+      cr.push([un.n,a.i!=null?()=>go('board',{c:a.c,s:a.s,u:a.u}):null]);
+      if(a.i==null){const L=un.ls,d=L.filter((l,i)=>S.done[a.u+'.'+i]).length,w=weakest()===a.u;
+        return paint(top(un.n,'',unitProg(a.u),`أتقنت ${AD(d)} من ${nn(L.length,'درس')} · ${bacc(S.stats[a.u],1)}${w?' · هذه أكثر وحدة تحتاج تركيزك':''}`),
+          L.map((l,i)=>{const k=a.u+'.'+i,s=(S.lst||{})[k];
+            return row({t:`${AD((a.u+1)+'.'+(i+1))} · ${l.t}`,f:s&&s.n?s.c/s.n:null,tag:l.soon?'قريبًا':S.done[k]?'أتقنته':S.studied[k]?'درسته':'',tc:S.done[k]?'p2':'p1',sub:l.soon?'':s&&s.n||!S.done[k]?bacc(s):'أتقنت تدريبه',go:l.soon?null:()=>go('board',{c:a.c,s:a.s,u:a.u,i})})}).join(''))}
+      const l=un.ls[a.i];if(!l)return go('board',{c:a.c,s:a.s,u:a.u});
+      if(!FULL&&sb&&UID&&!a._f){a._f=1;return loadFull().then(()=>{if(live())board(a)})}cr.push([l.t,null]);
+      const k=a.u+'.'+a.i,s=(S.lst||{})[k],done=!!S.done[k],stud=!!S.studied[k],mi=S.mist.filter(m=>!m.fixed&&(lessonOf(m.ref)||[]).join('.')===k).length;
+      const lv=[1,2,3].map(n=>{const z=s&&s.l&&s.l[n];return`<div class="blv"><span>${BLV[n]}</span><div class="bar"><i style="width:${z&&z.n?Math.round(z.c/z.n*100):0}%"></i></div><b>${z&&z.n?bpc(z.c/z.n):'—'}</b></div>`}).join('');
+      paint(top(l.t,'',s&&s.n?s.c/s.n:null,`الدرس ${AD((a.u+1)+'.'+(a.i+1))} · ${un.n} · ${bacc(s)}`),
+        `<section class="card"><h3 class="mb8">أين وصلت</h3><div class="bsteps"><span class="${stud?'ok':''}">${stud?'✓':'١'} قرأت الشرح</span><span class="${done?'ok':''}">${done?'✓':'٢'} أتقنت التدريب (٦٠٪ فأكثر)</span><span class="${mi?'':'ok'}">${mi?`${AD(mi)} ${mi>2&&mi<11?'أخطاء مفتوحة':'خطأ مفتوح'}`:'✓ لا أخطاء مفتوحة'}</span></div></section>
+         ${l.can&&l.can.length?`<section class="card"><h3 class="mb8">مهارات الدرس</h3>${l.can.map(c=>`<div class="bcan ${done?'ok':''}"><i>${done?'✓':'○'}</i><span>${c}</span></div>`).join('')}<p class="muted mt8">${done?'أتقنت هذه المهارات في تدريب الدرس.':'تُعلَّم حين تتقن تدريب الدرس.'}</p></section>`:''}
+         <section class="card"><h3 class="mb8">دقتك حسب مستوى السؤال</h3>${s&&s.n?lv:'<p class="muted">تظهر هنا بعد أن تتدرب على هذا الدرس.</p>'}</section>
+         <div class="row"><button class="btn sec" data-bk="${K(()=>go('lesson',{u:a.u,i:a.i}))}">راجع الشرح</button><button class="btn" data-bk="${K(()=>FULL?go('practice',{kind:'lesson',u:a.u,i:a.i,refs:pickQs(a.u,a.i)}):go('lesson',{u:a.u,i:a.i}))}">تدرّب على الدرس</button></div>`)});return}
+  /* التحصيلي: المادة ← الوحدة ← الدرس */
+  if(!X.tah){paint(top(X.t,'هذا القسم قريبًا. سنبلغك عند إطلاقه.'),'');return}
+  tuLoad(X.tah.id).then(D=>{if(!live())return;if(!D)return paint(top(X.t,'تعذّر تحميل المادة. تحقق من اتصالك ثم حاول مرة أخرى.'),'');
+    if(a.u==null){const p=tuSubjProg(D);
+      return paint(top(X.t,'',p.f,`أنهيت ${AD(p.fu)} من ${nn(p.n,'وحدة')}${p.L?` · ${AD(p.ld)} من ${nn(p.L,'درس')}`:''}`),
+        D.units.map((u,i)=>{const q=tuProg(u);return row({t:`الوحدة ${AD(i+1)}: ${tx(u.t.split(':')[0])}`,f:q.f,tag:q.fin?'أنهيتها':q.on?'بدأتها':'',tc:q.fin?'p2':'p1',sub:q.L?`${AD(q.ld)} من ${nn(q.L,'درس')}`:'',dots:tuLDots(u),go:()=>go('board',{c:a.c,s:a.s,u:i})})}).join(''))}
+    const u=D.units[a.u];if(!u)return go('board',{c:a.c,s:a.s});const st=ROOT.tunit&&ROOT.tunit[u.id],q=tuProg(u),sc=tuScore(u);
+    const open=(li)=>{const t=tuSt(u.id);if(li!=null){t.st=5;t.li=li}save();go('tunit',{c:a.c,id:X.tah.id,u:a.u})};
+    cr.push([`الوحدة ${AD(a.u+1)}`,a.i!=null?()=>go('board',{c:a.c,s:a.s,u:a.u}):null]);
+    const seen=new Set(st&&st.seen||[]),L=u.learn||[];
+    const lf=i=>{if(st&&st.ld&&st.ld[i])return 1;const l=L[i];if(!st||!l||!l.beats)return 0;const n=lBeatsOf(l).length;return n?Math.min(1,((st.lm||{})[i]||0)/n):0};
+    if(a.i==null)return paint(top(tx(u.t),'',q.f,`${q.L?`أنهيت ${AD(q.ld)} من ${nn(q.L,'درس')}`:''}${sc&&sc.a?`${q.L?' · ':''}التدريب: ${AD(sc.ok)} صحيحة من ${AD(sc.n)}`:''}`),
+      `<section class="card"><h3 class="mb8">مراحل الوحدة</h3><div class="bsteps">${[5,0,1,2,3,4].filter(n=>n!==5||L.length).map(n=>{const k=seen.has(n)||n===5&&q.ld>0;return`<span class="${k?'ok':''}">${k?'✓ ':''}${TSTEPS[n]}</span>`}).join('')}</div></section>`
+      +(L.length?`<h3 class="mt16 mb8">الدروس</h3>`+L.map((l,i)=>{const f=lf(i);return row({t:`${AD(i+1)} · ${tx(l.t)}`,f,tag:f>=1?'أنهيته':f>0?'بدأته':'',tc:f>=1?'p2':'p1',go:()=>go('board',{c:a.c,s:a.s,u:a.u,i})})}).join(''):'')
+      +`<button class="btn mt8" data-bk="${K(()=>open(null))}">افتح الوحدة</button>`);
+    const l=L[a.i];if(!l)return go('board',{c:a.c,s:a.s,u:a.u});cr.push([l.t,null]);
+    const B=l.beats?lBeatsOf(l):[],m=st&&st.ld&&st.ld[a.i]?B.length:((st&&st.lm||{})[a.i]||0);
+    paint(top(tx(l.t),'',lf(a.i),`الوحدة ${AD(a.u+1)} · ${tx(u.t.split(':')[0])}`),
+      `<section class="card"><h3 class="mb8">خطوات الدرس</h3>${B.map((b,j)=>`<div class="bcan ${j<m?'ok':''}"><i>${j<m?'✓':AD(j+1)}</i><span>${esc(b.n||'خطوة '+AD(j+1))}</span></div>`).join('')||'<p class="muted">افتح الدرس لترى خطواته.</p>'}</section>
+       <button class="btn" data-bk="${K(()=>open(a.i))}">${m>=B.length&&B.length?'راجع الدرس':m?'أكمل الدرس':'ابدأ الدرس'}</button>`)})}
+/* لوحة قسم من القدرات: المؤشرات، ثم الوحدات */
+function bQSecView(C,X,row,top,paint,K){
   const est=Math.round(overall()*100);const n=Math.min(40,Object.values(S.stats).reduce((a,s)=>a+s.n,0));const pm=Math.round(14-n*.2);
   const P=buildPlan();const dn=P.items.filter(itemDone).length;const open=S.mist.filter(m=>!m.fixed);
   let days='—';if(S.exam){const d=Math.ceil((parseD(S.exam)-new Date())/864e5);days=d>=0?AD(d):'انتهى'}
-  app.innerHTML=`<h2 class="mb8">لوحتي</h2>
-  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+  const wk=weakest();
+  paint(`<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
     <div class="kpi"><div class="k">الدرجة المتوقعة في ${SN()}</div><div class="v">${AD(est)}<small>٪ ± ${AD(pm)}</small></div><div class="k">تقدير تقريبي يدق كلما تدربت</div></div>
     <div class="kpi"><div class="k">الأيام الباقية</div><div class="v">${days}</div><div class="k">على اختبارك</div></div>
     <div class="kpi"><div class="k">إنجاز الخطة</div><div class="v">${AD(Math.round(dn/P.items.length*100))}<small>٪</small></div><div class="k">${AD(dn)} من ${AD(P.items.length)} مهمة</div></div>
-    <div class="kpi"><div class="k">أخطاء مفتوحة</div><div class="v">${AD(open.length)}</div><div class="k">تعود إليك حتى تحلها</div></div></div>
-  <div class="tgrid"><div>${fpHTML('live')}</div><aside>
-  <section class="card"><h3>ولي الأمر</h3><p class="muted mb8">أرسل له ملخص الأسبوع برسالة واحدة.</p><button class="btn sec" id="wa">أرسل الملخص عبر واتساب</button></section>
-  <section class="card bookline"><div class="bk"></div><div><h3>كتاب «قدرات بعمق»</h3><p class="muted">${CT.store.url?'النسخة الكاملة من الشرح والأمثلة والاختبارات.':'الشرح الكامل لكل درس والاختبارات الشاملة مطبوعة. قريبًا في متجر مُعين.'}</p>${CT.store.url?`<a class="btn mt8" href="${esc(CT.store.url)}" target="_blank" rel="noopener">اشترِ الكتاب${CT.store.price?' · '+esc(CT.store.price):''}</a>`:''}</div></section></aside></div>
-  <p class="center mt12"><button class="muted" id="rs" style="text-decoration:underline">إعادة التشخيص من البداية</button> · <button class="muted" data-go="privacy" style="text-decoration:underline">سياسة الخصوصية</button>${sb&&UID?' · <button class="muted" id="lo" style="text-decoration:underline">تسجيل الخروج</button>':''}</p>`;
-  if($('#lo'))$('#lo').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}UID=null;IS_ADMIN=false;resetBanks();resetState();try{localStorage.removeItem(KEY)}catch(e){}go('home')};
-  $('#wa').onclick=()=>{const wk=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length;
-    const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(wk)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا\n• تحتاج تركيزًا: ${U[weakest()].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
+    <div class="kpi"><div class="k">أخطاء مفتوحة</div><div class="v">${AD(open.length)}</div><div class="k">تعود إليك حتى تحلها</div></div></div>`,
+    `<h3 class="mb8">وحدات ${X.t}</h3>`+U.map((un,u)=>{const L=un.ls,d=L.filter((l,i)=>S.done[u+'.'+i]).length;
+      return row({t:un.n,f:unitProg(u),tag:u===wk?'تحتاج تركيزًا':'',tc:'p0',sub:`أتقنت ${AD(d)} من ${nn(L.length,'درس')} · ${bacc(S.stats[u],1)}`,go:()=>go('board',{c:C.id,s:X.id,u})})}).join(''),
+    `<section class="card"><h3>ولي الأمر</h3><p class="muted mb8">أرسل له ملخص الأسبوع برسالة واحدة.</p><button class="btn sec" id="wa">أرسل الملخص عبر واتساب</button></section>
+     <p class="center mt12"><button class="muted" id="rs" style="text-decoration:underline">إعادة التشخيص من البداية</button></p>`);
+  $('#wa').onclick=()=>{const w=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length;
+    const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(w)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا\n• تحتاج تركيزًا: ${U[wk].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
   $('#rs').onclick=()=>{if(confirm('ستُحذف نتيجة التشخيص الحالية وتُبنى خطتك من جديد. هل تريد المتابعة؟')){S.diag=null;S.planStart=null;save();go('diagIntro')}}}
 
