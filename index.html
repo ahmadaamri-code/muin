@@ -1097,7 +1097,7 @@ function reloadBank(){FULL=false;fullP=null;return loadFull()}
 /* ---------- trial & plans ---------- */
 let PAID=false,TRIAL_LEFT=0;const TRIAL_N=3;
 // السعر الرسمي في جدول plans على الخادم (بالهللة)، وهذه القيم احتياط فقط إن تعذّر جلبه
-let PLANS=[{id:'month',t:'شهري',p:30,h:3000,days:30,per:'لمدة شهر',d:'اشتراك بدفعة واحدة لمدة شهر، بلا تجديد تلقائي.'},
+let PLANS=[{id:'month',t:'شهري',p:35,h:3500,days:30,per:'لمدة شهر',d:'اشتراك بدفعة واحدة لمدة شهر، بلا تجديد تلقائي.'},
              {id:'quarter',t:'حتى موعد اختبارك',p:79,h:7900,days:90,per:'لثلاثة أشهر',d:'تكفي أغلب الطلاب من التشخيص حتى يوم الاختبار.',best:true}];
 const PAY_READY=false; // becomes true once the payment gateway is connected
 const dayN=n=>n===1?'يوم واحد':n===2?'يومان':AD(n)+(n>=3&&n<=10?' أيام':' يومًا');
