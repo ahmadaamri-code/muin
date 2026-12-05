@@ -2117,7 +2117,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     pin_.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=+String(pin_.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');pin_.blur();if(v)jump(v-OFF)}else if(e.key==='Escape'){pin_.blur()}};
     pin_.onblur=()=>{pin_.value=AD(curN+OFF)};
     box.querySelectorAll('.tce').forEach(x=>x.onclick=()=>jump(+x.dataset.to));
-    box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l,k,bt]=x.dataset.lk.split('|'),U=+u-1;
+    box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l,k,bt]=x.dataset.lk.split('|'),U=+u-1;if(TUD&&!tuCan(p.id,U))return tuGate(x,p.id);
       if(k==='x')return exLayer(U);
       if(k==='d')return toast('المس الخيار الذي تراه صحيحًا في كل تمرين، فتظهر النتيجة على الصفحة فورًا، ومعها «وضّح لي».');
       if(k==='v')return livePop(x,U,'v',+l-1);
@@ -2132,7 +2132,8 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
           i.hidden=!(done&&j===pk);i.textContent=j===q.a?'✓':'✗'})})};
     if(tah)tuLoad(p.id).then(S0=>{TUD=S0;if($('#pdfov')===ov)hsPaint(box)});
     box.addEventListener('click',e=>{const o=e.target.closest('.hso'),xb=e.target.closest('.hsq>button.exp'),rb=e.target.closest('.hsq>button.re'),f=e.target.closest('.hsf');
-      const ab=e.target.closest('.hsq>button.ask');if(ab){const qe=ab.closest('.hsq'),o1=qe.parentNode.querySelector(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`);if(o1&&!o1.disabled)o1.click();return}
+      const ab=e.target.closest('.hsq>button.ask'),gEl=o&&!o.disabled?o:rb||f||ab;if(gEl&&TUD){const m=((gEl.closest('[data-h]')||{}).dataset||{}).h;const mu=m&&m.match(/^[qof](\d+):/);if(mu&&!tuCan(p.id,+mu[1]-1))return tuGate(gEl,p.id)}
+      if(ab){const qe=ab.closest('.hsq'),o1=qe.parentNode.querySelector(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`);if(o1&&!o1.disabled)o1.click();return}
       if(rb){const qe=rb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;hsSet(h.d,h.path,null);save();qe.classList.remove('pop');hsPaint(rb.closest('.bkpg'));return}
       if(o&&!o.disabled){const qid='q'+o.dataset.h.slice(1).replace(/:\d+$/,''),h=hsU(qid);if(!h||!h.d)return toast(UID?'لحظة، نجهّز الصفحة':'سجّل الدخول لتجيب على الصفحة نفسها، وتتفاعل مع رسومها، وتُحفظ إجاباتك');const q=hsNode(h.d,h.path);if(!q)return;const pgEl=o.closest('.bkpg');
         const ans=j=>{hsSet(h.d,h.path,j);save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(pgEl,qid)};
@@ -2275,8 +2276,15 @@ function rt(s){if(s.indexOf('√')<0)return s;let o='',i=0;const grp=j=>{const o
 const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة','الشرح'];
 const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
 let TU={};
+/* صلاحية الوحدات يقررها الخادم (get_tahsili): full للمشترك، وread لصاحب الكتاب بعد انتهاء اشتراكه (يرى أختامه ولا يضيف)، وsample لغيرهما (أول ثلاث وحدات فقط) */
+const TUM={},TU_SAMPLE=3;
+function tuCan(s,U){const m=TUM[s]||'full',d=TU[s],u=d&&d.units[U];return m==='full'||(U<TU_SAMPLE&&!(u&&u.locked))}
+function tuGate(from,s){const m=TUM[s]==='read';
+  const bd=bkPop(from,m?'التفاعل بالاشتراك':'هذه الصفحة للمشتركين',`<p>${m?'انتهى اشتراكك. صفحات كتابك وملاحظاتك وأختام إجاباتك وأوراق اختباراتك محفوظة كما تركتها، وتراها متى شئت. جدّد الاشتراك فيعود التفاعل في الكتاب كله من حيث توقفت.':'التفاعل في صفحات العينة (أول ثلاث وحدات) مفتوح لك الآن. وفي بقية الكتاب تجيب على الصفحة وتشاهد الرسوم تتحرك وتختبر نفسك، وذلك بالاشتراك.'}</p><div class="hscr"><button class="btn sm" data-gp>${m?'جدّد الاشتراك':'اعرف الاشتراك'}</button><button class="btn sm" data-hb>عُد إلى الصفحة</button></div>`);
+  if(!bd)return toast(m?'جدّد الاشتراك ليعود التفاعل':'هذه الصفحة للمشتركين');bd.querySelector('[data-hb]').onclick=()=>bkPopClose();bd.querySelector('[data-gp]').onclick=()=>{bkPopClose(true);closePdf();go('pricing')}}
 async function tuLoad(id){if(TU[id])return TU[id];let d=null;
-  if(sb){try{const r=await sb.from('bank').select('data').eq('id','t_'+id).maybeSingle();d=r&&r.data&&r.data.data}catch(e){}}
+  if(sb){try{const r=await sb.rpc('get_tahsili',{p_subj:id});if(!r.error&&r.data&&r.data.data){d=r.data.data;TUM[id]=r.data.mode}
+      else{const r2=await sb.from('bank').select('data').eq('id','t_'+id).maybeSingle();d=r2&&r2.data&&r2.data.data;TUM[id]='full'}}catch(e){}}
   if(!d&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'.json');if(r.ok)d=await r.json()}catch(e){}}
   if(d&&d.sum)d={subj:d.subj,units:[d]};if(d&&d.units&&d.units.map(tuFix).some(Boolean))save();return d&&d.units?(TU[id]=d):null}
 function tuSt(id){ROOT.tunit=ROOT.tunit||{};const t=ROOT.tunit[id]=ROOT.tunit[id]||{st:0,seen:[0],ex:{},pr:{},br:{}};t.lc=t.lc||{};t.lr=t.lr||{};t.lk=t.lk||{};t.lb=t.lb||{};t.ld=t.ld||{};return t}
@@ -2944,7 +2952,7 @@ function xmTTS(k){try{const ss=window.speechSynthesis;if(!ss)return;const m=new 
 const xmClock=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return AD(Math.floor(t/60))+':'+AD(String(t%60).padStart(2,'0'))};
 function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
   app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الاختبار...</p></section>';
-  tuLoad(a.id).then(S0=>{if(route!=='texam')return;const d=S0&&S0.units[a.u|0];
+  tuLoad(a.id).then(S0=>{if(route!=='texam')return;const d=S0&&S0.units[a.u|0];if(d&&!tuCan(a.id,a.u|0))return go('pricing');
     if(!d){app.innerHTML='<section class="card center"><h2>تعذّر تحميل الاختبار</h2><p class="muted mt8">تحقق من اتصالك ثم حاول مرة أخرى.</p></section>';return}
     const st=tuSt(d.id),n=(a.u|0)+1;
     /* ترتيب الكتاب: حسب المستوى، وداخل المستوى كما في المصدر، فتطابق الأرقام أرقام الكتاب */
@@ -3002,7 +3010,7 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
 function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   if(sb&&!UID)return needFull('tunit',a);
   app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الوحدة...</p></section>';
-  tuLoad(a.id).then(S0=>{if(route!=='tunit')return;const d=S0&&S0.units[a.u|0];
+  tuLoad(a.id).then(S0=>{if(route!=='tunit')return;const d=S0&&S0.units[a.u|0];if(d&&!tuCan(a.id,a.u|0))return go('pricing');
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدة</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tunit(a);return}
     const st=tuSt(d.id),W=a.win,U1=AD((a.u|0)+1);
     if(W&&!a._in){a._in=1;const L=d.learn||[];
