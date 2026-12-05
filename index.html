@@ -2028,14 +2028,14 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
           i.hidden=!(done&&j===pk);i.textContent=j===q.a?'✓':'✗'})})};
     if(tah)tuLoad(p.id).then(S0=>{TUD=S0;if($('#pdfov')===ov)hsPaint(box)});
     box.addEventListener('click',e=>{const o=e.target.closest('.hso'),xb=e.target.closest('.hsq>button.exp'),f=e.target.closest('.hsf');
-      if(o&&!o.disabled){const qid='q'+o.dataset.h.slice(1).replace(/:\d+$/,''),h=hsU(qid);if(!h||!h.d)return toast('لحظة، نجهّز الصفحة');const q=hsNode(h.d,h.path);if(!q)return;
+      if(o&&!o.disabled){const qid='q'+o.dataset.h.slice(1).replace(/:\d+$/,''),h=hsU(qid);if(!h||!h.d)return toast(UID?'لحظة، نجهّز الصفحة':'سجّل الدخول لتجيب على الصفحة نفسها، وتتفاعل مع رسومها، وتُحفظ إجاباتك');const q=hsNode(h.d,h.path);if(!q)return;
         const j=+o.dataset.h.split(':').pop(),st=tuSt(h.d.id);if(/^p\d+$/.test(h.path))st.pr[+h.path.slice(1)]=j;else st.lk['B:'+h.path]=j;save();
         logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(o.closest('.bkpg'),qid);return}
       if(xb){const qe=xb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path),l=(h.d.learn||[])[+h.path.split('.')[0]];
         bkPop(xb,'وضّح لي',hsExplain(h.d,q,hsPick(h.d,h.path),/^p/.test(h.path)?null:l));return}
       if(f){const h=hsU(f.dataset.h);if(h)livePop(f,h.u,'f',h.path)}});
     /* بطاقة حيّة: الفيديو يغطي الصفحة ويُغلق حين ينتهي، والرسم يتحرك أمامك */
-    const livePop=async(from,U,k,a1,a2)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast('تعذّر التحميل. تحقق من اتصالك');const st=tuSt(d.id),L=d.learn||[];
+    const livePop=async(from,U,k,a1,a2)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها على الصفحة نفسها');const st=tuSt(d.id),L=d.learn||[];
       if(k==='v'){const l=L[a1],vid=l&&l.vid||(a1<0?d.vid:'');const bd=bkPop(from,l?'شرح الدرس '+AD(a1+1)+': '+l.t:'مقدمة الوحدة '+AD(U+1),vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="auto" playsinline autoplay crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p>فيديو هذا الدرس يُضاف قريبًا.</p>',{cls:'wide bvid'});
         if(bd){const wv=()=>{const v=bd.querySelector('video');if(!v)return;v.addEventListener('loadeddata',()=>{v.play().catch(()=>{})},{once:true});v.addEventListener('ended',()=>setTimeout(()=>bkPopClose(),700),{once:true})};setTimeout(wv,0)}return}
       let li,bi,node;if(k==='f'){const s=String(a1).split('.');li=+s[0];bi=+s[1];node=hsNode(d,a1);if(node&&node.k==='flow')node=(L[li].beats[bi].b||[]).find(x=>x.k==='machine')||node}else{li=a1;bi=a2}
