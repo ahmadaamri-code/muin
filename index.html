@@ -1539,7 +1539,7 @@ function bookHome(){const me=!!S.user;
      <div>${IC.book}<h3>شرح كامل بالأمثلة</h3><p>كل وحدة تبدأ بالفكرة، ثم أمثلة محلولة خطوة بخطوة.</p></div>
      <div>${IC.play}<h3>تجربة وفيديو من الصفحة</h3><p>زر في الصفحة ينقلك إلى التجربة أو الفيديو، وزر يعيدك إلى الصفحة نفسها.</p></div>
      <div>${IC.train}<h3>اختبار بشكل الكتاب</h3><p>مؤقت وتنبيه صوتي، ثم تظهر الإجابات مع الحل الموسّع والمبرر.</p></div></div></section>
-    <section class="bm-sec"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كيف أقرأ الكتاب؟','داخل الموقع على جوالك أو حاسبك، على جهازين. لا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.'],['ماذا يشمل الاشتراك؟','الكتاب كله، وكل ما تفتحه منه: الشرح التفاعلي والفيديو والاختبارات، طوال مدة الاشتراك.'],['هل أجرّب قبل أن أشترك؟','نعم. العينة مفتوحة: الغلاف والفهرس وأول ثلاث وحدات من كل جزء.'],['هل يوجد كتاب مطبوع؟','ليس الآن.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+    <section class="bm-sec"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كيف أقرأ الكتاب؟','داخل الموقع على جوالك أو حاسبك، على جهازين. لا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.'],['ماذا يشمل الاشتراك؟','الكتاب كله، وكل ما تفتحه منه: الشرح التفاعلي والفيديو والاختبارات، طوال مدة الاشتراك.'],['هل أجرّب قبل أن أشترك؟','نعم. العينة مفتوحة: تقرأ الغلاف والفهرس وأول ثلاث وحدات من كل جزء، وتجرّب التفاعل كاملًا في الوحدة الأولى.'],['هل يوجد كتاب مطبوع؟','ليس الآن.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
    bookCovers();
    app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(!b)return;const r=bkResume(b);r?openBook(b.id,r.p.id,r.r.l):openBook(b.id,(b.parts[0]||{}).id)});
    app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.rd),p=b&&b.parts.find(k=>k.id===x.dataset.pt),r=b&&p&&bkProg(b,p);openBook(x.dataset.rd,x.dataset.pt,r&&r.l>1?r.l:undefined)});
@@ -2276,11 +2276,11 @@ function rt(s){if(s.indexOf('√')<0)return s;let o='',i=0;const grp=j=>{const o
 const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة','الشرح'];
 const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
 let TU={};
-/* صلاحية الوحدات يقررها الخادم (get_tahsili): full للمشترك، وread لصاحب الكتاب بعد انتهاء اشتراكه (يرى أختامه ولا يضيف)، وsample لغيرهما (أول ثلاث وحدات فقط) */
-const TUM={},TU_SAMPLE=3;
+/* صلاحية الوحدات يقررها الخادم (get_tahsili): full للمشترك، وread لصاحب الكتاب بعد انتهاء اشتراكه (يرى أختامه ولا يضيف)، وsample لغيرهما (الوحدة الأولى فقط) */
+const TUM={},TU_SAMPLE=1;
 function tuCan(s,U){const m=TUM[s]||'full',d=TU[s],u=d&&d.units[U];return m==='full'||(U<TU_SAMPLE&&!(u&&u.locked))}
 function tuGate(from,s){const m=TUM[s]==='read';
-  const bd=bkPop(from,m?'التفاعل بالاشتراك':'هذه الصفحة للمشتركين',`<p>${m?'انتهى اشتراكك. صفحات كتابك وملاحظاتك وأختام إجاباتك وأوراق اختباراتك محفوظة كما تركتها، وتراها متى شئت. جدّد الاشتراك فيعود التفاعل في الكتاب كله من حيث توقفت.':'التفاعل في صفحات العينة (أول ثلاث وحدات) مفتوح لك الآن. وفي بقية الكتاب تجيب على الصفحة وتشاهد الرسوم تتحرك وتختبر نفسك، وذلك بالاشتراك.'}</p><div class="hscr"><button class="btn sm" data-gp>${m?'جدّد الاشتراك':'اعرف الاشتراك'}</button><button class="btn sm" data-hb>عُد إلى الصفحة</button></div>`);
+  const bd=bkPop(from,m?'التفاعل بالاشتراك':'هذه الصفحة للمشتركين',`<p>${m?'انتهى اشتراكك. صفحات كتابك وملاحظاتك وأختام إجاباتك وأوراق اختباراتك محفوظة كما تركتها، وتراها متى شئت. جدّد الاشتراك فيعود التفاعل في الكتاب كله من حيث توقفت.':'التفاعل في الوحدة الأولى من كل جزء مفتوح لك الآن. وفي بقية الكتاب تجيب على الصفحة وتشاهد الرسوم تتحرك وتختبر نفسك، وذلك بالاشتراك.'}</p><div class="hscr"><button class="btn sm" data-gp>${m?'جدّد الاشتراك':'اعرف الاشتراك'}</button><button class="btn sm" data-hb>عُد إلى الصفحة</button></div>`);
   if(!bd)return toast(m?'جدّد الاشتراك ليعود التفاعل':'هذه الصفحة للمشتركين');bd.querySelector('[data-hb]').onclick=()=>bkPopClose();bd.querySelector('[data-gp]').onclick=()=>{bkPopClose(true);closePdf();go('pricing')}}
 async function tuLoad(id){if(TU[id])return TU[id];let d=null;
   if(sb){try{const r=await sb.rpc('get_tahsili',{p_subj:id});if(!r.error&&r.data&&r.data.data){d=r.data.data;TUM[id]=r.data.mode}
