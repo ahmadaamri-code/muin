@@ -531,11 +531,11 @@ body.noscroll{overflow:hidden}
 .xrh{display:flex;justify-content:space-between;font-size:12px;color:#5B6470;border-bottom:.5px solid #D5D9DE;padding-bottom:8px;margin-bottom:18px;font-family:"IBM Plex Sans Arabic",sans-serif}
 .xst{display:flex;align-items:baseline;gap:10px;font-size:22px;font-weight:700;padding-bottom:6px;border-bottom:1px solid #1A1D21;margin-bottom:12px;font-family:"IBM Plex Sans Arabic",sans-serif}.xst span{color:#C0571F;font-weight:500}.xst small{margin-inline-start:auto;font-size:13px;color:#5B6470;font-weight:400}
 .xintro ul{padding-inline-start:22px;margin-top:6px}.xintro li{margin-bottom:6px}
-.xqs{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;align-items:start}
+.xqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 30px;align-items:start}.xq{min-width:0}.xo span{min-width:0;overflow-wrap:anywhere}
 .xlv{grid-column:1/-1;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;color:#C0571F;font-size:14px;margin:14px 0 2px;border-bottom:.5px solid #E4E7EB;padding-bottom:3px}
 .xq{padding:10px 0 12px;border-bottom:.5px dashed #E4E7EB;scroll-margin-top:90px}.xq.open{grid-column:1/-1;background:#FBFAF6;border-radius:10px;padding:12px 14px;border:1px solid #E8E1CF}
 .xqt{display:flex;gap:8px}.xqt>b{color:#C0571F;font-family:"IBM Plex Sans Arabic",sans-serif;min-width:22px}
-.xos{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:6px 30px 0 0}.xos.four{grid-template-columns:repeat(4,auto);justify-content:start}.xos.one{grid-template-columns:1fr}
+.xos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;margin:6px 30px 0 0}.xos.four{display:flex;flex-wrap:wrap;gap:4px 14px}.xos.one{grid-template-columns:1fr}
 .xo{display:flex;gap:5px;align-items:baseline;text-align:start;padding:4px 8px;border-radius:8px;border:1.5px solid transparent;font:inherit;color:inherit;line-height:1.6;background:none}
 .xo i{font-style:normal;font-weight:700;color:#5B6470}.xo:not(:disabled):hover{background:#F3F0E6}.xo.pk{border-color:var(--navy);background:#E8F3EE}.xo.pk i{color:var(--navy)}
 .xo.ok{background:#E3F5EA;border-color:#16A36B}.xo.ok i{color:#16A36B}.xo.no{background:#FDE8E6;border-color:#E04848;text-decoration:line-through;text-decoration-color:rgba(224,72,72,.5)}.xo:disabled{cursor:default}
@@ -543,8 +543,11 @@ body.noscroll{overflow:hidden}
 .xsb{margin:8px 30px 0 0;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13.5px;font-weight:700;color:var(--navy);background:#EEF4F1;border-radius:20px;padding:5px 14px}.xsb:hover{background:#DDEBE3}
 .xsol{margin:10px 30px 0 0;padding:12px 14px;background:#fff;border-radius:10px;border:1px solid #E4E7EB;font-size:15.5px}.xsol h5{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;margin:10px 0 4px;color:var(--navy)}
 .xans{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px}.xans b{color:#16A36B}.xwhy{list-style:none;padding:0;margin:0}.xwhy li{padding:5px 8px;border-radius:8px;margin-bottom:3px}.xwhy li.ok{background:#E3F5EA}.xwhy li.no{background:#FDE8E6}.xwhy i{font-style:normal;font-weight:700}
-.xmln{margin-inline-start:6px}
-@media (max-width:720px){.xpage{padding:20px 16px 32px;font-size:15.5px}.xqs{grid-template-columns:1fr}.xos{margin-inline-start:0;margin-right:22px}.xos.four{grid-template-columns:1fr 1fr}.xbar{top:4px}.xclk{font-size:19px}.xcnt{font-size:12.5px}}
+.cact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.cact .bkln{margin:0!important}
+.cxm{display:flex;align-items:center;gap:12px;background:#FFC233;color:#13231C;border-radius:16px;padding:12px 20px;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.22);font-family:inherit}.cxm:hover{background:#FFD25E}
+.cxm svg{width:30px;height:30px;flex:none}.cxm span{display:flex;flex-direction:column;line-height:1.35}.cxm b{font-size:17px}.cxm small{font-size:12.5px;color:#3D4A43;font-weight:500}
+.bkln{background:#FFFFFF!important;color:#14372B!important;border:2px solid #FFC233!important;font-weight:700!important}.bkln svg{color:#C0571F}
+@media (max-width:900px){.xqs{grid-template-columns:minmax(0,1fr)}}@media (max-width:720px){.xpage{padding:20px 16px 32px;font-size:15.5px}.xos{margin-inline-start:0;margin-right:22px}.xbar{top:4px}.xclk{font-size:19px}.xcnt{font-size:12.5px}}
 #bkback{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:18px;z-index:55;display:flex;align-items:stretch;background:#14372B;color:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden;animation:bkin .25s ease-out}
 @keyframes bkin{from{transform:translateY(16px);opacity:0}}
 .bkbk{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;text-align:start}.bkbk svg{width:24px;height:24px;color:#F2C14E;flex:none}.bkbk span{display:flex;flex-direction:column;line-height:1.35}.bkbk b{font-size:14.5px}.bkbk small{font-size:12px;color:#BFD3CA}
@@ -580,7 +583,9 @@ body.noscroll{overflow:hidden}
 .rdpg{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap}
 .rdpg input{width:54px;text-align:center;border-radius:8px;border:2px solid transparent;padding:4px;font:inherit;font-size:15px;font-weight:700;color:#16201C;background:#fff}.rdpg input:focus{border-color:#F2C14E;outline:0}
 .rdhb.on{background:#F2C14E;color:#16201C;border-color:#F2C14E}.rdhb.on svg{fill:currentColor}
-.tcl{position:absolute;inset:0}.tce{position:absolute;border-radius:6px;cursor:pointer}.tce:hover,.tce:focus-visible{background:rgba(31,122,90,.12);box-shadow:inset 0 0 0 2px rgba(31,122,90,.55);outline:0}
+.tlk{position:absolute;border-radius:8px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(30,122,85,.35)}.tlk:hover,.tlk:focus-visible{background:rgba(30,122,85,.1);box-shadow:inset 0 0 0 2.5px #1E7A55;outline:0}
+.tlk span{position:absolute;top:-11px;left:12px;display:flex;align-items:center;gap:4px;background:#1E7A55;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:tlkp 2.4s ease-in-out infinite}.tlk span svg{width:14px;height:14px}
+@keyframes tlkp{50%{transform:translateY(-2px)}}.tcl{position:absolute;inset:0}.tce{position:absolute;border-radius:6px;cursor:pointer}.tce:hover,.tce:focus-visible{background:rgba(31,122,90,.12);box-shadow:inset 0 0 0 2px rgba(31,122,90,.55);outline:0}
 .tch{position:absolute;top:1.4%;left:50%;transform:translateX(-50%);background:#1F7A5A;color:#fff;font-size:max(11px,1.7cqw);font-weight:600;padding:.5cqw 1.6cqw;border-radius:99px;white-space:nowrap;pointer-events:none;z-index:2}
 .rdgo .btn.sec{width:100%}
 @media (max-width:640px){.rdtt{display:none}.rdnav button span,.rdhb span,.rdpg>span{display:none}.rdnav button,.rdhb{padding:6px}.pdfh{gap:6px;padding:8px 10px}.rdnav{gap:4px}.rdpg input{width:46px}}
@@ -928,6 +933,27 @@ body.r-home .notice{background:#FFF6EA;color:#7A4A12;border-color:#F6D7AE}
 .ckrow{display:flex;gap:8px;margin-top:12px}.ckrow input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
 .ckrow .btn{width:auto;flex:none;min-height:48px;padding:0 20px;font-size:15px}.ckm{margin-top:6px;min-height:1.4em}.okc{color:var(--ok)!important}
 .cpf{padding:6px 0 14px}.ntr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.ntr textarea{width:100%}.ntr select{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}.ntr.old{opacity:.6}.plf{padding:6px 0 12px}.pl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl2 .lbl{margin-top:8px}@media(max-width:560px){.pl2{grid-template-columns:1fr}}.cpf select{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}#cpx .vrow .row{margin-top:8px}#cpx .vrow .row .btn{min-height:40px;font-size:14px;width:auto;flex:none;padding:0 16px}.cpf .w{width:100%}
+/* واجهة الكتاب (تجربة، ?ui=book) */
+.bm-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:34px 0 26px}
+.bm-hero h1{font-size:40px;line-height:1.35;color:var(--navy)}.bm-hero h1 em{font-style:normal;color:#1F7A5A}
+.bm-hero p{font-size:17.5px;color:var(--soft);margin-top:12px;max-width:34em}
+.bm-steps{display:grid;gap:10px;margin-top:20px}.bm-steps li{list-style:none;display:flex;gap:12px;align-items:center;font-size:15.5px}
+.bm-steps li i{flex:none;width:30px;height:30px;border-radius:50%;background:#1B3A32;color:#FFC233;display:grid;place-items:center;font-style:normal;font-weight:700}
+.bm-stack{display:flex;justify-content:center;gap:16px}.bm-stack .bkc{width:170px}.bm-stack .bkc:last-child{transform:rotate(3deg) translateY(14px)}.bm-stack .bkc:first-child{transform:rotate(-3deg)}
+.bm-sec{padding:30px 0;border-top:2px dashed rgba(27,58,50,.16)}.bm-sec>h2{font-size:26px;color:var(--navy);margin-bottom:6px}.bm-sec>p.muted{margin-bottom:16px}
+.bm-books{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bm-b{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}.bm-b .bkc{width:130px;padding:12px 10px;align-self:flex-start}.bm-b>div:last-child{flex:1;min-width:0}.bm-b .bkc b{font-size:17px}.bm-b .bkc .bks{font-size:10.5px}
+.bm-b h3{font-size:20px;color:var(--navy)}.bm-b .muted{font-size:14px}
+.bm-pr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bm-pr span{border:1.5px solid #1F7A5A;border-radius:12px;padding:4px 12px;font-size:14px;color:#1F7A5A}.bm-pr span b{font-size:17px;color:var(--navy)}
+.bm-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bm-acts .btn{width:auto;flex:1 1 140px;max-width:240px}
+.bm-parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bm-parts button{text-align:right;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#FBFAF5}.bm-parts button:hover{border-color:#1F7A5A}
+.bm-parts b{display:block;font-size:14.5px}.bm-parts small{font-size:12px;color:var(--soft)}
+.bm-go{display:flex;align-items:center;gap:14px;background:#1B3A32;color:#fff;border-radius:18px;padding:16px 18px;margin-top:6px}
+.bm-go b{font-size:17px}.bm-go small{display:block;color:#CFE3D9;font-size:13.5px}.bm-go .btn{margin-inline-start:auto;background:#FFC233;color:#1B3A32}
+.bm-feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bm-feat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.bm-feat svg{width:26px;height:26px;color:#1F7A5A}.bm-feat h3{font-size:16.5px;margin:6px 0 4px}.bm-feat p{font-size:14px;color:var(--soft)}
+#uisw{position:fixed;bottom:14px;left:14px;z-index:60;background:#1B3A32;color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.2)}#uisw button{color:#FFC233;text-decoration:underline;margin-inline-start:6px}
+@media (max-width:760px){.bm-hero{grid-template-columns:1fr}.bm-hero h1{font-size:30px}.bm-stack .bkc{width:120px}.bm-books,.bm-feat{grid-template-columns:1fr}.bm-b{flex-direction:column;align-items:center;text-align:center}.bm-b>div:last-child{width:100%}.bm-pr,.bm-acts{justify-content:center}.bm-go{flex-wrap:wrap}.bm-go .btn{margin:0;width:100%}}
 </style>
 </head>
 <body>
@@ -1290,14 +1316,14 @@ function renderAcct(){const a=$('#acct');if(!a)return;
     $('#ub').onclick=e=>{e.stopPropagation();$('#umenu').classList.toggle('open')};
     if($('#mAdm'))$('#mAdm').onclick=()=>go('admin');$('#mOut').onclick=logout;
     if($('#ownb'))$('#ownb').onclick=()=>{if(isPrev()){setPrev(false);admTab='st';go('admin')}else{setPrev(true);go('courses')}}}
-  else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">ابدأ التشخيص</button>`,
-    $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>go('pickDiag')}
+  else a.innerHTML=`<button class="hbtn" id="hIn">تسجيل الدخول</button><button class="hbtn acc" id="hUp">${UI_BOOK?'أنشئ حسابًا':'ابدأ التشخيص'}</button>`,
+    $('#hIn').onclick=()=>{loginMode='in';go('login')},$('#hUp').onclick=()=>UI_BOOK?(loginMode='up',go('login')):go('pickDiag')}
 document.addEventListener('click',e=>{if(!e.target.closest('#acct'))closeMenu()});
 const QROUTES=['dash','plan','setup','learn','unit','strat','strats','train']; // صفحات القدرات التي يظهر فيها شريط الدورة
-const GOF={texam:'courses',admin:'admin',home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing',checkout:'pricing',store:'store'};
+const GOF={profile:'profile',texam:'courses',admin:'admin',home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing',checkout:'pricing',store:'store'};
 QROUTES.concat(['lesson','practice']).forEach(r=>GOF[r]='courses');
 function renderGnav(r){const g=$('#gnav');if(!g)return;
-  const L=IS_ADMIN?(isPrev()?[['home','home','الرئيسية'],['courses','book','البرامج'],['store','bag','المتجر']]:[['admin','chart','لوحة المالك'],['home','home','الواجهة']]):S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['board','board','لوحتي'],['store','bag','المتجر']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات'],['store','bag','المتجر']];
+  const L=UI_BOOK&&!(IS_ADMIN&&!isPrev())?(S.user?[['home','book','مكتبتي'],['courses','train','التدريب'],['profile','user','حسابي']]:[['home','book','الكتب']]):IS_ADMIN?(isPrev()?[['home','home','الرئيسية'],['courses','book','البرامج'],['store','bag','المتجر']]:[['admin','chart','لوحة المالك'],['home','home','الواجهة']]):S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['board','board','لوحتي'],['store','bag','المتجر']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات'],['store','bag','المتجر']];
   g.classList.toggle('gv',!S.user);
   g.innerHTML=L.map(([x,i,t])=>`<button data-go="${x}"${GOF[r]===x?' class="on" aria-current="page"':''}>${IC[i]}<span>${t}</span></button>`).join('')}
 function secLabel(){return`<span class="ci">${IC.bolt}</span><span>القدرات العامة</span><div class="ssw" role="group" aria-label="القسم">${['q','v'].map(k=>`<button data-sec="${k}"${SEC===k?' class="on"':''}>${SECS[k].name}</button>`).join('')}</div>`}
@@ -1424,7 +1450,44 @@ function homeBooksHTML(){return`<div class="bh-say2"><h2>كتب مُعين</h2><
     <div class="row mt8"><button class="btn${own?'':' sec'}" data-hb="${esc(b.id)}">${bkResume(b)?'تابع القراءة':own?'اقرأ الكتاب':'تصفّح العينة'}</button>${own?'':'<button class="btn" data-go="store">اشترِ</button>'}</div></div></div>`}).join('')}</div>
   <p class="mt12 hbp">النسخ المطبوعة قريبًا. <button class="linkb" data-go="store">أبلغني حين تتوفر</button></p>`}
 function bindHomeBooks(){bookCovers();app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(!b)return;const r=bkResume(b);r?openBook(b.id,r.p.id,r.r.l):openBook(b.id,(b.parts[0]||{}).id)})}
+/* ---------- واجهة الكتاب (تجربة): ?ui=book تشغّلها، و?ui=old ترجع للقديمة. الافتراضي القديمة، والكود القديم لم يُمس ---------- */
+let UI_BOOK=(()=>{try{const q=new URLSearchParams(location.search).get('ui');if(q==='book')localStorage.setItem('muin_ui','book');if(q==='old')localStorage.removeItem('muin_ui');return localStorage.getItem('muin_ui')==='book'}catch(e){return false}})();
+function setUI(b){try{b?localStorage.setItem('muin_ui','book'):localStorage.removeItem('muin_ui')}catch(e){}UI_BOOK=b;history.replaceState(null,'',location.pathname+location.hash);uiBadge();go('home')}
+function uiBadge(){let b=$('#uisw');if(!UI_BOOK){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='uisw';document.body.appendChild(b)}
+  b.innerHTML='تجربة واجهة الكتاب<button id="uiold">ارجع للواجهة القديمة</button>';$('#uiold').onclick=()=>setUI(false)}
+const BM_PR=[[3500,'شهر'],[7900,'٣ أشهر']];
+const bmPrice=()=>`<div class="bm-pr">${BM_PR.map(([h,t])=>`<span><b>${money(h)}</b> ريالًا · ${t}</span>`).join('')}</div>`;
+function bmBook(b,me){const own=ownsBook(b.id),P=b.parts||[],pages=P.reduce((a,p)=>a+(p.pages||0),0),r=bkResume(b);
+  const pct=p=>{const x=bkProg(b,p);return x&&p.pages?Math.max(3,Math.round(100*x.m/p.pages)):0};
+  return`<div class="bm-b">${bookCover(b)}<div><h3>${esc(b.title)}</h3><p class="muted">كتاب إلكتروني تفاعلي · ${P.map(p=>esc(p.t)).join(' · ')}${pages?' · '+AD(pages)+' صفحة':''}</p>
+   ${own?'':bmPrice()}
+   ${r&&r.p.pages?`<p class="hbr mt8"><i class="bkpc"><i style="width:${pct(r.p)}%"></i></i>وصلت إلى صفحة ${AD(r.r.l)} في ${esc(r.p.t)}</p>`:''}
+   <div class="bm-acts"><button class="btn" data-hb="${esc(b.id)}">${r?'تابع من صفحة '+AD(r.r.l):own?'ابدأ القراءة':'تصفّح العينة'}</button>${own?'':`<button class="btn sec" data-buy="${esc(b.id)}">اشترك</button>`}</div><div data-bn="${esc(b.id)}"></div>
+   ${me&&P.length>1?`<div class="bm-parts">${P.map(p=>{const x=pct(p);return`<button data-rd="${esc(b.id)}" data-pt="${esc(p.id)}"><b>${esc(p.t)}</b>${x?`<i class="bkpc"><i style="width:${x}%"></i></i>`:''}<small>${x?'قرأت '+AD(x)+'٪':own?'لم تبدأ بعد':'العينة'}</small></button>`}).join('')}</div>`:''}</div></div>`}
+function bookHome(){const me=!!S.user;
+  const draw=()=>{app.innerHTML=me?`<section class="bm-sec" style="border:0;padding-top:20px"><h1 style="font-size:30px;color:var(--navy)">مكتبتي</h1><p class="muted">أهلًا ${esc(S.user.name||'')}. افتح كتابك وتابع من حيث توقفت؛ وكل شرح وتجربة واختبار تصل إليه من صفحاته.</p></section>
+     <section class="bm-books">${BOOKS.map(b=>bmBook(b,true)).join('')}</section>
+     <section class="bm-sec mt16"><div class="bm-go">${IC.train}<div><b>التدريب والاختبارات</b><small>تشخيصك وخطتك ودروس كل وحدة واختباراتها، مرتبة كما في الكتاب.</small></div><button class="btn" data-go="courses">افتح</button></div></section>`
+   :`<section class="bm-hero"><div><h1>كتاب إلكتروني <em>تفاعلي</em><br>يشرح ويدرّبك ويختبرك.</h1>
+     <p>تقرأ الشرح في صفحة الكتاب، ثم تضغط لتجرّب الفكرة بيدك، أو تشاهد الفيديو، أو تختبر نفسك على صفحة بشكل الكتاب نفسه بمؤقت وحل مفصّل.</p>
+     <ul class="bm-steps"><li><i>١</i>اقرأ الدرس في الكتاب.</li><li><i>٢</i>اضغط «جرّبها» لتحرّك الفكرة بيدك.</li><li><i>٣</i>اختبر نفسك، وشاهد الحل الموسّع لكل سؤال.</li></ul>
+     <div class="bm-acts mt16"><button class="btn" id="bmS">تصفّح العينة</button><button class="btn sec" id="bmIn">لدي حساب</button></div></div>
+     <div class="bm-stack">${BOOKS.slice(0,2).map(bookCover).join('')}</div></section>
+    <section class="bm-sec" id="bmB"><h2>الكتب</h2><p class="muted">اشتراك واحد لكل كتاب، يفتح الكتاب كله بشرحه وتجاربه واختباراته.</p><div class="bm-books">${BOOKS.map(b=>bmBook(b,false)).join('')}</div></section>
+    <section class="bm-sec"><h2>ماذا في الكتاب؟</h2><div class="bm-feat">
+     <div>${IC.book}<h3>شرح كامل بالأمثلة</h3><p>كل وحدة تبدأ بالفكرة، ثم أمثلة محلولة خطوة بخطوة.</p></div>
+     <div>${IC.play}<h3>تجربة وفيديو من الصفحة</h3><p>زر في الصفحة ينقلك إلى التجربة أو الفيديو، وزر يعيدك إلى الصفحة نفسها.</p></div>
+     <div>${IC.train}<h3>اختبار بشكل الكتاب</h3><p>مؤقت وتنبيه صوتي، ثم تظهر الإجابات مع الحل الموسّع والمبرر.</p></div></div></section>
+    <section class="bm-sec"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كيف أقرأ الكتاب؟','داخل الموقع على جوالك أو حاسبك، على جهازين. لا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.'],['ماذا يشمل الاشتراك؟','الكتاب كله، وكل ما تفتحه منه: الشرح التفاعلي والفيديو والاختبارات، طوال مدة الاشتراك.'],['هل أجرّب قبل أن أشترك؟','نعم. العينة مفتوحة: الغلاف والفهرس وأول ثلاث وحدات من كل جزء.'],['هل يوجد كتاب مطبوع؟','ليس الآن.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+   bookCovers();
+   app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(!b)return;const r=bkResume(b);r?openBook(b.id,r.p.id,r.r.l):openBook(b.id,(b.parts[0]||{}).id)});
+   app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.rd),p=b&&b.parts.find(k=>k.id===x.dataset.pt),r=b&&p&&bkProg(b,p);openBook(x.dataset.rd,x.dataset.pt,r&&r.l>1?r.l:undefined)});
+   app.querySelectorAll('[data-buy]').forEach(x=>x.onclick=()=>buyBook(x.dataset.buy));
+   if($('#bmS'))$('#bmS').onclick=()=>$('#bmB').scrollIntoView({behavior:'smooth'});
+   if($('#bmIn'))$('#bmIn').onclick=()=>{loginMode='in';go('login')}};
+  draw();uiBadge();loadBooks().then(()=>{if(route==='home'&&UI_BOOK)draw()})}
 function home(){ // الصفحة الرئيسية للموقع، للزائر وللطالب المسجّل
+  if(UI_BOOK)return bookHome();
     const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
    <div class="bh-say">
@@ -1642,7 +1705,7 @@ const bkLsName=(id,l)=>(id==='tahsili'?'الوحدة ':'الدرس ')+AD(l[1]);
 let BK_LS=false;
 async function bookLinks(){const els=[...app.querySelectorAll('[data-bkl]')];if(!els.length)return;if(!BK_LS){await loadBooks();BK_LS=true}
   els.forEach(el=>{if(!el.isConnected)return;const [b,pt,code]=el.dataset.bkl.split('|'),B=BOOKS.find(x=>x.id===b),Pp=B&&(B.parts||[]).find(x=>x.id===pt),l=Pp&&(Pp.ls||[]).find(x=>x[1]===code);if(!l)return;
-    el.outerHTML=`<button class="pdfb bkln" data-bko="${esc(b)}|${esc(pt)}|${l[0]}" title="${esc(B.title)}">${IC.book}${b==='tahsili'?'الوحدة':'الدرس'} في الكتاب</button>`});
+    el.outerHTML=`<button class="pdfb bkln" data-bko="${esc(b)}|${esc(pt)}|${l[0]}" title="${esc(B.title)}">${IC.book}العودة إلى الكتاب · صفحة ${AD(l[0]+(Pp.off||0))}</button>`});
   app.querySelectorAll('[data-bko]').forEach(x=>x.onclick=()=>{const [b,pt,n]=x.dataset.bko.split('|');openBook(b,pt,+n)})}
 async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)return;bkBack();const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
   closePdf();let own=ownsBook(id),dev=null;
@@ -1695,13 +1758,15 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     const toPart=async(k,n)=>{if(k===pi){api&&api.jump(n);return}await flush();pi=k;want=n;undo=[];curN=1;api=null;draw()};
     await loadNotes(p.id);if(!$('#pdfov'))return;
     const box=$('#pdfp'),pn=$('#bkpn'),busy={},TOC=p.toc||[],OFF=p.off||0;
+    /* مربعات «جرّبها بيدك في الموقع» في الشرح: زر فوق المربع يفتح الدرس نفسه في الموقع */
+    const LK=p.lk||[],lkL=n=>LK.filter(e=>e[0]===n).map(e=>`<button class="tlk" data-lk="${e[5]}|${e[6]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="جرّبها في الموقع: الوحدة ${AD(e[5])}، الدرس ${AD(e[6])}"><span>${rsv('hand')} اضغط لتجرّبها في الموقع</span></button>`).join('');
     const tocL=n=>{const E=TOC.filter(e=>e[0]===n);return E.length?`<div class="tcl"><span class="tch">اضغط أي موضوع لتنتقل إلى صفحته</span>${E.map(e=>`<button class="tce" data-to="${e[5]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="انتقل إلى صفحة ${AD(e[5]+OFF)}"></button>`).join('')}</div>`:''};
     const LS=p.ls||[],tah=id==='tahsili';
     const lsBar=n=>LS.filter(l=>l[0]===n).map(l=>`<div class="lsb"><span><b>${bkLsName(id,l)}</b> ${esc(l[2])}</span><button data-lsv="${esc(l[1])}">${rsv('play')}${tah?'ادرس الوحدة في مُعين':'شاهد الشرح'}</button>${tah?'':`<button data-lsq="${esc(l[1])}">${rsv('qz')}تدرّب على أسئلته</button>`}</div>`).join('');
     const devCard=dev&&!dev.ok?`<section class="card bkdev"><h3>كتابك مفتوح على جهازين</h3><p class="muted mt8">تقرأ النسخة الكاملة على جهازين على الأكثر، وهذا الجهاز (${esc(devLabel())}) يعرض العينة الآن. لتقرأ عليه، أزل أحد الجهازين. يمكنك استبدال جهاز مرة كل ٧ أيام.</p>
       <ul class="bkdl">${(dev.devices||[]).map(d=>`<li><div><b>${esc(d.label||'جهاز')}</b><span class="muted">آخر قراءة ${fdAr(d.seen)}</span></div><button class="btn sec" data-dvr="${esc(d.id)}">أزله واقرأ هنا</button></li>`).join('')}</ul>
       ${dev.next?`<p class="note mt8">استبدلت جهازًا قبل أيام، فيمكنك الاستبدال من جديد في ${fdAr(dev.next)}.</p>`:''}</section>`:'';
-    box.innerHTML=devCard+(N?Array.from({length:smp},(_,i)=>`${lsBar(i+1)}<div class="bkpg${(NOTES[i+1]||{}).bm?' bm':''}" data-n="${i+1}" style="aspect-ratio:${W}/${H}"><span class="bkld">${AD(i+1)}</span>${tocL(i+1)}<canvas class="ink" width="${W}" height="${H}"></canvas><div class="nts"></div></div>`).join('')
+    box.innerHTML=devCard+(N?Array.from({length:smp},(_,i)=>`${lsBar(i+1)}<div class="bkpg${(NOTES[i+1]||{}).bm?' bm':''}" data-n="${i+1}" style="aspect-ratio:${W}/${H}"><span class="bkld">${AD(i+1)}</span>${tocL(i+1)}${lkL(i+1)}<canvas class="ink" width="${W}" height="${H}"></canvas><div class="nts"></div></div>`).join('')
       +(!own&&N>smp?`<section class="card center bkend"><h3>انتهت العينة</h3><p class="muted mt8">في ${esc(p.t)} ${AD(N-smp)} صفحة أخرى، وفي الكتاب كله ${AD(P.reduce((a,x)=>a+(x.pages||0),0))} صفحة.</p><button class="btn mt12" id="bkbuy">اشترِ الكتاب · ${money(b.price_halalas)} ريالًا</button></section>`:'')
       :'<p class="muted center mt16">هذا الجزء يُضاف قريبًا.</p>');
     box.dataset.th=RD.th||'';
@@ -1839,6 +1904,8 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     pin_.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=+String(pin_.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');pin_.blur();if(v)jump(v-OFF)}else if(e.key==='Escape'){pin_.blur()}};
     pin_.onblur=()=>{pin_.value=AD(curN+OFF)};
     box.querySelectorAll('.tce').forEach(x=>x.onclick=()=>jump(+x.dataset.to));
+    box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l]=x.dataset.lk.split('|').map(Number);closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});
+      tuLoad(p.id).then(S0=>{const d=S0&&S0.units[u-1];if(d){const t=tuSt(d.id);t.st=5;t.li=l-1;save()}go('tunit',{c:'tahsili',id:p.id,u:u-1})})});
     const toggleBm=()=>{if(!pages.length)return;const d=pg(curN);if(d.bm)delete d.bm;else d.bm=1;const el=pages[curN-1];if(el)el.classList.toggle('bm',!!d.bm);touch(curN);bmSync();toast(d.bm?'وُضعت علامة على صفحة '+AD(curN+OFF):'أُزيلت العلامة')};
     bmb.onclick=toggleBm;bmb.hidden=pn.hidden=!pages.length;$('#rdnav').hidden=!pages.length;
     const tp=TOC.length?TOC[0][0]:0;
@@ -2647,7 +2714,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
       const inL=s===5&&st.li!=null&&d.learn&&d.learn[st.li];
       app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
-       ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p><span data-bkl="tahsili|${a.id}|${(a.u|0)+1}"></span> <button class="bkln xmln" id="xmgo">${rsv('clock')} اختبار الوحدة بصفحة الكتاب</button></div></section>
+       ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p><div class="cact"><button class="cxm" id="xmgo">${rsv('clock')}<span><b>ابدأ اختبار الوحدة</b><small>${AD(d.pr.length)} سؤالًا بمؤقت، بصفحة الكتاب نفسها</small></span></button><span data-bkl="tahsili|${a.id}|${(a.u|0)+1}"></span></div></div></section>
        <nav class="tsteps">${ORD.map((i,j)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(j+1)}</b>${TSTEPS[i]}</button>`).join('')}</nav>`}
        ${body}
        ${s===5&&st.li!=null?'':`<div class="row mt16">${pos>0?`<button class="btn sec" data-t="${ORD[pos-1]}">‹ ${TSTEPS[ORD[pos-1]]}</button>`:''}${pos<ORD.length-1?`<button class="btn" data-t="${ORD[pos+1]}">التالي: ${TSTEPS[ORD[pos+1]]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`}`;
@@ -2718,6 +2785,7 @@ function afterSignIn(){if(IS_ADMIN){intent=null;setPrev(false);return go('admin'
   if(intent&&intent.store){const intent0=intent,k=intent.store;intent=null;if(k==='print'){ROOT.wait=Object.assign({},ROOT.wait,{['print.'+(intent0.b||'tahsili')]:today()});save();toast('سنبلغك حين تتوفر النسخة المطبوعة')}return go('store')}
   if(intent&&intent.skip){const sec=intent.skip;intent=null;return skipSection(COURSES[0],COURSES[0].secs.find(x=>x.id===(sec==='v'?'verbal':'quant')))}
   if(intent){S.wait=S.wait||{};S.wait[intent.c+'.'+intent.s]=true;save();const ic=intent.c;intent=null;toast('سجّلناك في قائمة الانتظار، وسنبلغك عند الإطلاق');return go('course',{id:ic})}
+  if(UI_BOOK)return go('home');
   go(ready()?(S.planStart?'dash':'setup'):'diagIntro')}
 function login(){
   if(!sb){app.innerHTML=`<section class="card"><h2>ابدأ</h2><p class="muted mb8">تعذّر الاتصال بالخادم، فسيُحفظ تقدّمك في هذا الجهاز فقط.</p>
@@ -2796,7 +2864,7 @@ function privacy(){app.innerHTML=`<section class="card"><div class="lk">خصوص
    <div><b>${IC.home}</b><div><h3>الطلاب دون ١٨ سنة</h3><p>يسجّلون بعلم ولي الأمر.</p></div></div>
    <div><b>${IC.trash}</b><div><h3>بياناتك ملكك</h3><p>نحتفظ ببياناتك ما دام حسابك قائمًا. وتحذف حسابك وكل بياناته بنفسك من صفحة «ملفي» متى شئت، أو تطلب ذلك${CT.contact?` عبر <a href="mailto:${esc(CT.contact)}">${esc(CT.contact)}</a>`:' من بريدك المسجّل'}.</p></div></div>
   </div></section><button class="btn sec" id="bk">رجوع</button>`;
-  $('#bk').onclick=()=>go(S.user&&ready()?'dash':'home')}
+  $('#bk').onclick=()=>go(S.user&&ready()&&!UI_BOOK?'dash':'home')}
 function howto(){app.innerHTML=`<section class="card"><h2 class="mb8">كيف يعمل مُعين؟</h2>${howtoHTML()}</section><button class="btn" data-go="plan">إلى خطتي</button>`}
 
 /* ---------- diagnostic ---------- */
@@ -3584,7 +3652,7 @@ function resume(){ // reload keeps the student on the page they were on (same ta
   let L=null;try{L=JSON.parse(sessionStorage.getItem('muin_last')||'null')}catch(e){}
   if(L&&L.r&&!window.NEED_NICK&&location.hash!=='#admin'&&!(IS_ADMIN&&!isPrev())&&!NOKEEP.includes(L.r)&&(OPEN_ROUTES.includes(L.r)||(S.user&&ready())))try{return go(L.r,L.arg||undefined)}catch(e){}
   start()}
-function start(){if(location.hash==='#admin'||IS_ADMIN&&!isPrev())return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&ready()?'dash':'home')}
+function start(){if(location.hash==='#admin'||IS_ADMIN&&!isPrev())return go('admin');if(window.NEED_NICK)return go('nick');go(S.user&&ready()&&!UI_BOOK?'dash':'home')}
 (async()=>{
   if(sb){try{const {data}=await sb.from('content').select('data').eq('id',1).maybeSingle();if(data)mergeCT(data.data)}catch(e){}
     await loadPlans();
