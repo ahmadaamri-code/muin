@@ -979,18 +979,24 @@ body.bwin #app{padding-top:0}
 .ctry{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0 6px}.ctry span{font-size:14px;color:#55635c}.ctry button{min-height:40px;padding:4px 14px;border-radius:20px;border:1.5px solid #cfd8d3;background:#fff;font:600 16px system-ui}.ctry button.on{border-color:#1E7A55;background:#EAF5EF}
 .cst{min-height:2em;margin-top:8px;font-size:16px;line-height:1.9}.cst .cl{text-align:center}.cst p{margin:4px 0}.cst .y{color:#1E8E5A}.cst .n{color:#B23A30}.cnote{font-size:12.5px;color:#7a8781;text-align:center;margin-top:8px}
 .mxs{margin:6px 0 12px;padding:14px 12px 10px;border-radius:14px;background:#1B3A32;color:#fff}
-.mxst{position:relative;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.mxl{font:600 clamp(20px,4.6vw,30px)/1.3 Plex,system-ui;white-space:nowrap;min-height:1.4em;text-align:center}
-.mxl .mt,.mxst .gone{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,color .6s}
-.mxl .op,.mxchip .op{margin:0 .22em}.mxl .nw{color:#FFC93C}
-.mxst .gone{position:absolute;font:600 clamp(20px,4.6vw,30px)/1.3 Plex,system-ui;color:#ff9a8a;pointer-events:none}
-.mxchip{font:600 18px/1.3 Plex,system-ui;color:#1B3A32;background:#FFC93C;border-radius:10px;padding:2px 10px;margin-bottom:10px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s;white-space:nowrap}
-.mxchip.in{opacity:1;transform:none}
-.mxsay{min-height:1.7em;margin-top:10px;text-align:center;font-size:16px;color:#d8ebe2;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}.mxsay.in{opacity:1;transform:none}
+.mxst{position:relative;display:flex;flex-direction:column;align-items:center}
+.mxls{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}
+.mxrow{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;opacity:.62;transition:opacity .4s,background .4s}
+.mxrow.cur{opacity:1;background:rgba(255,255,255,.07)}
+.mxn{width:24px;height:24px;border-radius:50%;background:#2f5a4c;color:#d8ebe2;font-size:13px;display:grid;place-items:center}.mxrow.cur .mxn{background:#FFC93C;color:#1B3A32}
+.mxe{font:600 clamp(17px,3.6vw,23px)/1.35 Plex,system-ui;white-space:nowrap;text-align:left}
+.mxw{font-size:15px;line-height:1.6;color:#d8ebe2;transition:opacity .45s}.mxw bdi{color:#fff}
+.mxe .mt{display:inline-block;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,color .6s}
+.mxe .op,.mxchip .op{margin:0 .2em}.mxe .nw{color:#FFC93C}.mxe .bd{color:#ff8f7d;text-decoration:underline wavy #ff8f7d;text-underline-offset:5px}
+.mxrow.bad{background:rgba(255,120,100,.13)}.mxrow.bad .mxn{background:#C2493A;color:#fff}.mxrow.good .mxn{background:#2EA66F;color:#fff}.mxrow.bad.cur{background:rgba(255,120,100,.2)}
+.xwb{display:inline-flex;margin:6px 0 0;margin-inline-start:8px;padding:3px 12px;border-radius:999px;border:1.5px solid #C2493A;background:#fff;color:#C2493A;font-size:13px;font-weight:700;cursor:pointer}.xwb.ok{border-color:#1E7A55;color:#1E7A55}.xwb.on{background:#fdecea}.xwb.ok.on{background:#EAF5EF}.mxs.sm{margin:10px 0 2px}
+.mxchip{font:600 18px/1.3 Plex,system-ui;color:#1B3A32;background:#FFC93C;border-radius:10px;padding:2px 10px;margin-bottom:8px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s;white-space:nowrap;height:0;overflow:hidden}
+.mxchip.in{opacity:1;transform:none;height:auto}
 .mxc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
 .mxc button{width:40px;height:40px;border-radius:50%;border:1.5px solid #6f9c8a;background:transparent;color:#fff;font-size:16px;cursor:pointer}
 .mxd{display:flex;gap:6px}.mxd i{width:10px;height:10px;border-radius:50%;background:#3e6458;cursor:pointer}.mxd i.d{background:#7fbfa3}.mxd i.c{background:#FFC93C}
-@media(prefers-reduced-motion:reduce){.mxl .mt,.mxchip,.mxsay{transition:none}}
+@media(max-width:560px){.mxrow{grid-template-columns:24px 1fr}.mxe{grid-column:2;grid-row:1}.mxw{grid-column:2;grid-row:2;font-size:14px}.mxn{grid-row:1}}
+@media(prefers-reduced-motion:reduce){.mxe .mt,.mxchip,.mxrow,.mxw{transition:none}}
 .plq{font-size:16px;line-height:1.8;margin-bottom:8px}.pln{display:inline-block;background:#EAF5EF;color:#1E7A55;border-radius:10px;padding:0 8px;font-size:13px;font-weight:700;margin-inline-end:4px}
 .plw{display:flex;justify-content:center}.plg{width:min(340px,100%);height:auto;background:#fff;border:1px solid #dfe5e2;border-radius:10px;touch-action:manipulation;cursor:crosshair}
 .plg .gr line{stroke:#e6ebe8;stroke-width:1}.plg .gr line.ax{stroke:#6b7b74;stroke-width:1.6}.plg .tk text{font:10px system-ui;fill:#7a8781;text-anchor:middle}
@@ -2012,32 +2018,38 @@ function mxsLCS(a,b){const n=a.length,m=b.length,L=Array.from({length:n+1},()=>n
   const M=new Array(m).fill(-1);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){M[j]=i;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return M}
 function mxsInit(){document.querySelectorAll('.mxs:not(.on)').forEach(el=>{el.classList.add('on');let A;try{A=JSON.parse(el.dataset.a)}catch(e){return}
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.innerHTML=`<div class="mxst"><div class="mxchip" dir="ltr"></div><div class="mxl" dir="ltr"></div></div><div class="mxsay" aria-live="polite"></div>
-    <div class="mxc"><button class="mxp" aria-label="إيقاف">⏸</button><span class="mxd">${A.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</span><button class="mxr" aria-label="من البداية">↻</button></div>`;
-  const st=el.querySelector('.mxst'),L=el.querySelector('.mxl'),chip=el.querySelector('.mxchip'),say=el.querySelector('.mxsay'),pb=el.querySelector('.mxp');
-  let k=-1,tm=null,run=true;
-  const show=(n)=>{const [e,sy,mv]=A[n];const old=[...L.children],oT=old.map(x=>x.textContent),sr=st.getBoundingClientRect(),oR=old.map(x=>x.getBoundingClientRect());
-    const go=()=>{L.innerHTML=mxsHTML(e);const nw=[...L.children],M=mxsLCS(oT,nw.map(x=>x.textContent)),cr=chip.getBoundingClientRect();
-      const used=new Set(M.filter(x=>x>=0));
-      if(!RM){old.forEach((o,i)=>{if(used.has(i))return;const g=o.cloneNode(true),r=oR[i];g.className+=' gone';g.style.left=(r.left-sr.left)+'px';g.style.top=(r.top-sr.top)+'px';st.appendChild(g);
-          requestAnimationFrame(()=>{g.style.opacity=0;g.style.transform='translateY(14px) scale(.6)'});setTimeout(()=>g.remove(),650)});
-        nw.forEach((t,j)=>{const r=t.getBoundingClientRect();let dx,dy;
-          if(M[j]>=0){const o=oR[M[j]];dx=o.left-r.left;dy=o.top-r.top;if(!dx&&!dy)return}
-          else if(mv&&chip.classList.contains('in')){dx=cr.left+cr.width/2-r.left-r.width/2;dy=cr.top-r.top;t.classList.add('nw')}
-          else{dx=0;dy=-22;t.style.opacity=0;t.classList.add('nw')}
-          t.style.transition='none';t.style.transform=`translate(${dx}px,${dy}px)`;void t.offsetWidth;
-          t.style.transition='';t.style.transform='';t.style.opacity=''});}
-      else nw.forEach((t,j)=>{if(M[j]<0)t.classList.add('nw')});
-      chip.classList.remove('in');setTimeout(()=>nw.forEach(t=>t.classList.remove('nw')),1400)};
-    say.textContent=sy||'';say.classList.remove('in');void say.offsetWidth;say.classList.add('in');
-    el.querySelectorAll('.mxd i').forEach((d,j)=>d.className=j<n?'d':j===n?'c':'');
-    if(mv&&!RM&&old.length){chip.innerHTML=mxsHTML(mv);chip.classList.add('in');setTimeout(go,700)}else go()};
-  const next=()=>{clearTimeout(tm);if(k+1>=A.length){run=false;pb.textContent='▶';pb.setAttribute('aria-label','تشغيل');return}k++;show(k);
-    if(run)tm=setTimeout(next,2200+Math.min(2400,(A[k][1]||'').length*45)+(A[k][2]?700:0))};
-  pb.onclick=()=>{if(run){run=false;clearTimeout(tm);pb.textContent='▶';pb.setAttribute('aria-label','تشغيل')}else{run=true;pb.textContent='⏸';pb.setAttribute('aria-label','إيقاف');if(k+1>=A.length){k=-1;L.innerHTML=''}next()}};
-  el.querySelector('.mxr').onclick=()=>{clearTimeout(tm);k=-1;L.innerHTML='';run=true;pb.textContent='⏸';next()};
-  el.querySelectorAll('.mxd i').forEach(d=>d.onclick=()=>{clearTimeout(tm);run=false;pb.textContent='▶';const n=+d.dataset.k;if(n<k){L.innerHTML=mxsHTML(A[Math.max(0,n-1)][0])}k=n;show(n)});
+  el.innerHTML=`<div class="mxst"><div class="mxchip" dir="ltr"></div><ol class="mxls"></ol></div>
+    <div class="mxc"><button class="mxp" aria-label="إيقاف">⏸</button><span class="mxd">${A.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</span><button class="mxrp" aria-label="من البداية">↻</button></div>`;
+  const ls=el.querySelector('.mxls'),chip=el.querySelector('.mxchip'),pb=el.querySelector('.mxp');let k=-1,tm=null,run=true;
+  const row=n=>{const [e,sy,,fl]=A[n],li=document.createElement('li');li.className='mxrow'+(fl==='x'?' bad':fl==='ok'?' good':'');li.innerHTML=`<span class="mxn">${fl==='x'?'✗':fl==='ok'?'✓':AD(n+1)}</span><span class="mxw">${tx(sy||'')}</span><span class="mxe" dir="ltr">${mxsHTML(e)}</span>`;return li};
+  const mark=n=>{[...ls.children].forEach((r,j)=>r.classList.toggle('cur',j===n));el.querySelectorAll('.mxd i').forEach((d,j)=>d.className=j<n?'d':j===n?'c':'')};
+  const show=(n,anim=true)=>{const mv=A[n][2],prev=ls.lastElementChild,pS=prev?[...prev.querySelectorAll('.mxe .mt')]:[],pR=pS.map(x=>x.getBoundingClientRect());
+    const go=()=>{const li=row(n);ls.appendChild(li);mark(n);const BAD=A[n][3]==='x',NC='nw',nw=[...li.querySelectorAll('.mxe .mt')],M=mxsLCS(pS.map(x=>x.textContent),nw.map(x=>x.textContent)),cr=chip.getBoundingClientRect(),fromChip=chip.classList.contains('in');
+      const w=li.querySelector('.mxw');
+      if(anim&&!RM){nw.forEach((t,j)=>{const r=t.getBoundingClientRect();let dx,dy;
+          if(M[j]>=0){const o=pR[M[j]];dx=o.left-r.left;dy=o.top-r.top}
+          else if(mv&&fromChip){dx=cr.left+cr.width/2-r.left-r.width/2;dy=cr.top-r.top;t.classList.add(NC)}
+          else{dx=0;dy=-16;t.style.opacity=0;t.classList.add(NC)}
+          t.style.transition='none';t.style.transform=`translate(${dx}px,${dy}px)`;void t.offsetWidth;t.style.transition='';t.style.transform='';t.style.opacity=''});
+        w.style.opacity=0;setTimeout(()=>{w.style.opacity=''},450)}
+      else nw.forEach((t,j)=>{if(M[j]<0&&n)t.classList.add(NC)});
+      if(!n)nw.forEach(t=>t.classList.remove('nw'));
+      if(BAD){nw.forEach(t=>t.classList.remove('nw'));const nx=A[n+1]?mxsTok(A[n+1][0]):null;if(nx){const M2=mxsLCS(nx,nw.map(x=>x.textContent));setTimeout(()=>nw.forEach((t,j)=>{if(M2[j]<0)t.classList.add('bd')}),RM?0:650)}}chip.classList.remove('in');setTimeout(()=>nw.forEach(t=>t.classList.remove('nw')),1600);
+      li.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})};
+    if(mv&&anim&&!RM&&prev){chip.innerHTML=mxsHTML(mv);chip.classList.add('in');setTimeout(go,700)}else go()};
+  const stop=()=>{run=false;clearTimeout(tm);pb.textContent='▶';pb.setAttribute('aria-label','تشغيل')};
+  const next=()=>{clearTimeout(tm);if(k+1>=A.length){stop();return}k++;show(k);if(run)tm=setTimeout(next,2300+Math.min(2600,(A[k][1]||'').length*50)+(A[k][2]?700:0))};
+  const reset=()=>{clearTimeout(tm);k=-1;ls.innerHTML='';chip.classList.remove('in')};
+  pb.onclick=()=>{if(run)stop();else{run=true;pb.textContent='⏸';pb.setAttribute('aria-label','إيقاف');if(k+1>=A.length)reset();next()}};
+  el.querySelector('.mxrp').onclick=()=>{reset();run=true;pb.textContent='⏸';next()};
+  el.querySelectorAll('.mxd i').forEach(d=>d.onclick=()=>{stop();const n=+d.dataset.k;reset();for(let j=0;j<n;j++)show(j,false);k=n;show(n)});
   next()})}
+function mxsWrong(q,j){if(q.wanim&&q.wanim[j])return q.wanim[j];const A=q.anim;if(!A||A.length<2||j===q.a)return null;const o=String(q.o[j]),oa=String(q.o[q.a]);
+  if(/[؀-ۿ]/.test(o)||/[؀-ۿ]/.test(oa))return null;const last=A[A.length-1][0],qi=last.indexOf(' = '),pre=last.endsWith(oa)&&qi>=0?last.slice(0,qi+3):'';
+  const w=Array.isArray(q.why)?q.why[j]:'';return[A[0],[pre+o,'هنا الخطأ: '+(w||''),null,'x'],[pre+oa,'الصحيح.',null,'ok']]}
+const xwBtn=(q,j)=>{if(j===q.a)return(q.anim||[]).length>1?`<button class="xwb ok" data-a="${esc(JSON.stringify(q.anim))}">▶ شاهد الحل</button>`:'';const W=mxsWrong(q,j);return W?`<button class="xwb" data-a="${esc(JSON.stringify(W))}">▶ أين الخطأ؟</button>`:''};
+document.addEventListener('click',e=>{const b=e.target.closest('.xwb');if(!b)return;const li=b.closest('li'),old=li.querySelector('.mxs');if(old){old.remove();b.classList.remove('on');return}
+  const m=document.createElement('div');m.className='mxs sm';m.dataset.a=b.dataset.a;li.appendChild(m);b.classList.add('on');mxsInit()});
 const mxsBox=q=>(q.anim||[]).length>1?`<h5>شاهد الحل خطوة خطوة</h5><div class="mxs" data-a="${esc(JSON.stringify(q.anim))}"></div>${(setTimeout(mxsInit,60),'')}`:'';
 /* ضعها بيدك: سؤال «إلى أين تنتقل النقطة؟» يُجاب بوضع النقطة على الشبكة لا بتخيّلها. c={x,y,base,pts,tasks:[{ask,t,f,miss:[[x,y,سبب]],say}]} */
 function ptPop(from,c){const T=(c.tasks||[c]).map(t=>Object.assign({},t)),f=mxFmt,st=c.step||1;let ti=0,miss=0;
@@ -2139,7 +2151,7 @@ function hsExplain(d,q,pick,l){const why=q.why,arr=Array.isArray(why);
   return`<div class="bpq">${q.q?`<div>${tx(q.q)}</div>`:''}${q.given?`<ol class="mt8">${q.given.map(x=>`<li>${tx(x)}</li>`).join('')}</ol><div class="mt8">${tx(q.ask||'')}</div>`:''}</div>
    <div class="bpa"><span class="y">الصحيحة: (${LET[q.a]}) ${tx(q.o[q.a])}</span>${pick!=null&&pick!==q.a?`<span class="n">اخترت: (${LET[pick]}) ${tx(q.o[pick])}</span>`:''}</div>
    ${mxsBox(q)}${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(typeof x==='string'?x:x.x)}</li>`).join('')}</ol>`:''}
-   ${arr?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===pick?'no':''}"><i>${LET[j]})</i>${tx(why[j]||'')}</li>`).join('')}</ul>`:why?`<h5>الحل والمبرر</h5><p>${tx(why)}</p>`:''}
+   ${arr?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===pick?'no':''}"><i>${LET[j]})</i>${tx(why[j]||'')}${xwBtn(q,j)}</li>`).join('')}</ul>`:why?`<h5>الحل والمبرر</h5><p>${tx(why)}</p>`:''}
    ${(q.show||[]).length&&l?`<h5>انظر</h5>${q.show.map(b=>lBlock(b,'bp',{},l)).join('')}`:''}`}
 /* التفاعل داخل الكتاب: لوحة تُفتح تحت الصفحة مباشرة، فيها الفيديو أو الخطوة الحركية أو التمارين، ويبقى الطالب في الكتاب.
    الضغطة الثانية على المربع نفسه تغلقها */
@@ -3242,7 +3254,7 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
     const sol=k=>{const q=Q[k].q,why=q.why,p=X.p[Q[k].i];
       return`<div class="xsol"><div class="xans">الإجابة الصحيحة: <b>(${LET[q.a]}) ${tx(q.o[q.a])}</b>${p==null?' · لم تُجب عن هذا السؤال':p===q.a?' · إجابتك صحيحة':` · اخترت (${LET[p]})`}</div>
         ${mxsBox(q)}${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}
-        ${Array.isArray(why)?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===p?'no':''}"><i>${LET[j]})</i> ${tx(why[j]||'')}</li>`).join('')}</ul>`
+        ${Array.isArray(why)?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===p?'no':''}"><i>${LET[j]})</i> ${tx(why[j]||'')}${xwBtn(q,j)}</li>`).join('')}</ul>`
           :`<h5>الحل والمبرر</h5><p>${tx(why||'')}</p>`}
         ${q.vid?`<div class="vid mt8"><video data-lv="${esc(q.vid)}" controls preload="none" playsinline controlslist="nodownload"></video></div>`:''}</div>`};
     const draw=()=>{const fin=!!X.fin,ans=Object.keys(X.p).length,ok=Q.filter(o=>X.p[o.i]===o.q.a).length,pc=Math.round(100*ok/Q.length);
