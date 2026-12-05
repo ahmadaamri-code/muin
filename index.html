@@ -978,6 +978,19 @@ body.bwin #app{padding-top:0}
 .ckeys button.red{background:linear-gradient(#f08a5d,#d8643a);color:#fff;box-shadow:0 3px 0 #9b4426;font-size:14px}.ckeys button.eq{background:linear-gradient(#5aa9e6,#3a86c8);color:#fff;box-shadow:0 3px 0 #255d8c}.ckeys .w2{grid-column:span 2}.ckeys .w4{grid-column:span 4}
 .ctry{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0 6px}.ctry span{font-size:14px;color:#55635c}.ctry button{min-height:40px;padding:4px 14px;border-radius:20px;border:1.5px solid #cfd8d3;background:#fff;font:600 16px system-ui}.ctry button.on{border-color:#1E7A55;background:#EAF5EF}
 .cst{min-height:2em;margin-top:8px;font-size:16px;line-height:1.9}.cst .cl{text-align:center}.cst p{margin:4px 0}.cst .y{color:#1E8E5A}.cst .n{color:#B23A30}.cnote{font-size:12.5px;color:#7a8781;text-align:center;margin-top:8px}
+.mxs{margin:6px 0 12px;padding:14px 12px 10px;border-radius:14px;background:#1B3A32;color:#fff}
+.mxst{position:relative;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.mxl{font:600 clamp(20px,4.6vw,30px)/1.3 Plex,system-ui;white-space:nowrap;min-height:1.4em;text-align:center}
+.mxl .mt,.mxst .gone{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,color .6s}
+.mxl .op,.mxchip .op{margin:0 .22em}.mxl .nw{color:#FFC93C}
+.mxst .gone{position:absolute;font:600 clamp(20px,4.6vw,30px)/1.3 Plex,system-ui;color:#ff9a8a;pointer-events:none}
+.mxchip{font:600 18px/1.3 Plex,system-ui;color:#1B3A32;background:#FFC93C;border-radius:10px;padding:2px 10px;margin-bottom:10px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s;white-space:nowrap}
+.mxchip.in{opacity:1;transform:none}
+.mxsay{min-height:1.7em;margin-top:10px;text-align:center;font-size:16px;color:#d8ebe2;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}.mxsay.in{opacity:1;transform:none}
+.mxc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.mxc button{width:40px;height:40px;border-radius:50%;border:1.5px solid #6f9c8a;background:transparent;color:#fff;font-size:16px;cursor:pointer}
+.mxd{display:flex;gap:6px}.mxd i{width:10px;height:10px;border-radius:50%;background:#3e6458;cursor:pointer}.mxd i.d{background:#7fbfa3}.mxd i.c{background:#FFC93C}
+@media(prefers-reduced-motion:reduce){.mxl .mt,.mxchip,.mxsay{transition:none}}
 .plq{font-size:16px;line-height:1.8;margin-bottom:8px}.pln{display:inline-block;background:#EAF5EF;color:#1E7A55;border-radius:10px;padding:0 8px;font-size:13px;font-weight:700;margin-inline-end:4px}
 .plw{display:flex;justify-content:center}.plg{width:min(340px,100%);height:auto;background:#fff;border:1px solid #dfe5e2;border-radius:10px;touch-action:manipulation;cursor:crosshair}
 .plg .gr line{stroke:#e6ebe8;stroke-width:1}.plg .gr line.ax{stroke:#6b7b74;stroke-width:1.6}.plg .tk text{font:10px system-ui;fill:#7a8781;text-anchor:middle}
@@ -1989,6 +2002,43 @@ function placePop(from,b){const fn=b.fn||'sq',D={};for(const n in (b.p||{}))D[n]
     else if(e.target.closest('[data-hb]'))bkPopClose();
     else if(e.target.closest('[data-plx]'))bd.innerHTML=`<div class="plx">${T.map((t,k)=>`<p><b>${AD(k+1)}.</b> <bdi dir="ltr">${plEq(fn,t.P)}</bdi> ← <bdi dir="ltr">(${tgt(t.P).map(mxFmt).join(', ')})</bdi>. ${tx(t.say||'')}</p>`).join('')}<p class="mt8"><b>القاعدة:</b> ${vx?'في <bdi dir="ltr">y = a(x − h)² + k</bdi> الرأس <bdi dir="ltr">(h, k)</bdi>: ما داخل القوس يحرّك أفقيًا بعكس إشارته، وما خارجه يحرّك رأسيًا بإشارته نفسها.':'في <bdi dir="ltr">y = a·x²</bdi> كل مخرج يُضرب في a: أكبر من 1 تمدد، وبين 0 و1 تضييق، والسالب يقلب المنحنى.'}</p></div>`});
   draw()}
+/* الحل يتحرك: خطوات q.anim = [[تعبير، جملة، مقطع يطير؟]]. الرموز المشتركة بين خطوتين تنزلق إلى مكانها الجديد،
+   والجديدة تنزل (أو تطير من المقطع إلى مكانها، مثل (x + 1) تدخل مكان x)، والمحذوفة تتلاشى */
+const mxsTok=e=>String(e).match(/\d+(?:\.\d+)?|f⁻¹|⁻¹|[a-zA-Z]|[^\s]/g)||[];
+const MXOP=new Set(['=','+','−','×','÷','≥','≤','≠','<','>','→','⟹',',','±']);
+function mxsHTML(e){let prev='';return mxsTok(e).map(t=>{const op=MXOP.has(t)&&!(t==='−'&&(prev===''||prev==='('||MXOP.has(prev)));prev=t;return`<span class="mt${op?' op':''}">${esc(t)}</span>`}).join('')}
+function mxsLCS(a,b){const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const M=new Array(m).fill(-1);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){M[j]=i;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return M}
+function mxsInit(){document.querySelectorAll('.mxs:not(.on)').forEach(el=>{el.classList.add('on');let A;try{A=JSON.parse(el.dataset.a)}catch(e){return}
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.innerHTML=`<div class="mxst"><div class="mxchip" dir="ltr"></div><div class="mxl" dir="ltr"></div></div><div class="mxsay" aria-live="polite"></div>
+    <div class="mxc"><button class="mxp" aria-label="إيقاف">⏸</button><span class="mxd">${A.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</span><button class="mxr" aria-label="من البداية">↻</button></div>`;
+  const st=el.querySelector('.mxst'),L=el.querySelector('.mxl'),chip=el.querySelector('.mxchip'),say=el.querySelector('.mxsay'),pb=el.querySelector('.mxp');
+  let k=-1,tm=null,run=true;
+  const show=(n)=>{const [e,sy,mv]=A[n];const old=[...L.children],oT=old.map(x=>x.textContent),sr=st.getBoundingClientRect(),oR=old.map(x=>x.getBoundingClientRect());
+    const go=()=>{L.innerHTML=mxsHTML(e);const nw=[...L.children],M=mxsLCS(oT,nw.map(x=>x.textContent)),cr=chip.getBoundingClientRect();
+      const used=new Set(M.filter(x=>x>=0));
+      if(!RM){old.forEach((o,i)=>{if(used.has(i))return;const g=o.cloneNode(true),r=oR[i];g.className+=' gone';g.style.left=(r.left-sr.left)+'px';g.style.top=(r.top-sr.top)+'px';st.appendChild(g);
+          requestAnimationFrame(()=>{g.style.opacity=0;g.style.transform='translateY(14px) scale(.6)'});setTimeout(()=>g.remove(),650)});
+        nw.forEach((t,j)=>{const r=t.getBoundingClientRect();let dx,dy;
+          if(M[j]>=0){const o=oR[M[j]];dx=o.left-r.left;dy=o.top-r.top;if(!dx&&!dy)return}
+          else if(mv&&chip.classList.contains('in')){dx=cr.left+cr.width/2-r.left-r.width/2;dy=cr.top-r.top;t.classList.add('nw')}
+          else{dx=0;dy=-22;t.style.opacity=0;t.classList.add('nw')}
+          t.style.transition='none';t.style.transform=`translate(${dx}px,${dy}px)`;void t.offsetWidth;
+          t.style.transition='';t.style.transform='';t.style.opacity=''});}
+      else nw.forEach((t,j)=>{if(M[j]<0)t.classList.add('nw')});
+      chip.classList.remove('in');setTimeout(()=>nw.forEach(t=>t.classList.remove('nw')),1400)};
+    say.textContent=sy||'';say.classList.remove('in');void say.offsetWidth;say.classList.add('in');
+    el.querySelectorAll('.mxd i').forEach((d,j)=>d.className=j<n?'d':j===n?'c':'');
+    if(mv&&!RM&&old.length){chip.innerHTML=mxsHTML(mv);chip.classList.add('in');setTimeout(go,700)}else go()};
+  const next=()=>{clearTimeout(tm);if(k+1>=A.length){run=false;pb.textContent='▶';pb.setAttribute('aria-label','تشغيل');return}k++;show(k);
+    if(run)tm=setTimeout(next,2200+Math.min(2400,(A[k][1]||'').length*45)+(A[k][2]?700:0))};
+  pb.onclick=()=>{if(run){run=false;clearTimeout(tm);pb.textContent='▶';pb.setAttribute('aria-label','تشغيل')}else{run=true;pb.textContent='⏸';pb.setAttribute('aria-label','إيقاف');if(k+1>=A.length){k=-1;L.innerHTML=''}next()}};
+  el.querySelector('.mxr').onclick=()=>{clearTimeout(tm);k=-1;L.innerHTML='';run=true;pb.textContent='⏸';next()};
+  el.querySelectorAll('.mxd i').forEach(d=>d.onclick=()=>{clearTimeout(tm);run=false;pb.textContent='▶';const n=+d.dataset.k;if(n<k){L.innerHTML=mxsHTML(A[Math.max(0,n-1)][0])}k=n;show(n)});
+  next()})}
+const mxsBox=q=>(q.anim||[]).length>1?`<h5>شاهد الحل خطوة خطوة</h5><div class="mxs" data-a="${esc(JSON.stringify(q.anim))}"></div>${(setTimeout(mxsInit,60),'')}`:'';
 /* ضعها بيدك: سؤال «إلى أين تنتقل النقطة؟» يُجاب بوضع النقطة على الشبكة لا بتخيّلها. c={x,y,base,pts,tasks:[{ask,t,f,miss:[[x,y,سبب]],say}]} */
 function ptPop(from,c){const T=(c.tasks||[c]).map(t=>Object.assign({},t)),f=mxFmt,st=c.step||1;let ti=0,miss=0;
   const [x0,x1]=c.x||[-5,5],[y0,y1]=c.y||[-5,5],W=320,H=Math.max(170,Math.round(W*(y1-y0)/(x1-x0))),X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
@@ -2088,7 +2138,7 @@ function tuFix(d){const st=ROOT.tunit&&ROOT.tunit[d.id];if(!st)return;const ix=h
 function hsExplain(d,q,pick,l){const why=q.why,arr=Array.isArray(why);
   return`<div class="bpq">${q.q?`<div>${tx(q.q)}</div>`:''}${q.given?`<ol class="mt8">${q.given.map(x=>`<li>${tx(x)}</li>`).join('')}</ol><div class="mt8">${tx(q.ask||'')}</div>`:''}</div>
    <div class="bpa"><span class="y">الصحيحة: (${LET[q.a]}) ${tx(q.o[q.a])}</span>${pick!=null&&pick!==q.a?`<span class="n">اخترت: (${LET[pick]}) ${tx(q.o[pick])}</span>`:''}</div>
-   ${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(typeof x==='string'?x:x.x)}</li>`).join('')}</ol>`:''}
+   ${mxsBox(q)}${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(typeof x==='string'?x:x.x)}</li>`).join('')}</ol>`:''}
    ${arr?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===pick?'no':''}"><i>${LET[j]})</i>${tx(why[j]||'')}</li>`).join('')}</ul>`:why?`<h5>الحل والمبرر</h5><p>${tx(why)}</p>`:''}
    ${(q.show||[]).length&&l?`<h5>انظر</h5>${q.show.map(b=>lBlock(b,'bp',{},l)).join('')}`:''}`}
 /* التفاعل داخل الكتاب: لوحة تُفتح تحت الصفحة مباشرة، فيها الفيديو أو الخطوة الحركية أو التمارين، ويبقى الطالب في الكتاب.
@@ -3191,7 +3241,7 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
       return`<button class="xo ${cls}" data-k="${k}" data-j="${j}" ${fin||!X.t0?'disabled':''}><i>${LET[j]})</i><span>${tx(o)}</span></button>`};
     const sol=k=>{const q=Q[k].q,why=q.why,p=X.p[Q[k].i];
       return`<div class="xsol"><div class="xans">الإجابة الصحيحة: <b>(${LET[q.a]}) ${tx(q.o[q.a])}</b>${p==null?' · لم تُجب عن هذا السؤال':p===q.a?' · إجابتك صحيحة':` · اخترت (${LET[p]})`}</div>
-        ${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}
+        ${mxsBox(q)}${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}
         ${Array.isArray(why)?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===p?'no':''}"><i>${LET[j]})</i> ${tx(why[j]||'')}</li>`).join('')}</ul>`
           :`<h5>الحل والمبرر</h5><p>${tx(why||'')}</p>`}
         ${q.vid?`<div class="vid mt8"><video data-lv="${esc(q.vid)}" controls preload="none" playsinline controlslist="nodownload"></video></div>`:''}</div>`};
