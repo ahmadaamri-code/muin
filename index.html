@@ -940,6 +940,15 @@ body.bwin #app{padding-top:0}
 .wbar button{display:flex;align-items:center;gap:8px;background:#FFC233;color:#1B3A32;border-radius:12px;padding:6px 14px;text-align:right;line-height:1.3}
 .wbar button svg{width:22px;height:22px;flex:none}.wbar button b{display:block;font-size:15px}.wbar button small{display:block;font-size:12px}.wbar .wt{font-size:15.5px;flex:1;min-width:0}
 .wqn{margin:18px 0 -6px;font-weight:700;color:var(--navy)}
+/* التفاعل داخل الكتاب: لوحة تحت الصفحة */
+.bkin{flex:none;width:var(--pgw,min(100%,820px));max-width:100%;margin:-4px auto 0;background:#FBFAF5;color:var(--ink);border-radius:0 0 14px 14px;border-top:4px solid #1E7A55;padding:12px 16px 18px;user-select:text;-webkit-user-select:text;font-size:16px;line-height:1.7;text-align:right}
+.bkin .card{box-shadow:none}.bkin .lhero,.bkin [data-lx]{display:none!important}
+.bkinh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bkinh b{flex:1;color:#1E7A55;font-size:15.5px}
+.bkinx{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;font-size:14px;background:#fff}
+.bkin .bkinend{display:flex;justify-content:center;margin-top:14px}
+.rdxl{display:flex;flex-direction:column;gap:6px;margin-top:8px}.rdxp{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:start;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.rdxp:hover{border-color:#1E7A55}.rdxp b{font-size:14px}.rdxp span{font-weight:700;color:#1E7A55;font-size:14px}.rdxp small{grid-column:1/-1;color:var(--soft);font-size:12px}
+.xbar .xacts{display:flex;gap:8px;flex-wrap:wrap}.xsaved{flex-basis:100%;font-size:13px;color:#CFE3D9}
 /* واجهة الكتاب (تجربة، ?ui=book) */
 .bm-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:34px 0 26px}
 .bm-hero h1{font-size:40px;line-height:1.35;color:var(--navy)}.bm-hero h1 em{font-style:normal;color:#1F7A5A}
@@ -1132,14 +1141,14 @@ async function openPdf(lid,title){closePdf();
 /* زر «عُد إلى الكتاب» يظهر في الموقع بعد الخروج من الكتاب إلى شرح درس، ويعيد الطالب إلى الصفحة نفسها */
 let BKX=null;try{BKX=JSON.parse(sessionStorage.getItem('muin_bkx')||'null')}catch(e){}
 function wbar(t){return`<div class="wbar"><button data-wbk="1">${rsv('book')}<span><b>العودة إلى الكتاب</b>${BKX?`<small>${esc(BKX.pt)} · صفحة ${AD(BKX.pg)}</small>`:''}</span></button><b class="wt">${tx(t||'')}</b></div>`}
-function wBack(){const x=BKX;bkBack();go('home');if(x)openBook(x.id,x.part,x.n)}
+function wBack(){const x=BKX,ov=$('#pdfov');bkBack();if(ov&&ov.style.display==='none'){clearInterval(XM_T);go('home');ov.style.display='';document.body.classList.add('noscroll');window.dispatchEvent(new Event('resize'));return}go('home');if(x)openBook(x.id,x.part,x.n)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-wbk]'))wBack()});
 function bkBack(x){if(x){BKX=x;try{sessionStorage.setItem('muin_bkx',JSON.stringify(x))}catch(e){}}let el=$('#bkback');if(!x){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='bkback';document.body.appendChild(el)}
   el.innerHTML=`<button class="bkbk" aria-label="عُد إلى ${esc(x.t)}، ${esc(x.pt)}، صفحة ${AD(x.pg)}">${rsv('book')}<span><b>عُد إلى الكتاب</b><small>${esc(x.pt)} · صفحة ${AD(x.pg)}</small></span></button><button class="bkbx" aria-label="إخفاء">×</button>`;
   el.querySelector('.bkbk').onclick=()=>{bkBack();openBook(x.id,x.part,x.n)};el.querySelector('.bkbx').onclick=()=>bkBack()}
 function closePdf(){const o=$('#pdfov');if(o){if(o._close)o._close();o.remove()}document.body.classList.remove('noscroll')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePdf();if($('#pdfov')&&(e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!($('#pdfov')&&$('#pdfov').style.display==='none'))closePdf();if($('#pdfov')&&(e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
 function loadDraft(){try{const d=JSON.parse(localStorage.getItem(CKEY));if(d)mergeCT(d)}catch(e){}}
 function vidKey(kind,a,b){if(kind==='intro')return'intro';const p=SECS[SEC].pre||'';return p+(kind==='strat'?'s'+(a+1):kind==='unit'?'u'+(a+1):'l'+(a+1)+'.'+(b+1))}
 function embed(url){url=(url||'').trim();if(!url)return'';
@@ -1721,6 +1730,35 @@ async function bookLinks(){const els=[...app.querySelectorAll('[data-bkl]')];if(
   els.forEach(el=>{if(!el.isConnected)return;const [b,pt,code]=el.dataset.bkl.split('|'),B=BOOKS.find(x=>x.id===b),Pp=B&&(B.parts||[]).find(x=>x.id===pt),l=Pp&&(Pp.ls||[]).find(x=>x[1]===code);if(!l)return;
     el.outerHTML=`<button class="pdfb bkln" data-bko="${esc(b)}|${esc(pt)}|${l[0]}" title="${esc(B.title)}">${IC.book}العودة إلى الكتاب · صفحة ${AD(l[0]+(Pp.off||0))}</button>`});
   app.querySelectorAll('[data-bko]').forEach(x=>x.onclick=()=>{const [b,pt,n]=x.dataset.bko.split('|');openBook(b,pt,+n)})}
+/* التفاعل داخل الكتاب: لوحة تُفتح تحت الصفحة مباشرة، فيها الفيديو أو الخطوة الحركية أو التمارين، ويبقى الطالب في الكتاب.
+   الضغطة الثانية على المربع نفسه تغلقها */
+async function bkInline(pgEl,part,U,k,li,bt){if(!pgEl)return;const key=[U,k,li,bt].join('|'),old=pgEl.nextElementSibling;
+  if(old&&old.classList.contains('bkin')){old.remove();if(old.dataset.k===key)return}
+  const el=document.createElement('section');el.className='bkin';el.dataset.k=key;el.innerHTML='<p class="muted center">جارٍ التحميل...</p>';pgEl.after(el);
+  const S0=await tuLoad(part),d=S0&&S0.units[U];if(!d){el.innerHTML='<p class="muted center">تعذّر التحميل. تحقق من اتصالك ثم اضغط المربع مرة أخرى.</p>';return}
+  const st=tuSt(d.id),L=d.learn||[];let K=k;
+  const close=()=>{el.remove();pgEl.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  const initT=(i,b)=>{st.li=i;const l=L[i];if(l&&l.beats){const B=lBeatsOf(l),bn=(l.beats[b]||{}).n;let bi=B.findIndex(x=>x.n===bn);if(bi<0)bi=0;st.lb[i]=bi;st.lm=st.lm||{};st.lm[i]=Math.max(st.lm[i]||0,bi);if(l.vid){st.lv=st.lv||{};st.lv[i]=l.vid}}save()};
+  if(K==='t')initT(li,bt);
+  const PRO=d.pr.map((q,i)=>i).sort((x,y)=>((d.pr[x].lv||0)-(d.pr[y].lv||0))||((d.pr[x].hot?1:0)-(d.pr[y].hot?1:0))||x-y);
+  const head=t=>`<div class="bkinh"><b>${tx(t)}</b><button class="bkinx" data-bkx="1" aria-label="أغلق وتابع القراءة">× أغلق</button></div>`;
+  const draw=keep=>{let h;
+    if(K==='v'){const l0=L[li],vid=l0&&l0.vid||(li<0?d.vid:'');
+      h=head(l0?'شرح الدرس '+AD(li+1)+': '+l0.t:'مقدمة الوحدة '+AD(U+1))+(vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p class="muted">فيديو هذا الدرس يُضاف قريبًا.</p>')
+        +(l0&&l0.beats?`<div class="bkinend"><button class="btn" data-tryit="1">جرّب الدرس خطوة خطوة</button></div>`:'')}
+    else if(K==='t'){const l=L[st.li];h=head('جرّبها · الدرس '+AD(st.li+1)+': '+(l?l.t:''))+learnView(d,st)}
+    else{const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
+      h=head('تمارين الوحدة '+AD(U+1))+`<div class="tmh"><b>${AD(prN)} تمرينًا بأرقام الكتاب</b><span>${AD(prOk)} صحيحة من ${AD(prA)}</span></div><div class="bar mt8"><i style="width:${prA*100/prN}%"></i></div>
+        <p class="muted mt8">اختر الإجابة، فيظهر لك فورًا الحل ولماذا وُضع كل خيار.</p>${prA>prOk?`<button class="btn sec mt8" data-redo="1">أعد ما أخطأت فيه (${AD(prA-prOk)})</button>`:''}`
+        +PRO.map((i,j)=>`<p class="wqn">${AD(j+1)}.</p>`+tuQ(d.pr[i],'pr:'+i,st.pr[i])).join('')+`<div class="bkinend"><button class="btn" data-bkx="1">أغلق وتابع القراءة</button></div>`}
+    el.innerHTML=h;
+    el.querySelectorAll('[data-bkx]').forEach(b=>b.onclick=close);
+    if(K==='t'){learnWire(el,st,draw,d);el.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{st.ld[+b.dataset.lf]=1;save();toast('أحسنت! أنهيت الدرس');close()})}
+    const ti=el.querySelector('[data-tryit]');if(ti)ti.onclick=()=>{K='t';initT(li,0);draw()};
+    el.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [kk,i]=b.closest('.tq').dataset.k.split(':');st[kk][i]=+b.dataset.n;const q=d.pr[i];if(q)logAns('t_'+part,d.id+'.pr.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
+    const rd=el.querySelector('[data-redo]');if(rd)rd.onclick=()=>{d.pr.forEach((q,i)=>{if(st.pr[i]!==q.a)delete st.pr[i]});save();draw()};
+    if(!keep)el.scrollIntoView({block:'start',behavior:'smooth'})};
+  draw()}
 async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)return;bkBack();const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
   closePdf();let own=ownsBook(id),dev=null;
   /* صاحب الكتاب يقرؤه على جهازين؛ من جهاز ثالث يرى العينة ومعها طريقة استبدال جهاز */
@@ -1738,7 +1776,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
   const fsSync=()=>{const x=ov.querySelector('[data-act=fs]');if(x){const on=fsOn();x.innerHTML=rsv(on?'fsx':'fs');x.title=on?'خروج من ملء الشاشة (F)':'ملء الشاشة (F)';x.setAttribute('aria-pressed',on)}if(api)setTimeout(api.refit,60)};
   const fsToggle=async()=>{if(fsOn()){if(fsEl()){try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}ov.classList.remove('rdfs')}
     else{const rq=ov.requestFullscreen||ov.webkitRequestFullscreen;let ok=false;if(rq){try{await rq.call(ov);ok=true}catch(e){}}if(!ok)ov.classList.add('rdfs')}fsSync()};
-  const onKey=e=>{if($('#pdfov')!==ov||!api)return;if(e.target&&e.target.closest&&e.target.closest('textarea,input'))return;const c=e.code;
+  const onKey=e=>{if($('#pdfov')!==ov||!api||ov.style.display==='none')return;if(e.target&&e.target.closest&&e.target.closest('textarea,input'))return;const c=e.code;
     if((e.ctrlKey||e.metaKey)&&c==='KeyZ'){e.preventDefault();api.undo();return}if(e.ctrlKey||e.metaKey||e.altKey)return;
     if(c==='Equal'||c==='NumpadAdd')api.zs(1);else if(c==='Minus'||c==='NumpadSubtract')api.zs(-1);else if(c==='Digit0'||c==='Numpad0')api.zoom(1);
     else if(c==='KeyF')fsToggle();else if(c==='ArrowLeft'&&RD.tool==='hand'){e.preventDefault();api.step(1)}else if(c==='ArrowRight'&&RD.tool==='hand'){e.preventDefault();api.step(-1)}else if(c==='KeyB')api.bm();else if(c==='Escape'){if($('#rdgo')&&!$('#rdgo').hidden)api.closePanel();else if(ov.classList.contains('rdfs')){ov.classList.remove('rdfs');fsSync()}}};
@@ -1773,10 +1811,12 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     await loadNotes(p.id);if(!$('#pdfov'))return;
     const box=$('#pdfp'),pn=$('#bkpn'),busy={},TOC=p.toc||[],OFF=p.off||0;
     /* مربعات «جرّبها بيدك في الموقع» في الشرح: زر فوق المربع يفتح الدرس نفسه في الموقع */
-    const LK=p.lk||[],LKT={t:[()=>rsv('hand'),'اضغط لتجرّبها في الموقع'],v:[()=>IC.play,'شاهد شرح الدرس بالفيديو'],d:[()=>IC.train,'حلّ التمارين هنا، والحل يظهر بعد كل سؤال'],x:[()=>rsv('clock'),'ابدأ اختبار الوحدة بمؤقت']},
+    const LK=p.lk||[],LKT={t:[()=>rsv('hand'),'اضغط لتجرّبها هنا'],v:[()=>IC.play,'اضغط لتشاهد الشرح'],d:[()=>IC.train,'اضغط لتحلّها هنا'],x:[()=>rsv('clock'),'اضغط لتبدأ الاختبار']},
       lkL=n=>LK.filter(e=>e[0]===n).map(e=>{const k=LKT[e[7]||'t']||LKT.t;return`<button class="tlk tlk-${e[7]||'t'}" data-lk="${e[5]}|${e[6]}|${e[7]||'t'}|${e[8]||0}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="${k[1]}: الوحدة ${AD(e[5])}"><span>${k[0]()} ${k[1]}</span></button>`}).join('');
     const tocL=n=>{const E=TOC.filter(e=>e[0]===n);return E.length?`<div class="tcl"><span class="tch">اضغط أي موضوع لتنتقل إلى صفحته</span>${E.map(e=>`<button class="tce" data-to="${e[5]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="انتقل إلى صفحة ${AD(e[5]+OFF)}"></button>`).join('')}</div>`:''};
     const LS=p.ls||[],tah=id==='tahsili';
+    /* الاختبار فوق الكتاب: يُخفى القارئ كما هو، ويعود إليه زر «العودة إلى الكتاب» على الصفحة نفسها */
+    const exLayer=(U,x)=>{bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});bkBack();ov.style.display='none';document.body.classList.remove('noscroll');go('texam',Object.assign({c:'tahsili',id:p.id,u:U,win:'x'},x||{}))};
     const lsBar=n=>LS.filter(l=>l[0]===n).map(l=>`<div class="lsb"><span><b>${bkLsName(id,l)}</b> ${esc(l[2])}</span><button data-lsv="${esc(l[1])}">${rsv('play')}${tah?'ادرس الوحدة في مُعين':'شاهد الشرح'}</button>${tah?'':`<button data-lsq="${esc(l[1])}">${rsv('qz')}تدرّب على أسئلته</button>`}</div>`).join('');
     const devCard=dev&&!dev.ok?`<section class="card bkdev"><h3>كتابك مفتوح على جهازين</h3><p class="muted mt8">تقرأ النسخة الكاملة على جهازين على الأكثر، وهذا الجهاز (${esc(devLabel())}) يعرض العينة الآن. لتقرأ عليه، أزل أحد الجهازين. يمكنك استبدال جهاز مرة كل ٧ أيام.</p>
       <ul class="bkdl">${(dev.devices||[]).map(d=>`<li><div><b>${esc(d.label||'جهاز')}</b><span class="muted">آخر قراءة ${fdAr(d.seen)}</span></div><button class="btn sec" data-dvr="${esc(d.id)}">أزله واقرأ هنا</button></li>`).join('')}</ul>
@@ -1919,8 +1959,8 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     pin_.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=+String(pin_.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');pin_.blur();if(v)jump(v-OFF)}else if(e.key==='Escape'){pin_.blur()}};
     pin_.onblur=()=>{pin_.value=AD(curN+OFF)};
     box.querySelectorAll('.tce').forEach(x=>x.onclick=()=>jump(+x.dataset.to));
-    box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l,k,bt]=x.dataset.lk.split('|'),U=+u-1;closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});
-      if(k==='x')return go('texam',{c:'tahsili',id:p.id,u:U,win:'x'});go('tunit',{c:'tahsili',id:p.id,u:U,win:k,li:+l-1,b:+bt||0})});
+    box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l,k,bt]=x.dataset.lk.split('|'),U=+u-1;
+      if(k==='x')return exLayer(U);bkInline(x.closest('.bkpg'),p.id,U,k,+l-1,+bt||0)});
     const toggleBm=()=>{if(!pages.length)return;const d=pg(curN);if(d.bm)delete d.bm;else d.bm=1;const el=pages[curN-1];if(el)el.classList.toggle('bm',!!d.bm);touch(curN);bmSync();toast(d.bm?'وُضعت علامة على صفحة '+AD(curN+OFF):'أُزيلت العلامة')};
     bmb.onclick=toggleBm;bmb.hidden=pn.hidden=!pages.length;$('#rdnav').hidden=!pages.length;
     const tp=TOC.length?TOC[0][0]:0;
@@ -1928,7 +1968,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     const narrow=()=>ov.clientWidth<760;
     const closePanel=()=>{if(gp.hidden)return;gp.hidden=true;pn.classList.remove('on');pn.setAttribute('aria-expanded','false');dockBar();setZoom(RD.zoom)};
     const panel=async tab=>{gp.dataset.tab=tab;const was=gp.hidden;gp.hidden=false;pn.classList.add('on');pn.setAttribute('aria-expanded','true');
-      gp.innerHTML=`<div class="rdtabs" role="tablist">${[['toc','الفهرس'],['find','بحث'],['notes','ملاحظاتي']].map(([k,l])=>`<button role="tab" data-ptab="${k}" class="${k===tab?'on':''}" aria-selected="${k===tab}">${l}</button>`).join('')}<button class="rdpx" aria-label="إغلاق الفهرس" title="إغلاق">×</button></div><div id="rdpb" class="rdpb"></div>`;
+      gp.innerHTML=`<div class="rdtabs" role="tablist">${[['toc','الفهرس'],['find','بحث'],['notes','ملاحظاتي'],...(tah?[['exams','اختباراتي']]:[])].map(([k,l])=>`<button role="tab" data-ptab="${k}" class="${k===tab?'on':''}" aria-selected="${k===tab}">${l}</button>`).join('')}<button class="rdpx" aria-label="إغلاق الفهرس" title="إغلاق">×</button></div><div id="rdpb" class="rdpb"></div>`;
       gp.querySelectorAll('[data-ptab]').forEach(x=>x.onclick=()=>panel(x.dataset.ptab));gp.querySelector('.rdpx').onclick=closePanel;const pb=$('#rdpb');
       if(was){dockBar();setZoom(RD.zoom)}
       /* أي ضغطة تنقل إلى الموضوع، وتبقى اللوحة مفتوحة على الشاشة العريضة */
@@ -1941,6 +1981,10 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
           ${ks.length?`<h4 class="mt12">صفحات وضعت عليها علامة</h4><div class="rdgl">${ks.map(n=>`<button data-gp="${n}">صفحة ${AD(n+OFF)}</button>`).join('')}</div>`:''}
           ${tp?`<button class="btn sec mt12" data-gp="${tp}">${rsv('list')} صفحة الفهرس في الكتاب</button>`:''}`;
         pb.querySelectorAll('[data-gp]').forEach(x=>x.onclick=()=>goN(x));markCur();const c=pb.querySelector('.rdli.cur');if(c)c.scrollIntoView({block:'center'});return}
+      if(tab==='exams'){const L=[];Object.values(ROOT.tunit||{}).forEach(v=>(v.xh||[]).forEach((x,k)=>{if(x.part===p.id)L.push({x,k})}));L.sort((m,o)=>o.x.at-m.x.at);
+        pb.innerHTML=L.length?`<p class="muted">أوراق اختباراتك في ${esc(p.t)}. اضغط ورقة لتراها بإجاباتك وحلولها، أو لتعيد الاختبار.</p><div class="rdxl">${L.map(o=>`<button class="rdxp" data-xu="${o.x.ui}" data-xk="${o.k}"><b>الوحدة ${AD(o.x.u)}${o.x.seed?' · أسئلة جديدة':' · تمارين الكتاب'}</b><span>${AD(o.x.ok)} من ${AD(o.x.n)}</span><small>${fdAr(o.x.at)} · ${AD(Math.round(100*o.x.ok/o.x.n))}٪ · في ${xmClock(o.x.used||0)} دقيقة</small></button>`).join('')}</div>`
+          :'<p class="muted">لا أوراق بعد. حين تنهي اختبار وحدة من الكتاب تُحفظ ورقتك هنا بنتيجتها وإجاباتك وحلولها.</p>';
+        pb.querySelectorAll('[data-xu]').forEach(x=>x.onclick=()=>{if(narrow())closePanel();exLayer(+x.dataset.xu,{paper:+x.dataset.xk})});return}
       if(tab==='find'){pb.innerHTML=`<form class="rdsf"><input type="search" enterkeyhint="search" placeholder="كلمة أو أكثر، مثل: النسبة المئوية" aria-label="ابحث في ${esc(p.t)}" value="${esc(gp.dataset.q||'')}"><button class="btn">${rsv('srch')}</button></form><div class="rdsr" aria-live="polite"><p class="muted">ابحث في ${esc(p.t)} كله${own?'':'، وما كان خارج العينة يظهر لك لتعرف أين تجده'}.</p></div>`;
         const f=pb.querySelector('form'),inp=f.querySelector('input'),out=pb.querySelector('.rdsr');setTimeout(()=>inp.focus(),30);
         f.onsubmit=async e=>{e.preventDefault();const q=inp.value.trim();gp.dataset.q=q;if(!q)return;
@@ -2646,6 +2690,51 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
      <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div>${tuLDots(u)}</button>`}).join('')}</div>`;
     $('#tpl').onclick=()=>go('tplan');
     app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('tunit',{c:C.id,id:a.id,u:+b.dataset.u}))})}
+/* ---------- أسئلة جديدة لاختبار الوحدة: مولّد لكل وحدة، بأعداد تتغيّر في كل مرة، ولكل خيار خاطئ سببه.
+   يُحفظ رقم البذرة وحده، فتُعاد الورقة نفسها حين يفتحها الطالب من دفتره ---------- */
+const TG_RNG=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const TGM=n=>n<0?'−'+(-n):String(n),TGS=n=>n<0?' − '+(-n):' + '+n,TGC=a=>a===1?'':a===-1?'−':TGM(a),TGP=n=>n<0?'('+TGM(n)+')':String(n);
+function tgMk(R,lv,q,items,steps){if(new Set(items.map(x=>x[0])).size<items.length)return null;const ord=items.map((x,i)=>[i,R()]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+  return{lv,q,o:ord.map(i=>items[i][0]),a:ord.indexOf(0),why:ord.map(i=>items[i][1]),steps,gen:1}}
+const TGF={'math-functions':[
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),a=[2,3,4,5,-2,-3][ri(0,5)],b=ri(1,7)*(R()<.5?-1:1),k=[-4,-3,-2,2,3,4][ri(0,5)],v=a*k+b;
+    return tgMk(R,1,`إذا كانت f(x) = ${TGC(a)}x${TGS(b)} فإن f(${TGM(k)}):`,[[TGM(v),'نعوّض x بالعدد في القاعدة كما هو، ونضرب ثم نجمع.'],[TGM(-a*k+b),'عوّض بالعدد بإشارة معكوسة.'],[TGM(a*k-b),'أخطأ في إشارة الحد الثابت.'],[TGM(a+k+b),'جمع المعامل والعدد بدل أن يضربهما.']],
+      [`نعوّض x = ${TGM(k)}: f(${TGM(k)}) = ${TGM(a)} × ${TGP(k)}${TGS(b)}`,`= ${TGM(a*k)}${TGS(b)} = ${TGM(v)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),a=ri(1,4),r=[-5,-4,-3,-2,-1,1,2,3,4,5,6][ri(0,10)],c=a*r,inn=`${a===1?'':a}x${TGS(-c)}`;
+    return tgMk(R,1,`مجال الدالة f(x) = √(${inn}) هو:`,[[`x ≥ ${TGM(r)}`,'ما تحت الجذر يجب أن يكون صفرًا أو موجبًا، فنحل المتباينة.'],[`x > ${TGM(r)}`,'استبعد الصفر، مع أن جذر الصفر معرّف.'],[`x ≥ ${TGM(-r)}`,'أخطأ في الإشارة عند نقل الحد الثابت.'],[`x ≤ ${TGM(r)}`,'عكس اتجاه المتباينة.']],
+      [`نشترط أن يكون ما تحت الجذر غير سالب: ${inn} ≥ 0`,a>1?`ننقل الحد الثابت ثم نقسم على ${a}: x ≥ ${TGM(r)}`:`ننقل الحد الثابت: x ≥ ${TGM(r)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),c=ri(1,9)*(R()<.5?-1:1),k=ri(1,9);
+    return tgMk(R,1,`مجال الدالة f(x) = ${k} ÷ (x${TGS(-c)}):`,[[`جميع الأعداد الحقيقية عدا ${TGM(c)}`,'المقام لا يكون صفرًا، فنستبعد العدد الذي يجعله صفرًا فقط.'],[`جميع الأعداد الحقيقية عدا ${TGM(-c)}`,'أخطأ في الإشارة: المقام يساوي صفرًا عند العدد المقابل.'],[`x > ${TGM(c)}`,'خلط بين شرط المقام وشرط الجذر.'],['جميع الأعداد الحقيقية','نسي أن القسمة على صفر غير معرّفة.']],
+      [`نبحث عن العدد الذي يجعل المقام صفرًا: x${TGS(-c)} = 0 ⇒ x = ${TGM(c)}`,`المجال كل الأعداد الحقيقية ما عدا ${TGM(c)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),a=ri(2,4),b=ri(1,5)*(R()<.5?-1:1),c=ri(1,4)*(R()<.5?-1:1),k=[-2,-1,1,2,3][ri(0,4)],g=k*k+c,f=a*k+b,v=a*g+b;
+    return tgMk(R,2,`إذا كانت f(x) = ${a}x${TGS(b)} و g(x) = x²${TGS(c)}، فإن f(g(${TGM(k)})) تساوي:`,[[TGM(v),'نحسب g أولًا لأنها في الداخل، ثم نعوّض الناتج في f.'],[TGM(f*f+c),'حسب g(f(x)) فبدأ بالدالة الخارجية.'],[TGM(f*g),'ضرب الدالتين بدل أن يركّبهما.'],[TGM(f+g),'جمع الدالتين بدل أن يركّبهما.']],
+      [`نبدأ من الداخل: g(${TGM(k)}) = ${TGP(k)}²${TGS(c)} = ${TGM(g)}`,`ثم نعوّض في f: f(${TGM(g)}) = ${a} × ${TGP(g)}${TGS(b)} = ${TGM(v)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),a=ri(2,5),b=ri(1,6)*(R()<.5?-1:1),t=[-3,-2,-1,1,2,3,4,5][ri(0,7)],y=a*t+b;
+    return tgMk(R,2,`إذا كانت f(x) = ${a}x${TGS(b)} فإن f⁻¹(${TGM(y)}):`,[[TGM(t),'نبحث عن العدد الذي إذا دخل f أعطى هذه القيمة.'],[TGM(a*y+b),'حسب f للعدد بدل الدالة العكسية.'],[TGM(y-b),'طرح الحد الثابت ونسي القسمة على المعامل.'],[TGM(t+(t>0?-1:1)*(b<0?-1:1)*0+2*Math.sign(b||1)),'أخطأ في الحساب عند نقل الحد الثابت.']],
+      [`f⁻¹(${TGM(y)}) هو العدد x الذي يحقق f(x) = ${TGM(y)}`,`${a}x${TGS(b)} = ${TGM(y)} ⇒ ${a}x = ${TGM(y-b)} ⇒ x = ${TGM(t)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),s=R()<.5?1:-1,h=ri(1,5)*(R()<.5?-1:1);let k=ri(1,6)*(R()<.5?-1:1);if(k===h)k=-k;const ge=s>0?'≥':'≤',le=s>0?'≤':'≥';
+    return tgMk(R,2,`مدى الدالة f(x) = ${s<0?'−':''}(x${TGS(-h)})²${TGS(k)}:`,[[`y ${ge} ${TGM(k)}`,s>0?'المربع لا يقل عن صفر، فأصغر قيمة للدالة هي الحد الثابت.':'سالب المربع لا يزيد على صفر، فأكبر قيمة للدالة هي الحد الثابت.'],[`y ${le} ${TGM(k)}`,'عكس الاتجاه: لم ينتبه لإشارة المربع.'],[`y ${ge} ${TGM(h)}`,'خلط بين الإزاحة الأفقية والرأسية.'],['جميع الأعداد الحقيقية','نسي أن المربع يحدّ قيم الدالة من جهة.']],
+      [s>0?`(x${TGS(-h)})² ≥ 0 لكل x`:`−(x${TGS(-h)})² ≤ 0 لكل x`,`نضيف ${TGM(k)}: y ${ge} ${TGM(k)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),h=ri(1,4)*(R()<.5?-1:1),k=ri(1,4)*(R()<.5?-1:1),u=n=>n===1?'وحدة واحدة':n===2?'وحدتين':AD(n)+' وحدات',H=d=>d>0?'لليمين':'لليسار',V=d=>d>0?'لأعلى':'لأسفل',S=(x,y)=>`${u(Math.abs(h))} ${H(x)} و${u(Math.abs(k))} ${V(y)}`;
+    return tgMk(R,2,`منحنى g(x) = (x${TGS(-h)})²${TGS(k)} ينتج من منحنى f(x) = x² بإزاحة:`,[[S(h,k),'(x − h) تزيح المنحنى h وحدات لليمين، والعدد المضاف يزيحه لأعلى.'],[S(-h,k),'عكس اتجاه الإزاحة الأفقية: الطرح داخل القوس يعني اليمين.'],[S(h,-k),'عكس اتجاه الإزاحة الرأسية.'],[S(-h,-k),'عكس الاتجاهين معًا.']],
+      [`ما داخل القوس x${TGS(-h)} يعني إزاحة أفقية ${u(Math.abs(h))} ${H(h)}`,`والحد ${TGM(k)} خارج القوس يعني إزاحة رأسية ${u(Math.abs(k))} ${V(k)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),n=ri(1,6),dd=ri(1,9),neg=R()<.7,x=(neg?'−':'')+n+'.'+dd,v=neg?-(n+1):n;
+    return tgMk(R,1,`إذا كانت f(x) = ⟦x⟧ فإن f(${x}):`,[[TGM(v),'أكبر عدد صحيح أقل من العدد أو يساويه.'],[TGM(neg?-n:n+1),neg?'حذف الكسر فقط، والمطلوب العدد الصحيح الأصغر.':'قرّب للأعلى، والمطلوب العدد الصحيح الأصغر.'],[TGM(neg?-(n+2):n-1),'نزل عددًا صحيحًا زائدًا.'],[TGM(neg?n:-n),'غيّر إشارة العدد.']],
+      [`⟦x⟧ أكبر عدد صحيح لا يزيد على x`,neg?`الأعداد الصحيحة حول ${x} هي ${TGM(-(n+1))} و${TGM(-n)}، والأصغر منهما ${TGM(-(n+1))}`:`الأعداد الصحيحة حول ${x} هي ${n} و${n+1}، والأصغر ${n}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),c=ri(1,4),a=ri(1,5),b=ri(8,14),v=b-c,w=c+a;
+    return tgMk(R,3,`إذا كانت f(x) = x + ${a} عندما x < ${c}، و f(x) = ${b} − x عندما x ≥ ${c}، فإن f(${c}):`,[[TGM(v),`العدد ${c} يحقق الشرط x ≥ ${c}، فنستعمل القاعدة الثانية.`],[TGM(w),'استعمل القاعدة الأولى، والعدد يساوي حد الشرط فيدخل في الثانية.'],[TGM(v+w),'جمع القاعدتين.'],[TGM(b+c),'أخطأ في الإشارة داخل القاعدة الثانية.']],
+      [`نحدد القاعدة: ${c} ≥ ${c} صحيح، فنستعمل f(x) = ${b} − x`,`f(${c}) = ${b} − ${c} = ${v}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),m=ri(-2,3),n=m+ri(1,3);
+    return tgMk(R,3,`متوسط معدل تغير الدالة f(x) = x² في الفترة [${TGM(m)} , ${TGM(n)}]:`,[[TGM(m+n),'التغير في قيمة الدالة مقسومًا على التغير في x.'],[TGM(n*n-m*m===m+n?n*n-m*m+1:n*n-m*m),'حسب التغير في الدالة ونسي القسمة على طول الفترة.'],[TGM(2*n===m+n?2*n+2:2*n),'حسب ميل المماس عند طرف الفترة.'],[TGM(n-m===m+n?n-m+3:n-m),'قسم طول الفترة فقط.']],
+      [`f(${TGM(n)}) − f(${TGM(m)}) = ${n*n} − ${m*m} = ${TGM(n*n-m*m)}`,`نقسم على طول الفترة ${TGM(n)} − ${TGP(m)} = ${n-m}: ${TGM(n*n-m*m)} ÷ ${n-m} = ${TGM(m+n)}`])},
+  R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),c=ri(2,6),E=[`x⁴ − ${c}x²`,`x² + ${c}`,`|x| + ${c}`][ri(0,2)];
+    return tgMk(R,1,'الدالة الزوجية من بين الدوال التالية:',[[`f(x) = ${E}`,'f(−x) = f(x): تعويض −x لا يغيّر الدالة.'],[`f(x) = x³ + ${c}x`,'هذه فردية: f(−x) = −f(x).'],[`f(x) = (x − ${c})²`,'الإزاحة الأفقية تكسر التماثل حول محور y.'],[`f(x) = x² + ${c}x`,'الحد x يغيّر إشارته عند تعويض −x، فليست زوجية.']],
+      ['الدالة الزوجية تحقق f(−x) = f(x)، ومنحناها متماثل حول محور y',`في f(x) = ${E} كل الحدود قوى زوجية أو قيمة مطلقة، فلا يتغيّر شيء بتعويض −x`])}]};
+/* ورقة جديدة: سؤالان من كل نوع، بترتيب المستوى، وبذرة تعيدها كما هي */
+function tgPaper(uid,seed){const G=TGF[uid];if(!G)return null;const R=TG_RNG(seed),out=[];
+  G.forEach(g=>{let n=0,t=0;while(n<2&&t<20){t++;const q=g(R);if(q&&!out.some(x=>x.q===q.q&&x.o[x.a]===q.o[q.a])){out.push(q);n++}}});
+  return out.slice(0,22)}
+
 /* ---------- اختبار الوحدة بصفحة الكتاب: الأسئلة بترتيب الكتاب وأرقامه، بمؤقت تنازلي، ولا تظهر الإجابات إلا بعد التسليم ---------- */
 const XM_SND={};          /* أصوات مسجلة لاحقًا: {5:'site-media/exam/5.mp3',1:'...',0:'...'}؛ وإلى ذلك صوت المتصفح */
 const XM_SAY={5:'بقيت خمس دقائق',1:'بقيت دقيقة واحدة',0:'انتهى الوقت'};
@@ -2661,14 +2750,21 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
     if(!d){app.innerHTML='<section class="card center"><h2>تعذّر تحميل الاختبار</h2><p class="muted mt8">تحقق من اتصالك ثم حاول مرة أخرى.</p></section>';return}
     const st=tuSt(d.id),n=(a.u|0)+1;
     /* ترتيب الكتاب: حسب المستوى، وداخل المستوى كما في المصدر، فتطابق الأرقام أرقام الكتاب */
-    const Q=d.pr.map((q,i)=>({q,i})).sort((x,y)=>((x.q.lv||0)-(y.q.lv||0))||((x.q.hot?1:0)-(y.q.hot?1:0))||x.i-y.i);
-    const dur=Math.max(10,Math.ceil(Q.length/5)*5)*60000;
+    /* الورقة: تمارين الكتاب، أو أسئلة جديدة من المولّد (seed)، أو ورقة محفوظة في الدفتر (a.paper) */
+    const PV=a.paper!=null&&st.xh&&st.xh[a.paper]||null;
+    let X=PV||st.xm;if(!PV&&(!X||X.u!==n)){X=st.xm={u:n,p:{},t0:0,fin:0}}
+    const GQ=X.seed?tgPaper(d.id,X.seed):null,canNew=!!TGF[d.id];
+    const Q=(GQ||d.pr).map((q,i)=>({q,i})).sort((x,y)=>((x.q.lv||0)-(y.q.lv||0))||((x.q.hot?1:0)-(y.q.hot?1:0))||x.i-y.i);
+    const dur=Math.max(10,Math.ceil(Q.length/5)*5)*60000;if(!X.dur)X.dur=dur;
     const LVN={1:'أسئلة مباشرة',2:'أسئلة فهم',3:'أسئلة تطبيقية',4:'أسئلة تحتاج إلى تفكير'};
-    let X=st.xm;if(!X||X.u!==n){X=st.xm={u:n,p:{},t0:0,dur,fin:0}}
+    const again=seed=>{st.xm={u:n,p:{},t0:0,fin:0,seed:seed||0};save();texam(Object.assign({},a,{paper:null}))};
     let open=-1;
     const left=()=>X.t0?X.dur-(Date.now()-X.t0):X.dur;
     const finish=(auto)=>{if(X.fin)return;clearInterval(XM_T);X.fin=Date.now();X.used=Math.min(X.dur,X.fin-X.t0);
-      st.pr=Object.assign({},st.pr,X.p);save();if(auto)xmSay(0);draw();window.scrollTo({top:0,behavior:'smooth'})};
+      if(!X.seed)st.pr=Object.assign({},st.pr,X.p);
+      /* تُحفظ الورقة في دفتر الطالب: نتيجتها وإجاباته، والأسئلة الجديدة برقم بذرتها */
+      st.xh=st.xh||[];st.xh.push({part:a.id,ui:a.u|0,u:n,d:today(),at:X.fin,ok:Q.filter(o=>X.p[o.i]===o.q.a).length,n:Q.length,used:X.used,dur:X.dur,t0:X.t0,fin:X.fin,p:Object.assign({},X.p),seed:X.seed||0});
+      if(st.xh.length>20)st.xh.splice(0,st.xh.length-20);save();if(auto)xmSay(0);draw();window.scrollTo({top:0,behavior:'smooth'})};
     const tick=()=>{if(route!=='texam'||X.fin){clearInterval(XM_T);return}const l=left(),el=$('#xmclk');
       if(el){el.textContent=xmClock(l);el.parentNode.classList.toggle('low',l<=300000)}
       X.said=X.said||{};if(l<=300000&&l>240000&&!X.said[5]&&X.dur>300000){X.said[5]=1;xmSay(5)}if(l<=60000&&l>0&&!X.said[1]){X.said[1]=1;xmSay(1)}
@@ -2689,16 +2785,16 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
           <div class="xos ${o.q.o.every(x=>String(x).length<=16)?'four':o.q.o.some(x=>String(x).length>34)?'one':''}">${o.q.o.map((x,j)=>opt(k,x,j)).join('')}</div>
           ${fin?`<button class="xsb" data-s="${k}" aria-expanded="${open===k}">${open===k?'إخفاء الحل':'الحل الموسّع مع المبرر'}</button>${open===k?sol(k):''}`:''}</div>`});
       app.innerHTML=`${a.win?wbar('اختبار الوحدة '+AD(n)):''}${a.win?'':crumb([['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
-       <div class="xbar ${fin?'fin':''}">${fin?`<div class="xres"><b>${AD(ok)} من ${AD(Q.length)}</b><span>${AD(pc)}٪ · في ${xmClock(X.used||0)} دقيقة</span></div><span class="xmsg">${pc>=70?'أحسنت. راجع حلول ما أخطأت فيه.':'افتح الحل الموسّع تحت كل سؤال أخطأت فيه، ثم أعد الاختبار.'}</span><button class="btn sec" id="xre">أعد الاختبار</button>`
+       <div class="xbar ${fin?'fin':''}">${fin?`<div class="xres"><b>${AD(ok)} من ${AD(Q.length)}</b><span>${AD(pc)}٪ · في ${xmClock(X.used||0)} دقيقة</span></div><span class="xmsg">${PV?'ورقة محفوظة من '+fdAr(X.fin)+'. ':''}${pc>=70?'أحسنت. راجع حلول ما أخطأت فيه.':'افتح الحل الموسّع تحت كل سؤال أخطأت فيه، ثم أعد الاختبار.'}</span><div class="xacts"><button class="btn sec" id="xre">أعد بالأسئلة نفسها</button>${canNew?'<button class="btn" id="xnew">اختبار بأسئلة جديدة</button>':''}</div>${PV?'':'<span class="xsaved">حُفظت ورقتك في دفترك: «اختباراتي» في فهرس الكتاب.</span>'}`
          :X.t0?`<div class="xclk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><b id="xmclk">${xmClock(left())}</b></div><span class="xcnt">أجبت عن ${AD(ans)} من ${AD(Q.length)}</span><button class="btn" id="xend">سلّم الإجابات</button>`
          :`<div class="xclk"><b>${xmClock(X.dur)}</b></div><span class="xcnt">${AD(Q.length)} سؤالًا · تظهر الإجابات والحلول بعد التسليم</span><button class="btn" id="xgo">ابدأ الاختبار</button>`}</div>
        <article class="xpage"><header class="xrh"><span>الوحدة ${AD(n)}: ${tx(d.t)}</span><span>${tx(S0.subj)}</span></header>
-        <h3 class="xst"><span>اختبار</span>تمارين الوحدة<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
-        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
+        <h3 class="xst"><span>اختبار</span>${X.seed?'أسئلة جديدة على الوحدة':'تمارين الوحدة'}<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
+        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>${X.seed?'أسئلة جديدة على موضوعات الوحدة، بأعداد مختلفة عن الكتاب.':'هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.'}</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
        </article>`;
       if($('#xgo'))$('#xgo').onclick=()=>{X.t0=Date.now();X.p={};X.said={};save();xmTTS0();draw();clearInterval(XM_T);XM_T=setInterval(tick,1000)};
       if($('#xend'))$('#xend').onclick=()=>{const m=Q.length-Object.keys(X.p).length;if(m&&!confirm(`لم تُجب عن ${AD(m)} ${m===1?'سؤال':'أسئلة'}. هل تسلّم الآن؟`))return;finish(false)};
-      if($('#xre'))$('#xre').onclick=()=>{X=st.xm={u:n,p:{},t0:0,dur,fin:0};open=-1;save();draw()};
+      if($('#xre'))$('#xre').onclick=()=>again(X.seed);if($('#xnew'))$('#xnew').onclick=()=>again(1+Math.floor(Math.random()*2e9));
       app.querySelectorAll('.xo').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;X.p[Q[k].i]=j;save();
         b.parentNode.querySelectorAll('.xo').forEach(x=>x.classList.toggle('pk',x===b));const c=$('.xcnt');if(c)c.textContent=`أجبت عن ${AD(Object.keys(X.p).length)} من ${AD(Q.length)}`});
       app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;open=open===k?-1:k;const y=b.closest('.xq').getBoundingClientRect().top;draw();
