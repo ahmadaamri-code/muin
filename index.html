@@ -933,6 +933,13 @@ body.r-home .notice{background:#FFF6EA;color:#7A4A12;border-color:#F6D7AE}
 .ckrow{display:flex;gap:8px;margin-top:12px}.ckrow input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
 .ckrow .btn{width:auto;flex:none;min-height:48px;padding:0 20px;font-size:15px}.ckm{margin-top:6px;min-height:1.4em}.okc{color:var(--ok)!important}
 .cpf{padding:6px 0 14px}.ntr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.ntr textarea{width:100%}.ntr select{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}.ntr.old{opacity:.6}.plf{padding:6px 0 12px}.pl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl2 .lbl{margin-top:8px}@media(max-width:560px){.pl2{grid-template-columns:1fr}}.cpf select{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}#cpx .vrow .row{margin-top:8px}#cpx .vrow .row .btn{min-height:40px;font-size:14px;width:auto;flex:none;padding:0 16px}.cpf .w{width:100%}
+/* نوافذ الكتاب: صفحة موقع تُفتح من زر في الكتاب، بلا قوائم، وفي أعلاها العودة إلى الصفحة */
+body.bwin .top,body.bwin #tabs,body.bwin #secbar,body.bwin #foot,body.bwin #bkback,body.bwin #prevbar,body.bwin .crumb,body.bwin [data-lx]{display:none!important}
+body.bwin #app{padding-top:0}
+.wbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#1B3A32;color:#fff;padding:10px 14px;border-radius:0 0 18px 18px;margin-bottom:14px}
+.wbar button{display:flex;align-items:center;gap:8px;background:#FFC233;color:#1B3A32;border-radius:12px;padding:6px 14px;text-align:right;line-height:1.3}
+.wbar button svg{width:22px;height:22px;flex:none}.wbar button b{display:block;font-size:15px}.wbar button small{display:block;font-size:12px}.wbar .wt{font-size:15.5px;flex:1;min-width:0}
+.wqn{margin:18px 0 -6px;font-weight:700;color:var(--navy)}
 /* واجهة الكتاب (تجربة، ?ui=book) */
 .bm-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:34px 0 26px}
 .bm-hero h1{font-size:40px;line-height:1.35;color:var(--navy)}.bm-hero h1 em{font-style:normal;color:#1F7A5A}
@@ -1123,7 +1130,11 @@ async function openPdf(lid,title){closePdf();
       for(let y=-cv.height;y<cv.height;y+=step)for(let x=-cv.width;x<cv.width;x+=step*2.4)cx.fillText(mark,x+(y/step%2?step*1.2:0),y);cx.restore()}}
   catch(e){if(!$('#pdfov'))return;box.innerHTML=`<section class="card center mt16"><h3>تعذّر فتح الملخص</h3><p class="muted mt8">${e&&e.message==='signin'?'سجّل الدخول أولًا.':'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.'}</p></section>`}}
 /* زر «عُد إلى الكتاب» يظهر في الموقع بعد الخروج من الكتاب إلى شرح درس، ويعيد الطالب إلى الصفحة نفسها */
-function bkBack(x){let el=$('#bkback');if(!x){if(el)el.remove();return}
+let BKX=null;try{BKX=JSON.parse(sessionStorage.getItem('muin_bkx')||'null')}catch(e){}
+function wbar(t){return`<div class="wbar"><button data-wbk="1">${rsv('book')}<span><b>العودة إلى الكتاب</b>${BKX?`<small>${esc(BKX.pt)} · صفحة ${AD(BKX.pg)}</small>`:''}</span></button><b class="wt">${tx(t||'')}</b></div>`}
+function wBack(){const x=BKX;bkBack();go('home');if(x)openBook(x.id,x.part,x.n)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-wbk]'))wBack()});
+function bkBack(x){if(x){BKX=x;try{sessionStorage.setItem('muin_bkx',JSON.stringify(x))}catch(e){}}let el=$('#bkback');if(!x){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='bkback';document.body.appendChild(el)}
   el.innerHTML=`<button class="bkbk" aria-label="عُد إلى ${esc(x.t)}، ${esc(x.pt)}، صفحة ${AD(x.pg)}">${rsv('book')}<span><b>عُد إلى الكتاب</b><small>${esc(x.pt)} · صفحة ${AD(x.pg)}</small></span></button><button class="bkbx" aria-label="إخفاء">×</button>`;
   el.querySelector('.bkbk').onclick=()=>{bkBack();openBook(x.id,x.part,x.n)};el.querySelector('.bkbx').onclick=()=>bkBack()}
@@ -1278,7 +1289,7 @@ function go(r,arg){
   if(!NAVPOP)navPush(r,arg);route=r;window.scrollTo(0,0);closeMenu();
   const inApp=!!(S.user&&ready()&&QROUTES.includes(r));
   $('#tabs').classList.toggle('hide',!inApp);$('#secbar').classList.toggle('hide',!inApp);if(inApp)$('#sbl').innerHTML=secLabel();renderGnav(r);document.body.classList.toggle('inapp',inApp);document.body.classList.toggle('r-home',r==='home');
-  renderAcct();renderFoot();renderPrev(r);
+  document.body.classList.toggle('bwin',!!(arg&&arg.win));renderAcct();renderFoot();renderPrev(r);
   const tabOf={dash:'dash',plan:'plan',setup:'plan',learn:'learn',unit:'learn',strat:'learn',strats:'learn',train:'train'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
   $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj','texam'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto','store'].includes(r)));
@@ -1485,7 +1496,10 @@ function bookHome(){const me=!!S.user;
    app.querySelectorAll('[data-buy]').forEach(x=>x.onclick=()=>buyBook(x.dataset.buy));
    if($('#bmS'))$('#bmS').onclick=()=>$('#bmB').scrollIntoView({behavior:'smooth'});
    if($('#bmIn'))$('#bmIn').onclick=()=>{loginMode='in';go('login')}};
-  draw();uiBadge();loadBooks().then(()=>{if(route==='home'&&UI_BOOK)draw()})}
+  draw();uiBadge();loadBooks().then(()=>{if(route!=='home'||!UI_BOOK)return;draw();
+    /* أول دخول في الجلسة: يفتح الكتاب نفسه على آخر صفحة قرأها الطالب، و«مكتبتي» خلفه */
+    if(me&&!$('#pdfov')){let f=0;try{f=sessionStorage.getItem('muin_auto');sessionStorage.setItem('muin_auto','1')}catch(e){}
+      const b=!f&&BOOKS.find(x=>bkResume(x)&&ownsBook(x.id));if(b){const r=bkResume(b);openBook(b.id,r.p.id,r.r.l)}}})}
 function home(){ // الصفحة الرئيسية للموقع، للزائر وللطالب المسجّل
   if(UI_BOOK)return bookHome();
     const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
@@ -1759,7 +1773,8 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     await loadNotes(p.id);if(!$('#pdfov'))return;
     const box=$('#pdfp'),pn=$('#bkpn'),busy={},TOC=p.toc||[],OFF=p.off||0;
     /* مربعات «جرّبها بيدك في الموقع» في الشرح: زر فوق المربع يفتح الدرس نفسه في الموقع */
-    const LK=p.lk||[],lkL=n=>LK.filter(e=>e[0]===n).map(e=>`<button class="tlk" data-lk="${e[5]}|${e[6]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="جرّبها في الموقع: الوحدة ${AD(e[5])}، الدرس ${AD(e[6])}"><span>${rsv('hand')} اضغط لتجرّبها في الموقع</span></button>`).join('');
+    const LK=p.lk||[],LKT={t:[()=>rsv('hand'),'اضغط لتجرّبها في الموقع'],v:[()=>IC.play,'شاهد شرح الدرس بالفيديو'],d:[()=>IC.train,'حلّ التمارين هنا، والحل يظهر بعد كل سؤال'],x:[()=>rsv('clock'),'ابدأ اختبار الوحدة بمؤقت']},
+      lkL=n=>LK.filter(e=>e[0]===n).map(e=>{const k=LKT[e[7]||'t']||LKT.t;return`<button class="tlk tlk-${e[7]||'t'}" data-lk="${e[5]}|${e[6]}|${e[7]||'t'}|${e[8]||0}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="${k[1]}: الوحدة ${AD(e[5])}"><span>${k[0]()} ${k[1]}</span></button>`}).join('');
     const tocL=n=>{const E=TOC.filter(e=>e[0]===n);return E.length?`<div class="tcl"><span class="tch">اضغط أي موضوع لتنتقل إلى صفحته</span>${E.map(e=>`<button class="tce" data-to="${e[5]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="انتقل إلى صفحة ${AD(e[5]+OFF)}"></button>`).join('')}</div>`:''};
     const LS=p.ls||[],tah=id==='tahsili';
     const lsBar=n=>LS.filter(l=>l[0]===n).map(l=>`<div class="lsb"><span><b>${bkLsName(id,l)}</b> ${esc(l[2])}</span><button data-lsv="${esc(l[1])}">${rsv('play')}${tah?'ادرس الوحدة في مُعين':'شاهد الشرح'}</button>${tah?'':`<button data-lsq="${esc(l[1])}">${rsv('qz')}تدرّب على أسئلته</button>`}</div>`).join('');
@@ -1904,8 +1919,8 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     pin_.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=+String(pin_.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');pin_.blur();if(v)jump(v-OFF)}else if(e.key==='Escape'){pin_.blur()}};
     pin_.onblur=()=>{pin_.value=AD(curN+OFF)};
     box.querySelectorAll('.tce').forEach(x=>x.onclick=()=>jump(+x.dataset.to));
-    box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l]=x.dataset.lk.split('|').map(Number);closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});
-      tuLoad(p.id).then(S0=>{const d=S0&&S0.units[u-1];if(d){const t=tuSt(d.id);t.st=5;t.li=l-1;save()}go('tunit',{c:'tahsili',id:p.id,u:u-1})})});
+    box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l,k,bt]=x.dataset.lk.split('|'),U=+u-1;closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});
+      if(k==='x')return go('texam',{c:'tahsili',id:p.id,u:U,win:'x'});go('tunit',{c:'tahsili',id:p.id,u:U,win:k,li:+l-1,b:+bt||0})});
     const toggleBm=()=>{if(!pages.length)return;const d=pg(curN);if(d.bm)delete d.bm;else d.bm=1;const el=pages[curN-1];if(el)el.classList.toggle('bm',!!d.bm);touch(curN);bmSync();toast(d.bm?'وُضعت علامة على صفحة '+AD(curN+OFF):'أُزيلت العلامة')};
     bmb.onclick=toggleBm;bmb.hidden=pn.hidden=!pages.length;$('#rdnav').hidden=!pages.length;
     const tp=TOC.length?TOC[0][0]:0;
@@ -2673,7 +2688,7 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
         body+=`<div class="xq ${cls} ${open===k?'open':''}" id="xq${k}"><div class="xqt"><b>${AD(k+1)}</b><div>${o.q.fig?tuFig(o.q.fig):''}${tx(o.q.q)}</div></div>
           <div class="xos ${o.q.o.every(x=>String(x).length<=16)?'four':o.q.o.some(x=>String(x).length>34)?'one':''}">${o.q.o.map((x,j)=>opt(k,x,j)).join('')}</div>
           ${fin?`<button class="xsb" data-s="${k}" aria-expanded="${open===k}">${open===k?'إخفاء الحل':'الحل الموسّع مع المبرر'}</button>${open===k?sol(k):''}`:''}</div>`});
-      app.innerHTML=`${crumb([['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
+      app.innerHTML=`${a.win?wbar('اختبار الوحدة '+AD(n)):''}${a.win?'':crumb([['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
        <div class="xbar ${fin?'fin':''}">${fin?`<div class="xres"><b>${AD(ok)} من ${AD(Q.length)}</b><span>${AD(pc)}٪ · في ${xmClock(X.used||0)} دقيقة</span></div><span class="xmsg">${pc>=70?'أحسنت. راجع حلول ما أخطأت فيه.':'افتح الحل الموسّع تحت كل سؤال أخطأت فيه، ثم أعد الاختبار.'}</span><button class="btn sec" id="xre">أعد الاختبار</button>`
          :X.t0?`<div class="xclk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><b id="xmclk">${xmClock(left())}</b></div><span class="xcnt">أجبت عن ${AD(ans)} من ${AD(Q.length)}</span><button class="btn" id="xend">سلّم الإجابات</button>`
          :`<div class="xclk"><b>${xmClock(X.dur)}</b></div><span class="xcnt">${AD(Q.length)} سؤالًا · تظهر الإجابات والحلول بعد التسليم</span><button class="btn" id="xgo">ابدأ الاختبار</button>`}</div>
@@ -2695,7 +2710,21 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الوحدة...</p></section>';
   tuLoad(a.id).then(S0=>{if(route!=='tunit')return;const d=S0&&S0.units[a.u|0];
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدة</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tunit(a);return}
-    const st=tuSt(d.id);
+    const st=tuSt(d.id),W=a.win,U1=AD((a.u|0)+1);
+    if(W&&!a._in){a._in=1;const L=d.learn||[];
+      if(W==='t'||(W==='v'&&a.li>=0)){st.st=5;st.li=Math.min(a.li|0,Math.max(0,L.length-1))}
+      if(W==='t'){const l=L[st.li];if(l&&l.beats){const B=lBeatsOf(l),bn=(l.beats[a.b|0]||{}).n;let bi=B.findIndex(x=>x.n===bn);if(bi<0)bi=0;st.lb[st.li]=bi;if(l.vid){st.lv=st.lv||{};st.lv[st.li]=l.vid}st.lm=st.lm||{};st.lm[st.li]=Math.max(st.lm[st.li]||0,bi)}}
+      if(W==='d')st.st=3;save()}
+    const PRO=d.pr.map((q,i)=>i).sort((x,y)=>((d.pr[x].lv||0)-(d.pr[y].lv||0))||((d.pr[x].hot?1:0)-(d.pr[y].hot?1:0))||x-y);
+    const wHTML=()=>{const L=d.learn||[],l=L[a.li|0];
+      if(W==='v'){const vid=l&&l.vid||d.vid;return wbar(l?'الدرس '+AD((a.li|0)+1)+': '+l.t:'مقدمة الوحدة '+U1)+`<section class="card">${vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p class="muted">فيديو هذا الدرس يُضاف قريبًا.</p>'}
+        ${l&&l.beats?`<p class="muted mt12">بعد المشاهدة جرّب الفكرة بيدك خطوة خطوة.</p><button class="btn mt8" id="wtry">جرّب الدرس تفاعليًا</button>`:''}</section>`}
+      if(W==='t')return wbar(l?'جرّبها · الدرس '+AD((a.li|0)+1)+': '+l.t:'الشرح')+learnView(d,st);
+      const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
+      return wbar('تمارين الوحدة '+U1+': '+d.t.split(':')[0])+`<section class="card"><div class="tmh"><b>${AD(prN)} تمرينًا بترتيب الكتاب</b><span>${AD(prOk)} صحيحة من ${AD(prA)}</span></div><div class="bar mt8"><i style="width:${prA*100/prN}%"></i></div>
+        <p class="muted mt8">اختر الإجابة، فيظهر لك فورًا الحل ولماذا وُضع كل خيار.</p>${prA>prOk?`<button class="btn sec mt12" id="tre">أعد التمارين التي أخطأت فيها (${AD(prA-prOk)})</button>`:''}</section>`
+        +PRO.map((i,j)=>`<p class="wqn">تمرين ${AD(j+1)}</p>`+tuQ(d.pr[i],'pr:'+i,st.pr[i])).join('')
+        +`<section class="card mt16 center"><p>${prA===prN?(prOk>=prN*.8?'ممتاز، أنت جاهز لاختبار الوحدة.':'راجع حلول ما أخطأت فيه، ثم أعده.'):'أكمل التمارين، ثم ارجع إلى الكتاب.'}</p><button class="btn mt12" data-wbk="1">العودة إلى الكتاب</button></section>`};
     const ORD=d.learn&&d.learn.length?[0,5,1,2,3,4]:[0,1,2,3,4];if(!ORD.includes(st.st))st.st=0;
     const draw=keep=>{const y=scrollY,s=st.st,pos=ORD.indexOf(s);
       const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
@@ -2713,7 +2742,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
         <section class="card mt12"><span class="lbl">فخاخ الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
       const inL=s===5&&st.li!=null&&d.learn&&d.learn[st.li];
-      app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
+      app.innerHTML=W?wHTML():`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
        ${inL?'':`<section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">${tx(S0.subj)} · الوحدة ${AD((a.u|0)+1)} من ${AD(S0.units.length)} · ${tx(d.grade||'')}</div><h1>${tx(d.t)}</h1><p>${tx(d.weight)} ${tx(d.time)}.</p><div class="cact"><button class="cxm" id="xmgo">${rsv('clock')}<span><b>ابدأ اختبار الوحدة</b><small>${AD(d.pr.length)} سؤالًا بمؤقت، بصفحة الكتاب نفسها</small></span></button><span data-bkl="tahsili|${a.id}|${(a.u|0)+1}"></span></div></div></section>
        <nav class="tsteps">${ORD.map((i,j)=>`<button data-t="${i}" class="${i===s?'on':''} ${st.seen.includes(i)&&i!==s?'dn':''}"><b>${AD(j+1)}</b>${TSTEPS[i]}</button>`).join('')}</nav>`}
        ${body}
@@ -2722,6 +2751,8 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');st[k][i]=+b.dataset.n;const q=(d[k]||[])[i];if(q)logAns('t_'+a.id,d.id+'.'+k+'.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
       app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ls;st.lr[i]=(st.lr[i]||0)+1;save();draw(true)});
       if(s===5)learnWire(app,st,draw,d);
+      if(W){if($('#wtry'))$('#wtry').onclick=()=>go('tunit',{c:a.c,id:a.id,u:a.u,win:'t',li:a.li,b:0});
+        app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;st.ld[i]=1;save();toast('أحسنت! أنهيت درس «'+d.learn[i].t+'»');wBack()})}
       const re=$('#tre');if(re)re.onclick=()=>{d.pr.forEach((q,i)=>{if(st.pr[i]!==q.a)delete st.pr[i]});save();draw(true)};
       const dn=$('#tdone');if(dn)dn.onclick=()=>{st.fin=today();save();toast('أحسنت! عُد لبطاقات المراجعة بعد يوم');go('tsubj',{c:C.id,id:a.id})};
       window.scrollTo(0,keep?y:0)};
