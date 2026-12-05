@@ -941,6 +941,9 @@ body.bwin #app{padding-top:0}
 .wbar button svg{width:22px;height:22px;flex:none}.wbar button b{display:block;font-size:15px}.wbar button small{display:block;font-size:12px}.wbar .wt{font-size:15.5px;flex:1;min-width:0}
 .wqn{margin:18px 0 -6px;font-weight:700;color:var(--navy)}
 /* الصفحة الحيّة: الأسئلة تُحل على الصفحة نفسها، والرسوم تتحرك، والشرح ينبثق أمامها */
+.hsc{display:grid;gap:10px;margin-top:12px}.hsc button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1.5px solid #d5ddd9;border-radius:12px;background:#fff;font:inherit;font-size:16px;text-align:start;color:#1B3A32}.hsc button i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EEF3F0;font-style:normal;font-weight:700;color:#1E7A55}
+.hsc button.ok{border-color:#1E8E5A;background:#E8F5EE}.hsc button.ok i{background:#1E8E5A;color:#fff}.hsc button.no{border-color:#D0453A;background:#FBEDEC}.hsc button.no i{background:#D0453A;color:#fff}.hsc button.dim{opacity:.55}
+.hscr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.hscr b.y{color:#1E8E5A}.hscr b.n{color:#B23A30}.hscr b{margin-inline-end:auto;font-size:16px}.hscr [data-hb]{background:#fff;color:#1B3A32;border:1px solid #cfd8d3}.hscr svg{width:15px;height:15px;vertical-align:-3px}
 .hso{position:absolute;border-radius:6px;cursor:pointer;transition:background .15s}.hso:hover,.hso:focus-visible{background:rgba(30,122,85,.1);outline:0}
 .hso:disabled{cursor:default}.hso.ok{background:rgba(30,142,90,.14);box-shadow:inset 0 0 0 2px #1E8E5A}.hso.no{background:rgba(208,69,58,.12);box-shadow:inset 0 0 0 2px #D0453A}.hso.ok2{box-shadow:inset 0 0 0 2px #1E8E5A}
 .hso i{position:absolute;top:50%;right:-27px;width:23px;height:23px;margin-top:-11.5px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(-12deg)}
@@ -948,7 +951,7 @@ body.bwin #app{padding-top:0}
 @keyframes hstamp{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-12deg)}}
 .hso.no.stamp{animation:hshake .35s}@keyframes hshake{25%{transform:translateX(5px)}50%{transform:translateX(-5px)}75%{transform:translateX(3px)}}
 .hsq{position:absolute;pointer-events:none}.hsq>button{pointer-events:auto;position:absolute;top:-12px;left:10px;display:flex;align-items:center;gap:5px;border-radius:14px;padding:3px 11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18)}
-.hsq>button.ask{background:#fff;color:#1E7A55;border:1.5px solid #1E7A55;cursor:default}.hsq>button.exp{background:#FFC233;color:#1B3A32;animation:tlkp 2.4s ease-in-out infinite}.hsq>button svg{width:14px;height:14px}
+.hsq>button.ask{background:#fff;color:#1E7A55;border:1.5px solid #1E7A55;cursor:pointer}.hsq>button.exp{background:#FFC233;color:#1B3A32;animation:tlkp 2.4s ease-in-out infinite}.hsq>button svg{width:14px;height:14px}
 .hsq>button.re{left:118px;background:#fff;color:#1B3A32;border:1px solid #cfd8d3;font-weight:600}.hsq>button.re[hidden]{display:none}.tplay{position:absolute;z-index:7;container-type:inline-size;background:#fff;color:#1B3A32;border-radius:6px;box-shadow:0 0 0 2px #1E7A55,0 8px 26px rgba(0,0,0,.16)}.tpin{position:relative;height:100%;display:flex;align-items:center;padding:0 2%}
 .tplay table{width:100%;border-collapse:collapse;font-size:2.6cqw;border-top:1.5px solid #1B3A32;border-bottom:1.5px solid #1B3A32}.tplay th{font-weight:700;text-align:start;padding:.25em .8em;line-height:1.45;border-bottom:1px solid #1B3A32}.tplay td{text-align:start;padding:.25em .8em;line-height:1.45;border-bottom:1px solid #e3e8e5;transition:background .3s}.tplay td:empty::after{content:'.';visibility:hidden}.tplay td.on{background:#FFF1CC}.tplay td.nw{animation:tpIn .45s cubic-bezier(.2,1.5,.4,1)}@keyframes tpIn{0%{transform:scale(.3);color:#C0571B}100%{transform:scale(1)}}
 .tpchip{position:absolute;left:0;top:0;padding:.25em .75em;border:1.5px solid #1E7A55;border-radius:.6em;background:#EAF5EF;color:#1B3A32;font-size:2.5cqw;font-weight:700;white-space:nowrap;pointer-events:none;transition:transform .75s cubic-bezier(.3,1.15,.5,1),opacity .3s;box-shadow:0 4px 12px rgba(0,0,0,.12)}.tpchip.nt{transition:none}.tpchip b{color:#C0571B}
@@ -1856,8 +1859,23 @@ function bkPopClose(now){const P=BPOP;if(!P)return;BPOP=null;P.w.querySelectorAl
 /* صوت خفيف مع الختم: نغمتان صاعدتان للصواب، ونغمة منخفضة للخطأ */
 function hsTone(ok){try{const A=window.AudioContext||window.webkitAudioContext;const c=new A(),t=c.currentTime;(ok?[660,990]:[220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,t+i*.12);g.gain.exponentialRampToValueAtTime(ok?.18:.14,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.3);o.start(t+i*.12);o.stop(t+i*.12+.35)})}catch(e){}}
 /* من معرّف المنطقة إلى السؤال أو الرسم في بيانات الوحدة: p5 تمرين، و0.3.2 الدرس ١ الخطوة ٤ العنصر ٣، ثم ask أو s0 أو a0 أو L0 أو R0، وc سؤال التحقق */
-function hsNode(d,path){if(/^p\d+$/.test(path))return d.pr[+path.slice(1)];const s=path.split('.'),L=d.learn||[],l=L[+s[0]];if(!l)return null;if(s[1]==='c')return l.check;
-  let n=((l.beats[+s[1]]||{}).b||[])[+s[2]];for(const x of s.slice(3)){if(!n)return null;let m;if(x==='ask')n=n.ask;else if(m=x.match(/^([saLR])(\d+)$/))n=m[1]==='s'?(n.show||[])[+m[2]]:m[1]==='a'?(n.after||[])[+m[2]]:((n[m[1]]||{}).show||[])[+m[2]];else return null}return n}
+/* فهرس الوحدة: كل سؤال ورسم يُعرف بمعرّفه الثابت (id)، ويُقبل أيضًا مساره القديم (الدرس.الخطوة.الفقرة) للأختام المحفوظة قبل المعرّفات */
+function hsIx(d){if(d._ix)return d._ix;const ix={},put=(n,li,bi,pa,pi)=>{const e={n,li,bi,pi:pi==null?-1:pi};ix[pa]=e;if(n.id)ix[n.id]=e};
+  const walk=(n,li,bi,pa)=>{if(!n||typeof n!=='object')return;put(n,li,bi,pa);if(n.ask)walk(n.ask,li,bi,pa+'.ask');(n.show||[]).forEach((x,k)=>walk(x,li,bi,pa+'.s'+k));(n.after||[]).forEach((x,k)=>walk(x,li,bi,pa+'.a'+k));['L','R'].forEach(sd=>n[sd]&&(n[sd].show||[]).forEach((x,k)=>walk(x,li,bi,pa+'.'+sd+k)))};
+  (d.learn||[]).forEach((l,li)=>{(l.beats||[]).forEach((bt,bi)=>(bt.b||[]).forEach((b,j)=>walk(b,li,bi,li+'.'+bi+'.'+j)));if(l.check)walk(l.check,li,-1,li+'.c')});
+  (d.pr||[]).forEach((q,i)=>put(q,-1,-1,'p'+i,i));
+  Object.defineProperty(d,'_ix',{value:ix,enumerable:false});return ix}
+function hsAt(d,path){return d&&hsIx(d)[path]||null}
+function hsNode(d,path){const e=hsAt(d,path);return e&&e.n}
+/* إجابة الطالب على الصفحة: التمارين في st.pr بترتيبها (يشاركها تدريب الموقع)، والباقي في st.lk['B:<المعرّف>'] */
+function hsPick(d,path){const e=hsAt(d,path);if(!e)return null;const st=tuSt(d.id);return e.pi>=0?st.pr[e.pi]:st.lk['B:'+(e.n.id||path)]}
+function hsSet(d,path,j){const e=hsAt(d,path);if(!e)return;const st=tuSt(d.id),k='B:'+(e.n.id||path);if(e.pi>=0){if(j==null)delete st.pr[e.pi];else st.pr[e.pi]=j}else if(j==null)delete st.lk[k];else st.lk[k]=j}
+/* بعد إضافة المعرّفات أو تغيير ترتيب التمارين: تُنقل إجابات الطالب المحفوظة إلى أسئلتها الصحيحة مرة واحدة */
+function tuFix(d){const st=ROOT.tunit&&ROOT.tunit[d.id];if(!st)return;const ix=hsIx(d);let ch=false;
+  for(const k of Object.keys(st.lk||{})){const m=k.match(/^([BS]):(\d[\w.]*)$/);if(!m)continue;const e=ix[m[2]];if(e&&e.n.id){if(st.lk[m[1]+':'+e.n.id]==null)st.lk[m[1]+':'+e.n.id]=st.lk[k];delete st.lk[k];ch=true}}
+  const ids=(d.pr||[]).map(q=>q.id);if(ids.length&&ids.every(Boolean)){const was=st.pid;if(was&&was.join()!==ids.join()){const old=st.pr||{},np={};was.forEach((id,i)=>{const j=ids.indexOf(id);if(j>=0&&old[i]!=null)np[j]=old[i]});st.pr=np;ch=true}
+    if(!was||was.join()!==ids.join()){st.pid=ids;ch=true}}
+  return ch}
 function hsExplain(d,q,pick,l){const why=q.why,arr=Array.isArray(why);
   return`<div class="bpq">${q.q?`<div>${tx(q.q)}</div>`:''}${q.given?`<ol class="mt8">${q.given.map(x=>`<li>${tx(x)}</li>`).join('')}</ol><div class="mt8">${tx(q.ask||'')}</div>`:''}</div>
    <div class="bpa"><span class="y">الصحيحة: (${LET[q.a]}) ${tx(q.o[q.a])}</span>${pick!=null&&pick!==q.a?`<span class="n">اخترت: (${LET[pick]}) ${tx(q.o[pick])}</span>`:''}</div>
@@ -2106,7 +2124,6 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       const f=HSP.find(e=>e[9].startsWith(`f${u}:${+l-1}.${+bt||0}.`));if(f)return livePop(x,U,'f',f[9].split(':')[1]);livePop(x,U,'b',+l-1,+bt||0)});
     /* بيانات الوحدات لهذا الجزء: إجابات الطالب المحفوظة تظهر أختامًا على الصفحات */
     let TUD=null;const hsU=id=>{const m=id.match(/^[qof](\d+):(.+)$/);return m&&TUD?{d:TUD.units[+m[1]-1],path:m[2],u:+m[1]-1}:null};
-    const hsPick=(d,path)=>{const st=tuSt(d.id);return/^p\d+$/.test(path)?st.pr[+path.slice(1)]:st.lk['B:'+path]};
     const hsPaint=(root,fresh)=>{if(!TUD)return;root.querySelectorAll('.hsq').forEach(qe=>{const h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path);if(!q)return;
         const pk=hsPick(h.d,h.path),done=pk!=null,pg=qe.parentNode,b=qe.querySelector('button');
         b.className=done?'exp':'ask';b.innerHTML=done?`${rsv('bulb')} وضّح لي`:`${rsv('hand')} المس إجابتك`;b.tabIndex=done?0:-1;qe.querySelector('.re').hidden=!done;if(fresh===qe.dataset.h)qe.classList.add('pop');
@@ -2115,18 +2132,25 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
           i.hidden=!(done&&j===pk);i.textContent=j===q.a?'✓':'✗'})})};
     if(tah)tuLoad(p.id).then(S0=>{TUD=S0;if($('#pdfov')===ov)hsPaint(box)});
     box.addEventListener('click',e=>{const o=e.target.closest('.hso'),xb=e.target.closest('.hsq>button.exp'),rb=e.target.closest('.hsq>button.re'),f=e.target.closest('.hsf');
-      if(rb){const qe=rb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;const st=tuSt(h.d.id);if(/^p\d+$/.test(h.path))st.pr[+h.path.slice(1)]=null;else delete st.lk['B:'+h.path];save();qe.classList.remove('pop');hsPaint(rb.closest('.bkpg'));return}
-      if(o&&!o.disabled){const qid='q'+o.dataset.h.slice(1).replace(/:\d+$/,''),h=hsU(qid);if(!h||!h.d)return toast(UID?'لحظة، نجهّز الصفحة':'سجّل الدخول لتجيب على الصفحة نفسها، وتتفاعل مع رسومها، وتُحفظ إجاباتك');const q=hsNode(h.d,h.path);if(!q)return;
-        const j=+o.dataset.h.split(':').pop(),st=tuSt(h.d.id);if(/^p\d+$/.test(h.path))st.pr[+h.path.slice(1)]=j;else st.lk['B:'+h.path]=j;save();
-        logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(o.closest('.bkpg'),qid);return}
-      if(xb){const qe=xb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path),l=(h.d.learn||[])[+h.path.split('.')[0]];
-        bkPop(xb,'وضّح لي',hsExplain(h.d,q,hsPick(h.d,h.path),/^p/.test(h.path)?null:l));return}
-      if(f){const h=hsU(f.dataset.h);if(!h)return;const nd=h.d&&hsNode(h.d,h.path);if(nd&&nd.k==='tab'&&nd.play)return tabPlay(f,nd);if(nd&&nd.k==='sort')return sortPlay(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['S:'+h.path]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});livePop(f,h.u,'f',h.path)}});
+      const ab=e.target.closest('.hsq>button.ask');if(ab){const qe=ab.closest('.hsq'),o1=qe.parentNode.querySelector(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`);if(o1&&!o1.disabled)o1.click();return}
+      if(rb){const qe=rb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;hsSet(h.d,h.path,null);save();qe.classList.remove('pop');hsPaint(rb.closest('.bkpg'));return}
+      if(o&&!o.disabled){const qid='q'+o.dataset.h.slice(1).replace(/:\d+$/,''),h=hsU(qid);if(!h||!h.d)return toast(UID?'لحظة، نجهّز الصفحة':'سجّل الدخول لتجيب على الصفحة نفسها، وتتفاعل مع رسومها، وتُحفظ إجاباتك');const q=hsNode(h.d,h.path);if(!q)return;const pgEl=o.closest('.bkpg');
+        const ans=j=>{hsSet(h.d,h.path,j);save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(pgEl,qid)};
+        /* على الشاشة الضيقة الخيارات في الصفحة أصغر من الإصبع: لمسها يفتح بطاقة فيها الخيارات بحجم مريح، والختم يظهر على الصفحة بعد الإجابة */
+        if(pgEl.offsetWidth<640){const e=hsAt(h.d,h.path),l=e&&e.li>=0?(h.d.learn||[])[e.li]:null;
+          const bd=bkPop(o,'اختر إجابتك',`<div class="bpq">${q.q?`<div>${tx(q.q)}</div>`:''}${q.given?`<ol class="mt8">${q.given.map(x=>`<li>${tx(x)}</li>`).join('')}</ol><div class="mt8">${tx(q.ask||'')}</div>`:''}</div><div class="hsc">${q.o.map((x,j)=>`<button data-hj="${j}"><i>${LET[j]}</i><span>${tx(x)}</span></button>`).join('')}</div><div class="hscr"></div>`);if(!bd)return;
+          bd.querySelectorAll('[data-hj]').forEach(bt=>bt.onclick=()=>{const j=+bt.dataset.hj;ans(j);bd.querySelectorAll('[data-hj]').forEach(x=>{const k=+x.dataset.hj;x.disabled=true;x.classList.add(k===q.a?'ok':k===j?'no':'dim')});
+            const r=bd.querySelector('.hscr');r.innerHTML=`<b class="${j===q.a?'y':'n'}">${j===q.a?'صحيح':'ليست هذه'}</b><button class="btn sm" data-hx>${rsv('bulb')} وضّح لي</button><button class="btn sm ghost" data-hb>عُد إلى الصفحة</button>`;
+            r.querySelector('[data-hb]').onclick=()=>bkPopClose();r.querySelector('[data-hx]').onclick=()=>{bd.innerHTML=hsExplain(h.d,q,j,l)}});return}
+        ans(+o.dataset.h.split(':').pop());return}
+      if(xb){const qe=xb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path),e=hsAt(h.d,h.path),l=e&&e.li>=0?(h.d.learn||[])[e.li]:null;
+        bkPop(xb,'وضّح لي',hsExplain(h.d,q,hsPick(h.d,h.path),l));return}
+      if(f){const h=hsU(f.dataset.h);if(!h)return;const nd=h.d&&hsNode(h.d,h.path);if(nd&&nd.k==='tab'&&nd.play)return tabPlay(f,nd);if(nd&&nd.k==='sort')return sortPlay(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['S:'+(nd.id||h.path)]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});livePop(f,h.u,'f',h.path)}});
     /* بطاقة حيّة: الفيديو يغطي الصفحة ويُغلق حين ينتهي، والرسم يتحرك أمامك */
     const livePop=async(from,U,k,a1,a2)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها على الصفحة نفسها');const st=tuSt(d.id),L=d.learn||[];
       if(k==='v'){const l=L[a1],vid=l&&l.vid||(a1<0?d.vid:'');const bd=bkPop(from,l?'شرح الدرس '+AD(a1+1)+': '+l.t:'مقدمة الوحدة '+AD(U+1),vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="auto" playsinline autoplay crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p>فيديو هذا الدرس يُضاف قريبًا.</p>',{cls:'wide bvid'});
         if(bd){const wv=()=>{const v=bd.querySelector('video');if(!v)return;v.addEventListener('loadeddata',()=>{v.play().catch(()=>{})},{once:true});v.addEventListener('ended',()=>setTimeout(()=>bkPopClose(),700),{once:true})};setTimeout(wv,0)}return}
-      let li,bi,node;if(k==='f'){const s=String(a1).split('.');li=+s[0];bi=+s[1];node=hsNode(d,a1);if(node&&node.k==='flow')node=(L[li].beats[bi].b||[]).find(x=>x.k==='machine')||node}else{li=a1;bi=a2}
+      let li,bi,node;if(k==='f'){const e=hsAt(d,String(a1));if(!e||e.li<0)return;li=e.li;bi=e.bi;node=e.n;if(node&&node.k==='flow')node=(L[li].beats[bi].b||[]).find(x=>x.k==='machine')||node}else{li=a1;bi=a2}
       const l=L[li];if(!l)return;const B=lBeatsOf(l),sbi=bi+(l.vid?1:0);st.li=li;
       const bd=bkPop(from,'جرّبها · '+tx((l.beats[bi]||{}).n||l.t),'',{cls:'wide'});if(!bd)return;
       /* التجربة تبدأ جديدة كل مرة (حالة مؤقتة لا تُحفظ)، وسؤال الرسم يبقى على الصفحة نفسها لا في النافذة */
@@ -2254,7 +2278,7 @@ let TU={};
 async function tuLoad(id){if(TU[id])return TU[id];let d=null;
   if(sb){try{const r=await sb.from('bank').select('data').eq('id','t_'+id).maybeSingle();d=r&&r.data&&r.data.data}catch(e){}}
   if(!d&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'.json');if(r.ok)d=await r.json()}catch(e){}}
-  if(d&&d.sum)d={subj:d.subj,units:[d]};return d&&d.units?(TU[id]=d):null}
+  if(d&&d.sum)d={subj:d.subj,units:[d]};if(d&&d.units&&d.units.map(tuFix).some(Boolean))save();return d&&d.units?(TU[id]=d):null}
 function tuSt(id){ROOT.tunit=ROOT.tunit||{};const t=ROOT.tunit[id]=ROOT.tunit[id]||{st:0,seen:[0],ex:{},pr:{},br:{}};t.lc=t.lc||{};t.lr=t.lr||{};t.lk=t.lk||{};t.lb=t.lb||{};t.ld=t.ld||{};return t}
 function phFig(){const X=v=>20+v*320/14,P=[[1,1],[2,5],[3,7],[4,11]];
   return`<svg class="phf" viewBox="0 0 360 116" dir="ltr" role="img" aria-label="مقياس pH من صفر إلى ١٤ عليه أربع نقاط"><defs><linearGradient id="phg"><stop offset="0" style="stop-color:var(--bad)"/><stop offset=".35" style="stop-color:var(--acc)"/><stop offset=".5" style="stop-color:var(--ok)"/><stop offset=".75" style="stop-color:var(--teal2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs>
