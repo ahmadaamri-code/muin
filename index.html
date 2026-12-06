@@ -127,6 +127,7 @@ svg[dir="ltr"] text{direction:ltr}
 .lchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.lchip{border:1.5px solid var(--line);border-radius:20px;padding:6px 14px;background:#fff;font-weight:600;font-size:15px}.lchip.on{background:#EAF3FB;border-color:var(--teal2)}.lchip.sel{background:#FFF0E3;border-color:#C0571F}
 .lbins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}.lbin{border:1.5px dashed var(--line);border-radius:12px;padding:8px;min-height:60px}.lbin.act{border-color:#C0571F;cursor:pointer;background:#FFFAF5}.lbin>b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}.lin2{background:#E9F6EF;border-radius:8px;padding:4px 8px;margin-top:4px;font-size:14px}.lin2 small{display:block;color:var(--soft)}
 .lpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:380px){.lpair{grid-template-columns:1fr}}.lpc{border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:center}.lph{font-weight:700;color:var(--navy);margin-bottom:6px}.lhid{font-size:28px;color:var(--line);padding:24px 0}
+.tw.h{border-color:#E0B060;background:#FFF8EA}.tw.h b{color:#A0621A}.opt.tried{opacity:.6;text-decoration:line-through}.ltwin{margin-top:12px;border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;background:#F7FAF8}.lsteps{margin-top:10px}.lsteps summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}.lsteps ol{margin:6px 0 0;padding-inline-start:20px;line-height:1.9;font-size:14.5px}.lsteps li b{direction:ltr;unicode-bidi:isolate;display:inline-block}.lmine{background:#F2F8F4;border:1.5px solid #CFE6D9;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14.5px;line-height:1.8}.lmine b{color:#1E7A55;display:block;font-size:13px}.ltch{border:1.5px solid #D9C27F;background:#FFFCF2;border-radius:14px;padding:10px 14px;margin-top:10px}.ltch summary{cursor:pointer;font-weight:700;color:#7A5A14}.ltch small{color:var(--soft);font-weight:500;margin-inline-start:6px}.ltch dl{margin:6px 0 0}.ltch dt{font-weight:700;color:var(--navy);margin-top:8px;font-size:14px}.ltch dd{margin:2px 0 0;font-size:14.5px;line-height:1.8}.ltch dd span{display:block}.ltch dd span b{color:#7A5A14;margin-inline-end:6px}.bph{background:#FFF8EA;border-inline-start:4px solid #E0B060;border-radius:8px;padding:8px 12px;line-height:1.8}.bptw .twr{margin-top:8px;line-height:1.8}.bptw .twr .y{color:var(--ok)}.bptw .twr .n{color:var(--bad)}
 .ltake{border-inline-start:4px solid var(--acc);background:#FFF8EA;border-radius:10px;padding:10px 14px;margin:12px 0}.ltake b{display:block;color:#A0621A;font-size:13px;margin-bottom:2px}
 .lst li.lq{color:#C0571F;font-weight:700;letter-spacing:4px}.lerr button{background:none;border:1px solid transparent;border-radius:8px;padding:2px 6px;text-align:start;width:100%;font:inherit;color:inherit}.lerr button:hover{border-color:var(--line)}.lerr button.bad{background:#FDECEA;border-color:#E3A69E}.lerr button.tried{color:var(--soft)}
 .lnl{text-align:center;margin:8px 0}.lcap{font-weight:700;color:#C0571F}.tt td.hl{background:#FFE9D6;font-weight:700}.lhook{font-size:17px;font-weight:600;color:var(--navy)}
@@ -941,6 +942,8 @@ body.bwin #app{padding-top:0}
 .wbar button{display:flex;align-items:center;gap:8px;background:#FFC233;color:#1B3A32;border-radius:12px;padding:6px 14px;text-align:right;line-height:1.3}
 .wbar button svg{width:22px;height:22px;flex:none}.wbar button b{display:block;font-size:15px}.wbar button small{display:block;font-size:12px}.wbar .wt{font-size:15.5px;flex:1;min-width:0}
 .wqn{margin:18px 0 -6px;font-weight:700;color:var(--navy)}
+.bkf{display:flex;flex-wrap:wrap;gap:8px}.bkf .chip{cursor:pointer;font:inherit;font-size:14px;border:1.5px solid var(--line);padding:6px 14px;min-height:40px}.bkf .chip.o{border-color:currentColor}
+.bkp{display:flex;align-items:center;justify-content:space-between;gap:8px}.bkp .btn{width:auto;padding:0 18px}.bkp span{color:var(--soft);font-size:14px}
 /* الصفحة الحيّة: الأسئلة تُحل على الصفحة نفسها، والرسوم تتحرك، والشرح ينبثق أمامها */
 .hsc{display:grid;gap:10px;margin-top:12px}.hsc button{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1.5px solid #d5ddd9;border-radius:12px;background:#fff;font:inherit;font-size:16px;text-align:start;color:#1B3A32}.hsc button i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EEF3F0;font-style:normal;font-weight:700;color:#1E7A55}
 .hsc button.ok{border-color:#1E8E5A;background:#E8F5EE}.hsc button.ok i{background:#1E8E5A;color:#fff}.hsc button.no{border-color:#D0453A;background:#FBEDEC}.hsc button.no i{background:#D0453A;color:#fff}.hsc button.dim{opacity:.55}
@@ -2508,7 +2511,9 @@ function hsExplain(d,q,pick,l){const why=q.why,arr=Array.isArray(why);
    <div class="bpa"><span class="y">الصحيحة: (${LET[q.a]}) ${tx(q.o[q.a])}</span>${pick!=null&&pick!==q.a?`<span class="n">اخترت: (${LET[pick]}) ${tx(q.o[pick])}</span>`:''}</div>
    ${mxsBox(q)}${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(typeof x==='string'?x:x.x)}</li>`).join('')}</ol>`:''}
    ${arr?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===pick?'no':''}"><i>${LET[j]})</i>${tfChip(q,j)}${tx(why[j]||'')}${xwBtn(q,j)}</li>`).join('')}</ul>`:why?`<h5>الحل والمبرر</h5><p>${tx(why)}</p>`:''}
-   ${(q.show||[]).length&&l?`<h5>انظر</h5>${q.show.map(b=>lBlock(b,'bp',{},l)).join('')}`:''}`}
+   ${(q.show||[]).length&&l?`<h5>انظر</h5>${q.show.map(b=>lBlock(b,'bp',{},l)).join('')}`:''}${q.tw&&(pick!==q.a)?twHTML(q.tw):''}`}
+function twHTML(t){return`<h5>سؤال توأم: الفكرة نفسها بأعداد أسهل</h5><div class="bptw"><div>${tx(t.q)}</div><div class="hsc">${t.o.map((x,j)=>`<button data-twj="${j}"><i>${LET[j]}</i><span>${tx(x)}</span></button>`).join('')}</div><div class="twr"></div></div>`}
+function twWire(bd,q){if(!bd||!q||!q.tw)return;const t=q.tw;bd.querySelectorAll('[data-twj]').forEach(b=>b.onclick=()=>{const j=+b.dataset.twj;hsTone(j===t.a);bd.querySelectorAll('[data-twj]').forEach(x=>{const k=+x.dataset.twj;x.disabled=true;x.classList.add(k===t.a?'ok':k===j?'no':'dim')});bd.querySelector('.bptw .twr').innerHTML=`<b class="${j===t.a?'y':'n'}">${j===t.a?'صحيح.':'ليست هذه، والصحيح ('+LET[t.a]+').'}</b> ${tx((t.why||[])[j]||'')}`})}
 /* التفاعل داخل الكتاب: لوحة تُفتح تحت الصفحة مباشرة، فيها الفيديو أو الخطوة الحركية أو التمارين، ويبقى الطالب في الكتاب.
    الضغطة الثانية على المربع نفسه تغلقها */
 async function bkInline(pgEl,part,U,k,li,bt){if(!pgEl)return;const key=[U,k,li,bt].join('|'),old=pgEl.nextElementSibling;
@@ -2752,6 +2757,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       const f=HSP.find(e=>e[9].startsWith(`f${u}:${+l-1}.${+bt||0}.`));if(f)return livePop(x,U,'f',f[9].split(':')[1]);livePop(x,U,'b',+l-1,+bt||0)});
     /* بيانات الوحدات لهذا الجزء: إجابات الطالب المحفوظة تظهر أختامًا على الصفحات */
     let TUD=null;const hsU=id=>{const m=id.match(/^[qof](\d+):(.+)$/);return m&&TUD?{d:TUD.units[+m[1]-1],path:m[2],u:+m[1]-1}:null};
+    const HTRY={};
     const hsPaint=(root,fresh)=>{if(!TUD)return;root.querySelectorAll('.hsq').forEach(qe=>{const h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path);if(!q)return;
         const pk=hsPick(h.d,h.path),done=pk!=null,pg=qe.parentNode,b=qe.querySelector('button');
         b.className=done?'exp':'ask';b.innerHTML=done?`${rsv('bulb')} وضّح لي`:`${rsv('hand')} المس إجابتك`;b.tabIndex=done?0:-1;qe.querySelector('.re').hidden=!done;if((q.calc||q.place)&&!qe.querySelector('.cal')){qe.insertAdjacentHTML('beforeend',q.calc?'<button class="cal" title="جرّبها بالآلة الحاسبة">🧮 جرّبها بالآلة</button>':'<button class="cal" title="ضع النقطة بيدك على الشبكة">📍 ضعها على الشبكة</button>')}{const cb=qe.querySelector('.cal');if(cb)cb.style.left=(10+b.offsetWidth+8+(done?qe.querySelector('.re').offsetWidth+8:0))+'px'}if(fresh===qe.dataset.h)qe.classList.add('pop');
@@ -2766,16 +2772,17 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       if(ab){const qe=ab.closest('.hsq'),o1=qe.parentNode.querySelector(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`);if(o1&&!o1.disabled)o1.click();return}
       if(rb){const qe=rb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;hsSet(h.d,h.path,null);save();qe.classList.remove('pop');hsPaint(rb.closest('.bkpg'));return}
       if(o&&!o.disabled){const qid='q'+o.dataset.h.slice(1).replace(/:\d+$/,''),h=hsU(qid);if(!h||!h.d)return toast(UID?'لحظة، نجهّز الصفحة':'سجّل الدخول لتجيب على الصفحة نفسها، وتتفاعل مع رسومها، وتُحفظ إجاباتك');const q=hsNode(h.d,h.path);if(!q)return;const pgEl=o.closest('.bkpg');
-        const ans=j=>{hsSet(h.d,h.path,j);save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(pgEl,qid)};
+        const ans=j=>{hsSet(h.d,h.path,j);save();if(!HTRY[qid])logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(pgEl,qid)};
+        const hint1=j=>{if(j===q.a||!q.hint||HTRY[qid])return false;HTRY[qid]=1;logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',false,j);const st=tuSt(h.d.id);st.lk['H:'+(q.id||h.path)]=1;save();hsTone(false);return true};
         /* على الشاشة الضيقة الخيارات في الصفحة أصغر من الإصبع: لمسها يفتح بطاقة فيها الخيارات بحجم مريح، والختم يظهر على الصفحة بعد الإجابة */
         if(pgEl.offsetWidth<640){const e=hsAt(h.d,h.path),l=e&&e.li>=0?(h.d.learn||[])[e.li]:null;
           const bd=bkPop(o,'اختر إجابتك',`<div class="bpq">${q.q?`<div>${tx(q.q)}</div>`:''}${q.given?`<ol class="mt8">${q.given.map(x=>`<li>${tx(x)}</li>`).join('')}</ol><div class="mt8">${tx(q.ask||'')}</div>`:''}</div><div class="hsc">${q.o.map((x,j)=>`<button data-hj="${j}"><i>${LET[j]}</i><span>${tx(x)}</span></button>`).join('')}</div><div class="hscr"></div>`);if(!bd)return;
-          bd.querySelectorAll('[data-hj]').forEach(bt=>bt.onclick=()=>{const j=+bt.dataset.hj;ans(j);bd.querySelectorAll('[data-hj]').forEach(x=>{const k=+x.dataset.hj;x.disabled=true;x.classList.add(k===q.a?'ok':k===j?'no':'dim')});
+          bd.querySelectorAll('[data-hj]').forEach(bt=>bt.onclick=()=>{const j=+bt.dataset.hj;if(hint1(j)){bt.disabled=true;bt.classList.add('no');bd.querySelector('.hscr').innerHTML=`<p class="bph"><b>تلميح:</b> ${tx(q.hint)}</p><p class="muted mt8">اختر إجابة أخرى.</p>`;return}ans(j);bd.querySelectorAll('[data-hj]').forEach(x=>{const k=+x.dataset.hj;x.disabled=true;x.classList.add(k===q.a?'ok':k===j?'no':'dim')});
             const r=bd.querySelector('.hscr');r.innerHTML=`<b class="${j===q.a?'y':'n'}">${j===q.a?'صحيح':'ليست هذه'}</b><button class="btn sm" data-hx>${rsv('bulb')} وضّح لي</button><button class="btn sm ghost" data-hb>عُد إلى الصفحة</button>`;
-            r.querySelector('[data-hb]').onclick=()=>bkPopClose();r.querySelector('[data-hx]').onclick=()=>{bd.innerHTML=hsExplain(h.d,q,j,l)}});return}
-        ans(+o.dataset.h.split(':').pop());return}
+            r.querySelector('[data-hb]').onclick=()=>bkPopClose();r.querySelector('[data-hx]').onclick=()=>{bd.innerHTML=hsExplain(h.d,q,j,l);twWire(bd,q)}});return}
+        {const j=+o.dataset.h.split(':').pop();if(hint1(j)){o.classList.add('no');o.disabled=true;const bd=bkPop(o,'تلميح',`<p class="bph">${tx(q.hint)}</p><p class="muted mt8">اختر إجابة أخرى على الصفحة.</p><button class="btn sm mt8" data-hb>عُد إلى الصفحة</button>`);if(bd){const c=bd.querySelector('[data-hb]');if(c)c.onclick=()=>bkPopClose()}return}ans(j)}return}
       if(xb){const qe=xb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path),e=hsAt(h.d,h.path),l=e&&e.li>=0?(h.d.learn||[])[e.li]:null;
-        bkPop(xb,'وضّح لي',hsExplain(h.d,q,hsPick(h.d,h.path),l));return}
+        twWire(bkPop(xb,'وضّح لي',hsExplain(h.d,q,hsPick(h.d,h.path),l)),q);return}
       if(f){const h=hsU(f.dataset.h);if(!h)return;const nd=h.d&&hsNode(h.d,h.path);if(nd&&nd.k==='tab'&&nd.play)return tabPlay(f,nd);if(nd&&nd.k==='slide'&&(nd.tasks||[]).length)return placePop(f,nd);if(nd&&nd.k==='flow'&&(nd.rows||[]).some(r=>r.v&&r.v[0]!=='؟'))return flowPlay(f,nd);if(nd&&nd.k==='sort')return sortPlay(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['S:'+(nd.id||h.path)]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});livePop(f,h.u,'f',h.path)}});
     /* بطاقة حيّة: الفيديو يغطي الصفحة ويُغلق حين ينتهي، والرسم يتحرك أمامك */
     const livePop=async(from,U,k,a1,a2)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها على الصفحة نفسها');const st=tuSt(d.id),L=d.learn||[];
@@ -2947,8 +2954,8 @@ function mx(s){s=mPre(s);const W=/\{([^{}]*;[^{}]*)\}/.exec(s);if(W)return mx(s.
     if(c==='/'&&(mUnit(a)&&mUnit(b)||mUnit(a)&&a.length>1||mUnit(b)&&b.replace(/[⁰-⁹¹²³⁻]/g,'').length>1||/[·°]/.test(a+b)))continue;
     return mx(s.slice(0,L[0]))+`<span class="mfr"><span>${mx(mStrip(a))}</span><span>${mx(mStrip(b))}</span></span>`+mx(s.slice(R[1]))}
   return mPost(mLeaf(s))}
-const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة','الشرح'];
-const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
+const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة','الشرح','بنك الأسئلة'];
+const BK_PG=20;const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
 let TU={};
 /* صلاحية الوحدات يقررها الخادم (get_tahsili): full للمشترك، وread لصاحب الكتاب بعد انتهاء اشتراكه (يرى أختامه ولا يضيف)، وsample لغيرهما (الوحدة الأولى فقط) */
 const TUM={},TU_SAMPLE=1;
@@ -2956,11 +2963,26 @@ function tuCan(s,U){const m=TUM[s]||'full',d=TU[s],u=d&&d.units[U];return m==='f
 function tuGate(from,s){const m=TUM[s]==='read';
   const bd=bkPop(from,m?'التفاعل بالاشتراك':'هذه الصفحة للمشتركين',`<p>${m?'انتهى اشتراكك. صفحات كتابك وملاحظاتك وأختام إجاباتك وأوراق اختباراتك محفوظة كما تركتها، وتراها متى شئت. جدّد الاشتراك فيعود التفاعل في الكتاب كله من حيث توقفت.':'التفاعل في الوحدة الأولى من كل جزء مفتوح لك الآن. وفي بقية الكتاب تجيب على الصفحة وتشاهد الرسوم تتحرك وتختبر نفسك، وذلك بالاشتراك.'}</p><div class="hscr"><button class="btn sm" data-gp>${m?'جدّد الاشتراك':'اعرف الاشتراك'}</button><button class="btn sm" data-hb>عُد إلى الصفحة</button></div>`);
   if(!bd)return toast(m?'جدّد الاشتراك ليعود التفاعل':'هذه الصفحة للمشتركين');bd.querySelector('[data-hb]').onclick=()=>bkPopClose();bd.querySelector('[data-gp]').onclick=()=>{bkPopClose(true);closePdf();go('pricing')}}
-async function tuLoad(id){if(TU[id])return TU[id];let d=null;
-  if(sb){try{const r=await sb.rpc('get_tahsili',{p_subj:id});if(!r.error&&r.data&&r.data.data){d=r.data.data;TUM[id]=r.data.mode}
+/* ملف المادة يُحفظ في الجهاز (IndexedDB) مع بصمته h، فلا يُعاد تحميله إلا إذا تغيّر، ويُقرأ منه دون إنترنت */
+const KV=(()=>{let P;const db=()=>P||(P=new Promise((ok,no)=>{const r=indexedDB.open('muin',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+  const run=(m,f)=>db().then(x=>new Promise(ok=>{const tr=x.transaction('kv',m),q=f(tr.objectStore('kv'));tr.oncomplete=()=>ok(q&&q.result);tr.onerror=tr.onabort=()=>ok(null)})).catch(()=>null);
+  return{get:k=>run('readonly',s=>s.get(k)),set:(k,v)=>run('readwrite',s=>s.put(v,k))}})();
+async function tuLoad(id){if(TU[id])return TU[id];let d=null;const c=await KV.get('t:'+id),mine=c&&c.u===(UID||null)?c:null;
+  if(sb){try{let r=await sb.rpc('get_tahsili',{p_subj:id,p_have:mine&&mine.d&&mine.d.h||null});
+      if(r.error)r=await sb.rpc('get_tahsili',{p_subj:id});
+      if(!r.error&&r.data&&r.data.same&&mine&&mine.m===r.data.mode){d=mine.d;TUM[id]=r.data.mode}
+      else if(!r.error&&r.data&&r.data.same)r=await sb.rpc('get_tahsili',{p_subj:id});
+      if(!d&&!r.error&&r.data&&r.data.data){d=r.data.data;TUM[id]=r.data.mode;KV.set('t:'+id,{u:UID||null,m:r.data.mode,d})}
       else{const r2=await sb.from('bank').select('data').eq('id','t_'+id).maybeSingle();d=r2&&r2.data&&r2.data.data;TUM[id]='full'}}catch(e){}}
   if(!d&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'.json');if(r.ok)d=await r.json()}catch(e){}}
+  if(!d&&mine){d=mine.d;TUM[id]=mine.m}
   if(d&&d.sum)d={subj:d.subj,units:[d]};if(d&&d.units&&d.units.map(tuFix).some(Boolean))save();return d&&d.units?(TU[id]=d):null}
+/* بنك أسئلة الوحدة يُحمَّل حين يفتحه الطالب فقط، ويُحفظ في الجهاز ما دامت بصمة المادة نفسها */
+async function tuBankLoad(id,U,d){if(d.bank)return d.bank;const h=TU[id]&&TU[id].h,k='tb:'+id+':'+U,c=await KV.get(k),own=c&&c.u===(UID||null);let b=own&&h&&c.h===h?c.b:null;
+  if(!b&&sb){try{const r=await sb.rpc('get_tahsili_bank',{p_subj:id,p_unit:U+1});if(!r.error&&Array.isArray(r.data))b=r.data}catch(e){}}
+  if(!b&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'-b'+(U+1)+'.json');if(r.ok)b=(await r.json()).bank}catch(e){}}
+  if(!b&&own)b=c.b;
+  if(b){d.bank=b;if(h)KV.set(k,{u:UID||null,h,b})}return b}
 function tuSt(id){ROOT.tunit=ROOT.tunit||{};const t=ROOT.tunit[id]=ROOT.tunit[id]||{st:0,seen:[0],ex:{},pr:{},br:{}};t.lc=t.lc||{};t.lr=t.lr||{};t.lk=t.lk||{};t.lb=t.lb||{};t.ld=t.ld||{};return t}
 function phFig(){const X=v=>20+v*320/14,P=[[1,1],[2,5],[3,7],[4,11]];
   return`<svg class="phf" viewBox="0 0 360 116" dir="ltr" role="img" aria-label="مقياس pH من صفر إلى ١٤ عليه أربع نقاط"><defs><linearGradient id="phg"><stop offset="0" style="stop-color:var(--bad)"/><stop offset=".35" style="stop-color:var(--acc)"/><stop offset=".5" style="stop-color:var(--ok)"/><stop offset=".75" style="stop-color:var(--teal2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs>
@@ -3366,10 +3388,37 @@ function vlWire(app,st,draw,d){app.querySelectorAll('[data-vl]').forEach(el=>{co
   btn.onclick=play;if(st.lk[key]==null&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>el.isConnected&&play(),700)})}
 
 function lPerm(n,key){const a=[...Array(n).keys()];let h=2166136261;for(const c of String(key)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}for(let i=n-1;i>0;i--){h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;const j=(h>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function lMC(q,key,pick,o={}){const done=pick!=null,P=lPerm(q.o.length,key),pos=n=>P.indexOf(n);
+function lMC(q,key,pick,o={}){const done=pick!=null,P=lPerm(q.o.length,key),pos=n=>P.indexOf(n),lk=LMLK||{},tr=done?[]:(lk[key+':t']||[]),ht=!o.neutral&&q.hint&&!done&&!tr.length;
   return`<div class="lmc${o.neutral?' neu':''}">${o.lbl?`<span class="lsm">${o.lbl}</span>`:''}${q.q?`<div class="qtext">${tx(q.q)}</div>`:''}${q.fig?tuFig(q.fig):''}
-   <div class="opts ${q.o.every(x=>x.length<=14&&!/[^؀-ۿ]{11,}/.test(x))?'g2':''}">${P.map((n,i)=>{const x=q.o[n];return`<button class="opt ${done?(o.neutral?(n===pick?'pk':''):(n===q.a?'ok':n===pick?'no':'')):''}" data-mk="${key}" data-n="${n}" ${done?'disabled':''}><i>${LET[i]}</i><span>${tx(x)}</span></button>`}).join('')}</div>
-   ${done?`${o.neutral?`<div class="tw u"><b>توقّعك:</b> ${tx(q.o[pick])}</div>`:''}${o.show?o.show:''}<div class="tw ${o.neutral?'u':pick===q.a?'y':'n'}">${o.neutral?'':`<b>${pick===q.a?'صحيح.':'ليست هذه، والصحيح ('+LET[pos(q.a)]+').'}</b> `}${tx((q.why||[])[pick]||'')}</div>`:''}</div>`}
+   <div class="opts ${q.o.every(x=>x.length<=14&&!/[^؀-ۿ]{11,}/.test(x))?'g2':''}">${P.map((n,i)=>{const x=q.o[n],tri=tr.includes(n);return`<button class="opt ${done?(o.neutral?(n===pick?'pk':''):(n===q.a?'ok':n===pick?'no':'')):tri?'no tried':''}" data-mk="${key}" data-n="${n}"${ht&&n!==q.a?' data-ht="1"':''} ${done||tri?'disabled':''}><i>${LET[i]}</i><span>${tx(x)}</span></button>`}).join('')}</div>
+   ${tr.length?`<div class="tw h"><b>تلميح</b> ${tx(q.hint||'')}<span class="lsm">اختر إجابة أخرى.</span></div>`:''}
+   ${done?`${o.neutral?`<div class="tw u"><b>توقّعك:</b> ${tx(q.o[pick])}</div>`:''}${o.show?o.show:''}<div class="tw ${o.neutral?'u':pick===q.a?'y':'n'}">${o.neutral?'':`<b>${pick===q.a?((lk[key+':t']||[]).length?'صحيح بعد التلميح.':'صحيح.'):'ليست هذه، والصحيح ('+LET[pos(q.a)]+').'}</b> `}${tx((q.why||[])[pick]||'')}</div>${o.neutral?'':lHelp(q,key,pick,lk)}`:''}</div>`}
+/* سلّم المساعدة بعد الإجابة: من احتاج تلميحًا أو أخطأ يرى خطوات الحل، ثم سؤالًا توأمًا بأعداد أسهل */
+function lHelp(q,key,pick,lk){const need=pick!==q.a||(lk[key+':t']||[]).length;if(!need)return'';
+  const A=(q.anim||[]).filter(r=>r&&r[0]);
+  return(A.length>1?`<details class="lsteps"${pick!==q.a?' open':''}><summary>الحل خطوة خطوة</summary><ol>${A.map(r=>`<li><b>${tx(r[0])}</b>${r[1]?' · '+tx(r[1]):''}</li>`).join('')}</ol></details>`:'')
+   +(q.tw?`<div class="ltwin">${lMC(q.tw,key+':tw',lk[key+':tw'],{lbl:'سؤال توأم: الفكرة نفسها بأعداد أسهل، لتتأكد أنك فهمت'})}</div>`:'')}
+/* أسئلة الدرس بمفاتيحها في حالة الطالب: لـ«خلاصتي» و«من أخطائك» */
+function lQs(l,li){const R=[];lBeatsOf(l).forEach((bt,bi)=>bt.b.forEach((b,j)=>{const k=`L${li}:${bi}:${j}`;
+  if(b.k==='_check')R.push({q:l.check,key:`L${li}:c`});
+  else if(b.k==='q'||b.k==='recall')R.push({q:b,key:k});
+  else if(b.k==='fade')R.push({q:{q:b.q+' '+b.ask,o:b.o,a:b.a,why:b.why,hint:b.hint,tw:b.tw,sk:b.sk,anim:b.anim},key:k});
+  else if(b.k==='pair'&&b.ask)R.push({q:b.ask,key:k});
+  else if(b.k==='machine'&&b.ask)R.push({q:b.ask,key:k+':a'});
+  else if(b.k==='wex')(b.steps||[]).forEach((x,n)=>x.ask&&R.push({q:x.ask,key:k+':s'+n}))}));return R}
+function lMine(l,li,lk){if(lk[`L${li}:c`]==null)return'';const Q=lQs(l,li).filter(x=>x.q&&lk[x.key]!=null);if(!Q.length)return'';
+  const first=Q.filter(x=>lk[x.key]===x.q.a&&!(lk[x.key+':t']||[]).length).length,miss=[...new Set(Q.filter(x=>lk[x.key]!==x.q.a||(lk[x.key+':t']||[]).length).map(x=>x.q.sk).filter(Boolean))];
+  return`<div class="lmine"><b>خلاصتي</b>أجبت ${AD(first)} من ${AD(Q.length)} من أول محاولة.${miss.length?` ستعود إليك في المراجعة: ${miss.map(tx).join('، ')}.`:' لم تحتج مساعدة في هذا الدرس.'}</div>`}
+/* «من أخطائك»: سؤال أخطأ فيه الطالب أو احتاج فيه تلميحًا في درس سابق من الوحدة، يعود إليه في إحماء الدرس */
+function lMistake(key,lk){const m=key.match(/^L(\d+):/),d=LMD;if(!m||!d)return'';const li=+m[1];
+  for(let j=li-1;j>=0;j--){const l=d.learn[j];if(!l||!l.beats)continue;const x=lQs(l,j).filter(x=>x.q&&x.q.sk&&lk[x.key]!=null&&(lk[x.key]!==x.q.a||(lk[x.key+':t']||[]).length)).pop();
+    if(x)return`<div class="ltwin">${lMC(x.q,'R'+li+':'+x.key,lk['R'+li+':'+x.key],{lbl:'من أخطائك في الدرس '+AD(j+1)+' · '+tx(x.q.sk)})}</div>`}
+  return''}
+function canTeach(){return!!IS_ADMIN||ROOT.role==='teacher'}
+function lTch(t){return`<details class="ltch"><summary>دليل المعلم لهذا الدرس<small>يظهر لحساب المعلم فقط</small></summary><dl>
+  ${t.open?`<dt>افتتح الحصة</dt><dd>${tx(t.open)}</dd>`:''}${(t.plan||[]).length?`<dt>خطة الحصة</dt><dd>${t.plan.map(r=>`<span><b>${tx(r[0])}</b>${tx(r[1])}</span>`).join('')}</dd>`:''}
+  ${t.trap?`<dt>الفخ المتوقع</dt><dd>${tx(t.trap)}</dd>`:''}${t.exit?`<dt>سؤال الخروج</dt><dd>${tx(t.exit)}</dd>`:''}${t.next?`<dt>بعد الحصة</dt><dd>${tx(t.next)}</dd>`:''}</dl></details>`}
+let LMLK=null,LMD=null;
 function lTab(b){const hl=new Set((b.hl||[]).map(([r,c])=>r+':'+c));return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td class="${hl.has(ri+':'+ci)?'hl':''}">${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function slideState(b,v){v=v||{};const P=b.p||{},val=n=>v[n]!=null?v[n]:(P[n]?P[n][3]:n==='a'?1:0);return{a:val('a'),h:val('h'),k:val('k')}}
 function slideInner(b,key,lk){const v=slideState(b,lk[key]),tn=lk[key+':t']||0,T=b.tasks||[],cur=T[tn],gl=b.goal,gok=gl&&tn>=T.length&&['a','h','k'].every(n=>gl[n]==null||gl[n]===v[n]);
@@ -3390,10 +3439,10 @@ function lBlock(b,key,lk,lsn){switch(b.k){
   case'flow':return lFlow(b);
   case'ill':return b.x==='vend'?lVend(key,lk):lIll(b);
   case'tab':return lTab(b);
-  case'take':return`<div class="ltake"><b>الخلاصة</b>${tx(b.x)}</div>`;
+  case'take':{const m=key.match(/^L(\d+):/);return`<div class="ltake"><b>الخلاصة</b>${tx(b.x)}</div>`+(m&&lsn&&lsn.beats?lMine(lsn,+m[1],lk):'')}
   case'hook':return`<p class="lhook">${tx(b.x)}</p>`;
   case'rules':return`<div class="lrules">${b.items.map(r=>`<div><i dir="ltr">${tx(r.ic)}</i><b>${tx(r.h)}</b><span>${tx(r.x)}</span></div>`).join('')}</div>`;
-  case'recall':return lMC(b,key,lk[key],{lbl:'من الدرس '+tx(b.from||'')});
+  case'recall':return lMC(b,key,lk[key],{lbl:'من الدرس '+tx(b.from||'')})+lMistake(key,lk);
   case'q':return lMC(b,key,lk[key]);
   case'vline':return lVL(b,key,lk);
   case'predict':return lMC(b,key,lk[key],{neutral:1,show:lk[key]!=null?(b.show||[]).map((x,j)=>lBlock(x,key+'s'+j,lk)).join(''):''});
@@ -3415,7 +3464,7 @@ function lBlock(b,key,lk,lsn){switch(b.k){
      ${sel!=null?'<p class="lsm">اضغط المجموعة المناسبة، أو اسحب البطاقة إليها.</p>':b.items.some((_,n)=>pl[n]==null)?'<p class="lsm">اسحب كل بطاقة إلى المجموعة المناسبة.</p>':''}
      ${w?`<div class="tw n">${tx(b.items[w[0]][0])} ليست في «${tx(b.bins[w[1]])}». حاول مرة أخرى.</div>`:''}
      <div class="lbins">${b.bins.map((h,bi)=>`<div class="lbin ${sel!=null?'act':''}" data-sb="${key}" data-n="${bi}"><b>${tx(h)}</b>${b.items.map((it,n)=>pl[n]===bi?`<div class="lin2"><span dir="ltr">${tx(it[0])}</span><small>${tx(it[2]||'')}</small></div>`:'').join('')}</div>`).join('')}</div></div>`}
-  case'fade':{const p=lk[key];return`<div class="lex"><b>أكمل أنت</b><div class="qtext">${tx(b.q)}</div><ol class="lst">${b.given.map(s=>`<li>${tx(s)}</li>`).join('')}<li class="${p==null?'lq':''}">${p==null?'؟':tx(b.o[b.a])}</li></ol>${lMC({q:b.ask,o:b.o,a:b.a,why:b.why},key,p)}</div>`}
+  case'fade':{const p=lk[key];return`<div class="lex"><b>أكمل أنت</b><div class="qtext">${tx(b.q)}</div><ol class="lst">${b.given.map(s=>`<li>${tx(s)}</li>`).join('')}<li class="${p==null?'lq':''}">${p==null?'؟':tx(b.o[b.a])}</li></ol>${lMC({q:b.ask,o:b.o,a:b.a,why:b.why,hint:b.hint,tw:b.tw,sk:b.sk,anim:b.anim},key,p)}</div>`}
   case'err':{const tr=lk[key]||[],ok=tr.includes(b.bad);return`<div class="lex"><b>أين الخطأ؟</b><div class="qtext">${tx(b.q)}</div><p class="lsm">${ok?'':'انقر السطر الذي بدأ منه الخطأ.'}</p>
      <ol class="lst lerr">${b.lines.map((l,n)=>`<li><button data-er="${key}" data-n="${n}" class="${n===b.bad&&ok?'bad':tr.includes(n)?'tried':''}" ${ok?'disabled':''}>${tx(l)}</button></li>`).join('')}</ol>
      ${ok?`<div class="tw y"><b>أحسنت.</b> ${tx(b.why)}</div>`:tr.length?'<div class="tw n">هذا السطر صحيح. ابحث في سطر آخر.</div>':''}</div>`}
@@ -3434,7 +3483,7 @@ function lDone(b,key,lk){switch(b.k){
 function lBeatsOf(l){if(l._B)return l._B;const B=(l.vid?[{n:'شاهد',b:[{k:'vid',id:l.vid}]}]:[]).concat(l.beats),last=B[B.length-1],hasT=l.beats.some(x=>x.b.some(y=>y.k==='take'));if(last&&last.n==='تحقّق'){const i=last.b.findIndex(y=>y.k==='take');const bb=last.b.slice();bb.splice(i<0?bb.length:i,0,{k:'_check'});B[B.length-1]={n:last.n,b:bb}}else B.push({n:'تحقّق',b:[{k:'_check'},...(l.take&&!hasT?[{k:'take',x:l.take}]:[])]});return l._B=B}
 function learnView(d,st){const L=d.learn,li=st.li;
   if(li==null||!L[li])return`<p class="muted">${AD(L.length)} دروس قصيرة. كل درس بضع دقائق: تتوقّع، ثم تجرّب، ثم تفهم القاعدة وتطبقها.</p><div class="llist">${L.map((l,i)=>`<button class="tile lli ${st.ld[i]?'dn':''}" data-lo="${i}"><span class="n">${AD(i+1)}</span><div><h3>${tx(l.t)}</h3><p>${tx(l.goal||'')}</p></div><span class="lmin">${st.ld[i]?'✓':l.min?AD(l.min)+' د':''}</span></button>`).join('')}</div>`;
-  const l=L[li],lk=st.lk;
+  const l=L[li],lk=st.lk;LMLK=lk;LMD=d;
   if(!l.beats){const k=Math.min(st.lr[li]||0,l.ex.steps.length),all=k===l.ex.steps.length;
     return lHead(l,li,L.length)+`<section class="card mt12 tu ln">${l.idea.map(tuBlock).join('')}<div class="lex"><b>مثال</b><div class="qtext">${tx(l.ex.q)}</div><ol class="lst">${l.ex.steps.slice(0,k).map(x=>`<li>${tx(x)}</li>`).join('')}</ol>${all?`<div class="tw y"><b>النتيجة:</b> ${tx(l.ex.ans)}</div>`:`<button class="btn sec" data-ls="${li}">${k?'الخطوة التالية':'ابدأ الحل'} (${AD(k+1)} من ${AD(l.ex.steps.length)})</button>`}</div></section>`+(all?`<h3 class="mt12">تحقّق من فهمك</h3>`+tuQ(l.check,'lc:'+li,st.lc[li]):'')+lFoot(li,L.length,true,true,st.lc[li]!=null)}
   if(l.vid){st.lv=st.lv||{};if(st.lv[li]!==l.vid){st.lv[li]=l.vid;st.lb[li]=0}}
@@ -3450,7 +3499,7 @@ function learnView(d,st){const L=d.learn,li=st.li;
 const LACT=new Set(['vid','predict','recall','q','vline','fade','machine','slide','wex','pair','sort','err','_check']);
 const PRAISE=['أحسنت! أنجزت هذه الخطوة.','ممتاز، فهمت الفكرة. واصل.','رائع، تقدّمت خطوة جديدة.','عمل جميل! أنت على الطريق الصحيح.','أحسنت، كل خطوة تقرّبك من الإتقان.','ممتاز! هذا هو التفكير الصحيح.'];
 const praise=n=>PRAISE[Math.abs(n)%PRAISE.length];
-function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?' · '+AD(l.min)+' دقائق':''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>`}
+function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?' · '+AD(l.min)+' دقائق':''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>${l.tch&&canTeach()?lTch(l.tch):''}`}
 function lFoot(i,N,old,_,ok){return ok?`<div class="row mt12">${i<N-1?`<button class="btn" data-lf="${i}" data-nx="1">أنهيت الدرس: التالي ‹</button>`:`<button class="btn" data-lf="${i}">أنهيت الدروس</button>`}</div>`:''}
 function learnWire(app,st,draw,d){
   const sv=()=>{save()};
@@ -3465,7 +3514,7 @@ function learnWire(app,st,draw,d){
     w.addEventListener('lvfail',ok);const v=w.querySelector('video');
     if(v){v.addEventListener('ended',ok);v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.85)ok()})}});
   app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;if(!st.ld[i])toast('ممتاز! أنهيت درس «'+d.learn[i].t+'». '+(i+1<d.learn.length?'الدرس التالي بانتظارك.':'أنهيت كل دروس الوحدة.'));st.ld[i]=1;st.li=b.dataset.nx&&i+1<d.learn.length?i+1:null;sv();draw()});
-  app.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{st.lk[b.dataset.mk]=+b.dataset.n;sv();draw(true)});
+  app.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const k=b.dataset.mk,n=+b.dataset.n;if(b.dataset.ht)(st.lk[k+':t']=st.lk[k+':t']||[]).push(n);else st.lk[k]=n;sv();draw(true)});
   app.querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>{const k=b.dataset.vd;st.lk[k]=b.dataset.r?0:Math.min(2,(st.lk[k]||0)+1);sv();draw(true)});
   app.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{const k=b.dataset.mi,a=st.lk[k]=st.lk[k]||[],n=+b.dataset.n;const i=a.indexOf(n);if(i>=0)a.splice(i,1);a.push(n);sv();draw(true)});
   app.querySelectorAll('[data-wx]').forEach(b=>b.onclick=()=>{const k=b.dataset.wx+':n';st.lk[k]=(st.lk[k]||0)+1;sv();draw(true)});
@@ -3899,7 +3948,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
         <p class="muted mt8">اختر الإجابة، فيظهر لك فورًا الحل ولماذا وُضع كل خيار.</p>${prA>prOk?`<button class="btn sec mt12" id="tre">أعد التمارين التي أخطأت فيها (${AD(prA-prOk)})</button>`:''}</section>`
         +PRO.map((i,j)=>`<p class="wqn">تمرين ${AD(j+1)}</p>`+tuQ(d.pr[i],'pr:'+i,st.pr[i])).join('')
         +`<section class="card mt16 center"><p>${prA===prN?(prOk>=prN*.8?'ممتاز، أنت جاهز لاختبار الوحدة.':'راجع حلول ما أخطأت فيه، ثم أعده.'):'أكمل التمارين، ثم ارجع إلى الكتاب.'}</p><button class="btn mt12" data-wbk="1">العودة إلى الكتاب</button></section>`};
-    const ORD=d.learn&&d.learn.length?[0,5,1,2,3,4]:[0,1,2,3,4];if(!ORD.includes(st.st))st.st=0;
+    const ORD=[...(d.learn&&d.learn.length?[0,5,1,2,3,4]:[0,1,2,3,4]),...((d.bank&&d.bank.length)||d.bkn?[6]:[])];if(!ORD.includes(st.st))st.st=0;
     const draw=keep=>{const y=scrollY,s=st.st,pos=ORD.indexOf(s);
       const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
       let body='';
@@ -3912,6 +3961,15 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       else if(s===3)body=`<section class="card"><div class="tmh"><b>تدريب متدرّج · ${AD(prN)} سؤالًا</b><span>${AD(prOk)} من ${AD(prA)}</span></div><div class="bar mt8"><i style="width:${prA*100/prN}%"></i></div>
          ${prA===prN?`<p class="mt8">${prOk>=prN*.8?'ممتاز، أنت جاهز لأسئلة هذا الفصل.':prOk>=prN*.6?'جيد، راجع بطاقات الفخاخ ثم أعد أخطاءك.':'راجع الملخص والأنماط ثم أعد أخطاءك.'}</p>`:''}
          ${prA>prOk?`<button class="btn sec mt12" id="tre">أعد الأسئلة التي أخطأت فيها (${AD(prA-prOk)})</button>`:''}</section>`+d.pr.map((q,i)=>tuQ(q,'pr:'+i,st.pr[i])).join('');
+      else if(s===6&&!d.bank){body=`<section class="card center" id="bkld"><p class="muted">${d.bkErr?'تعذّر تحميل بنك الأسئلة. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.':'نحمّل بنك الأسئلة…'}</p>${d.bkErr?'<button class="btn sec mt8" id="bkre">حاول مرة أخرى</button>':''}</section>`;
+        if(!d.bkErr&&!d.bkIn){d.bkIn=1;tuBankLoad(a.id,a.u|0,d).then(b=>{d.bkIn=0;if(!b)d.bkErr=1;if(st.st===6&&document.getElementById('bkld'))draw(true)})}}
+      else if(s===6){const B=d.bank,lv=st.bl|0,F=lv?B.filter(q=>q.lv===lv):B,P=Math.max(1,Math.ceil(F.length/BK_PG)),pg=Math.min(st.bp|0,P-1),A=B.filter(q=>st.lk['B:'+q.id]!=null),ok=A.filter(q=>st.lk['B:'+q.id]===q.a).length,
+         nav=P>1?`<div class="bkp mt16">${pg>0?`<button class="btn sec" data-bp="${pg-1}">‹ السابقة</button>`:'<i></i>'}<span>صفحة ${AD(pg+1)} من ${AD(P)}</span>${pg<P-1?`<button class="btn sec" data-bp="${pg+1}">التالية</button>`:'<i></i>'}</div>`:'';
+        body=`<section class="card"><div class="tmh"><b>بنك أسئلة · ${AD(B.length)} سؤالًا</b><span>${AD(ok)} صحيحة من ${AD(A.length)}</span></div><div class="bar mt8"><i style="width:${A.length*100/B.length}%"></i></div>
+         <p class="muted mt8">أسئلة إضافية بصيغة الاختبار بعد تدريب الوحدة. اختر المستوى، ثم أجب، فيظهر لك الحل ولماذا وُضع كل خيار.</p>
+         <div class="bkf mt12">${[0,1,2,3].filter(l=>!l||B.some(q=>q.lv===l)).map(l=>`<button class="chip ${l===lv?'o':''}" data-bl="${l}">${l?TLV[l]:'الكل'} (${AD(l?B.filter(q=>q.lv===l).length:B.length)})</button>`).join('')}</div>
+         ${A.length>ok?`<button class="btn sec mt12" id="bre">أعد الأسئلة التي أخطأت فيها (${AD(A.length-ok)})</button>`:''}</section>`
+         +F.slice(pg*BK_PG,(pg+1)*BK_PG).map((q,j)=>`<p class="wqn">سؤال ${AD(pg*BK_PG+j+1)}</p>`+tuQ(q,'bk:'+q.id,st.lk['B:'+q.id])).join('')+nav}
       else body=`<section class="card"><span class="lbl">بطاقات المراجعة</span><p class="muted mb8">راجعها بعد يوم، ثم بعد أسبوع، ثم ليلة الاختبار.</p><div class="tcards">${d.cards.map(([h,x])=>`<div class="tcard"><h4>${tx(h)}</h4><p>${tx(x)}</p></div>`).join('')}</div></section>
         <section class="card mt12"><span class="lbl">فخاخ الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
@@ -3922,11 +3980,16 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
        ${body}
        ${s===5&&st.li!=null?'':`<div class="row mt16">${pos>0?`<button class="btn sec" data-t="${ORD[pos-1]}">‹ ${TSTEPS[ORD[pos-1]]}</button>`:''}${pos<ORD.length-1?`<button class="btn" data-t="${ORD[pos+1]}">التالي: ${TSTEPS[ORD[pos+1]]}</button>`:`<button class="btn" id="tdone">أنهيت الوحدة</button>`}</div>`}`;
       bookLinks();if($('#xmgo'))$('#xmgo').onclick=()=>go('texam',{c:'tahsili',id:a.id,u:a.u|0});app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p0=st.st,l0=st.li,n0=+b.dataset.t;if(NAVCUR&&n0!==p0){if(!NAVCUR.pre)NAVCUR.pre=()=>{st.st=p0;st.li=l0};navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=n0;st.li=null})}st.st=n0;st.li=n0===5?st.li:st.li;if(!st.seen.includes(st.st))st.seen.push(st.st);save();draw()});
-      app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');st[k][i]=+b.dataset.n;const q=(d[k]||[])[i];if(q)logAns('t_'+a.id,d.id+'.'+k+'.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
+      app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');
+        if(k==='bk'){const q=(d.bank||[]).find(x=>x.id===i),n=+b.dataset.n;st.lk['B:'+i]=n;if(q)logAns('t_'+a.id,d.id+'.bk.'+i,'tahsili',n===q.a,n);save();draw(true);return}st[k][i]=+b.dataset.n;const q=(d[k]||[])[i];if(q)logAns('t_'+a.id,d.id+'.'+k+'.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
       app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ls;st.lr[i]=(st.lr[i]||0)+1;save();draw(true)});
       if(s===5)learnWire(app,st,draw,d);
       if(W){if($('#wtry'))$('#wtry').onclick=()=>go('tunit',{c:a.c,id:a.id,u:a.u,win:'t',li:a.li,b:0});
         app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;st.ld[i]=1;save();toast('أحسنت! أنهيت درس «'+d.learn[i].t+'»');wBack()})}
+      app.querySelectorAll('[data-bl]').forEach(b=>b.onclick=()=>{st.bl=+b.dataset.bl;st.bp=0;save();draw(true)});
+      app.querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{st.bp=+b.dataset.bp;save();draw();const t=app.querySelector('.bkf');if(t)t.closest('.card').scrollIntoView()});
+      const bkre=$('#bkre');if(bkre)bkre.onclick=()=>{d.bkErr=0;draw(true)};
+      const bre=$('#bre');if(bre)bre.onclick=()=>{d.bank.forEach(q=>{const k='B:'+q.id;if(st.lk[k]!=null&&st.lk[k]!==q.a)delete st.lk[k]});save();draw(true)};
       const re=$('#tre');if(re)re.onclick=()=>{d.pr.forEach((q,i)=>{if(st.pr[i]!==q.a)delete st.pr[i]});save();draw(true)};
       const dn=$('#tdone');if(dn)dn.onclick=()=>{st.fin=today();save();toast('أحسنت! عُد لبطاقات المراجعة بعد يوم');go('tsubj',{c:C.id,id:a.id})};
       window.scrollTo(0,keep?y:0)};
