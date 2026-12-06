@@ -74,7 +74,7 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .gbtn svg{width:20px;height:20px}
 .note{background:#FFF6EA;border:1px solid #F6D7AE;color:#7A4A12;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-top:12px}
-.lr{white-space:nowrap}.lr.lw,.tcards .lr{white-space:normal}.rad{display:inline-flex;align-items:stretch;white-space:nowrap;direction:ltr;unicode-bidi:isolate;vertical-align:-.1em}.rads{display:block;width:.55em;flex:none;overflow:visible}.rads path{fill:none;stroke:currentColor;stroke-width:1.3px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.radv{display:block;line-height:1.05;border-top:1.3px solid currentColor;padding:.08em .1em 0 .06em;margin-left:-.5px}
+.mfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .1em;font-size:.94em}.mfr>span{display:block;padding:0 .2em;white-space:nowrap}.mfr>span:first-child{border-bottom:1.3px solid currentColor}.mlim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.15}.mlim small{font-size:.66em;white-space:nowrap}.mint{display:inline-flex;align-items:center;vertical-align:middle}.mint .is{font-size:1.6em;line-height:1.1;font-style:italic;font-family:"Times New Roman",serif}.mint .ib{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.68em;line-height:1;height:2.6em;margin:0 .2em 0 0}.lr{white-space:nowrap}.lr.lw,.tcards .lr{white-space:normal}.rad{display:inline-block;position:relative;white-space:nowrap;direction:ltr;unicode-bidi:isolate;vertical-align:baseline;padding-left:.62em;margin:0 .04em}.rad.rx{margin-left:.3em}.rads{position:absolute;left:0;top:-.02em;bottom:.02em;width:.62em;height:auto;overflow:visible}.rads path{fill:none;stroke:currentColor;stroke-width:1.3px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.ridx{position:absolute;right:calc(100% - .34em);bottom:54%;font-size:.6em;line-height:1;font-style:normal}.msx{font-size:.7em;line-height:1}sup.msx{vertical-align:.75em}sub.msx{vertical-align:-.35em}.msx .mfr{font-size:.95em}.mpw{display:inline-flex;align-items:stretch;direction:ltr;unicode-bidi:isolate;vertical-align:middle;margin:0 .15em}.pwb{width:.55em;flex:none;overflow:visible;margin-right:.25em}.pwb path{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke}.pwc{display:inline-grid;grid-template-columns:auto auto;column-gap:1.1em;row-gap:.2em;text-align:left;align-items:center;padding:.1em 0}.radv{display:inline-block;line-height:1.15;border-top:1.3px solid currentColor;padding:.1em .03em 0 .04em;margin-left:-1px}
 .tunits{display:grid;gap:10px}
 .tpath{list-style:none;counter-reset:tp;display:grid;gap:6px;margin-top:10px}.tpath li{counter-increment:tp}.tpath button{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tpath button::before{content:counter(tp,arabic-indic);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--bg);color:var(--ink)}.tpath .dn::before{content:"✓";background:var(--ok);color:#fff}.tpath .nx{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 25%,transparent)}.tpath small{color:var(--soft);margin-inline-start:auto;white-space:nowrap}.tpre{margin-top:6px;font-size:.95em}.tpre b{color:var(--ok)}
 @media(min-width:640px){.tunits{grid-template-columns:1fr 1fr}}
@@ -478,7 +478,7 @@ body.noscroll{overflow:hidden}
 .bkpn{margin-inline-start:auto;font-size:13px;font-weight:400;color:#C3D6CD}
 .bkpg{flex:none;width:var(--pgw,min(100%,820px));margin-inline:auto;container-type:inline-size;background:#F4F3EE;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9AA7A0;position:relative;overflow:hidden}
 .bkpg .pim{width:100%;height:100%;display:block}
-.bkld{position:absolute;inset:0;display:grid;place-items:center}
+.bkld{position:absolute;inset:0;display:grid;place-items:center}.bkpg:not(.ok)>:is(.hsq,.hso,.hsf,.tlk,.tcl){visibility:hidden}
 .rdr .pdfp{align-items:flex-start;padding-bottom:140px}.rdr .bkend{margin-inline:auto}
 .bkpg .ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:transparent;box-shadow:none;border-radius:0}
 .pdfp.drawing .bkpg .ink{pointer-events:auto;touch-action:none;cursor:crosshair}
@@ -967,7 +967,7 @@ body.bwin #app{padding-top:0}
 .spx{margin-bottom:12px}.spx>b{display:block;color:#1E7A55;margin-bottom:4px}.spx p{margin:0 0 6px;line-height:1.7}.spx .spc{display:inline-block;padding:1px 8px;cursor:default;margin-inline-end:4px}.spx em{color:#B23A30;font-style:normal;font-size:.9em}
 .fplay{background:#fff}.fpin{height:100%;display:flex;flex-direction:column;justify-content:center;gap:.5em;padding:1% 2%;position:relative;font-size:2.6cqw}.fph{font-size:.85em;font-weight:700;color:#1B3A32;text-align:start}
 .fprow{display:flex;align-items:center;justify-content:center;gap:.5em}.fpv{min-width:2.4em;height:2.4em;padding:0 .5em;border-radius:1.2em;display:grid;place-items:center;background:#F3EBDD;border:1.5px solid #E2D6BF;font-weight:700;color:#1B3A32;transition:box-shadow .3s}.fpv.on{box-shadow:0 0 0 3px #FFC233}.fpv.nw{animation:tpIn .45s cubic-bezier(.2,1.5,.4,1)}
-.fpo{position:relative;padding:.45em .9em;border-radius:.6em;background:#1B3A32;color:#fff;font-weight:700;transition:transform .25s,box-shadow .25s}.fpo small{position:absolute;top:-1.35em;left:50%;transform:translateX(-50%);font-size:.7em;color:#1E7A55;white-space:nowrap}.fpo.hot{transform:scale(1.18);box-shadow:0 0 0 4px rgba(255,194,51,.7)}.fpo.on{background:#1E7A55}.fpa{color:#8a9a92}
+.fpo{position:relative;padding:.45em .9em;border-radius:.6em;background:#1B3A32;color:#fff;font-weight:700;transition:transform .25s,box-shadow .25s}.fpo small{position:absolute;top:-1.35em;left:50%;transform:translateX(-50%);font-size:.7em;color:#1E7A55;white-space:nowrap}.mmat{direction:ltr;unicode-bidi:isolate;display:inline-grid;column-gap:.75em;row-gap:.05em;vertical-align:middle;padding:.05em .35em;margin:0 .15em;line-height:1.3;position:relative;text-align:center}.mmat.md{border-left:1.3px solid currentColor;border-right:1.3px solid currentColor}.mmat.mb::before,.mmat.mb::after{content:"";position:absolute;top:0;bottom:0;width:.28em;border:1.3px solid currentColor}.mmat.mb::before{left:0;border-right:0}.mmat.mb::after{right:0;border-left:0}.lfig{text-align:center;margin:.4em 0}.lfig svg{max-width:min(100%,340px);height:auto;font-family:inherit}.fpo.hot{transform:scale(1.18);box-shadow:0 0 0 4px rgba(255,194,51,.7)}.fpo.on{background:#1E7A55}.fpa{color:#8a9a92}
 .fptk{display:grid;place-items:center;min-width:2em;height:2em;padding:0 .4em;border-radius:1em;background:#C0571B;color:#fff;font-size:2.5cqw;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .6s cubic-bezier(.4,.1,.3,1)}
 .hsq>button.cal{background:#fff;color:#1B3A32;border:1.5px solid #6b7b74}
 .casio{width:min(300px,100%);margin:0 auto;background:linear-gradient(#3a4046,#24282c);border-radius:22px;padding:14px 14px 16px;box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -2489,7 +2489,7 @@ function hsTone(ok){try{const A=window.AudioContext||window.webkitAudioContext;c
 /* فهرس الوحدة: كل سؤال ورسم يُعرف بمعرّفه الثابت (id)، ويُقبل أيضًا مساره القديم (الدرس.الخطوة.الفقرة) للأختام المحفوظة قبل المعرّفات */
 function hsIx(d){if(d._ix)return d._ix;const ix={},put=(n,li,bi,pa,pi)=>{const e={n,li,bi,pi:pi==null?-1:pi};ix[pa]=e;if(n.id)ix[n.id]=e};
   const walk=(n,li,bi,pa)=>{if(!n||typeof n!=='object')return;put(n,li,bi,pa);if(n.ask)walk(n.ask,li,bi,pa+'.ask');(n.show||[]).forEach((x,k)=>walk(x,li,bi,pa+'.s'+k));(n.after||[]).forEach((x,k)=>walk(x,li,bi,pa+'.a'+k));['L','R'].forEach(sd=>n[sd]&&(n[sd].show||[]).forEach((x,k)=>walk(x,li,bi,pa+'.'+sd+k)))};
-  (d.learn||[]).forEach((l,li)=>{(l.beats||[]).forEach((bt,bi)=>(bt.b||[]).forEach((b,j)=>walk(b,li,bi,li+'.'+bi+'.'+j)));if(l.check)walk(l.check,li,-1,li+'.c')});
+  (d.learn||[]).forEach((l,li)=>{(l.beats||[]).forEach((bt,bi)=>(bt.b||[]).forEach((b,j)=>walk(b,li,bi,li+'.'+bi+'.'+j)));if(l.check)walk(l.check,li,-1,li+'.c');(l.pq||[]).forEach((q,k)=>walk(q,li,-1,li+'.q'+k))});
   (d.pr||[]).forEach((q,i)=>put(q,-1,-1,'p'+i,i));
   Object.defineProperty(d,'_ix',{value:ix,enumerable:false});return ix}
 function hsAt(d,path){return d&&hsIx(d)[path]||null}
@@ -2590,7 +2590,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     await loadNotes(p.id);if(!$('#pdfov'))return;
     const box=$('#pdfp'),pn=$('#bkpn'),busy={},TOC=p.toc||[],OFF=p.off||0;
     /* مربعات «جرّبها بيدك في الموقع» في الشرح: زر فوق المربع يفتح الدرس نفسه في الموقع */
-    const LK=(p.lk||[]).filter(e=>e[7]!=='h'),HSP=(p.lk||[]).filter(e=>e[7]==='h'),LKT={t:[()=>rsv('hand'),'اضغط لتجرّبها هنا'],v:[()=>IC.play,'اضغط لتشاهد الشرح'],d:[()=>IC.train,'اضغط لتحلّها هنا'],x:[()=>rsv('clock'),'اضغط لتبدأ الاختبار']},
+    const LK=(p.lk||[]).filter(e=>e[7]!=='h'),HSP=(p.lk||[]).filter(e=>e[7]==='h'),LKT={t:[()=>rsv('hand'),'اضغط لتجرّبها هنا'],v:[()=>IC.play,'اضغط لتشاهد الشرح'],d:[()=>IC.train,'اضغط لتحلّها هنا'],x:[()=>rsv('clock'),'اضغط لتبدأ الاختبار'],l:[()=>IC.play,'اضغط لتتعلّمها خطوة خطوة']},
       lkL=n=>LK.filter(e=>e[0]===n).map(e=>{const k=LKT[e[7]||'t']||LKT.t;return`<button class="tlk tlk-${e[7]||'t'}" data-lk="${e[5]}|${e[6]}|${e[7]||'t'}|${e[8]||0}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="${k[1]}: الوحدة ${AD(e[5])}"><span>${k[0]()} ${k[1]}</span></button>`}).join('');
     /* المناطق الحيّة: رسم يتحرك، ثم السؤال وأيقونته، ثم خياراته فوقه */
     const rc=e=>`left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%`;
@@ -2746,6 +2746,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     box.querySelectorAll('.tce').forEach(x=>x.onclick=()=>jump(+x.dataset.to));
     box.querySelectorAll('.tlk').forEach(x=>x.onclick=()=>{const [u,l,k,bt]=x.dataset.lk.split('|'),U=+u-1;if(TUD&&!tuCan(p.id,U))return tuGate(x,p.id);
       if(k==='x')return exLayer(U);
+      if(k==='l'){closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});return go('tunit',{c:'tahsili',id:p.id,u:U,win:'t',li:+l-1,b:0})}
       if(k==='d')return toast('المس الخيار الذي تراه صحيحًا في كل تمرين، فتظهر النتيجة على الصفحة فورًا، ومعها «وضّح لي».');
       if(k==='v')return livePop(x,U,'v',+l-1);
       const f=HSP.find(e=>e[9].startsWith(`f${u}:${+l-1}.${+bt||0}.`));if(f)return livePop(x,U,'f',f[9].split(':')[1]);livePop(x,U,'b',+l-1,+bt||0)});
@@ -2892,16 +2893,60 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
 
 /* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
 // Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
-const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~¬⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩⟧\])}]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=txc(x[0])}return o+esc(s.slice(k))};
+const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~¬⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√∛∜∫][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩⟧\])}]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=txc(x[0])}return o+esc(s.slice(k))};
 /* «مكان x: f(3) = ...»: النقطتان تفصلان الرمز عن المعادلة، فكل جزء في عزل مستقل حتى لا تنتقل «x:» إلى الطرف الآخر، والمعادلة تنزل سطرًا */
-const txw=m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${rt(esc(m))}</bdi>`+t};
+const txw=m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}MPH.length=0;return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${mx(m)}</bdi>`+t};
 const txc=m=>{const k=m.search(/\S:\s/);if(k<0)return txw(m);const a=m.slice(0,k+1),b=m.slice(k+2).trimStart();return b?txw(a)+':'+(/=/.test(b)?'<br>':' ')+txc(b):txw(m)};
 // √ with a bar over the whole radicand: √(…) / √[…] lose their brackets under the bar; √3/2 keeps the bar on 3 only
-function rt(s){if(s.indexOf('√')<0)return s;let o='',i=0;const grp=j=>{const op=s[j],cl=op==='('?')':']';let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1};
-  while(i<s.length){const c=s[i++];if(c!=='√'){o+=c;continue}let r='';
+function rt(s){if(!/[√∛∜]/.test(s))return s;let o='',i=0;const grp=j=>{const op=s[j],cl=op==='('?')':']';let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1};
+  while(i<s.length){const c=s[i++];if(c!=='√'&&c!=='∛'&&c!=='∜'){o+=c;continue}let r='',ix=c==='∛'?'3':c==='∜'?'4':'';
+    if(!ix){const m=o.match(/(^|[^A-Za-z0-9)\]⁰-⁹¹²³])([⁰-⁹¹²³ⁿ]+)$/);if(m){ix=mUn(m[2]);o=o.slice(0,o.length-m[2].length)}}
     if(s[i]==='('||s[i]==='['){const k=grp(i);if(k>0){r=s.slice(i+1,k);i=k+1}}
     else{const m=s.slice(i).match(/^[−-]?[0-9A-Za-zΑ-ω.]+[⁰-⁹¹²³ⁿ]*/);if(m){r=m[0];i+=r.length;if(/^[A-Za-z]+$/.test(r)&&s[i]==='('){const k=grp(i);if(k>0){r+=s.slice(i,k+1);i=k+1}}}}
-    o+=r?`<span class="rad"><svg class="rads" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13.5 L2.4 12 L5.2 23.2 L10 .6"/></svg><span class="radv">${rt(r)}</span></span>`:'√'}return o}
+    o+=r?`<span class="rad${ix?' rx':''}">${ix?`<sup class="ridx">${ix}</sup>`:''}<svg class="rads" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13.5 L2.4 12 L5.2 23.2 L10 .6"/></svg><span class="radv">${rt(r)}</span></span>`:c}return o}
+/* كتابة رياضية كما في كتب الاختبار: الكسر بسط فوق مقام (a ÷ b و 1/2)، والتكامل بحدوده، والنهاية وتحتها x → a.
+   الوحدات مثل m/s و J/kg تبقى بالخط المائل. هذه الدوال يستعملها الموقع وكتاب PDF معًا */
+const MSB='₀₁₂₃₄₅₆₇₈₉₋₊ₐₑₒₓₕₖₗₘₙₚₛₜ',MSP='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵃᵉᵒˣʰᵏˡᵐⁿᵖˢᵗᵇᶜᵈᶠᵍⁱʲʳᵘᵛʷʸᶻ',MPL='0123456789−+aeoxhklmnpstbcdfgijruvwyz';
+const mUn=t=>[...t].map(c=>{let i=MSB.indexOf(c);if(i<0)i=MSP.indexOf(c);return i<0?c:MPL[i]}).join('');
+function mLeaf(s){let o=rt(esc(s));
+  o=o.replace(/lim\(([^()]*?)\)\s*/g,(_,a)=>`<span class="mlim">lim<small>${a}</small></span> `);
+  o=o.replace(/∫([₀-₉₋₊ₐₑₒₓₕ-ₜ]+)?([⁰-⁹¹²³⁻⁺ᵃ-ᶻʰˡˢˣⁿ]+)?/g,(_,a,b)=>a||b?`<span class="mint"><span class="is">∫</span><span class="ib"><small>${b?mUn(b):''}</small><small>${a?mUn(a):''}</small></span></span>`:'<span class="mint"><span class="is">∫</span></span>');
+  return o}
+const MFT=/[0-9A-Za-zΑ-ωπ.⁰-⁹¹²³ⁿ⁺⁻₀-₉°′√∛∜!-]/,MSUP=/[⁰-⁹¹²³ⁿ⁺⁻-]/,MFN=/(?:sin|cos|tan|sec|csc|cot|log|ln)(?:⁻¹|[²³₀-₉]|[-])*\s*$/;
+/* أس أو دليل بين قوسين: 6^(1/4) و log_(3/4) يُكتبان فوق السطر وتحته، ويُحفظان مؤقتًا في رمز واحد حتى يعاملهما الكسر جزءًا من العدد */
+const MPH=[];function mPre(s){if(!/\^|_\(|[√∛∜]\(/.test(s))return s;let o='';for(let i=0;i<s.length;i++){const c=s[i];
+  if((c==='^'||c==='_')&&s[i+1]==='('){const k=mGrp(s,i+1);if(k>0){const t=c==='^'?'sup':'sub';MPH.push(`<${t} class="msx">${mx(s.slice(i+2,k))}</${t}>`);o+=String.fromCharCode(0xE000+MPH.length-1);i=k;continue}}
+  if((c==='√'||c==='∛'||c==='∜')&&s[i+1]==='('){const k=mGrp(s,i+1);if(k>0&&/[÷\/]/.test(s.slice(i+2,k))){let ix=c==='∛'?'3':c==='∜'?'4':'';
+      if(!ix){const m=o.match(/(^|[^A-Za-z0-9)\]⁰-⁹¹²³])([⁰-⁹¹²³ⁿ]+)$/);if(m){ix=mUn(m[2]);o=o.slice(0,o.length-m[2].length)}}
+      MPH.push(`<span class="rad${ix?' rx':''}">${ix?`<sup class="ridx">${ix}</sup>`:''}<svg class="rads" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13.5 L2.4 12 L5.2 23.2 L10 .6"/></svg><span class="radv">${mx(s.slice(i+2,k))}</span></span>`);o+=String.fromCharCode(0xE000+MPH.length-1);i=k;continue}}
+  if(c==='^'){const m=s.slice(i+1).match(/^[−-]?[A-Za-z0-9Α-ω]+/);if(m){MPH.push(`<sup class="msx">${esc(m[0])}</sup>`);o+=String.fromCharCode(0xE000+MPH.length-1);i+=m[0].length;continue}}o+=c}return o}
+const mPost=o=>o.replace(/[-]/g,c=>MPH[c.charCodeAt(0)-0xE000]||'');
+/* دالة متعددة التعريف: {قاعدة , شرط ; قاعدة , شرط} بقوس كبير وصفوف */
+function mPw(b){return`<span class="mpw"><svg class="pwb" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M9 1 Q4 1 4 6 L4 15.5 Q4 20 1 20 Q4 20 4 24.5 L4 34 Q4 39 9 39"/></svg><span class="pwc">`+b.split(';').filter(r=>r.trim()).map(r=>{const k=r.indexOf(',');return`<span>${mx(k<0?r.trim():r.slice(0,k).trim())}</span><span>${k<0?'':mx(r.slice(k+1).trim())}</span>`}).join('')+'</span></span>'}
+function mGrp(s,j){const op=s[j],cl=op==='('?')':op==='['?']':null;if(!cl)return -1;let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1}
+function mGrpB(s,j){const cl=s[j],op=cl===')'?'(':cl===']'?'[':null;if(!op)return -1;let d=0;for(let k=j;k>=0;k--){if(s[k]===cl)d++;else if(s[k]===op&&!--d)return k}return -1}
+function mOpL(s,p){let e=p;while(e>0&&s[e-1]===' ')e--;let i=e;
+  while(i>0&&MSUP.test(s[i-1]))i--;
+  if(i>0&&(s[i-1]===')'||s[i-1]===']')){const k=mGrpB(s,i-1);if(k<0)return null;i=k;while(i>0&&/[A-Za-zΑ-ω√′0-9]/.test(s[i-1]))i--}
+  else while(i>0&&MFT.test(s[i-1]))i--;
+  if(i<e){const f=s.slice(0,i).match(MFN);if(f&&!/[A-Za-z]/.test(s[i-f[0].length-1]||''))i-=f[0].length}
+  return i<e?[i,e]:null}
+function mOpR(s,j){while(s[j]===' ')j++;const st=j;if(s[j]==='−'||s[j]==='-')j++;
+  const f=s.slice(j).match(/^(?:sin|cos|tan|sec|csc|cot|log|ln)(?:⁻¹|[²³₀-₉]|[-])*\s+/);if(f)j+=f[0].length;
+  if(s[j]==='('||s[j]==='['){const k=mGrp(s,j);if(k<0)return null;j=k+1}
+  else{while(j<s.length&&MFT.test(s[j]))j++;if(j>st&&s[j]==='('){const k=mGrp(s,j);if(k>0)j=k+1}}
+  while(j<s.length&&MSUP.test(s[j]))j++;
+  return j>st?[st,j]:null}
+const mStrip=t=>(t[0]==='('||t[0]==='[')&&mGrp(t,0)===t.length-1?t.slice(1,-1):t;
+const mUnit=t=>/^[A-Za-zΑ-ωΔμΩ]+[⁰-⁹¹²³⁻]*$/.test(t);
+function mMat(b,br){const R=b.split(';').filter(r=>r.trim()).map(r=>r.trim().split(/\s+/)),n=Math.max(...R.map(r=>r.length));return`<span class="mmat ${br?'mb':'md'}" style="grid-template-columns:repeat(${n},auto)">`+R.map(r=>r.map(x=>`<span>${mx(x)}</span>`).join('')+'<span></span>'.repeat(n-r.length)).join('')+'</span>'}
+function mx(s){s=mPre(s);const W=/\{([^{}]*;[^{}]*)\}/.exec(s);if(W)return mx(s.slice(0,W.index))+mPw(W[1])+mx(s.slice(W.index+W[0].length));const M=/\[([^\[\]|]*;[^\[\]|]*)\]|\|([^\[\]|]*;[^\[\]|]*)\|/.exec(s);if(M)return mx(s.slice(0,M.index))+mMat(M[1]!=null?M[1]:M[2],M[1]!=null)+mx(s.slice(M.index+M[0].length));
+  const dp=[];for(let p=0,d=0;p<s.length;p++){const c=s[p];if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;else if((c==='÷'||c==='/'))dp.push([d,p])}
+  for(const p of [...dp.filter(x=>!x[0]),...dp.filter(x=>x[0])].map(x=>x[1])){const c=s[p];
+    const L=mOpL(s,p),R=L&&mOpR(s,p+1);if(!R)continue;const a=s.slice(L[0],L[1]),b=s.slice(R[0],R[1]);
+    if(c==='/'&&(mUnit(a)&&mUnit(b)||mUnit(a)&&a.length>1||mUnit(b)&&b.replace(/[⁰-⁹¹²³⁻]/g,'').length>1||/[·°]/.test(a+b)))continue;
+    return mx(s.slice(0,L[0]))+`<span class="mfr"><span>${mx(mStrip(a))}</span><span>${mx(mStrip(b))}</span></span>`+mx(s.slice(R[1]))}
+  return mPost(mLeaf(s))}
 const TSTEPS=['الخريطة','الملخص','الأنماط','التدريب','المراجعة','الشرح'];
 const TLV={1:'تذكّر',2:'فهم وحساب',3:'تطبيق',4:'تحليل'};
 let TU={};
@@ -3322,7 +3367,7 @@ function vlWire(app,st,draw,d){app.querySelectorAll('[data-vl]').forEach(el=>{co
 
 function lPerm(n,key){const a=[...Array(n).keys()];let h=2166136261;for(const c of String(key)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}for(let i=n-1;i>0;i--){h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;const j=(h>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function lMC(q,key,pick,o={}){const done=pick!=null,P=lPerm(q.o.length,key),pos=n=>P.indexOf(n);
-  return`<div class="lmc${o.neutral?' neu':''}">${o.lbl?`<span class="lsm">${o.lbl}</span>`:''}${q.q?`<div class="qtext">${tx(q.q)}</div>`:''}
+  return`<div class="lmc${o.neutral?' neu':''}">${o.lbl?`<span class="lsm">${o.lbl}</span>`:''}${q.q?`<div class="qtext">${tx(q.q)}</div>`:''}${q.fig?tuFig(q.fig):''}
    <div class="opts ${q.o.every(x=>x.length<=14&&!/[^؀-ۿ]{11,}/.test(x))?'g2':''}">${P.map((n,i)=>{const x=q.o[n];return`<button class="opt ${done?(o.neutral?(n===pick?'pk':''):(n===q.a?'ok':n===pick?'no':'')):''}" data-mk="${key}" data-n="${n}" ${done?'disabled':''}><i>${LET[i]}</i><span>${tx(x)}</span></button>`}).join('')}</div>
    ${done?`${o.neutral?`<div class="tw u"><b>توقّعك:</b> ${tx(q.o[pick])}</div>`:''}${o.show?o.show:''}<div class="tw ${o.neutral?'u':pick===q.a?'y':'n'}">${o.neutral?'':`<b>${pick===q.a?'صحيح.':'ليست هذه، والصحيح ('+LET[pos(q.a)]+').'}</b> `}${tx((q.why||[])[pick]||'')}</div>`:''}</div>`}
 function lTab(b){const hl=new Set((b.hl||[]).map(([r,c])=>r+':'+c));return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td class="${hl.has(ri+':'+ci)?'hl':''}">${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
@@ -3441,7 +3486,7 @@ function learnWire(app,st,draw,d){
   vlWire(app,st,draw,d);runMotion(app)}
 function findBlk(d,st,k){const m=k.match(/^L(\d+):(\d+):(\d+)/);const l=d.learn[+m[1]];return lBeatsOf(l)[+m[2]].b[+m[3]]}
 
-function tuFig(n){if(GFIG[n])return GFIG[n]();return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig,vt:vtFig,cir:cirFig,uc:ucFig,par:parFig,tri:triFig,cell:()=>cellFig(0),cellq:()=>cellFig(1),mit:()=>mitFig(0),mitq:()=>mitFig(1),dna:()=>dnaFig(0),dnaq:()=>dnaFig(1),prot:()=>protFig(0),protq:()=>protFig(1),ped:()=>pedFig(0),pedq:()=>pedFig(1),heart:()=>heartFig(0),heartq:()=>heartFig(1),neph:()=>nephFig(0),nephq:()=>nephFig(1),neu:()=>neuFig(0),neuq:()=>neuFig(1),flow:()=>flowFig(0),flowq:()=>flowFig(1),bac:()=>bacFig(0),bacq:()=>bacFig(1),phg:()=>phgFig(0),phgq:()=>phgFig(1),pop:()=>popFig(0),popq:()=>popFig(1),rdna:()=>rdnaFig(0),rdnaq:()=>rdnaFig(1),clad:()=>cladFig(0),cladq:()=>cladFig(1),limb:()=>limbFig(0),limbq:()=>limbFig(1),mei:meiFig,web:webFig,gel:gelFig}[n]||(()=>''))()}
+function tuFig(n){if(typeof n==='string'&&n.startsWith('<svg'))return`<div class="lfig">${n}</div>`;if(GFIG[n])return GFIG[n]();return({pt:ptFig,ph:phFig,pun:punFig,pyr:pyrFig,vt:vtFig,cir:cirFig,uc:ucFig,par:parFig,tri:triFig,cell:()=>cellFig(0),cellq:()=>cellFig(1),mit:()=>mitFig(0),mitq:()=>mitFig(1),dna:()=>dnaFig(0),dnaq:()=>dnaFig(1),prot:()=>protFig(0),protq:()=>protFig(1),ped:()=>pedFig(0),pedq:()=>pedFig(1),heart:()=>heartFig(0),heartq:()=>heartFig(1),neph:()=>nephFig(0),nephq:()=>nephFig(1),neu:()=>neuFig(0),neuq:()=>neuFig(1),flow:()=>flowFig(0),flowq:()=>flowFig(1),bac:()=>bacFig(0),bacq:()=>bacFig(1),phg:()=>phgFig(0),phgq:()=>phgFig(1),pop:()=>popFig(0),popq:()=>popFig(1),rdna:()=>rdnaFig(0),rdnaq:()=>rdnaFig(1),clad:()=>cladFig(0),cladq:()=>cladFig(1),limb:()=>limbFig(0),limbq:()=>limbFig(1),mei:meiFig,web:webFig,gel:gelFig}[n]||(()=>''))()}
 function tuBlock(b){switch(b.k){
   case'h':return`<h3 class="mt16 mb8">${tx(b.x)}</h3>`;
   case'p':return`<p class="tp">${tx(b.x)}</p>`;
@@ -3537,10 +3582,11 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
      <section class="chero" style="--cc:${C.c}"><span class="ci">${IC[C.ic]}</span><div><div class="kick">التحصيلي · ${tx(d.subj)}</div><h1>${tx(d.subj)}</h1><p>${AD(us.length)} وحدة. ${d.hint?tx(d.hint):''}</p></div></section>
      <section class="card mt12"><div class="tmh"><b>تقدّمك في المادة</b><button class="chip" id="tpl">${ROOT.tp?'خطتي في التحصيلي':'ابنِ خطتك'}</button></div><div class="tmh mt8"><span class="muted">الوحدات المنجزة</span><span>${AD(done)} من ${AD(us.length)}</span></div><div class="bar mt8"><i style="width:${done*100/us.length}%"></i></div>
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
+     ${tAllN(d)?`<section class="card mt12"><div class="tmh"><b>الاختبارات الشاملة</b><span class="muted">${AD(tAllN(d))} أوراق</span></div><p class="muted mt8">كل ورقة بمستوى يوم الاختبار، فيها أسئلة من وحدات المادة كلها، بمؤقت، والحل الموسّع بعد التسليم.</p><div class="hscr mt8">${Array.from({length:tAllN(d)},(_,k)=>{const h=((((ROOT.tunit||{})[d.units[0].id.split('-')[0]+'-all-'+k])||{}).xh||[]).slice(-1)[0];return`<button class="chip" data-all="${k}">الاختبار ${AD(k+1)}${h?` · ${AD(h.ok)}/${AD(h.n)}`:''}</button>`}).join('')}</div></section>`:''}
      ${PO.length===us.length?`<details class="card mt12"${done<2?' open':''}><summary><b>مسار المبتدئ</b> <span class="muted">ترتيب يبني كل وحدة على ما قبلها</span></summary><p class="muted mt8">أرقام الوحدات أرقامها في الكتاب. إن كنت تبدأ المادة من أولها فادرسها بهذا الترتيب، وفي رأس كل وحدة سطر «قبل أن تبدأ» يذكر ما تحتاجه.</p><ol class="tpath">${PO.map(i=>{const s=sc[i];return`<li><button data-u="${i}" class="${s&&s.a===s.n?'dn':''} ${i===next?'nx':''}"><span>${tx(us[i].t.split(':')[0])}</span><small>الوحدة ${AD(i+1)}</small></button></li>`}).join('')}</ol></details>`:''}
      <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div>${tuLDots(u)}</button>`}).join('')}</div>`;
     $('#tpl').onclick=()=>go('tplan');
-    app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('tunit',{c:C.id,id:a.id,u:+b.dataset.u}))})}
+    app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('tunit',{c:C.id,id:a.id,u:+b.dataset.u}));app.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>go('texam',{c:C.id,id:a.id,all:+b.dataset.all}))})}
 /* ---------- أسئلة جديدة لاختبار الوحدة: مولّد لكل وحدة، بأعداد تتغيّر في كل مرة، ولكل خيار خاطئ سببه.
    يُحفظ رقم البذرة وحده، فتُعاد الورقة نفسها حين يفتحها الطالب من دفتره ---------- */
 const TG_RNG=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -3581,10 +3627,186 @@ const TGF={'math-functions':[
   R=>{const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),c=ri(2,6),E=[`x⁴ − ${c}x²`,`x² + ${c}`,`|x| + ${c}`][ri(0,2)];
     return tgMk(R,1,'الدالة الزوجية من بين الدوال التالية:',[[`f(x) = ${E}`,'f(−x) = f(x): تعويض −x لا يغيّر الدالة.'],[`f(x) = x³ + ${c}x`,'هذه فردية: f(−x) = −f(x).'],[`f(x) = (x − ${c})²`,'الإزاحة الأفقية تكسر التماثل حول محور y.'],[`f(x) = x² + ${c}x`,'الحد x يغيّر إشارته عند تعويض −x، فليست زوجية.']],
       ['الدالة الزوجية تحقق f(−x) = f(x)، ومنحناها متماثل حول محور y',`في f(x) = ${E} كل الحدود قوى زوجية أو قيمة مطلقة، فلا يتغيّر شيء بتعويض −x`])}]};
+/* نظائر أسئلة التجميعات: لكل نمط من أنماطها مولّد بأعداد جديدة في كل ورقة، ولكل خيار خاطئ سببه */
+const TGr=R=>(a,b)=>a+Math.floor(R()*(b-a+1)),TGk=(R,A)=>A[Math.floor(R()*A.length)],TGg=(a,b)=>b?TGg(b,a%b):Math.abs(a),
+  TGfr=(n,d)=>{if(d<0){n=-n;d=-d}const g=TGg(n,d)||1;n/=g;d/=g;return d===1?TGM(n):(n<0?'−':'')+Math.abs(n)+'/'+d},
+  TGsq=n=>{const r=Math.round(Math.sqrt(n));return r*r===n?String(r):'√'+n},
+  TGpi=(n,d)=>{const g=TGg(n,d);n/=g;d/=g;return(n===1?'':n)+'π'+(d===1?'':'/'+d)};
+TGF['math-functions'].push(
+  R=>{const r=TGr(R),a=r(2,5),c=r(1,9)*(R()<.5?-1:1),h=r(1,3);
+    return tgMk(R,2,`إذا كانت f(x) = ${a}x²${TGS(c)}، فإن f(x − ${h}) تساوي:`,[[`${a}x²${TGS(-2*a*h)}x${TGS(a*h*h+c)}`,'نضع (x − h) مكان x، ونفكّ المربع، ثم نوزّع المعامل.'],[`${a}x²${TGS(c-a*h*h)}`,'فكّ (x − h)² إلى x² − h² فنسي الحد الأوسط.'],[`${a}x²${TGS(-2*a*h)}x${TGS(h*h+c)}`,'لم يضرب مربع العدد في المعامل.'],[`${a}x²${TGS(-a*h)}x${TGS(a*h*h+c)}`,'نسي ضعف حاصل الضرب في الحد الأوسط.']],
+      [`f(x − ${h}) = ${a}(x − ${h})²${TGS(c)}`,`(x − ${h})² = x²${TGS(-2*h)}x + ${h*h}`,`= ${a}x²${TGS(-2*a*h)}x${TGS(a*h*h+c)}`])},
+  R=>{const r=TGr(R),h=r(1,5),k=r(1,5),L=R()<.5,ref=R()<.5,inn=`x ${L?'+':'−'} ${h}`,bad=`x ${L?'−':'+'} ${h}`,s=ref?'−':'';
+    return tgMk(R,2,`منحنى g ينتج من منحنى f(x) = √x بإزاحة ${h===1?'وحدة واحدة':h===2?'وحدتين':AD(h)+' وحدات'} ${L?'لليسار':'لليمين'}${ref?'، ثم انعكاس حول محور x':''}، ثم انسحاب ${k===1?'وحدة واحدة':k===2?'وحدتين':AD(k)+' وحدات'} للأسفل. فإن g(x) =`,
+      [[`${s}√(${inn}) − ${k}`,'اليسار: x + h داخل الجذر، والانعكاس حول x: سالب خارج الجذر، والأسفل: نطرح.'],[`${s}√(${bad}) − ${k}`,'عكس اتجاه الإزاحة الأفقية.'],[`${s}√(${inn}) + ${k}`,'عكس اتجاه الإزاحة الرأسية.'],[`${ref?'':'−'}√(${inn}) − ${k}`,ref?'نسي الانعكاس.':'أضاف انعكاسًا غير مطلوب.']],
+      [`${L?'لليسار':'لليمين'}: √(${inn})`,ref?`الانعكاس حول x: −√(${inn})`:'لا انعكاس',`للأسفل: ${s}√(${inn}) − ${k}`])});
+Object.assign(TGF,{
+'math-trig':[
+  R=>{const r=TGk(R,[20,30,40,50,60,70]),q=TGk(R,[2,3,4]),t=q===2?180-r:q===3?180+r:360-r;
+    return tgMk(R,1,`الزاوية المرجعية للزاوية ${t}°:`,[[r+'°',q===2?'في الربع الثاني: 180° − θ.':q===3?'في الربع الثالث: θ − 180°.':'في الربع الرابع: 360° − θ.'],[(90-r)+'°','طرح من 90° والمرجع يُقاس من محور x.'],[(t-90)+'°','طرح 90° بدل الرجوع إلى محور x.'],[(r+10)+'°','خطأ في الحساب.']],
+      [`${t}° في الربع ${['','الأول','الثاني','الثالث','الرابع'][q]}`,`الزاوية المرجعية = ${r}°`])},
+  R=>{const d=TGk(R,[40,60,80,100,120,140,150,160,200,210,220,240,300,330]);
+    return tgMk(R,1,`الزاوية ${d}° بالراديان تساوي:`,[[TGpi(d,180),'نضرب في π ÷ 180.'],[TGpi(d+20,180),'خطأ في الحساب.'],[TGpi(d-20,180),'خطأ في الحساب.'],[TGpi(180,d),'قلب النسبة: ضرب في 180 ÷ π.']],
+      [`${d}° × π/180`,`= ${TGpi(d,180)}`])},
+  R=>{const r=TGr(R),a=r(2,5),b=TGk(R,[2,3,4,5,6]);
+    return tgMk(R,2,`دورة الدالة y = ${a} sin ${b}θ تساوي:`,[[360/b+'°','الدورة = 360° ÷ b.'],[360*b+'°','ضرب في b بدل أن يقسم.'],[180/b+'°','استعمل 180° بدل 360°.'],[a+'','هذه السعة لا الدورة.']],
+      [`الدورة = 360° ÷ ${b}`,`= ${360/b}°`])},
+  R=>{const [o,a,h]=TGk(R,[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[4,3,5],[12,5,13]]),q=TGk(R,[2,3,4]),sx=q===2||q===3?-1:1,sy=q===3||q===4?-1:1,rng={2:'90° < θ < 180°',3:'180° < θ < 270°',4:'270° < θ < 360°'}[q];
+    return tgMk(R,2,`إذا كانت cos θ = ${TGfr(sx*a,h)} و ${rng}، فإن tan θ =`,[[TGfr(sx*sy*o,a),'نجد sin من المتطابقة بإشارة الربع، ثم tan = sin ÷ cos.'],[TGfr(-sx*sy*o,a),'أهمل إشارة tan في هذا الربع.'],[TGfr(sx*sy*a,o),'قلب النسبة: هذه cot.'],[TGfr(sy*o,h),'هذه قيمة sin لا tan.']],
+      [`sin θ = ${TGfr(sy*o,h)} (إشارته من الربع)`,`tan θ = sin θ ÷ cos θ = ${TGfr(sx*sy*o,a)}`])}],
+'math-sequences':[
+  R=>{const r=TGr(R),a=r(10,90),d=r(3,25)*(R()<.5?-1:1),c=a+2*d;
+    return tgMk(R,1,`الأعداد ${a} ، ... ، ${c} متتابعة حسابية. الحد الناقص:`,[[String(a+d),'الحد الأوسط = متوسط الطرفين.'],[String(Math.abs(c-a)),'هذا الفرق بين الطرفين.'],[String(a+c),'جمع ولم يقسم على 2.'],[String(a+d+1),'خطأ في الحساب.']],
+      [`(${a} + ${c}) ÷ 2`,`= ${a+d}`])},
+  R=>{const r=TGr(R),a=r(2,6),q=r(2,3),n=r(4,6);
+    return tgMk(R,1,`متتابعة هندسية حدها الأول ${a} وأساسها ${q}. الحد رقم ${n}:`,[[String(a*q**(n-1)),'aₙ = a₁ r^(n − 1).'],[String(a*q**n),'رفع الأساس للأس n بدل n − 1.'],[String(a*q**(n-2)),'نقص أسًا.'],[String(a+(n-1)*q),'استعمل قانون الحسابية.']],
+      [`a${n<10?'₀₁₂₃₄₅₆₇₈₉'[n]:n} = ${a} × ${q}^(${n - 1})`,`= ${a*q**(n-1)}`])},
+  R=>{const r=TGr(R),n=TGk(R,[10,12,15,16,20,24,25,30]),a=r(2,20),l=a+r(5,40)*2,S=n*(a+l)/2;
+    return tgMk(R,2,`متسلسلة حسابية حدها الأول ${a} وحدها الأخير ${l} ومجموعها ${S}. عدد حدودها:`,[[String(n),'Sₙ = n(a₁ + aₙ) ÷ 2.'],[String(n*2),'نسي القسمة على 2.'],[String(n-5),'خطأ في القسمة.'],[String(n+5),'خطأ في الحساب.']],
+      [`${S} = n(${a} + ${l}) ÷ 2 = ${(a+l)/2}n`,`n = ${n}`])},
+  R=>{const r=TGr(R),n=r(4,7),k=r(2,4);
+    return tgMk(R,2,`معامل الحد الثاني في مفكوك (x + ${k}y)^(${n}):`,[[String(n*k),'الحد الثاني: n · xⁿ⁻¹ · (ky).'],[String(n),'نسي المعامل داخل القوس.'],[String(k),'نسي معامل ذات الحدين n.'],[String(n+k),'جمع بدل أن يضرب.']],
+      [`الحد الثاني = ${n} · x^(${n-1}) · (${k}y)`,`= ${n*k}x^(${n-1})y`])}],
+'math-exp-log':[
+  R=>{const r=TGr(R),b=TGk(R,[2,3,5]),k=TGk(R,[-3,-2,-1,2,3,4]),v=k>0?String(b**k):'1/'+b**(-k);
+    return tgMk(R,1,`log${'₀₁₂₃₄₅₆₇₈₉'[b]} (${v}) =`,[[TGM(k),`${b} مرفوعًا للأس ${TGM(k)} يساوي ${v}.`],[TGM(-k),'أخطأ في الإشارة.'],[TGM(k+1),'خطأ في العدّ.'],[k>0?String(b*k):TGM(b*k),'ضرب الأساس في الأس.']],
+      [`${v} = ${b}^(${TGM(k)})`,`log = ${TGM(k)}`])},
+  R=>{const r=TGr(R),p=r(2,5),q=r(2,5),x=r(2,9);
+    return tgMk(R,2,`حل المعادلة log₂(${p}x) + log₂ ${q} = log₂ ${p*q*x}:`,[[String(x),'مجموع اللوغاريتمين = لوغاريتم حاصل الضرب.'],[String(p*x),'هذا قيمة الحد كله لا x.'],[String(p*q*x-p-q),'طرح بدل أن يقسم.'],[String(x+1),'خطأ في الحساب.']],
+      [`log₂(${p*q}x) = log₂ ${p*q*x}`,`${p*q}x = ${p*q*x} ← x = ${x}`])},
+  R=>{const r=TGr(R),a=r(2,4),b=r(2,4),[m,n,s]=TGk(R,[[2,8,4],[2,18,6],[3,12,6],[5,20,10],[3,27,9],[2,32,8]]);
+    return tgMk(R,2,`ناتج ${a}√(${m}x) · ${b}√(${n}x) حيث x > 0:`,[[`${a*b*s}x`,`نضرب المعاملين ثم الجذرين: √(${m*n}x²) = ${s}x.`],[`${s}x`,'نسي ضرب المعاملين.'],[`${(a+b)*s}x`,'جمع المعاملين.'],[`${a*b*m*n}x`,'لم يأخذ الجذر.']],
+      [`${a} × ${b} = ${a*b}`,`√(${m}x · ${n}x) = √(${m*n}x²) = ${s}x`,`الناتج ${a*b*s}x`])},
+  R=>{const a=TGk(R,[2,3,4,5,6,7,8]);
+    return tgMk(R,2,`مستوى الصوت dB = 10 log(I ÷ I₀). إذا كان I = 10^(−${a}) و I₀ = 10^(−12)، فإن dB =`,[[String(10*(12-a)),'I ÷ I₀ = 10^(12 − a)، و log 10ⁿ = n.'],[String(10*a),'استعمل أس I وحده.'],[String(12-a),'نسي الضرب في 10.'],[String(10*(12+a)),'جمع الأسّين بدل الطرح.']],
+      [`I ÷ I₀ = 10^(−${a} + 12) = 10^(${12-a})`,`dB = 10 × ${12-a} = ${10*(12-a)}`])}],
+'math-calculus':[
+  R=>{const r=TGr(R),a=r(1,6)*(R()<.5?-1:1),b=r(2,7),c=r(1,9),e=r(1,9);
+    return tgMk(R,2,`lim(x→∞) (${TGC(a)}x²${TGS(c)}x) ÷ (${b}x²${TGS(e)}) =`,[[TGfr(a,b),'الدرجتان متساويتان: نقسم معاملي أعلى قوة.'],[TGfr(b,a),'قلب المعاملين.'],['0','هذا عندما تكون درجة البسط أقل.'],['∞','هذا عندما تكون درجة البسط أكبر.']],
+      ['أعلى قوة في البسط والمقام x²',`النهاية = ${TGfr(a,b)}`])},
+  R=>{const r=TGr(R),b=r(1,6)*(R()<.5?-1:1),c=r(1,9)*(R()<.5?-1:1),k=r(-3,4),v=k*k+b*k+c;
+    return tgMk(R,1,`lim(x→${TGM(k)}) (x²${TGS(b)}x${TGS(c)}) =`,[[TGM(v),'كثيرة الحدود متصلة: نعوّض مباشرة.'],[TGM(k*k-b*k+c),'عوّض بإشارة خاطئة في الحد الأوسط.'],[TGM(2*k+b),'اشتق بدل أن يعوّض.'],[TGM(v+1),'خطأ في الحساب.']],
+      [`نعوّض x = ${TGM(k)}`,`${TGP(k)}²${TGS(b)} × ${TGP(k)}${TGS(c)} = ${TGM(v)}`])},
+  R=>{const r=TGr(R),a=r(2,5),n=r(2,4),c=r(1,9)*(R()<.5?-1:1),k=r(1,3),v=a*n*k**(n-1);
+    return tgMk(R,2,`مشتقة f(x) = ${a}x${'⁰¹²³⁴'[n]}${TGS(c)} عند x = ${k}:`,[[String(v),"f′(x) = a·n·xⁿ⁻¹، والثابت مشتقته صفر."],[String(a*k**n+c),'حسب قيمة الدالة لا المشتقة.'],[String(a*n*k**n),'لم ينقص الأس.'],[String(v+c),'لم يجعل مشتقة الثابت صفرًا.']],
+      [`f′(x) = ${a*n}x${n-1>1?'⁰¹²³'[n-1]:''}`,`f′(${k}) = ${v}`])},
+  R=>{const m=TGr(R)(1,6);
+    return tgMk(R,3,`إذا كانت f(x) = {(x² − ${m*m}) ÷ (x − ${m}) , x ≠ ${m} ; k , x = ${m}} متصلة عند x = ${m}، فإن k =`,[[String(2*m),`(x² − ${m*m}) ÷ (x − ${m}) = x + ${m}، ونهايتها ${2*m}.`],[String(m),'عوّض في x وحده.'],[String(m*m),'أخذ العدد تحت التربيع.'],['0','ظن أن الصورة 0 ÷ 0 تعني صفرًا.']],
+      [`x² − ${m*m} = (x − ${m})(x + ${m})`,`lim(x→${m}) (x + ${m}) = ${2*m}`,`الاتصال: k = ${2*m}`])}],
+'math-probability':[
+  R=>{const r=TGr(R),n=r(4,9),k=TGk(R,[2,3]),C=k===2?n*(n-1)/2:n*(n-1)*(n-2)/6,P=k===2?n*(n-1):n*(n-1)*(n-2);
+    return tgMk(R,1,`بكم طريقة يختار مدرب ${k===2?'لاعبَين':'3 لاعبين'} من ${n} لاعبين؟`,[[String(C),'الترتيب لا يهم: توافيق.'],[String(P),'رتّب: هذه تباديل.'],[String(n*k),'ضرب العددين.'],[String(k===2?n:n*(n-1)/2),'خطأ في العدّ.']],
+      [`C(${n}, ${k})`,`= ${C}`])},
+  R=>{const r=TGr(R),a=r(3,12),b=r(3,10),c=r(2,8);
+    return tgMk(R,2,`صندوق فيه ${a} كرات بيضاء و ${b} زرقاء و ${c} صفراء. سُحبت كرة ليست زرقاء. احتمال أن تكون صفراء:`,[[TGfr(c,a+c),'الشرط يترك البيضاء والصفراء فقط.'],[TGfr(c,a+b+c),'قسم على الكل وأهمل الشرط.'],[TGfr(a,a+c),'هذا احتمال البيضاء.'],[TGfr(c,b),'قسم على الزرقاء.']],
+      [`ليست زرقاء: ${a} + ${c} = ${a+c}`,`P = ${c} ÷ ${a+c} = ${TGfr(c,a+c)}`])},
+  R=>{const n=TGk(R,[4,5,6,7]),f=x=>x<2?1:x*f(x-1);
+    return tgMk(R,2,`يجلس ${n} أشخاص حول طاولة دائرية. احتمال ترتيب واحد محدد:`,[[`1/${f(n-1)}`,'ترتيبات الدائرة (n − 1)!.'],[`1/${f(n)}`,'هذا للترتيب في صف.'],[`1/${n}`,'خطأ.'],[`1/${f(n-2)}`,'نقص شخصين.']],
+      [`(${n} − 1)! = ${f(n-1)}`,`P = 1/${f(n-1)}`])},
+  R=>{const k=TGk(R,[2,3,4]);
+    return tgMk(R,2,`رُمي مكعب مرقم ${k===2?'مرتين':k===3?'ثلاث مرات':'أربع مرات'}. احتمال ظهور عدد زوجي في كل مرة:`,[[`1/${2**k}`,'(1/2) لكل رمية، ونضرب الاحتمالات المستقلة.'],[`1/${2*k}`,'ضرب 2 في عدد المرات.'],['1/2','احتمال رمية واحدة.'],[`${k}/6`,'خطأ.']],
+      [`(1/2)^(${k})`,`= 1/${2**k}`])}],
+'math-geometry':[
+  R=>{const r=TGr(R),x=r(-5,5),y=r(-5,5),dx=r(1,6),dy=r(1,6)*(R()<.5?-1:1),d2=dx*dx+dy*dy;
+    return tgMk(R,1,`طول القطعة بين A(${TGM(x)}, ${TGM(y)}) و B(${TGM(x+dx)}, ${TGM(y+dy)}):`,[[TGsq(d2),'قانون المسافة: √(Δx² + Δy²).'],[String(dx+Math.abs(dy)),'جمع الفرقين.'],[TGsq(d2+2),'خطأ في التربيع.'],[TGsq(Math.abs(dx*dx-dy*dy)||7),'طرح المربعين.']],
+      [`Δx = ${dx} و Δy = ${TGM(dy)}`,`√(${dx*dx} + ${dy*dy}) = ${TGsq(d2)}`])},
+  R=>{const r=TGr(R),[a,b]=TGk(R,[[2,1],[3,2],[5,2],[4,3],[6,4],[2.5,1.5],[3,1.5]]),S=TGk(R,[6,9,12,15,18]),h=S*a/b;
+    if(h!==Math.round(h*10)/10)return null;
+    return tgMk(R,2,`ظل منارة ${S} m، وسور ارتفاعه ${a} m وظله ${b} m في الوقت نفسه. ارتفاع المنارة بالمتر:`,[[String(h),'المثلثان متشابهان: الارتفاع ÷ الظل ثابت.'],[String(Math.round(S*b/a*10)/10),'قلب النسبة.'],[String(S+a),'جمع.'],[String(S),'هذا طول الظل.']],
+      [`h ÷ ${S} = ${a} ÷ ${b}`,`h = ${h}`])},
+  R=>{const r=TGr(R),x1=r(-6,6),y1=r(-6,6),x2=x1+2*r(1,5),y2=y1+2*r(-4,4);
+    return tgMk(R,1,`نقطة منتصف القطعة بين (${TGM(x1)}, ${TGM(y1)}) و (${TGM(x2)}, ${TGM(y2)}):`,[[`(${TGM((x1+x2)/2)}, ${TGM((y1+y2)/2)})`,'متوسط الإحداثيات.'],[`(${TGM((x2-x1)/2)}, ${TGM((y2-y1)/2)})`,'طرح بدل أن يجمع.'],[`(${TGM(x1+x2)}, ${TGM(y1+y2)})`,'نسي القسمة على 2.'],[`(${TGM((y1+y2)/2)}, ${TGM((x1+x2)/2)})`,'بدّل الإحداثيين.']],
+      [`x = (${TGM(x1)} + ${TGP(x2)}) ÷ 2`,`y = (${TGM(y1)} + ${TGP(y2)}) ÷ 2`])},
+  R=>{const r=TGr(R),x1=r(-5,5),y1=r(-5,5),dx=r(1,6),dy=r(1,7)*(R()<.5?-1:1);
+    return tgMk(R,1,`ميل المستقيم المار بالنقطتين (${TGM(x1)}, ${TGM(y1)}) و (${TGM(x1+dx)}, ${TGM(y1+dy)}):`,[[TGfr(dy,dx),'الميل = Δy ÷ Δx.'],[TGfr(dx,dy),'قلب النسبة.'],[TGfr(-dy,dx),'أخطأ في الإشارة.'],[TGfr(dy+1,dx),'خطأ في الطرح.']],
+      [`Δy = ${TGM(dy)} و Δx = ${dx}`,`m = ${TGfr(dy,dx)}`])}],
+'math-vectors':[
+  R=>{const r=TGr(R),[a,b,c,d]=TGk(R,[[1,2,2,3],[2,3,6,7],[1,4,8,9],[2,6,9,11],[4,4,7,9],[2,2,1,3]]),x=r(-3,3),y=r(-3,3),z=r(-3,3);
+    return tgMk(R,1,`طول المتجه من (${TGM(x)}, ${TGM(y)}, ${TGM(z)}) إلى (${TGM(x+a)}, ${TGM(y-b)}, ${TGM(z+c)}):`,[[String(d),'√(Δx² + Δy² + Δz²).'],[String(a+b+c),'جمع المركبات.'],[String(d*d),'نسي الجذر.'],[TGsq(a*a+b*b),'أهمل المركبة الثالثة.']],
+      [`⟨${a}, ${TGM(-b)}, ${c}⟩`,`√(${a*a} + ${b*b} + ${c*c}) = √${d*d} = ${d}`])},
+  R=>{const r=TGr(R),m=TGk(R,[-2,-1,1,2,3]),p=r(-3,3),q=r(-3,3),s=r(-4,4),t=r(-4,4),num=-(p*s+q*t);if(num%m)return null;const b=num/m;
+    return tgMk(R,2,`إذا كان u = ⟨b, ${TGM(p)}, ${TGM(q)}⟩ و v = ⟨${TGM(m)}, ${TGM(s)}, ${TGM(t)}⟩ متعامدين، فإن b =`,[[TGM(b),'u · v = 0.'],[TGM(-b),'أخطأ في الإشارة.'],[TGM(b+1),'خطأ في الحساب.'],[TGM(num),'لم يقسم على المعامل.']],
+      [`${TGM(m)}b${TGS(p*s)}${TGS(q*t)} = 0`,`b = ${TGM(b)}`])},
+  R=>{const r=TGr(R),a=r(-4,5),b=r(-4,5),c=r(-4,5),d=r(-4,5),k=r(2,4);
+    return tgMk(R,1,`إذا كان A = ⟨${TGM(a)}, ${TGM(b)}⟩ و B = ⟨${TGM(c)}, ${TGM(d)}⟩، فإن ${k}A − B =`,[[`⟨${TGM(k*a-c)}, ${TGM(k*b-d)}⟩`,'نضرب A في العدد ثم نطرح المركبات.'],[`⟨${TGM(k*a+c)}, ${TGM(k*b+d)}⟩`,'جمع بدل أن يطرح.'],[`⟨${TGM(a-c)}, ${TGM(b-d)}⟩`,'نسي الضرب.'],[`⟨${TGM(k*(a-c))}, ${TGM(k*(b-d))}⟩`,'ضرب B أيضًا.']],
+      [`${k}A = ⟨${TGM(k*a)}, ${TGM(k*b)}⟩`,`${k}A − B = ⟨${TGM(k*a-c)}, ${TGM(k*b-d)}⟩`])},
+  R=>{const F=TGk(R,[20,30,40,50,60,80,100]);
+    return tgMk(R,1,`قوة مقدارها ${F} N تصنع زاوية 60° مع الأفق. مركبتها الأفقية:`,[[`${F/2} N`,'F cos 60° = F ÷ 2.'],[`${F/2}√3 N`,'هذه الرأسية.'],[`${F} N`,'القوة كلها.'],[`${2*F} N`,'ضرب في 2.']],
+      [`${F} × cos 60°`,`= ${F} × 1/2 = ${F/2} N`])}],
+'math-polynomials':[
+  R=>{const r=TGr(R),b=r(-6,6),c=r(-9,9),k=r(-3,3),v=k*k+b*k+c;
+    return tgMk(R,1,`باقي قسمة f(x) = x²${b?`${TGS(b)}x`:''}${TGS(c)} على x${TGS(-k)}:`,[[TGM(v),`نظرية الباقي: f(${TGM(k)}).`],[TGM(k*k-b*k+c),`عوّض بـ ${TGM(-k)}.`],[TGM(c),'أخذ الحد الثابت.'],[TGM(v+2),'خطأ في الحساب.']],
+      [`f(${TGM(k)}) = ${TGP(k)}²${TGS(b)} × ${TGP(k)}${TGS(c)}`,`= ${TGM(v)}`])},
+  R=>{const r=TGr(R),a=TGk(R,[1,2,4,9,16]),k=r(1,3)*(R()<.5?-1:1),b=-2*a*k,m=a*k*k;
+    return tgMk(R,2,`قيمة m التي تجعل للمعادلة ${a===1?'':a}x²${TGS(b)}x + m = 0 جذرًا مكررًا:`,[[String(m),'المميز = 0: b² − 4am = 0.'],[String(b*b),'نسي القسمة على 4a.'],[String(m*2),'قسم على 2a.'],[String(Math.abs(b)),'خطأ.']],
+      [`${b*b} − ${4*a}m = 0`,`m = ${m}`])},
+  R=>{const r=TGr(R),x1=r(2,8)*(R()<.5?-1:1),y1=r(2,6),x2=TGk(R,[2,3,4,6,-2,-3]),P=x1*y1;if(P%x2)return null;
+    return tgMk(R,2,`x تتغير عكسيًا مع y، و x = ${TGM(x1)} عندما y = ${y1}. قيمة y عندما x = ${TGM(x2)}:`,[[TGM(P/x2),'xy ثابت.'],[TGM(-P/x2),'أخطأ في الإشارة.'],[TGM(x2*y1/x1===Math.round(x2*y1/x1)?x2*y1/x1:P/x2+1),'استعمل التغير الطردي.'],[TGM(P),'لم يقسم.']],
+      [`xy = ${TGM(P)}`,`y = ${TGM(P)} ÷ ${TGP(x2)} = ${TGM(P/x2)}`])},
+  R=>{const r=TGr(R),k=r(2,4)*(R()<.5?-1:1),p=r(2,4),q=r(1,7);const e=2*p-q;if(!e)return null;
+    return tgMk(R,2,`أبسط صورة للعبارة (${TGM(k)}m${'⁰¹²³⁴'[p]})² m^(−${q}):`,[[`${k*k}m${e===1?'':`^(${TGM(e)})`}`,'(km^p)² = k²m^(2p)، ثم نجمع الأسس.'],[`${TGM(k)}m${e===1?'':`^(${TGM(e)})`}`,'نسي تربيع المعامل.'],[`${k*k}m^(${TGM(p+2-q)})`,'جمع 2 إلى الأس بدل الضرب.'],[`${-k*k}m${e===1?'':`^(${TGM(e)})`}`,'مربع السالب موجب.']],
+      [`(${TGM(k)}m^(${p}))² = ${k*k}m^(${2*p})`,`${k*k}m^(${2*p} − ${q}) = ${k*k}m${e===1?'':`^(${TGM(e)})`}`])}],
+'math-trig-identities':[
+  R=>{const r=TGr(R),a=r(2,9),b=r(1,9);
+    return tgMk(R,1,`${a} sin² θ + ${a} cos² θ + ${b} =`,[[String(a+b),'sin² θ + cos² θ = 1.'],[String(2*a+b),'عدّ كل حد 1.'],[String(b),'جعل المجموع صفرًا.'],[String(a*b),'ضرب.']],
+      [`${a}(sin² θ + cos² θ) + ${b}`,`= ${a} + ${b} = ${a+b}`])},
+  R=>{const k=TGr(R)(2,9);
+    return tgMk(R,1,`${k} tan θ · cot θ =`,[[String(k),'tan θ · cot θ = 1.'],[`${k} tan² θ`,'cot ليس tan.'],['1','نسي المعامل.'],[`${k} sec θ`,'خطأ.']],
+      ['cot θ = 1 ÷ tan θ',`${k} × 1 = ${k}`])}],
+'math-circle-volume':[
+  R=>{const n=TGk(R,[5,6,8,9,10,12,15,18,20]);
+    return tgMk(R,1,`قياس الزاوية الداخلية للمضلع المنتظم الذي عدد أضلاعه ${n}:`,[[(n-2)*180/n+'°','(n − 2) × 180 ÷ n.'],[360/n+'°','هذه الزاوية الخارجية.'],[(n-2)*180+'°','هذا مجموع الزوايا.'],[(n-1)*180/n+'°','استعمل n − 1.']],
+      [`(${n} − 2) × 180 = ${(n-2)*180}`,`÷ ${n} = ${(n-2)*180/n}°`])},
+  R=>{const n=TGk(R,[5,6,7,8,9,10,11,12]),S=(n-2)*180;
+    return tgMk(R,1,`مضلع مجموع زواياه الداخلية ${S}°. عدد أضلاعه:`,[[String(n),'(n − 2) × 180 = المجموع.'],[String(n-2),'نسي إضافة 2.'],[String(n+1),'خطأ.'],[String(n-1),'خطأ.']],
+      [`n − 2 = ${S} ÷ 180 = ${n-2}`,`n = ${n}`])},
+  R=>{const r=TGr(R),a=r(2,5),b=a+r(1,3),x=r(1,7),q=r(1,4),p=(b*(x+q))/a-x;if(p!==Math.round(p)||p<=0||p===q)return null;
+    return tgMk(R,2,`وتران متقاطعان في دائرة: جزءا الأول (x + ${p}) و ${a}، وجزءا الثاني (x + ${q}) و ${b}. قيمة x:`,[[String(x),'حاصل ضرب جزأي الوتر = حاصل ضرب جزأي الآخر.'],[String(x+1),'خطأ في الحساب.'],[String(Math.abs(p-q)),'طرح الثابتين.'],[String(x+p),'هذا طول الجزء.']],
+      [`${a}(x + ${p}) = ${b}(x + ${q})`,`x = ${x}`])},
+  R=>{const r=TGr(R),x=r(-6,6),y=r(-6,6),a=r(-5,5)||2,b=r(-5,5)||-3;
+    return tgMk(R,1,`صورة النقطة (${TGM(x)}, ${TGM(y)}) بالإزاحة (x, y) → (x${TGS(a)}, y${TGS(b)}):`,[[`(${TGM(x+a)}, ${TGM(y+b)})`,'نضيف الإزاحة إلى كل إحداثي.'],[`(${TGM(x-a)}, ${TGM(y-b)})`,'عكس الاتجاه.'],[`(${TGM(a)}, ${TGM(b)})`,'هذه الإزاحة نفسها.'],[`(${TGM(x+b)}, ${TGM(y+a)})`,'بدّل الإزاحتين.']],
+      [`x: ${TGM(x)}${TGS(a)} = ${TGM(x+a)}`,`y: ${TGM(y)}${TGS(b)} = ${TGM(y+b)}`])},
+  R=>{const [a,b,c]=TGk(R,[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);
+    return tgMk(R,1,`معين نصفا قطريه ${a} و ${b}. طول ضلعه:`,[[String(c),'القطران متعامدان: فيثاغورس.'],[String(a+b),'جمع.'],[String(2*c),'استعمل القطرين كاملين.'],[TGsq(a*a+b*b+1),'خطأ.']],
+      [`√(${a}² + ${b}²) = √${c*c}`,`= ${c}`])}],
+'math-statistics':[
+  R=>{const N=TGk(R,[1000,2000,5000,10000]),m=TGk(R,[50,100,200,300,500]),s=TGk(R,[10,20,25,40]),two=R()<.4,k=two?2:1;
+    return tgMk(R,2,`عمر ${N} بطارية موزّع طبيعيًا بوسط ${m} يوم وانحراف معياري ${s}. عدد البطاريات بين ${m-k*s} و ${m+k*s} يومًا تقريبًا:`,[[String(N*(two?.95:.68)),two?'ضمن انحرافين: 95%.':'ضمن انحراف واحد: 68%.'],[String(N*(two?.68:.95)),'خلط بين 68% و 95%.'],[String(N/2),'نصف العدد.'],[String(N*(two?.475:.34)),'أخذ جهة واحدة.']],
+      [`${m} ± ${k * s}: ${two?'انحرافان':'انحراف واحد'}`,`${N} × ${two?'0.95':'0.68'}`])},
+  R=>{const [n,r]=TGk(R,[[25,5],[64,8],[100,10],[400,20],[900,30],[1600,40]]);
+    return tgMk(R,2,`عينة عشوائية من ${n} شخصًا. هامش خطأ المعاينة تقريبًا:`,[[`±1/${r}`,'±1 ÷ √n.'],[`±1/${n}`,'نسي الجذر.'],[`±1/${2*r}`,'خطأ.'],[`±${r}`,'لم يقلب.']],
+      [`√${n} = ${r}`,`±1/${r}`])}],
+'math-matrices':[
+  R=>{const r=TGr(R),x=r(-4,5),b=r(1,8),c=r(1,6),d=r(2,10),D=2*x*d-b*c;
+    return tgMk(R,2,`إذا كانت A = [2x ${b} ; ${c} ${d}] و |A| = ${TGM(D)}، فإن x =`,[[TGM(x),'|A| = ad − bc.'],[TGM(-x||1),'أخطأ في الإشارة.'],[TGfr(D+b*c,d),'نسي المعامل 2.'],[TGfr(D-b*c,2*d),'جمع bc بدل أن يطرحه.']],
+      [`2x × ${d} − ${b} × ${c} = ${TGM(D)}`,`${2*d}x = ${TGM(D+b*c)} ← x = ${TGM(x)}`])},
+  R=>{const r=TGr(R),p=r(2,4),q=r(2,4),a=r(-3,4),b=r(-3,4);
+    return tgMk(R,1,`إذا كانت C = ${p}[${TGM(r(-3,4))} ${TGM(r(-3,4))} ; ${TGM(a)} ${TGM(r(-3,4))}] − ${q}[${TGM(r(-3,4))} ${TGM(r(-3,4))} ; ${TGM(b)} ${TGM(r(-3,4))}]، فإن c₂₁ =`,[[TGM(p*a-q*b),'العنصر في الصف الثاني والعمود الأول.'],[TGM(p*a+q*b),'جمع بدل الطرح.'],[TGM(a-b),'نسي الضرب في العددين.'],[TGM(p*a-q*b+1),'خطأ.']],
+      [`${p} × ${TGP(a)} − ${q} × ${TGP(b)}`,`= ${TGM(p*a-q*b)}`])},
+  R=>{const r=TGr(R),a=r(2,9),b=r(2,9);
+    return tgMk(R,1,`إذا كانت A = [${a} 0 ; 0 ${b}] و A⁻¹ = [1/${a} 0 ; 0 x]، فإن x =`,[[`1/${b}`,'معكوس المصفوفة القطرية: مقلوب كل عنصر قطري.'],[String(b),'لم يقلب.'],[`−1/${b}`,'إشارة.'],[`1/${a}`,'العنصر الآخر.']],
+      ['A · A⁻¹ = I',`${b}x = 1 ← x = 1/${b}`])},
+  R=>{const r=TGr(R),M=[0,1,2].map(()=>[0,1,2].map(()=>r(-9,9))),i=r(1,3),j=r(1,3);if(i===j||M[i-1][j-1]===M[j-1][i-1])return null;
+    return tgMk(R,1,`في المصفوفة [${M.map(x=>x.map(TGM).join(' ')).join(' ; ')}]، العنصر a${'₀₁₂₃'[i]}${'₀₁₂₃'[j]} =`,[[TGM(M[i-1][j-1]),'الصف أولًا ثم العمود.'],[TGM(M[j-1][i-1]),'بدّل الصف والعمود.'],[TGM(M[i-1][(j)%3]),'العمود المجاور.'],[TGM(M[(i)%3][j-1]),'الصف المجاور.']],
+      [`الصف ${i}، العمود ${j}`,`= ${TGM(M[i-1][j-1])}`])}],
+'math-conics-complex':[
+  R=>{const n=TGr(R)(10,60),v=['1','i','−1','−i'][n%4];
+    return tgMk(R,1,`i${String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')} =`,[[v,`نقسم الأس على 4: الباقي ${n%4}.`],[['1','i','−1','−i'][(n+1)%4],'خطأ في الباقي.'],[['1','i','−1','−i'][(n+2)%4],'خطأ في الباقي.'],[['1','i','−1','−i'][(n+3)%4],'خطأ في الباقي.']],
+      [`${n} = 4 × ${Math.floor(n/4)} + ${n%4}`,`i${'⁰¹²³'[n%4]} = ${v}`])},
+  R=>{const r=TGr(R),h=r(-6,6),k=r(-6,6),R2=TGk(R,[4,9,16,25,36]);if(!h||!k)return null;
+    return tgMk(R,1,`مركز الدائرة (x${TGS(-h)})² + (y${TGS(-k)})² = ${R2}:`,[[`(${TGM(h)}, ${TGM(k)})`,'(x − h)² + (y − k)²: المركز (h, k).'],[`(${TGM(-h)}, ${TGM(-k)})`,'أخذ الإشارات كما هي.'],[`(${TGM(k)}, ${TGM(h)})`,'بدّل.'],[`(${TGM(h)}, ${TGM(-k)})`,'إشارة.']],
+      [`h = ${TGM(h)} و k = ${TGM(k)}`])},
+  R=>{const [a,b,c]=TGk(R,[[5,3,4],[5,4,3],[13,12,5],[13,5,12],[10,6,8],[10,8,6],[17,8,15]]);
+    return tgMk(R,2,`الاختلاف المركزي للقطع الناقص x²/${a*a} + y²/${b*b} = 1:`,[[TGfr(c,a),'c² = a² − b²، و e = c ÷ a.'],[TGfr(a,c),'قلب.'],[TGfr(b,a),'استعمل b بدل c.'],[TGfr(c*c,a*a),'استعمل المربعات.']],
+      [`c² = ${a*a} − ${b*b} = ${c*c} ← c = ${c}`,`e = ${TGfr(c,a)}`])},
+  R=>{const r=TGr(R),a=r(1,6),b=r(1,6);
+    return tgMk(R,1,`(${a} + ${b}i)(${a} − ${b}i) =`,[[String(a*a+b*b),'(a + bi)(a − bi) = a² + b².'],[String(a*a-b*b),'نسي أن i² = −1.'],[`${a*a} − ${b*b}i`,'خطأ.'],[`${a*a+b*b}i`,'خطأ.']],
+      [`${a}² − (${b}i)²`,`= ${a*a} + ${b*b} = ${a*a+b*b}`])}]
+});
 /* ورقة جديدة: سؤالان من كل نوع، بترتيب المستوى، وبذرة تعيدها كما هي */
 function tgPaper(uid,seed){const G=TGF[uid];if(!G)return null;const R=TG_RNG(seed),out=[];
   G.forEach(g=>{let n=0,t=0;while(n<2&&t<20){t++;const q=g(R);if(q&&!out.some(x=>x.q===q.q&&x.o[x.a]===q.o[q.a])){out.push(q);n++}}});
-  return out.slice(0,22)}
+  return out.slice(0,30)}
 
 /* ---------- اختبار الوحدة بصفحة الكتاب: الأسئلة بترتيب الكتاب وأرقامه، بمؤقت تنازلي، ولا تظهر الإجابات إلا بعد التسليم ---------- */
 const XM_SND={};          /* أصوات مسجلة لاحقًا: {5:'site-media/exam/5.mp3',1:'...',0:'...'}؛ وإلى ذلك صوت المتصفح */
@@ -3595,9 +3817,14 @@ function xmSay(k){toast(XM_SAY[k]);const u=XM_SND[k];
   if(u){const a=new Audio(u);a.play().catch(()=>xmTTS(k));return}xmChime();setTimeout(()=>xmTTS(k),700)}
 function xmTTS(k){try{const ss=window.speechSynthesis;if(!ss)return;const m=new SpeechSynthesisUtterance(XM_SAY[k]);m.lang='ar-SA';const v=ss.getVoices().find(v=>/^ar/i.test(v.lang));if(v)m.voice=v;m.rate=.95;ss.cancel();ss.speak(m)}catch(e){}}
 const xmClock=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return AD(Math.floor(t/60))+':'+AD(String(t%60).padStart(2,'0'))};
+/* الاختبارات الشاملة: أسئلة m26 من كل الوحدات بترتيبها في مصدرها، مقسومة إلى أوراق متقاربة الطول */
+const TALL_N=42;
+function tAllQs(S){const out=[];S.units.forEach(u=>[...(u.ex||[]),...(u.pr||[])].forEach(q=>{if(/^m26e?_\d/.test(q.id||''))out.push(q)}));return out.sort((x,y)=>x.src_n-y.src_n)}
+function tAllN(S){const n=tAllQs(S).length;return n?Math.round(n/TALL_N)||1:0}
+function tAll(S,k){const Q=tAllQs(S),m=tAllN(S),per=Math.ceil(Q.length/m);return{id:S.units[0].id.split('-')[0]+'-all-'+k,t:'الاختبار الشامل '+AD(k+1),all:1,pr:Q.slice(k*per,(k+1)*per)}}
 function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
   app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الاختبار...</p></section>';
-  tuLoad(a.id).then(S0=>{if(route!=='texam')return;const d=S0&&S0.units[a.u|0];if(d&&!tuCan(a.id,a.u|0))return go('pricing');
+  tuLoad(a.id).then(S0=>{if(route!=='texam')return;const AL=a.all!=null,d=S0&&(AL?(a.all<tAllN(S0)?tAll(S0,a.all):null):S0.units[a.u|0]);if(d&&!tuCan(a.id,AL?99:a.u|0))return go('pricing');
     if(!d){app.innerHTML='<section class="card center"><h2>تعذّر تحميل الاختبار</h2><p class="muted mt8">تحقق من اتصالك ثم حاول مرة أخرى.</p></section>';return}
     const st=tuSt(d.id),n=(a.u|0)+1;
     /* ترتيب الكتاب: حسب المستوى، وداخل المستوى كما في المصدر، فتطابق الأرقام أرقام الكتاب */
@@ -3605,7 +3832,7 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
     const PV=a.paper!=null&&st.xh&&st.xh[a.paper]||null;
     let X=PV||st.xm;if(!PV&&(!X||X.u!==n)){X=st.xm={u:n,p:{},t0:0,fin:0}}
     const GQ=X.seed?tgPaper(d.id,X.seed):null,canNew=!!TGF[d.id];
-    const Q=(GQ||d.pr).map((q,i)=>({q,i})).sort((x,y)=>((x.q.lv||0)-(y.q.lv||0))||((x.q.hot?1:0)-(y.q.hot?1:0))||x.i-y.i);
+    const Q=(GQ||d.pr).map((q,i)=>({q,i})).sort((x,y)=>d.all?0:((x.q.lv||0)-(y.q.lv||0))||((x.q.hot?1:0)-(y.q.hot?1:0))||x.i-y.i);
     const dur=Math.max(10,Math.ceil(Q.length/5)*5)*60000;if(!X.dur)X.dur=dur;
     const LVN={1:'أسئلة مباشرة',2:'أسئلة فهم',3:'أسئلة تطبيقية',4:'أسئلة تحتاج إلى تفكير'};
     const again=seed=>{st.xm={u:n,p:{},t0:0,fin:0,seed:seed||0};save();texam(Object.assign({},a,{paper:null}))};
@@ -3630,18 +3857,18 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
           :`<h5>الحل والمبرر</h5><p>${tx(why||'')}</p>`}
         ${q.vid?`<div class="vid mt8"><video data-lv="${esc(q.vid)}" controls preload="none" playsinline controlslist="nodownload"></video></div>`:''}</div>`};
     const draw=()=>{const fin=!!X.fin,ans=Object.keys(X.p).length,ok=Q.filter(o=>X.p[o.i]===o.q.a).length,pc=Math.round(100*ok/Q.length);
-      let lv=0,body='';Q.forEach((o,k)=>{if(o.q.lv!==lv){lv=o.q.lv;body+=`<div class="xlv">${LVN[lv]||''}</div>`}
+      let lv=0,body='';Q.forEach((o,k)=>{if(!d.all&&o.q.lv!==lv){lv=o.q.lv;body+=`<div class="xlv">${LVN[lv]||''}</div>`}
         const p=X.p[o.i],cls=fin?(p===o.q.a?'ok':p==null?'skip':'no'):'';
         body+=`<div class="xq ${cls} ${open===k?'open':''}" id="xq${k}"><div class="xqt"><b>${AD(k+1)}</b><div>${o.q.fig?tuFig(o.q.fig):''}${tx(o.q.q)}</div></div>
           <div class="xos ${o.q.o.every(x=>String(x).length<=16)?'four':o.q.o.some(x=>String(x).length>34)?'one':''}">${o.q.o.map((x,j)=>opt(k,x,j)).join('')}</div>
           ${fin?`<button class="xsb" data-s="${k}" aria-expanded="${open===k}">${open===k?'إخفاء الحل':'الحل الموسّع مع المبرر'}</button>${open===k?sol(k):''}`:''}</div>`});
-      app.innerHTML=`${a.win?wbar('اختبار الوحدة '+AD(n)):''}${a.win?'':crumb([['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
+      app.innerHTML=`${a.win?wbar(d.all?d.t:'اختبار الوحدة '+AD(n)):''}${a.win?'':crumb(d.all?[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],[d.t]]:[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
        <div class="xbar ${fin?'fin':''}">${fin?`<div class="xres"><b>${AD(ok)} من ${AD(Q.length)}</b><span>${AD(pc)}٪ · في ${xmClock(X.used||0)} دقيقة</span></div><span class="xmsg">${PV?'ورقة محفوظة من '+fdAr(X.fin)+'. ':''}${pc>=70?'أحسنت. راجع حلول ما أخطأت فيه.':'افتح الحل الموسّع تحت كل سؤال أخطأت فيه، ثم أعد الاختبار.'}</span><div class="xacts"><button class="btn sec" id="xre">أعد بالأسئلة نفسها</button>${canNew?'<button class="btn" id="xnew">اختبار بأسئلة جديدة</button>':''}</div>${PV?'':'<span class="xsaved">حُفظت ورقتك في دفترك: «اختباراتي» في فهرس الكتاب.</span>'}`
          :X.t0?`<div class="xclk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><b id="xmclk">${xmClock(left())}</b></div><span class="xcnt">أجبت عن ${AD(ans)} من ${AD(Q.length)}</span><button class="btn" id="xend">سلّم الإجابات</button>`
          :`<div class="xclk"><b>${xmClock(X.dur)}</b></div><span class="xcnt">${AD(Q.length)} سؤالًا · تظهر الإجابات والحلول بعد التسليم</span><button class="btn" id="xgo">ابدأ الاختبار</button>`}</div>
-       <article class="xpage"><header class="xrh"><span>الوحدة ${AD(n)}: ${tx(d.t)}</span><span>${tx(S0.subj)}</span></header>
-        <h3 class="xst"><span>اختبار</span>${X.seed?'أسئلة جديدة على الوحدة':'تمارين الوحدة'}<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
-        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>${X.seed?'أسئلة جديدة على موضوعات الوحدة، بأعداد مختلفة عن الكتاب.':'هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.'}</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
+       <article class="xpage"><header class="xrh"><span>${d.all?'':`الوحدة ${AD(n)}: `}${tx(d.t)}</span><span>${tx(S0.subj)}</span></header>
+        <h3 class="xst"><span>اختبار</span>${d.all?'أسئلة من كل الوحدات':X.seed?'أسئلة جديدة على الوحدة':'تمارين الوحدة'}<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
+        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>${d.all?'ورقة بمستوى الاختبار، أسئلتها من وحدات المادة كلها، ولا تأتي مرتبة حسب الوحدة، كما في يوم الاختبار.':X.seed?'أسئلة جديدة على موضوعات الوحدة، بأعداد مختلفة عن الكتاب.':'هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.'}</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
        </article>`;
       if($('#xgo'))$('#xgo').onclick=()=>{X.t0=Date.now();X.p={};X.said={};save();xmTTS0();draw();clearInterval(XM_T);XM_T=setInterval(tick,1000)};
       if($('#xend'))$('#xend').onclick=()=>{const m=Q.length-Object.keys(X.p).length;if(m&&!confirm(`لم تُجب عن ${AD(m)} ${m===1?'سؤال':'أسئلة'}. هل تسلّم الآن؟`))return;finish(false)};
