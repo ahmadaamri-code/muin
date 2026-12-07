@@ -1161,7 +1161,7 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .bkrt button{font:inherit;font-size:.88em;font-weight:600;border:1px solid #C4CFC9;background:#fff;border-radius:10px;padding:1px 8px;margin-inline-end:4px;cursor:pointer;color:#1B3A32}.bkrt button.g{color:#B7791F;border-color:#F0D48A;background:#FFFBEE}
 .bkrd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.7em}.bkrd button{font:inherit;text-align:right;border:1px solid #D5DED9;border-radius:8px;padding:.4em .6em;background:#fff;cursor:pointer;color:#5F6D66;font-size:.9em}
 .bkrd button b{display:block;color:#1B3A32}.bkrd button.on{border:1.6px solid #FFC233;background:#FFF8E1}.bkrn{margin:.6em 0 0;font-weight:600;color:#1B3A32}
-.hsc2.lk{background:#fff;box-shadow:0 0 0 3px #fff;pointer-events:none;border-radius:6px;outline:0}.hsc2{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0}.hsc2:hover,.hsc2:focus-visible{background:rgba(255,194,51,.22);outline:2px solid #FFC233}
+.hscv{position:absolute;z-index:4;margin:-2px;padding:0;border:1.5px dashed #9cc9b4;border-radius:8px;background:#f7fbf9;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .25s}.hscv span{display:flex;align-items:center;gap:6px;background:#1E7A55;color:#fff;font-weight:700;font-size:clamp(10px,1.6cqw,13px);padding:4px 12px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.18);animation:tlkp 2.4s ease-in-out infinite}.hscv span svg{width:1.2em;height:1.2em}.hscv:hover{background:#eef7f2}.hscv.open{opacity:0;pointer-events:none}.bkpg:not(.ok)>.hscv{visibility:hidden}.hsc2.lk{background:#fff;box-shadow:0 0 0 3px #fff;pointer-events:none;border-radius:6px;outline:0}.hsc2{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0}.hsc2:hover,.hsc2:focus-visible{background:rgba(255,194,51,.22);outline:2px solid #FFC233}
 </style>
 </head>
 <body>
@@ -2700,7 +2700,8 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     /* المناطق الحيّة: رسم يتحرك، ثم السؤال وأيقونته، ثم خياراته فوقه */
     const rc=e=>`left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%`;
     const hsL=n=>{const E=HSP.filter(e=>e[0]===n);if(!E.length)return'';const k=t=>E.filter(e=>e[9][0]===t);
-      return k('f').map(e=>`<button class="hsf" data-h="${e[9]}" style="${rc(e)}" aria-label="${/^f\d+:fx/.test(e[9])?'المس المثال لترى حله':'المس الرسم لتجرّبه'}"><span>${rsv('hand')} ${/^f\d+:fx/.test(e[9])?'المسه لترى الحل خطوة خطوة':'المسها لتجرّبها'}</span></button>`).join('')
+      return k('f').filter(e=>!/^f\d+:fx\d+s$/.test(e[9])).map(e=>`<button class="hsf" data-h="${e[9]}" style="${rc(e)}" aria-label="${/^f\d+:fx/.test(e[9])?'المس المثال لترى حله':'المس الرسم لتجرّبه'}"><span>${rsv('hand')} ${/^f\d+:fx/.test(e[9])?'المسه لترى الحل خطوة خطوة':'المسها لتجرّبها'}</span></button>`).join('')
+       +k('f').filter(e=>/^f\d+:fx\d+s$/.test(e[9])).map(e=>`<button class="hscv" data-h="${e[9]}" style="${rc(e)}"><span>${rsv('hand')} فكّر أولًا، ثم المس لترى الحل</span></button>`).join('')
        +k('q').map(e=>`<div class="hsq" data-h="${e[9]}" style="${rc(e)}"><button class="ask" tabindex="-1">${rsv('hand')} المس إجابتك</button><button class="re" hidden title="امسح إجابتك وحلّها من جديد">↻ حلّها من جديد</button></div>`).join('')
        +k('o').map(e=>`<button class="hso" data-h="${e[9]}" style="${rc(e)}" aria-label="اختر الخيار ${LET[+e[9].split(':').pop()]||''}"><i hidden></i></button>`).join('')
        +k('c').map(e=>`<button class="hsc2${e[9].slice(-2)===':e'?' lk':''}" data-h="${e[9]}" style="${rc(e)}" aria-label="${({h:'لمّح لي',e:'وضّح لي',t:'سؤال توأم'})[e[9].slice(-1)]||''}"></button>`).join('')};
@@ -2893,7 +2894,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       if(t.dataset.rx)return exLayer(+t.dataset.rx-1);
       if('rd' in t.dataset){closePdf();return go(UI_BOOK?'home':'board')}},true);
     if(tah)tuLoad(p.id).then(S0=>{TUD=S0;if($('#pdfov')===ov)hsPaint(box)});
-    box.addEventListener('click',e=>{const o=e.target.closest('.hso'),xb=e.target.closest('.hsq>button.exp'),rb=e.target.closest('.hsq>button.re'),f=e.target.closest('.hsf');
+    box.addEventListener('click',e=>{{const cv=e.target.closest('.hscv');if(cv){e.stopPropagation();cv.classList.add('open');return}}const o=e.target.closest('.hso'),xb=e.target.closest('.hsq>button.exp'),rb=e.target.closest('.hsq>button.re'),f=e.target.closest('.hsf');
       const cb=e.target.closest('.hsq>button.cal');
       const ab=e.target.closest('.hsq>button.ask'),gEl=o&&!o.disabled?o:rb||f||ab||cb;if(gEl&&TUD){const m=((gEl.closest('[data-h]')||{}).dataset||{}).h;const mu=m&&m.match(/^[qof](\d+):/);if(mu&&!tuCan(p.id,+mu[1]-1))return tuGate(gEl,p.id)}
       if(cb){const h=hsU(cb.closest('.hsq').dataset.h),q=h&&hsNode(h.d,h.path);if(q&&q.calc)calcPop(cb,q.calc);else if(q&&q.place)ptPop(cb,q.place);return}
