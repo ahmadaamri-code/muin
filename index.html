@@ -1011,6 +1011,19 @@ body.bwin #app{padding-top:0}
 .hsq.pop>button.exp{animation:hpop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes hpop{0%{transform:scale(.2)}100%{transform:scale(1)}}
 .hsf{position:absolute;border-radius:10px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(30,122,85,.25)}.hsf:hover,.hsf:focus-visible{background:rgba(30,122,85,.06);box-shadow:inset 0 0 0 2.5px #1E7A55;outline:0}
 .hsf span{position:absolute;top:-11px;left:12px;display:flex;align-items:center;gap:4px;background:#1E7A55;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:tlkp 2.4s ease-in-out infinite}.hsf span svg{width:14px;height:14px}
+/* شارة صغيرة على زاوية الصندوق بدل الشريط الذي يغطي الكتابة؛ النص يظهر عند المرور */
+.hsq>button{top:calc(-1*clamp(7px,1.5cqw,13px));left:clamp(4px,1cqw,10px);font-size:clamp(8px,1.45cqw,12px);padding:0 clamp(4px,.9cqw,9px);gap:3px;border-radius:10px;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.hsq>button svg{width:1.15em;height:1.15em}
+.hsq>button.ask,.hsf span{width:clamp(16px,3.2cqw,28px);height:clamp(16px,3.2cqw,28px);padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0;white-space:nowrap;overflow:hidden;transition:width .2s,border-radius .2s}
+.hsq>button.ask svg,.hsf span svg{width:clamp(10px,1.9cqw,16px);height:clamp(10px,1.9cqw,16px)}
+.hsq>button.ask{top:calc(-1*clamp(8px,1.6cqw,14px))}
+.hsf span{top:calc(-1*clamp(8px,1.6cqw,14px));left:clamp(4px,1cqw,10px)}
+.hsq:hover>button.ask,.hsq>button.ask:focus-visible,.hsf:hover span,.hsf:focus-visible span{width:auto;padding:0 10px;gap:4px;border-radius:14px;font-size:12px}
+.hsq>button.re{left:clamp(4px,1cqw,10px);top:calc(-1*clamp(8px,1.6cqw,14px));width:clamp(16px,3.2cqw,28px);height:clamp(16px,3.2cqw,28px);padding:0;justify-content:center;border-radius:50%;font-size:0;overflow:hidden;white-space:nowrap}
+.hsq>button.re::before{content:'↻';font-size:clamp(10px,1.9cqw,16px);line-height:1}
+.hsq>button.re:hover,.hsq>button.re:focus-visible{width:auto;padding:0 10px;border-radius:14px;font-size:12px}
+.hsq>button.re:hover::before,.hsq>button.re:focus-visible::before{content:none}
+.hsq:has(>button.re:not([hidden]))>button:not(.re){left:calc(clamp(4px,1cqw,10px) + clamp(16px,3.2cqw,28px) + 5px)}
 .bpop{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,30,25,.55);animation:bpbg .25s}
 @keyframes bpbg{from{background:rgba(15,30,25,0)}}
 .bpc{position:relative;width:min(680px,100%);max-height:100%;overflow:auto;background:#FBFAF5;color:var(--ink);border-radius:20px;padding:18px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4);user-select:text;-webkit-user-select:text;text-align:right;font-size:16px;line-height:1.75;animation:bpin .42s cubic-bezier(.2,1.1,.3,1) both}
@@ -1148,7 +1161,7 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .bkrt button{font:inherit;font-size:.88em;font-weight:600;border:1px solid #C4CFC9;background:#fff;border-radius:10px;padding:1px 8px;margin-inline-end:4px;cursor:pointer;color:#1B3A32}.bkrt button.g{color:#B7791F;border-color:#F0D48A;background:#FFFBEE}
 .bkrd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.7em}.bkrd button{font:inherit;text-align:right;border:1px solid #D5DED9;border-radius:8px;padding:.4em .6em;background:#fff;cursor:pointer;color:#5F6D66;font-size:.9em}
 .bkrd button b{display:block;color:#1B3A32}.bkrd button.on{border:1.6px solid #FFC233;background:#FFF8E1}.bkrn{margin:.6em 0 0;font-weight:600;color:#1B3A32}
-.hsc2{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0}.hsc2:hover,.hsc2:focus-visible{background:rgba(255,194,51,.22);outline:2px solid #FFC233}
+.hsc2.lk{background:#fff;box-shadow:0 0 0 3px #fff;pointer-events:none;border-radius:6px;outline:0}.hsc2{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0}.hsc2:hover,.hsc2:focus-visible{background:rgba(255,194,51,.22);outline:2px solid #FFC233}
 </style>
 </head>
 <body>
@@ -2690,7 +2703,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       return k('f').map(e=>`<button class="hsf" data-h="${e[9]}" style="${rc(e)}" aria-label="${/^f\d+:fx/.test(e[9])?'المس المثال لترى حله':'المس الرسم لتجرّبه'}"><span>${rsv('hand')} ${/^f\d+:fx/.test(e[9])?'المسه لترى الحل خطوة خطوة':'المسها لتجرّبها'}</span></button>`).join('')
        +k('q').map(e=>`<div class="hsq" data-h="${e[9]}" style="${rc(e)}"><button class="ask" tabindex="-1">${rsv('hand')} المس إجابتك</button><button class="re" hidden title="امسح إجابتك وحلّها من جديد">↻ حلّها من جديد</button></div>`).join('')
        +k('o').map(e=>`<button class="hso" data-h="${e[9]}" style="${rc(e)}" aria-label="اختر الخيار ${LET[+e[9].split(':').pop()]||''}"><i hidden></i></button>`).join('')
-       +k('c').map(e=>`<button class="hsc2" data-h="${e[9]}" style="${rc(e)}" aria-label="${({h:'لمّح لي',e:'وضّح لي',t:'سؤال توأم'})[e[9].slice(-1)]||''}"></button>`).join('')};
+       +k('c').map(e=>`<button class="hsc2${e[9].slice(-2)===':e'?' lk':''}" data-h="${e[9]}" style="${rc(e)}" aria-label="${({h:'لمّح لي',e:'وضّح لي',t:'سؤال توأم'})[e[9].slice(-1)]||''}"></button>`).join('')};
     /* تقرير الدرس الحي فوق صندوق «تقريرك في هذا الدرس» (@@R<الوحدة>.<الدرس>@@) */
     const repL=n=>RPT.filter(e=>e[0]===n).map(e=>`<div class="bkrep" data-rep="${e[5]}.${e[6]}" style="${rc(e)}"></div>`).join('');
     const tocL=n=>{const E=TOC.filter(e=>e[0]===n);return E.length?`<div class="tcl"><span class="tch">اضغط أي موضوع لتنتقل إلى صفحته</span>${E.map(e=>`<button class="tce" data-to="${e[5]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="انتقل إلى صفحة ${AD(e[5]+OFF)}"></button>`).join('')}</div>`:''};
@@ -2849,7 +2862,7 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     let TUD=null;const hsU=id=>{const m=id.match(/^[qof](\d+):(.+)$/);return m&&TUD?{d:TUD.units[+m[1]-1],path:m[2],u:+m[1]-1}:null};
     const HTRY={};
     const hsPaint=(root,fresh)=>{if(!TUD)return;root.querySelectorAll('.hsq').forEach(qe=>{const h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path);if(!q)return;
-        const pk=hsPick(h.d,h.path),done=pk!=null,pg=qe.parentNode,b=qe.querySelector('button');
+        const pk=hsPick(h.d,h.path),done=pk!=null,pg=qe.parentNode,b=qe.querySelector('button');pg.querySelectorAll(`.hsc2[data-h="c${qe.dataset.h.slice(1)}:e"]`).forEach(x=>x.classList.toggle('lk',!done));
         b.className=done?'exp':'ask';b.innerHTML=done?`${rsv('bulb')} وضّح لي`:`${rsv('hand')} المس إجابتك`;b.tabIndex=done?0:-1;qe.querySelector('.re').hidden=!done;if((q.calc||q.place)&&!qe.querySelector('.cal')){qe.insertAdjacentHTML('beforeend',q.calc?'<button class="cal" title="جرّبها بالآلة الحاسبة">🧮 جرّبها بالآلة</button>':'<button class="cal" title="ضع النقطة بيدك على الشبكة">📍 ضعها على الشبكة</button>')}{const cb=qe.querySelector('.cal');if(cb)cb.style.left=(10+b.offsetWidth+8+(done?qe.querySelector('.re').offsetWidth+8:0))+'px'}if(fresh===qe.dataset.h)qe.classList.add('pop');
         pg.querySelectorAll(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`).forEach(o=>{const j=+o.dataset.h.split(':').pop(),i=o.querySelector('i');
           o.className='hso'+(done?(j===pk?(j===q.a?' ok':' no'):j===q.a?' ok2':''):'')+(fresh===qe.dataset.h&&j===pk?' stamp':'');o.disabled=done;
