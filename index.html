@@ -1252,6 +1252,7 @@ const PAY_READY=false; // becomes true once the payment gateway is connected
 const dayN=n=>n===1?'يوم واحد':n===2?'يومان':AD(n)+(n>=3&&n<=10?' أيام':' يومًا');
 const BNN={درس:['درس واحد','درسين','دروس','درسًا'],وحدة:['وحدة واحدة','وحدتين','وحدات','وحدة'],سؤال:['سؤال واحد','سؤالين','أسئلة','سؤالًا'],صفحة:['صفحة واحدة','صفحتين','صفحات','صفحة'],محاولة:['محاولة واحدة','محاولتين','محاولات','محاولة']};
 const nn=(n,w)=>n===1||n===2?BNN[w][n-1]:AD(n)+' '+(n>=3&&n<=10?BNN[w][2]:BNN[w][3]);
+const subP=()=>money((PLANS.find(p=>p.id==='month')||PLANS[0]).h);
 const money=h=>{const r=h/100;return AD(Number.isInteger(r)?r:r.toFixed(2))};
 async function loadPlans(){if(!sb)return;try{const {data}=await sb.from('plans').select('*').eq('active',true).order('sort');
   if(data&&data.length){const old=Object.fromEntries(PLANS.map(p=>[p.id,p]));PLANS=data.map(x=>{const o=old[x.id]||{};return{id:x.id,t:x.title,p:x.price_halalas/100,h:x.price_halalas,days:x.days,
@@ -1699,12 +1700,12 @@ function myHome(){ // مكان الطالب المسجّل: لوحته اليو�
   const o=SEC==='v'?ROOT:ROOT.v;if(o&&(o.diag&&o.diag.done||o.noDiag)){useSec(SEC==='v'?'q':'v').then(ok=>go(ok?'dash':'courses'));return}
   go('courses')}
 /* قسم الكتب في الصفحة الرئيسية: غلاف كل كتاب وسعره، وزر يفتح العينة مباشرة */
-function homeBooksHTML(){return`<div class="bh-say2"><h2>كتب مُعين</h2><p>كتب رقمية تقرؤها داخل الموقع على جوالك أو حاسبك. تصفّح عينة من كل كتاب قبل أن تشتريه.</p></div>
+function homeBooksHTML(){return`<div class="bh-say2"><h2>كتب مُعين</h2><p>كتب رقمية تقرؤها داخل الموقع على جوالك أو حاسبك. تصفّح عينة من كل كتاب قبل أن تشترك.</p></div>
   <div class="hbk">${BOOKS.map(b=>{const own=ownsBook(b.id),P=b.parts||[],pages=P.reduce((a,p)=>a+(p.pages||0),0);
    return`<div class="hbi">${bookCover(b)}<div><h3>${esc(b.title)}</h3><p class="muted">${P.map(p=>esc(p.t)).join(' · ')}${pages?' · '+AD(pages)+' صفحة':''}</p>
-    <div class="pr mt8">${own?'<b>في حسابك</b>':`<b>${money(b.price_halalas)}</b> ريالًا <span>دفعة واحدة</span>`}</div>
+    <div class="pr mt8">${own?'<b>في حسابك</b>':`<b>${subP()}</b> ريالًا <span>اشتراك شهر، والكتاب يبقى لك</span>`}</div>
     ${(()=>{const r=bkResume(b);return r&&r.p.pages?`<p class="hbr mt8"><i class="bkpc"><i style="width:${Math.max(3,Math.round(100*r.r.m/r.p.pages))}%"></i></i>وصلت إلى صفحة ${AD(r.r.l)} في ${esc(r.p.t)}</p>`:''})()}
-    <div class="row mt8"><button class="btn${own?'':' sec'}" data-hb="${esc(b.id)}">${bkResume(b)?'تابع القراءة':own?'اقرأ الكتاب':'تصفّح العينة'}</button>${own?'':'<button class="btn" data-go="store">اشترِ</button>'}</div></div></div>`}).join('')}</div>
+    <div class="row mt8"><button class="btn${own?'':' sec'}" data-hb="${esc(b.id)}">${bkResume(b)?'تابع القراءة':own?'اقرأ الكتاب':'تصفّح العينة'}</button>${own?'':'<button class="btn" data-go="store">اشترك</button>'}</div></div></div>`}).join('')}</div>
   <p class="mt12 hbp">النسخ المطبوعة قريبًا. <button class="linkb" data-go="store">أبلغني حين تتوفر</button></p>`}
 function bindHomeBooks(){bookCovers();app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(!b)return;const r=bkResume(b);r?openBook(b.id,r.p.id,r.r.l):openBook(b.id,(b.parts[0]||{}).id)})}
 /* ---------- واجهة الكتاب (تجربة): ?ui=book تشغّلها، و?ui=old ترجع للقديمة. الافتراضي القديمة، والكود القديم لم يُمس ---------- */
@@ -2157,6 +2158,7 @@ function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#b
 function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats).reduce((x,s)=>x+s.n,0);
   const head=why==='trial'?['أنهيت دروسك التجريبية','اشترك لتكمل خطتك كما هي، من حيث توقفت.']
     :why==='test'?['الاختبارات الشاملة للمشتركين','اشترك لتختبر نفسك بظروف الاختبار الحقيقي.']
+    :why==='book'?['اشترك ويصير الكتاب لك','اشتراك شهر واحد يضع الكتاب في مكتبتك ويبقى لك بعد انتهائه، ويفتح معه الدروس والتدريب والاختبارات.']
     :['الاشتراك في مُعين','ابدأ بالتشخيص، وجرّب '+AD(TRIAL_N)+' دروس كاملة، ثم اختر باقتك.'];
   app.innerHTML=`<button class="muted mb8" data-go="home">‹ الرئيسية</button>
   <section class="hero center"><div class="kick">القدرات العامة · ${SN()}</div><h1>${head[0]}</h1><p>${head[1]}</p>
@@ -2167,12 +2169,10 @@ function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats
   <div id="pmsg"></div>
   <div class="grid2 mt12"><section class="card"><h3 class="mb8">الكتاب لك</h3><p class="muted">اشترك ولو شهرًا واحدًا، فيصير كتاب مسارك في مكتبتك ويبقى لك بعد انتهاء الاشتراك. الاشتراك يفتح معه الدروس والتدريب والاختبارات.</p><button class="btn sec mt12" data-go="store">افتح المتجر</button></section>
    <section class="card"><h3 class="mb8">للمدارس</h3><p class="muted">نرسل لكل مدرسة عرضًا رسميًا بسعر لكل طالب، يشمل حسابات الطلاب، ومتابعة كل معلم لفصوله.</p>${CT.contact?`<a class="btn sec mt12" href="mailto:${esc(CT.contact)}?subject=${encodeURIComponent('طلب عرض رسمي لمدرسة')}">اطلب عرضًا رسميًا</a>`:''}</section></div>
-  <section class="card"><h3 class="mb8">ماذا يفتح لك الاشتراك؟</h3><div class="steps">
-   ${[['كل الدروس',AD(U.reduce((x,un)=>x+un.ls.length,0))+' درسًا، لكل درس فكرة بالصورة وثلاثة أمثلة متدرجة.'],
-      ['التدريب وأخطائي','أسئلة بتلميحات متدرجة، وكل سؤال تخطئ فيه يعود إليك حتى تحله.'],
-      ['الاختبارات الشاملة',AD(TESTS.length)+' اختبارات بظروف الاختبار، والتصحيح يدلك على الدرس الذي تراجعه.'],
-      ['خطتك اليومية','تتوزع المهام على الأيام الباقية حتى موعد اختبارك.']].map((x,n)=>`<div class="step"><b>${AD(n+1)}</b><p><strong>${x[0]}</strong>${x[1]}</p></div>`).join('')}
-  </div></section>`;
+  <section class="card"><h3 class="mb8">ماذا يعطيك الاشتراك؟</h3><div class="grid2">
+   <div><h4 class="mb8">يبقى لك دائمًا</h4><ul class="sum">${['كتاب مسارك كاملًا في مكتبتك، تقرؤه داخل مُعين على جهازين.','ملاحظاتك وأقلامك وتظليلك وعلاماتك.','أختامك وأوراق اختباراتك كما تركتها.'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div><h4 class="mb8">يفتحه الاشتراك</h4><ul class="sum">${['الدروس: فكرة مصورة، وأمثلة محلولة خطوة خطوة.','الحل على صفحة الكتاب نفسها، و«وضّح لي» بالحل المفصل.','الحلول بالحركة، والأدوات بيدك: اسحب، ورتّب، وصِل.','التدريب بتلميحات متدرجة، وكل سؤال تخطئ فيه يعود إليك.','اختبارات الوحدات والاختبارات الشاملة بظروف الاختبار، بحلول مشروحة.','خطتك اليومية حتى موعد اختبارك.'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  </div><p class="muted mt12">بلا تجديد تلقائي. وإن انتهى اشتراكك يبقى كتابك وكل ما كتبته عليه، وحين تجدّد يعود التفاعل من حيث توقفت.</p></section>`;
   app.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
     if(PAID&&FULL)return go('dash');
     if(!S.user){loginMode='up';return go('login')}
@@ -2235,21 +2235,21 @@ const BK_FAQ=[['هل يُنزَّل الكتاب أو يُطبع؟','لا. يُ�
   ['على كم جهاز أقرؤه؟','على جهازين. وإن غيّرت جهازك، تزيل أحدهما من القارئ نفسه، مرة كل ٧ أيام.'],
   ['هل تبقى ملاحظاتي وتظليلي؟','نعم. تُحفظ في حسابك، وتجدها على أي جهاز تقرأ منه، ومجموعةً في لوحة «ملاحظاتي».'],
   ['ما علاقة الكتاب بدروس الموقع؟','عند بداية كل درس في الكتاب زر ينقلك إلى شرحه وأسئلته في مُعين، وفي كل درس بالموقع زر يفتح صفحته في الكتاب.'],
-  ['هل الكتاب ضمن الباقات؟','لا. يُشترى وحده بدفعة واحدة، ويبقى في حسابك.']];
+  ['هل الكتاب ضمن الاشتراك؟','نعم. اشترك ولو شهرًا واحدًا، فيصير كتاب مسارك في حسابك ويبقى لك بعد انتهاء الاشتراك.']];
 async function storeThumbs(){const els=[...app.querySelectorAll('[data-sth]')];if(!els.length||!sb)return;
   const paths=els.map(e=>e.dataset.sth);const {data}=await sb.storage.from('books').createSignedUrls(paths,600);if(!data)return;
   els.forEach((e,k)=>{const u=data[k]&&data[k].signedUrl;if(u)e.style.backgroundImage=`url("${u}")`})}
 async function store(){app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل المتجر...</p></section>';await loadBooks();if(route!=='store')return;
   const w=ROOT.wait||{};
   app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],['المتجر']])}
-  <h1 class="mb8">المتجر</h1><p class="muted mb12">كتب مُعين الرقمية. تقرؤها داخل الموقع على جوالك أو حاسبك، وتتصفح عينة من كل كتاب قبل أن تشتريه.</p>
+  <h1 class="mb8">المتجر</h1><p class="muted mb12">كتب مُعين الرقمية. تقرؤها داخل الموقع على جوالك أو حاسبك، وتتصفح عينة من كل كتاب قبل أن تشترك.</p>
   ${BOOKS.map(b=>{const own=ownsBook(b.id),P=b.parts||[],pages=P.reduce((a,p)=>a+(p.pages||0),0);
    return`<section class="card bkcard"><div class="bkrow">${bookCover(b)}<div class="bkinfo">
     <span class="chip">نسخة رقمية</span><h2 class="mt8">${esc(b.title)}</h2><p class="muted mt8">${esc(b.subtitle||'')}</p>
-    ${own?`<p class="mt12"><b>الكتاب في حسابك.</b> اختر الجزء الذي تريد قراءته.</p>`:`<div class="pr mt12"><b>${money(b.price_halalas)}</b> ريالًا <span>دفعة واحدة، ويبقى الكتاب في حسابك</span></div>`}
+    ${own?`<p class="mt12"><b>الكتاب في حسابك.</b> اختر الجزء الذي تريد قراءته.</p>`:`<div class="pr mt12"><b>${subP()}</b> ريالًا <span>اشترك شهرًا واحدًا، ويبقى الكتاب في حسابك للأبد</span></div><p class="muted mt8">ومع الاشتراك: الدروس، والحل على صفحة الكتاب، والحلول بالحركة، والتدريب، والاختبارات، وخطتك اليومية. <button class="link" data-go="pricing">التفاصيل ←</button></p>`}
     ${(()=>{const r=bkResume(b);return r?`<button class="btn sec mt12 bkcont" data-rd="${esc(b.id)}" data-pt="${esc(r.p.id)}" data-pg="${r.r.l}">تابع القراءة: ${esc(r.p.t)} · صفحة ${AD(r.r.l)}</button>`:''})()}
     <div class="bkparts mt12">${P.map(p=>{const r=bkProg(b,p),pc=r&&p.pages?Math.round(100*r.m/p.pages):0;return`<button class="bkp" data-rd="${esc(b.id)}" data-pt="${esc(p.id)}"><b>${esc(p.t)}</b><span>${p.pages?AD(p.pages)+' صفحة':''}${own?' · اقرأ':p.sample?' · تصفّح '+AD(p.sample)+' صفحة':' · تصفّح العينة'}</span>${pc?`<i class="bkpc" title="وصلت إلى صفحة ${AD(r.m)}"><i style="width:${Math.max(3,pc)}%"></i></i><span>قرأت ${AD(pc)}٪</span>`:''}</button>`}).join('')}</div>
-    ${own?'':`<button class="btn mt12" data-buy="${esc(b.id)}">اشترِ النسخة الرقمية · ${money(b.price_halalas)} ريالًا</button><div data-bn="${esc(b.id)}"></div>`}
+    ${own?'':`<button class="btn mt12" data-buy="${esc(b.id)}">اشترك ويصير الكتاب لك · ${subP()} ريالًا</button><div data-bn="${esc(b.id)}"></div>`}
     <ul class="sum mt12"><li>${pages?AD(pages)+' صفحة في '+(P.length===2?'جزأين':AD(P.length)+' أجزاء')+'.':''} العينة: ${esc((P[0]&&P[0].sn)||'الغلاف والفهرس وأول الدروس')} من كل جزء.</li><li>يُقرأ داخل الموقع فقط، ولا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.</li></ul></div></div>
     ${(()=>{const p0=P[0];if(!p0||!p0.sample)return'';const fl=(p0.ls||[])[0],tp=(p0.toc||[])[0];const pick=[1,tp&&tp[0],fl&&fl[0],fl&&fl[0]+1].filter((n,i,a)=>n&&n<=p0.sample&&a.indexOf(n)===i).slice(0,4);
       return`<h3 class="mt16 mb8">نظرة داخل الكتاب</h3><div class="bkth">${pick.map(n=>`<button data-rd="${esc(b.id)}" data-pt="${esc(p0.id)}" data-pg="${n}" data-sth="${esc(b.id)}/${esc(p0.id)}/s/${String(n).padStart(3,'0')}.jpg" aria-label="افتح صفحة ${AD(n)}"><span>صفحة ${AD(n)}</span></button>`).join('')}</div>`})()}
@@ -2264,7 +2264,8 @@ async function store(){app.innerHTML='<section class="card center"><p class="mut
     ROOT.wait=Object.assign({},ROOT.wait,{['print.'+id]:today()});save();toast('سنبلغك حين تتوفر النسخة المطبوعة');store()})}
 function buyBook(id){const b=BOOKS.find(x=>x.id===id);if(!b)return;trackBook(id,'buy');
   if(!S.user){intent={store:'buy',b:id};loginMode='up';toast('أنشئ حسابًا أولًا، فالكتاب يُحفظ فيه');return go('login')}
-  if(!PAY_READY){ROOT.wantBook=id;save();const n=app.querySelector(`[data-bn="${id}"]`);if(n)n.innerHTML='<div class="note mt12">الدفع الإلكتروني يُفتح قريبًا. سجّلنا طلبك، وسنبلغك حين يُفتح.</div>';return}
+  /* قرار ٨ ديسمبر: لا يُباع الكتاب وحده؛ من يشترك ولو شهرًا يملك كتاب مساره للأبد */
+  ROOT.wantBook=id;save();go('pricing',{why:'book'})
   /* الدفع: تُستدعى دالة الخادم create-payment بـ book_id فقط، وهي تسعّر بـ quote_book وتنشئ العملية لدى البوابة، ثم تضيف الكتاب إلى book_owners بعد إشعار البوابة */}
 /* ---------- القارئ: صفحات صور + تكبير + أقلام + أوراق ملاحظات ----------
    ما يرسمه الطالب ويكتبه يُحفظ لكل صفحة: في جدول book_notes لصاحب الحساب، وفي هذا الجهاز للزائر.
@@ -2789,7 +2790,7 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
       <ul class="bkdl">${(dev.devices||[]).map(d=>`<li><div><b>${esc(d.label||'جهاز')}</b><span class="muted">آخر قراءة ${fdAr(d.seen)}</span></div><button class="btn sec" data-dvr="${esc(d.id)}">أزله واقرأ هنا</button></li>`).join('')}</ul>
       ${dev.next?`<p class="note mt8">استبدلت جهازًا قبل أيام، فيمكنك الاستبدال من جديد في ${fdAr(dev.next)}.</p>`:''}</section>`:'';
     box.innerHTML=devCard+(N?Array.from({length:smp},(_,i)=>`${lsBar(i+1)}<div class="bkpg${(NOTES[i+1]||{}).bm?' bm':''}" data-n="${i+1}" style="aspect-ratio:${W}/${H}"><span class="bkld">${AD(i+1)}</span><canvas class="ink" width="${W}" height="${H}"></canvas><div class="nts"></div></div>`).join('')
-      +(!own&&N>smp?`<section class="card center bkend"><h3>انتهت العينة</h3><p class="muted mt8">في ${esc(p.t)} ${nn(N-smp,'صفحة')} أخرى، وفي الكتاب كله ${nn(P.reduce((a,x)=>a+(x.pages||0),0),'صفحة')}.</p><button class="btn mt12" id="bkbuy">اشترِ الكتاب · ${money(b.price_halalas)} ريالًا</button></section>`:'')
+      +(!own&&N>smp?`<section class="card center bkend"><h3>انتهت العينة</h3><p class="muted mt8">في ${esc(p.t)} ${nn(N-smp,'صفحة')} أخرى، وفي الكتاب كله ${nn(P.reduce((a,x)=>a+(x.pages||0),0),'صفحة')}.</p><button class="btn mt12" id="bkbuy">اشترك ويصير الكتاب لك · ${subP()} ريالًا</button></section>`:'')
       :'<p class="muted center mt16">هذا الجزء يُضاف قريبًا.</p>');
     box.dataset.th=RD.th||'';ov.dataset.bk=id;ov.dataset.pt=p.id;
     if($('#bkbuy'))$('#bkbuy').onclick=()=>{closePdf();buyBook(id)};
