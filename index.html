@@ -2165,7 +2165,7 @@ function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats
     <div class="pr"><b>${AD(p.p)}</b> ريالًا <span>${p.per}</span></div><p class="muted">${p.d}</p>
     <button class="btn ${p.best?'':'sec'} mt12" data-plan="${p.id}">${PAID&&FULL?'اشتراكك فعّال':'اشترك'}</button></section>`).join('')}</div>
   <div id="pmsg"></div>
-  <div class="grid2 mt12"><section class="card"><h3 class="mb8">الكتب الرقمية</h3><p class="muted">تُشترى من المتجر بدفعة واحدة، ٣٥ ريالًا للكتاب، وتبقى في مكتبتك. أما الاشتراك فيفتح الدروس والتدريب والاختبارات.</p><button class="btn sec mt12" data-go="store">افتح المتجر</button></section>
+  <div class="grid2 mt12"><section class="card"><h3 class="mb8">الكتاب لك</h3><p class="muted">اشترك ولو شهرًا واحدًا، فيصير كتاب مسارك في مكتبتك ويبقى لك بعد انتهاء الاشتراك. الاشتراك يفتح معه الدروس والتدريب والاختبارات.</p><button class="btn sec mt12" data-go="store">افتح المتجر</button></section>
    <section class="card"><h3 class="mb8">للمدارس</h3><p class="muted">نرسل لكل مدرسة عرضًا رسميًا بسعر لكل طالب، يشمل حسابات الطلاب، ومتابعة كل معلم لفصوله.</p>${CT.contact?`<a class="btn sec mt12" href="mailto:${esc(CT.contact)}?subject=${encodeURIComponent('طلب عرض رسمي لمدرسة')}">اطلب عرضًا رسميًا</a>`:''}</section></div>
   <section class="card"><h3 class="mb8">ماذا يفتح لك الاشتراك؟</h3><div class="steps">
    ${[['كل الدروس',AD(U.reduce((x,un)=>x+un.ls.length,0))+' درسًا، لكل درس فكرة بالصورة وثلاثة أمثلة متدرجة.'],
@@ -2665,7 +2665,7 @@ function hsIx(d){if(d._ix)return d._ix;const ix={},put=(n,li,bi,pa,pi)=>{const e
   (d.learn||[]).forEach((l,li)=>{(l.beats||[]).forEach((bt,bi)=>(bt.b||[]).forEach((b,j)=>walk(b,li,bi,li+'.'+bi+'.'+j)));if(l.check)walk(l.check,li,-1,li+'.c');(l.pq||[]).forEach((q,k)=>walk(q,li,-1,li+'.q'+k))});
   (d.bl||[]).forEach((l,k)=>(l.pq||[]).forEach((q,j)=>put(q,-1,-1,'b'+k+'.q'+j)));/* أسئلة دروس الكتاب وحده */
   (d.pr||[]).forEach((q,i)=>put(q,-1,-1,'p'+i,i));
-  Object.defineProperty(d,'_ix',{value:ix,enumerable:false});return ix}
+  Object.defineProperty(d,'_ix',{value:ix,enumerable:false,configurable:true,writable:true});return ix}
 function hsAt(d,path){return d&&hsIx(d)[path]||null}
 function hsNode(d,path){const e=hsAt(d,path);return e&&e.n}
 /* إجابة الطالب على الصفحة: التمارين في st.pr بترتيبها (يشاركها تدريب الموقع)، والباقي في st.lk['B:<المعرّف>'] */
@@ -2690,7 +2690,7 @@ function twWire(bd,q){if(!bd||!q||!q.tw)return;const t=q.tw;bd.querySelectorAll(
 async function bkInline(pgEl,part,U,k,li,bt){if(!pgEl)return;const key=[U,k,li,bt].join('|'),old=pgEl.nextElementSibling;
   if(old&&old.classList.contains('bkin')){old.remove();if(old.dataset.k===key)return}
   const el=document.createElement('section');el.className='bkin';el.dataset.k=key;el.innerHTML='<p class="muted center">جارٍ التحميل...</p>';pgEl.after(el);
-  const S0=await tuLoad(part),d=S0&&S0.units[U];if(!d){el.innerHTML='<p class="muted center">تعذّر التحميل. تحقق من اتصالك ثم اضغط المربع مرة أخرى.</p>';return}
+  const d=await tuUnit(part,U);if(!el.isConnected)return;if(!d){el.innerHTML='<p class="muted center">تعذّر التحميل. تحقق من اتصالك ثم اضغط المربع مرة أخرى.</p>';return}
   const st=tuSt(d.id),L=d.learn||[];let K=k;
   const close=()=>{el.remove();pgEl.scrollIntoView({block:'nearest',behavior:'smooth'})};
   const initT=(i,b)=>{st.li=i;const l=L[i];if(l&&l.beats){const B=lBeatsOf(l),bn=(l.beats[b]||{}).n;let bi=B.findIndex(x=>x.n===bn);if(bi<0)bi=0;st.lb[i]=bi;st.lm=st.lm||{};st.lm[i]=Math.max(st.lm[i]||0,bi);if(l.vid){st.lv=st.lv||{};st.lv[i]=l.vid}}save()};
@@ -2937,9 +2937,12 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
       if(k==='g')return wgPop(x,U,+l-1,+bt||0);
       const f=HSP.find(e=>e[9].startsWith(`f${u}:${+l-1}.${+bt||0}.`));if(f)return livePop(x,U,'f',f[9].split(':')[1]);livePop(x,U,'b',+l-1,+bt||0)})};
     /* بيانات الوحدات لهذا الجزء: إجابات الطالب المحفوظة تظهر أختامًا على الصفحات */
-    let TUD=null;const hsU=id=>{const m=id.match(/^[qof](\d+):(.+)$/);return m&&TUD?{d:TUD.units[+m[1]-1],path:m[2],u:+m[1]-1}:null};
+    let TUD=null;const hsU=id=>{const m=id.match(/^[qof](\d+):(.+)$/);if(!m||!TUD)return null;const U=+m[1]-1,d=TUD.units[U];if(d&&d.lzl){hsNeed(U);return{d:null,path:m[2],u:U}}return{d,path:m[2],u:U}};
+    /* دروس الوحدة تُحمَّل حين تظهر صفحة فيها أسئلتها أو رسومها، ثم تُعاد الأختام */
+    const HSL={};const hsNeed=U=>{const d=TUD&&TUD.units[U];if(!d||!d.lzl||HSL[U])return;HSL[U]=1;tuLearnLoad(p.id,U,d).then(L=>{if(!L){delete HSL[U];return}if($('#pdfov')===ov)hsPaint(box)})};
+    const hsNeedIn=root=>{if(!TUD)return;root.querySelectorAll('[data-h]').forEach(x=>{const m=x.dataset.h.match(/^[qofc](\d+):/);if(m)hsNeed(+m[1]-1)});root.querySelectorAll('.bkrep').forEach(x=>hsNeed(+x.dataset.rep.split('.')[0]-1))};
     const HTRY={};
-    const hsPaint=(root,fresh)=>{if(!TUD)return;try{if(root.querySelector('.hsq')&&!localStorage.mu_hs1){localStorage.mu_hs1=1;toast('حاول أولًا: المس الخيار الذي تراه صحيحًا، ثم تُفتح لك أدوات المساعدة')}}catch(e){}root.querySelectorAll('.hsq').forEach(qe=>{const h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path);if(!q)return;
+    const hsPaint=(root,fresh)=>{if(!TUD)return;hsNeedIn(root);try{if(root.querySelector('.hsq')&&!localStorage.mu_hs1){localStorage.mu_hs1=1;toast('حاول أولًا: المس الخيار الذي تراه صحيحًا، ثم تُفتح لك أدوات المساعدة')}}catch(e){}root.querySelectorAll('.hsq').forEach(qe=>{const h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path);if(!q)return;
         const pk=hsPick(h.d,h.path),done=pk!=null,pg=qe.parentNode,b=qe.querySelector('button');const tried=done||!!HTRY[qe.dataset.h];pg.querySelectorAll(`.hsc2[data-h^="c${qe.dataset.h.slice(1)}:"]`).forEach(x=>x.classList.toggle('lk',x.dataset.h.slice(-2)===':h'?!tried:!done));
         b.className=done?'exp':'ask';b.innerHTML=done?`${rsv('chk')} وضّح لي`:`${rsv('hand')} المس إجابتك`;b.tabIndex=done?0:-1;qe.querySelector('.re').hidden=true;if((q.calc||q.place)&&!qe.querySelector('.cal')){qe.insertAdjacentHTML('beforeend',q.calc?'<button class="cal" data-i="🧮" title="جرّبها بالآلة الحاسبة">🧮 جرّبها بالآلة</button>':'<button class="cal" data-i="📍" title="ضع النقطة بيدك على الشبكة">📍 ضعها على الشبكة</button>')}{const cb=qe.querySelector('.cal');if(cb){const v=[...qe.querySelectorAll('button:not(.cal)')].filter(x=>!x.hidden),z=v[v.length-1];cb.style.left=(z?z.offsetLeft+z.offsetWidth:0)+Math.max(2,Math.round(qe.parentNode.clientWidth*.006))+'px'}}if(fresh===qe.dataset.h)qe.classList.add('pop');
         pg.querySelectorAll(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`).forEach(o=>{const j=+o.dataset.h.split(':').pop(),i=o.querySelector('i');
@@ -2949,7 +2952,7 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
     const redoIn=(bd,qid)=>{if(!bd)return;bd.insertAdjacentHTML('beforeend','<p class="mt12"><button class="btn sm ghost" data-redo>↻ امسح إجابتك وحلّها من جديد</button></p>');
       bd.querySelector('[data-redo]').onclick=()=>{const h=hsU(qid);if(!h||!h.d)return;hsSet(h.d,h.path,null);save();bkPopClose();const qe=box.querySelector(`.hsq[data-h="${qid}"]`);if(qe){qe.classList.remove('pop');hsPaint(qe.closest('.bkpg'))}}};
     const LVN=['المستوى الأول','المستوى الثاني','المستوى الثالث'];
-    const repPaint=()=>{if(!TUD)return;box.querySelectorAll('.bkrep').forEach(el=>{const [u,l]=el.dataset.rep.split('.').map(Number),d=TUD.units[u-1],L=d&&(d.learn||[])[l-1];if(!L||!(L.pq||[]).length)return;
+    const repPaint=()=>{if(!TUD)return;box.querySelectorAll('.bkrep').forEach(el=>{const [u,l]=el.dataset.rep.split('.').map(Number),d=TUD.units[u-1],L=d&&!d.lzl&&(d.learn||[])[l-1];if(!L||!(L.pq||[]).length)return;
       let n=0;const R=L.pq.map(q=>{n++;const pk=hsPick(d,q.id);return {n,q,pk,ok:pk!=null&&pk===q.a}}),ans=R.filter(r=>r.pk!=null);
       if(!ans.length){el.classList.remove('on');el.innerHTML='';return}
       const lv=[1,2,3].map(v=>{const X=R.filter(r=>r.q.lv===v);return X.length?{v,N:X.length,ok:X.filter(r=>r.ok).length,a:X.filter(r=>r.pk!=null).length}:null}).filter(Boolean);
@@ -2994,7 +2997,8 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
         const bd=bkPop(xb,'وضّح لي',hsExplain(h.d,q,hsPick(h.d,h.path),l));twWire(bd,q);redoIn(bd,qe.dataset.h);return}
       if(f){const h=hsU(f.dataset.h);if(!h)return;const nd=h.d&&hsNode(h.d,h.path);if(nd&&nd.k==='tab'&&nd.play)return tabPlay(f,nd);if(nd&&nd.k==='slide'&&(nd.tasks||[]).length)return placePop(f,nd);if(nd&&nd.k==='flow'&&(nd.rows||[]).some(r=>r.v&&r.v[0]!=='؟'))return flowPlay(f,nd);if(nd&&GKT[nd.k])return gamePop(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['G:'+(nd.id||h.path)]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});if(nd&&nd.k==='sort')return sortPlay(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['S:'+(nd.id||h.path)]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});livePop(f,h.u,'f',h.path)}});
     /* بطاقة حيّة: الفيديو يغطي الصفحة ويُغلق حين ينتهي، والرسم يتحرك أمامك */
-    const livePop=async(from,U,k,a1,a2)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها على الصفحة نفسها');const st=tuSt(d.id),L=d.learn||[];
+    const tuR=async U=>{const d=await tuUnit(p.id,U,()=>toast('جارٍ التحميل...'));TUD=TU[p.id]||TUD;return d};
+    const livePop=async(from,U,k,a1,a2)=>{const d=await tuR(U);if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها على الصفحة نفسها');const st=tuSt(d.id),L=d.learn||[];
       if(k==='v'){const l=L[a1],vid=l&&l.vid||(a1<0?d.vid:'');const bd=bkPop(from,l?'شرح الدرس '+AD(a1+1)+': '+l.t:'مقدمة الوحدة '+AD(U+1),vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="auto" playsinline autoplay crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p>فيديو هذا الدرس يُضاف قريبًا.</p>',{cls:'wide bvid'});
         if(bd){const wv=()=>{const v=bd.querySelector('video');if(!v)return;v.addEventListener('loadeddata',()=>{v.play().catch(()=>{})},{once:true});v.addEventListener('ended',()=>setTimeout(()=>bkPopClose(),700),{once:true})};setTimeout(wv,0)}return}
       let li,bi,node;if(k==='f'){const e=hsAt(d,String(a1));if(!e||e.li<0)return;li=e.li;bi=e.bi;node=e.n;if(node&&node.k==='flow')node=(L[li].beats[bi].b||[]).find(x=>x.k==='machine')||node}else{li=a1;bi=a2}
@@ -3007,11 +3011,11 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
         if(auto){auto=false;const c=bd.querySelector('[data-mi]');if(c)setTimeout(()=>{if(c.isConnected)c.click()},650)}bd.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{st.ld[li]=1;save();bkPopClose()})};
       draw()};
     /* «بيدك»: شارة بجانب مثال محلول له bk.wex[i].game، تفتح نشاطه فوق الصفحة */
-    const wgPop=async(from,U,li,ri)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها');const l=(d.learn||[])[li]||(d.bl||[])[li-(d.learn||[]).length],w=l&&l.bk&&[].concat(l.bk.wex||[])[ri-100],g=wexGame(w);if(!g)return;
+    const wgPop=async(from,U,li,ri)=>{const d=await tuR(U);if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها');const l=(d.learn||[])[li]||(d.bl||[])[li-(d.learn||[]).length],w=l&&l.bk&&[].concat(l.bk.wex||[])[ri-100],g=wexGame(w);if(!g)return;
       if(g.k==='slide'&&(g.tasks||[]).length&&g.place)return placePop(from,g);
       gamePop(from,g,(ok,n)=>{const st=tuSt(d.id),r='W'+li+'.'+(ri-100);st.lk['G:'+r]={ok,n,at:Date.now()};save();logAns('t_'+p.id,d.id+'.'+r,'tahsili',ok===n,ok)})};
     /* «شاهدها بالحركة»: أيقونة بجانب قاعدة في الكتاب، تشغّل مشاهد bk.how[i].mv */
-    const mvPop=async(from,U,li,ri)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتشاهدها');const l=(d.learn||[])[li]||(d.bl||[])[li-(d.learn||[]).length],r=l&&l.bk&&(ri>=100?[].concat(l.bk.wex||[])[ri-100]:(l.bk.how||[])[ri]);if(!r||!r.mv)return;const bd=bkPop(from,'بالحركة · '+(ri>=100?'مثال محلول'+([].concat(l.bk.wex||[]).length>1?' '+AD(ri-99):''):tx(r.h)),'',{cls:'wide'});if(bd)mvPlay(bd,r.mv)};
+    const mvPop=async(from,U,li,ri)=>{const d=await tuR(U);if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتشاهدها');const l=(d.learn||[])[li]||(d.bl||[])[li-(d.learn||[]).length],r=l&&l.bk&&(ri>=100?[].concat(l.bk.wex||[])[ri-100]:(l.bk.how||[])[ri]);if(!r||!r.mv)return;const bd=bkPop(from,'بالحركة · '+(ri>=100?'مثال محلول'+([].concat(l.bk.wex||[]).length>1?' '+AD(ri-99):''):tx(r.h)),'',{cls:'wide'});if(bd)mvPlay(bd,r.mv)};
     const toggleBm=()=>{if(!pages.length)return;const d=pg(curN);if(d.bm)delete d.bm;else d.bm=1;const el=pages[curN-1];if(el)el.classList.toggle('bm',!!d.bm);touch(curN);bmSync();toast(d.bm?'وُضعت علامة على صفحة '+AD(curN+OFF):'أُزيلت العلامة')};
     bmb.onclick=toggleBm;bmb.hidden=pn.hidden=!pages.length;$('#rdnav').hidden=!pages.length;
     const tp=TOC.length?TOC[0][0]:0;
@@ -3194,11 +3198,27 @@ async function tuLoad(id){if(TU[id])return TU[id];let d=null;const c=await KV.ge
   if(!d&&mine){d=mine.d;TUM[id]=mine.m}
   if(d&&d.sum)d={subj:d.subj,units:[d]};if(d&&d.units&&d.units.map(tuFix).some(Boolean))save();return d&&d.units?(TU[id]=d):null}
 /* بنك أسئلة الوحدة يُحمَّل حين يفتحه الطالب فقط، ويُحفظ في الجهاز ما دامت بصمة المادة نفسها */
-async function tuBankLoad(id,U,d){if(d.bank)return d.bank;const h=TU[id]&&TU[id].h,k='tb:'+id+':'+U,c=await KV.get(k),own=c&&c.u===(UID||null);let b=own&&h&&c.h===h?c.b:null;
+async function tuBankLoad(id,U,d){if(d.bank)return d.bank;const h=d.bh||TU[id]&&TU[id].h,k='tb:'+id+':'+U,c=await KV.get(k),own=c&&c.u===(UID||null);let b=own&&h&&c.h===h?c.b:null;
   if(!b&&sb){try{const r=await sb.rpc('get_tahsili_bank',{p_subj:id,p_unit:U+1});if(!r.error&&Array.isArray(r.data))b=r.data}catch(e){}}
   if(!b&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'-b'+(U+1)+'.json');if(r.ok)b=(await r.json()).bank}catch(e){}}
   if(!b&&own)b=c.b;
   if(b){d.bank=b;if(h)KV.set(k,{u:UID||null,h,b})}return b}
+/* دروس الشرح (learn) تُحمَّل حين تُفتح الوحدة: في ملف المادة لكل درس عنوانه وهدفه فقط، وفي الوحدة lzl=1 وبصمة دروسها lh.
+   تُحفظ في الجهاز ما دامت البصمة نفسها. الملفات القديمة المحفوظة (الدروس كاملة، بلا lzl) تعمل كما هي */
+const TUL={};
+async function tuLearnLoad(id,U,u){if(!u)return null;if(!u.lzl)return u.learn||[];const q=id+':'+U;if(TUL[q])return TUL[q];
+  return TUL[q]=(async()=>{const h=u.lh||TU[id]&&TU[id].h,k='tl:'+id+':'+U,c=await KV.get(k),own=c&&c.u===(UID||null);let L=own&&h&&c.h===h?c.l:null,net=false;
+    if(!L&&sb){try{const r=await sb.rpc('get_tahsili_learn',{p_subj:id,p_unit:U+1});if(!r.error&&Array.isArray(r.data)){L=r.data;net=true}}catch(e){}}
+    if(!L&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'-l'+(U+1)+'.json');if(r.ok){L=(await r.json()).learn;net=true}}catch(e){}}
+    if(!L&&own)L=c.l;
+    if(!Array.isArray(L)){delete TUL[q];return null}
+    if(u.lzl){u.learn=L;delete u.lzl;delete u._ix;if(tuFix(u))save();if(net&&h)KV.set(k,{u:UID||null,h,l:L})}
+    delete TUL[q];return u.learn})()}
+/* الوحدة كاملة بدروسها، لكل ما يقرأ محتوى الدرس (الخطوات، والرسوم، وأسئلة الدرس، وقسم الكتاب). busy يُستدعى إن احتاجت تحميلًا */
+async function tuUnit(id,U,busy){const S0=await tuLoad(id),u=S0&&S0.units[U];if(!u)return null;if(u.lzl&&busy)busy();return await tuLearnLoad(id,U,u)?u:null}
+/* بعد فتح وحدة: تُجهَّز دروس الوحدة التالية في الخلفية */
+function tuPrefetch(id,U){const S0=TU[id],u=S0&&S0.units[U];if(!u||!u.lzl)return;const f=()=>tuLearnLoad(id,U,u).catch(()=>{});
+  if(window.requestIdleCallback)requestIdleCallback(f,{timeout:4000});else setTimeout(f,1500)}
 function tuSt(id){ROOT.tunit=ROOT.tunit||{};const t=ROOT.tunit[id]=ROOT.tunit[id]||{st:0,seen:[0],ex:{},pr:{},br:{}};t.lc=t.lc||{};t.lr=t.lr||{};t.lk=t.lk||{};t.lb=t.lb||{};t.ld=t.ld||{};return t}
 function phFig(){const X=v=>20+v*320/14,P=[[1,1],[2,5],[3,7],[4,11]];
   return`<svg class="phf" viewBox="0 0 360 116" dir="ltr" role="img" aria-label="مقياس pH من صفر إلى ١٤ عليه أربع نقاط"><defs><linearGradient id="phg"><stop offset="0" style="stop-color:var(--bad)"/><stop offset=".35" style="stop-color:var(--acc)"/><stop offset=".5" style="stop-color:var(--ok)"/><stop offset=".75" style="stop-color:var(--teal2)"/><stop offset="1" style="stop-color:var(--navy)"/></linearGradient></defs>
@@ -4267,7 +4287,8 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
 function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
   if(sb&&!UID)return needFull('tunit',a);
   app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الوحدة...</p></section>';
-  tuLoad(a.id).then(S0=>{if(route!=='tunit')return;const d=S0&&S0.units[a.u|0];if(d&&!tuCan(a.id,a.u|0))return go('pricing');
+  tuLoad(a.id).then(async S0=>{if(route!=='tunit')return;const d0=S0&&S0.units[a.u|0];if(d0&&!tuCan(a.id,a.u|0))return go('pricing');
+    const d=d0&&await tuLearnLoad(a.id,a.u|0,d0)?d0:null;if(route!=='tunit')return;if(d)tuPrefetch(a.id,(a.u|0)+1);
     if(!d){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الوحدة</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tunit(a);return}
     const st=tuSt(d.id),W=a.win,U1=AD((a.u|0)+1);
     if(W&&!a._in){a._in=1;const L=d.learn||[];
@@ -4908,11 +4929,11 @@ function board(a){a=a||{};if(!S.user){loginMode='in';return go('login')}visit();
          <div class="row"><button class="btn sec" data-bk="${K(()=>go('lesson',{u:a.u,i:a.i}))}">راجع الشرح</button><button class="btn" data-bk="${K(()=>FULL?go('practice',{kind:'lesson',u:a.u,i:a.i,refs:pickQs(a.u,a.i)}):go('lesson',{u:a.u,i:a.i}))}">تدرّب على الدرس</button></div>`)});return}
   /* التحصيلي: المادة ← الوحدة ← الدرس */
   if(!X.tah){paint(top(X.t,'هذا القسم قريبًا. سنبلغك عند إطلاقه.'),'');return}
-  tuLoad(X.tah.id).then(D=>{if(!live())return;if(!D)return paint(top(X.t,'تعذّر تحميل المادة. تحقق من اتصالك ثم حاول مرة أخرى.'),'');
+  tuLoad(X.tah.id).then(async D=>{if(!live())return;if(!D)return paint(top(X.t,'تعذّر تحميل المادة. تحقق من اتصالك ثم حاول مرة أخرى.'),'');
     if(a.u==null){const p=tuSubjProg(D);
       return paint(top(X.t,'',p.f,`أنهيت ${AD(p.fu)} من ${nn(p.n,'وحدة')}${p.L?` · ${AD(p.ld)} من ${nn(p.L,'درس')}`:''}`),
         D.units.map((u,i)=>{const q=tuProg(u);return row({t:`الوحدة ${AD(i+1)}: ${tx(u.t.split(':')[0])}`,f:q.f,tag:q.fin?'أنهيتها':q.on?'بدأتها':'',tc:q.fin?'p2':'p1',sub:q.L?`${AD(q.ld)} من ${nn(q.L,'درس')}`:'',dots:tuLDots(u),go:()=>go('board',{c:a.c,s:a.s,u:i})})}).join(''))}
-    const u=D.units[a.u];if(!u)return go('board',{c:a.c,s:a.s});const st=ROOT.tunit&&ROOT.tunit[u.id],q=tuProg(u),sc=tuScore(u);
+    const u=D.units[a.u];if(!u)return go('board',{c:a.c,s:a.s});if(u.lzl){await tuLearnLoad(X.tah.id,a.u,u);if(!live())return}const st=ROOT.tunit&&ROOT.tunit[u.id],q=tuProg(u),sc=tuScore(u);
     const open=(li)=>{const t=tuSt(u.id);if(li!=null){t.st=5;t.li=li}save();go('tunit',{c:a.c,id:X.tah.id,u:a.u})};
     cr.push([`الوحدة ${AD(a.u+1)}`,a.i!=null?()=>go('board',{c:a.c,s:a.s,u:a.u}):null]);
     const seen=new Set(st&&st.seen||[]),L=u.learn||[];
