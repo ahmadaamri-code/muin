@@ -66,6 +66,14 @@ h3{font-size:16px;font-weight:600;color:var(--navy)}
 .bookline .bk{flex:none;width:46px;height:62px;border-radius:4px;background:var(--navy);position:relative;box-shadow:2px 2px 0 var(--acc)}
 .bookline .bk::after{content:"قدرات\Aبعمق";white-space:pre;position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:10px;line-height:1.3;text-align:center;font-weight:700}
 /* login */
+.ofg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.ofg aside{display:grid;gap:16px;position:sticky;top:84px}
+.of2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.req{color:#C0392B;font-style:normal}
+.ofs,.ofn{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fff;margin-bottom:12px}.ofn{resize:vertical}
+.ofch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}.ofch label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px;min-height:40px}
+.ofch label:has(input:checked){border-color:var(--teal2);background:rgba(30,122,85,.08);font-weight:600}.ofch input{width:16px;height:16px;accent-color:var(--teal2)}
+.ofl{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.ofl span{color:var(--soft)}
+.ldr{border-bottom:1px solid var(--line);padding:10px 0}.ldr summary{cursor:pointer}.ldr .row{display:flex;gap:8px;flex-wrap:wrap}.ldr .ofs{width:auto;margin:0}.ldr .w{flex:1 1 200px}
+@media (max-width:760px){.ofg{grid-template-columns:1fr}.ofg aside{position:static}.of2{grid-template-columns:1fr;gap:0}}
 .field{border:1.5px solid var(--line);border-radius:12px;display:flex;align-items:center;background:#fff;margin-bottom:12px;overflow:hidden}
 .field:focus-within{border-color:var(--teal2)}
 .field input{flex:1;border:0;outline:0;padding:14px;font-size:17px;background:none;min-width:0}
@@ -1279,7 +1287,7 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
   SEC=sec;const c=BANKS[sec].cur;if(c&&c.full){setBank(c.bank,true);PAID=c.paid;TRIAL_LEFT=c.left;fullP=c.p}else{setBank(pub,false);fullP=null}
   S=sec==='v'?ROOT.v:ROOT;try{localStorage.setItem('muin_sec',sec)}catch(e){}return true}
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
-const OPEN_ROUTES=['teach','notebook','store','checkout','home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag','growth','retest','tplan','texam','tdrill'];
+const OPEN_ROUTES=['teach','notebook','store','checkout','home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag','growth','retest','tplan','texam','tdrill','offer'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
   if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب ${AD(TRIAL_N)} دروس كاملة قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
@@ -1340,16 +1348,16 @@ function visit(){if(IS_ADMIN)return;const t=today();if(!S.visits.includes(t)){S.
 
 /* ---------- content managed from the admin panel (videos, notice, store) ---------- */
 // Published content lives in content.json next to index.html; drafts preview from this browser.
-let CT={videos:{},notice:'',notices:[],store:{url:'',price:''},contact:'',pdfs:{}};
+let CT={videos:{},notice:'',notices:[],store:{url:'',price:''},contact:'',phone:'',pdfs:{}};
 /* الإعلانات: notice القديم للجميع، وnotices قائمة موجّهة {t، to، until}. to = all أو برنامج (qudurat، tahsili) أو قسم (q، v، t_math...) */
-const ctData=()=>({videos:CT.videos,notice:CT.notice,notices:CT.notices||[],store:CT.store,contact:CT.contact,pdfs:CT.pdfs});
+const ctData=()=>({videos:CT.videos,notice:CT.notice,notices:CT.notices||[],store:CT.store,contact:CT.contact,phone:CT.phone||'',pdfs:CT.pdfs});
 const isoDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function ntTargets(){const t=[['all','الجميع'],['qudurat','القدرات: الكمي واللفظي'],['q','القدرات: الكمي'],['v','القدرات: اللفظي'],['tahsili','التحصيلي: كل المواد']];
   (COURSES.find(c=>c.id==='tahsili')||{secs:[]}).secs.forEach(x=>{if(x.tah)t.push(['t_'+x.tah.id,'التحصيلي: '+x.t])});return t}
 function noticeHTML(tags,cls){const d=isoDay(),L=(CT.notice?[{t:CT.notice,to:'all'}]:[]).concat(Array.isArray(CT.notices)?CT.notices:[]);
   return L.filter(n=>n&&n.t&&tags.includes(n.to||'all')&&!(n.until&&n.until<d)).map(n=>`<div class="notice${cls?' '+cls:''}">${IC.bolt}<span>${esc(n.t)}</span></div>`).join('')}
 const CKEY='muin_content_draft';
-function mergeCT(x){if(!x)return;CT.videos=Object.assign({},CT.videos,x.videos||{});if(x.notice!=null)CT.notice=x.notice;if(Array.isArray(x.notices))CT.notices=x.notices;if(x.store)CT.store=Object.assign({},CT.store,x.store);if(x.contact!=null)CT.contact=x.contact;if(x.pdfs)CT.pdfs=Object.assign({},CT.pdfs,x.pdfs)}
+function mergeCT(x){if(!x)return;CT.videos=Object.assign({},CT.videos,x.videos||{});if(x.notice!=null)CT.notice=x.notice;if(Array.isArray(x.notices))CT.notices=x.notices;if(x.store)CT.store=Object.assign({},CT.store,x.store);if(x.contact!=null)CT.contact=x.contact;if(x.phone!=null)CT.phone=x.phone;if(x.pdfs)CT.pdfs=Object.assign({},CT.pdfs,x.pdfs)}
 /* ---------- protected lesson PDF: private storage, short signed link, pages drawn on canvas with a name watermark ---------- */
 const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';let pdfLib=null;
 async function pdfBytes(lid){if(!sb||!UID)throw new Error('signin');
@@ -1538,11 +1546,11 @@ function go(r,arg){document.body.classList.remove('nhb');
   document.body.classList.toggle('bwin',!!(arg&&arg.win));renderAcct();renderFoot();renderPrev(r);
   const tabOf={dash:'dash',plan:'plan',setup:'plan',learn:'learn',unit:'learn',strat:'learn',strats:'learn',train:'train'};
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabOf[r]));
-  $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj','texam'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto','store'].includes(r)));
+  $('#foot').classList.toggle('hide',['diag','retest','practice','lesson','login','newpass','tunit','tsubj','texam'].includes(r)||!!(S.user&&ready()&&!['home','course','courses','privacy','quant','howto','store','offer','pricing'].includes(r)));
   $('#acct').classList.toggle('hide',['login','newpass'].includes(r));
   app.classList.toggle('nar',['profile','newpass','login','privacy','diagIntro','diag','retest','growth','practice','lesson','result','howto','setup','unlock','nick','tunit','checkout','tdrill'].includes(r));
   if(r!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);
-  ({teach,notebook,store,checkout,home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj,pickDiag,growth,retest,tplan,texam,tdrill})[r](arg);fbFab(r)}
+  ({teach,notebook,store,checkout,home,quant,courses,course,profile,dash,newpass,login,privacy,howto,diagIntro,diag,result,setup,plan,learn,unit,lesson,strat,strats,train,practice,board,admin,pricing,unlock,nick,tunit,tsubj,pickDiag,growth,retest,tplan,texam,tdrill,offer})[r](arg);fbFab(r)}
 let CRUMBS=[];
 function crumb(items){CRUMBS=items;return`<nav class="crumb mb8">${items.map((x,i)=>i<items.length-1&&x[1]?`<button data-cr="${i}">${tx(x[0])}</button><span>‹</span>`:`<b>${tx(x[0])}</b>`).join('')}</nav>`}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cr]');if(c){const f=CRUMBS[+c.dataset.cr];if(f&&f[1])f[1]();return}});
@@ -2168,7 +2176,7 @@ function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats
     <button class="btn ${p.best?'':'sec'} mt12" data-plan="${p.id}">${PAID&&FULL?'اشتراكك فعّال':'اشترك'}</button></section>`).join('')}</div>
   <div id="pmsg"></div>
   <div class="grid2 mt12"><section class="card"><h3 class="mb8">الكتاب لك</h3><p class="muted">اشترك ولو شهرًا واحدًا، فيصير كتاب مسارك في مكتبتك ويبقى لك بعد انتهاء الاشتراك. الاشتراك يفتح معه الدروس والتدريب والاختبارات.</p><button class="btn sec mt12" data-go="store">افتح المتجر</button></section>
-   <section class="card"><h3 class="mb8">للمدارس</h3><p class="muted">نرسل لكل مدرسة عرضًا رسميًا بسعر لكل طالب، يشمل حسابات الطلاب، ومتابعة كل معلم لفصوله.</p>${CT.contact?`<a class="btn sec mt12" href="mailto:${esc(CT.contact)}?subject=${encodeURIComponent('طلب عرض رسمي لمدرسة')}">اطلب عرضًا رسميًا</a>`:''}</section></div>
+   <section class="card"><h3 class="mb8">للمدارس</h3><p class="muted">نرسل لكل مدرسة عرضًا رسميًا بسعر لكل طالب، يشمل حسابات الطلاب، ومتابعة كل معلم لفصوله.</p><button class="btn sec mt12" data-go="offer">اطلب عرضًا رسميًا</button></section></div>
   <section class="card"><h3 class="mb8">ماذا يعطيك الاشتراك؟</h3><div class="grid2">
    <div><h4 class="mb8">يبقى لك دائمًا</h4><ul class="sum">${['كتاب مسارك كاملًا في مكتبتك، تقرؤه داخل مُعين على جهازين.','ملاحظاتك وأقلامك وتظليلك وعلاماتك.','أختامك وأوراق اختباراتك كما تركتها.'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
    <div><h4 class="mb8">يفتحه الاشتراك</h4><ul class="sum">${['الدروس: فكرة مصورة، وأمثلة محلولة خطوة خطوة.','الحل على صفحة الكتاب نفسها، و«وضّح لي» بالحل المفصل.','الحلول بالحركة، والأدوات بيدك: اسحب، ورتّب، وصِل.','التدريب بتلميحات متدرجة، وكل سؤال تخطئ فيه يعود إليك.','اختبارات الوحدات والاختبارات الشاملة بظروف الاختبار، بحلول مشروحة.','خطتك اليومية حتى موعد اختبارك.'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -4481,6 +4489,66 @@ function profile(){if(!S.user)return go('home');
   $('#pdel').onclick=async()=>{if(!confirm('سيُحذف حسابك وكل بياناته نهائيًا: تقدّمك وخطتك وأخطاؤك واسمك المستعار. لا يمكن التراجع. هل تريد المتابعة؟'))return;
     if(sb&&UID){try{const r=await sb.rpc('delete_me');if(r.error){await sb.from('progress').delete().eq('user_id',UID);await sb.from('visits').delete().eq('user_id',UID);await sb.from('profiles').delete().eq('id',UID)}}catch(e){}}
     toast('حُذفت بياناتك');logout()}}
+/* ---------- طلب عرض رسمي لمدرسة: يُحفظ عبر submit_school_lead (supabase-leads.sql)، ويظهر للمالك في «المبيعات والتسويق» ---------- */
+const OF_OPT={type:['أهلية','حكومية','عالمية','أخرى'],tracks:[['tahsili','التحصيلي'],['qudurat','القدرات']],
+  subjects:[['math','الرياضيات'],['phys','الفيزياء'],['chem','الكيمياء'],['bio','الأحياء'],['quant','الكمي'],['verbal','اللفظي']],
+  grades:[['g10','أول ثانوي'],['g11','ثاني ثانوي'],['g12','ثالث ثانوي']],
+  needs:[['teacher','لوحة المعلم ومتابعة الفصول'],['reports','تقارير للمدرسة وأولياء الأمور'],['print','تقارير مطبوعة بشعار المدرسة'],['mocks','اختبارات تجريبية شاملة'],['live','حصص مباشرة على الكتاب'],['training','تدريب المعلمين على المنصة']],
+  start:['الفصل الدراسي القادم','خلال شهر','العام الدراسي القادم','لم يُحدَّد بعد'],dur:['فصل دراسي','عام دراسي','مدة أخرى']};
+function ofContact(){const ph=(CT.phone||'').trim(),wa=ph.replace(/[^0-9]/g,'');
+  return(CT.contact||ph)?`<section class="card ofc"><h3 class="mb8">تواصل معنا مباشرة</h3>
+   ${CT.contact?`<a class="ofl" href="mailto:${esc(CT.contact)}?subject=${encodeURIComponent('طلب عرض رسمي لمدرسة')}"><span>البريد</span><b dir="ltr">${esc(CT.contact)}</b></a>`:''}
+   ${ph?`<a class="ofl" href="tel:${esc(ph)}"><span>الجوال</span><b dir="ltr">${esc(ph)}</b></a>${wa?`<a class="ofl" href="https://wa.me/${wa}" target="_blank" rel="noopener"><span>واتساب</span><b>راسلنا ←</b></a>`:''}`:''}
+   <p class="muted mt8">نرد على طلبات المدارس خلال يوم عمل.</p></section>`:''}
+function offer(){const ck=(k,arr)=>`<div class="ofch">${arr.map(([v,l])=>`<label><input type="checkbox" data-of="${k}" value="${v}"><span>${l}</span></label>`).join('')}</div>`;
+  const sel=(id,arr)=>`<select id="${id}" class="ofs">${arr.map(x=>`<option>${x}</option>`).join('')}</select>`;
+  const fld=(id,l,o={})=>`<label class="lbl" for="${id}">${l}${o.req?' <i class="req">*</i>':''}</label><div class="field"><input id="${id}" ${o.a||''}></div>`;
+  app.innerHTML=`<button class="muted mb8" data-go="pricing">‹ الاشتراك</button>
+  <section class="hero center"><div class="kick">للمدارس</div><h1>اطلب عرضًا رسميًا لمدرستك</h1><p>املأ البيانات، ونرسل لك عرضًا رسميًا بسعر لكل طالب، يناسب عدد طلابك والمواد التي تحتاجها.</p></section>
+  <div class="ofg"><form class="card ofm" id="ofm" novalidate>
+   <h3 class="mb8">١. المدرسة</h3>
+   ${fld('of_school','اسم المدرسة',{req:1,a:'maxlength="120" autocomplete="organization"'})}
+   <div class="of2"><div><label class="lbl" for="of_type">نوعها</label>${sel('of_type',OF_OPT.type)}</div><div>${fld('of_city','المدينة',{req:1,a:'maxlength="60"'})}</div></div>
+   <h3 class="mt16 mb8">٢. المسؤول عن الطلب</h3>
+   <div class="of2"><div>${fld('of_name','الاسم',{req:1,a:'maxlength="80" autocomplete="name"'})}</div><div>${fld('of_role','الصفة',{a:'maxlength="40" placeholder="مدير، وكيل، مشرف…"'})}</div></div>
+   <div class="of2"><div>${fld('of_phone','رقم الجوال',{req:1,a:'type="tel" dir="ltr" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="05xxxxxxxx"'})}</div><div>${fld('of_email','البريد الإلكتروني',{req:1,a:'type="email" dir="ltr" maxlength="120" autocomplete="email" placeholder="name@school.sa"'})}</div></div>
+   <h3 class="mt16 mb8">٣. ما تحتاجه المدرسة</h3>
+   <label class="lbl">المسار <i class="req">*</i></label>${ck('tracks',OF_OPT.tracks)}
+   <label class="lbl mt12">المواد</label>${ck('subjects',OF_OPT.subjects)}
+   <label class="lbl mt12">الصفوف</label>${ck('grades',OF_OPT.grades)}
+   ${fld('of_n','عدد الطلاب التقريبي',{req:1,a:'type="number" min="1" max="100000" inputmode="numeric" dir="ltr"'})}
+   <div class="of2"><div><label class="lbl" for="of_start">موعد البدء</label>${sel('of_start',OF_OPT.start)}</div><div><label class="lbl" for="of_dur">المدة</label>${sel('of_dur',OF_OPT.dur)}</div></div>
+   <label class="lbl mt12">خدمات تهمّكم</label>${ck('needs',OF_OPT.needs)}
+   <label class="lbl mt12" for="of_notes">ملاحظات</label><textarea id="of_notes" class="ofn" maxlength="1000" rows="3" placeholder="أي تفاصيل تساعدنا في إعداد العرض"></textarea>
+   <label class="consent mt12"><input type="checkbox" id="of_ok" style="margin-top:6px;width:18px;height:18px"><span>أوافق على أن يتواصل معي فريق مُعين بخصوص هذا الطلب.</span></label>
+   <button class="btn mt12" type="submit" id="of_go">أرسل الطلب</button><div id="of_msg" role="status"></div>
+  </form><aside>${ofContact()}<section class="card"><h3 class="mb8">ماذا يشمل العرض؟</h3><ul class="sum"><li>سعر لكل طالب حسب العدد والمدة.</li><li>كتاب المسار لكل طالب، يبقى له.</li><li>الدروس والتدريب والاختبارات داخل الكتاب والموقع.</li><li>متابعة كل معلم لفصوله.</li></ul></section></aside></div>`;
+  const f=$('#ofm'),m=$('#of_msg'),v=id=>($('#'+id).value||'').trim(),pick=k=>[...f.querySelectorAll(`[data-of="${k}"]:checked`)].map(x=>x.value);
+  if(S.user&&S.user.email)$('#of_email').value=S.user.email;
+  f.onsubmit=async e=>{e.preventDefault();const phone=v('of_phone').replace(/[^0-9+]/g,''),n=+v('of_n'),email=v('of_email').toLowerCase();
+    const bad=!v('of_school')?'اكتب اسم المدرسة.':!v('of_city')?'اكتب المدينة.':v('of_name').length<2?'اكتب اسم المسؤول.':!/^\+?[0-9]{9,15}$/.test(phone)?'رقم الجوال غير صحيح.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'البريد الإلكتروني غير صحيح.':!pick('tracks').length?'اختر المسار.':!(n>=1&&n<=100000)?'اكتب عدد الطلاب.':!$('#of_ok').checked?'وافق على التواصل معك لنرسل العرض.':'';
+    if(bad){m.innerHTML=`<div class="note mt12">${bad}</div>`;return}
+    if(!sb){m.innerHTML='<div class="note mt12">تعذّر الإرسال الآن. تواصل معنا بالبريد أو الجوال.</div>';return}
+    const b=$('#of_go');b.disabled=true;b.textContent='جارٍ الإرسال...';const r=refCode();
+    try{const {error}=await sb.rpc('submit_school_lead',{p:{school:v('of_school'),school_type:v('of_type'),city:v('of_city'),contact_name:v('of_name'),role:v('of_role'),phone,email,
+        tracks:pick('tracks'),subjects:pick('subjects'),grades:pick('grades'),students:n,start_term:v('of_start'),duration:v('of_dur'),needs:pick('needs'),notes:v('of_notes'),ref:r?r.c:''}});
+      if(error)throw error;
+      f.innerHTML=`<div class="center"><h3>وصلنا طلبك، شكرًا لك</h3><p class="muted mt8">نرسل العرض الرسمي إلى ${esc(email)} خلال يوم عمل، وقد نتصل بك على ${esc(phone)} لنتأكد من التفاصيل.</p><button class="btn sec mt16" data-go="home">الرئيسية</button></div>`}
+    catch(err){b.disabled=false;b.textContent='أرسل الطلب';m.innerHTML=`<div class="note mt12">${/too_many/.test(err&&err.message||'')?'وصلنا طلبك من قبل اليوم، وسنتواصل معك قريبًا.':'تعذّر الإرسال. تحقق من البيانات أو تواصل معنا بالبريد أو الجوال.'}</div>`}}}
+/* لوحة المالك: طلبات المدارس */
+const OF_ST=[['new','جديد'],['contacted','تواصلنا'],['offer_sent','أُرسل العرض'],['won','تعاقدت'],['lost','لم تتم']];
+async function admLeads(){const el=$('#ldx');if(!el||!sb)return;const {data,error}=await sb.from('school_leads').select('*').order('created_at',{ascending:false}).limit(200);
+  if(error){el.innerHTML='<p class="muted">شغّل supabase-leads.sql في Supabase لتظهر الطلبات هنا.</p>';return}
+  if(!data.length){el.innerHTML='<p class="muted">لا طلبات بعد.</p>';return}
+  const lab=(arr,xs)=>(xs||[]).map(x=>(arr.find(a=>a[0]===x)||[x,x])[1]).join('، ');
+  el.innerHTML=data.map(r=>`<details class="ldr"><summary><b>${esc(r.school)}</b> · ${esc(r.city)} · ${AD(r.students)} طالبًا <span class="chip">${(OF_ST.find(s=>s[0]===r.status)||OF_ST[0])[1]}</span> <span class="muted">${new Date(r.created_at).toLocaleDateString('ar-SA')}</span></summary>
+   <ul class="sum mt8"><li>${esc(r.contact_name)}${r.role?' ('+esc(r.role)+')':''} · <a href="tel:${esc(r.phone)}" dir="ltr">${esc(r.phone)}</a> · <a href="mailto:${esc(r.email)}" dir="ltr">${esc(r.email)}</a></li>
+   <li>${esc(r.school_type)} · المسار: ${lab(OF_OPT.tracks,r.tracks)}${r.subjects.length?' · المواد: '+lab(OF_OPT.subjects,r.subjects):''}${r.grades.length?' · الصفوف: '+lab(OF_OPT.grades,r.grades):''}</li>
+   <li>البدء: ${esc(r.start_term)} · المدة: ${esc(r.duration)}${r.needs.length?' · يهمّهم: '+lab(OF_OPT.needs,r.needs):''}</li>${r.notes?`<li>${esc(r.notes)}</li>`:''}${r.ref?`<li>المصدر: ${esc(r.ref)}</li>`:''}</ul>
+   <div class="row mt8"><select data-lds="${r.id}" class="ofs">${OF_ST.map(([k,l])=>`<option value="${k}"${k===r.status?' selected':''}>${l}</option>`).join('')}</select><input data-ldn="${r.id}" class="w" maxlength="2000" placeholder="ملاحظتك" value="${esc(r.admin_note||'')}"><button class="btn sec" data-ldv="${r.id}">احفظ</button></div></details>`).join('');
+  el.querySelectorAll('[data-ldv]').forEach(b=>b.onclick=async()=>{const id=b.dataset.ldv;b.disabled=true;
+    const {error}=await sb.from('school_leads').update({status:el.querySelector(`[data-lds="${id}"]`).value,admin_note:el.querySelector(`[data-ldn="${id}"]`).value.trim()}).eq('id',id);
+    b.disabled=false;toast(error?'تعذّر الحفظ':'حُفظ')})}
 function privacy(){app.innerHTML=`<section class="card"><div class="lk">خصوصيتك</div><h2>صمّمنا مُعين ليحتاج أقل قدر من بياناتك</h2>
   <div class="pv mt12">
    <div><b>${IC.user}</b><div><h3>نطلب القليل</h3><p>اسمًا مستعارًا تختاره، وبريدًا إلكترونيًا للدخول. لا نطلب اسمك الحقيقي، ولا رقم جوالك، ولا هويتك.</p></div></div>
@@ -5286,7 +5354,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
     else inner='<div id="pgx" class="muted">جارٍ التحميل...</div>';
     body=`${chips(COURSES.map(c=>[c.id,c.t]),C.id,'data-ap')}${C.id==='qudurat'||C.id==='tahsili'?chips(C.secs.map(x=>[x.id,x.t]),curSec,'data-as'):''}${SUBS.length?chips(SUBS,admSub,'data-asub'):''}<div class="mt12">${inner}</div>`}
   if(admTab==='stu')body=sb?`<div id="sux" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم.</p>`;
-  if(admTab==='c')body=sb?`<h3 class="mb8">الباقات والأسعار</h3><div id="plx" class="muted">جارٍ التحميل...</div>
+  if(admTab==='c')body=sb?`<h3 class="mb8">طلبات العروض من المدارس</h3><div id="ldx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">الباقات والأسعار</h3><div id="plx" class="muted">جارٍ التحميل...</div>
     <h3 class="mt16 mb8">المتجر</h3><div id="stx" class="muted">جارٍ التحميل...</div>
     <h3 class="mt16 mb8">روابط المسوّقين</h3><div id="mkx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">أكواد الخصم</h3><div id="cpx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة الأكواد.</p>`;
   if(admTab==='n'){pub=true;if(D.notice){D.notices=[{t:D.notice,to:'all'},...(D.notices||[])];D.notice=''}D.notices=D.notices||[];const TG=ntTargets(),dd=isoDay();
@@ -5297,18 +5365,19 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
       <div class="row mt8">${n.until&&n.until<dd?'<span class="muted">انتهت مدته، فلا يراه الطلاب.</span>':''}<button class="btn sec" type="button" data-ntd="${i}">احذف الإعلان</button></div></div>`).join('')||'<p class="muted mb8">لا توجد إعلانات.</p>'}
     <button class="btn sec" type="button" id="ntadd">+ إعلان جديد</button>
     <h3 class="mt16 mb8">فيديوهات عامة</h3>${row('intro','فيديو التعريف بمُعين','يظهر في صفحة التعريف وصفحة تعلّم')}${row('weekly','فيديو الأسبوع','يظهر في الصفحة الرئيسية للطالب، غيّره كل أسبوع')}`}
-  if(admTab==='s'){pub=true;body=`<label class="lbl">بريد التواصل</label><input class="w" id="ce2" dir="ltr" value="${esc(D.contact||'')}" placeholder="support@example.com"><p class="muted mt8">يظهر رابط «تواصل معنا» أسفل الموقع، ويُستعمل لطلبات حذف الحساب.</p>
+  if(admTab==='s'){pub=true;body=`<label class="lbl">بريد التواصل</label><input class="w" id="ce2" dir="ltr" value="${esc(D.contact||'')}" placeholder="support@example.com"><p class="muted mt8">يظهر رابط «تواصل معنا» أسفل الموقع، ويُستعمل لطلبات حذف الحساب وفي صفحة طلب العرض للمدارس.</p>
+    <label class="lbl mt12">جوال التواصل (وواتساب)</label><input class="w" id="cp2" dir="ltr" value="${esc(D.phone||'')}" placeholder="+9665xxxxxxxx"><p class="muted mt8">يظهر في صفحة «اطلب عرضًا لمدرستك» مع رابط واتساب.</p>
     <h3 class="mt16 mb8">النسخة الاحتياطية</h3><p class="muted mb8">زر «نسخة احتياطية» أسفل الصفحة ينزّل الفيديوهات والإعلان والإعدادات في ملف واحد.</p><label class="lbl">استيراد نسخة احتياطية</label><input type="file" id="imp" accept="application/json,.json">
     <h3 class="mt16 mb8">ما يُدار بالأوامر</h3><ul class="sum"><li>بنوك الأسئلة: python publish.py bank</li><li>ملخصات PDF: python publish.py pdfs</li><li>الفيديوهات المسجّلة: python publish.py videos</li><li>الموقع نفسه: python publish.py site</li></ul>`}
   app.innerHTML=`<div class="adm"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>لوحة المالك</h2><button class="muted" id="admPrev">👁 معاينة المنصة</button></div>
   <p class="muted mb8">البرامج والطلاب والمبيعات والمحتوى، مرتبة كما في الموقع.</p>${tabs}<section class="card">${body}</section>
   ${pub?`<div class="bar2">${sb?'<button class="btn" id="pub">انشر للطلاب</button><button class="btn sec" id="dl">نسخة احتياطية</button>':'<button class="btn sec" id="sv">حفظ ومعاينة</button><button class="btn" id="dl">تنزيل content.json</button>'}</div>`:''}</div>`;
   $('#admPrev').onclick=()=>{setPrev(true);go('courses')};
-  if(sb){if(admTab==='st')admOverview();if(admTab==='stu')admStudents();if(admTab==='c'){admPlans();admStore();admRefs();admCoupons()}
+  if(sb){if(admTab==='st')admOverview();if(admTab==='stu')admStudents();if(admTab==='c'){admPlans();admStore();admRefs();admCoupons();admLeads()}
     if(admTab==='pg'){const p=admProg();if(p==='qudurat'&&admSub==='perf')admPerfQ();else if(p==='tahsili')(admSub==='perf'?admPerfT:admContT)();else if(p!=='qudurat')admWait(COURSES.find(c=>c.id===p))}}
   const collect=()=>{app.querySelectorAll('[data-vu]').forEach(i=>{const k=i.dataset.vu,u=i.value.trim(),t=app.querySelector(`[data-vt="${k}"]`).value.trim();
       if(u){if(embed(u)===null&&!/^https?:\/\//.test(u))toast('رابط غير صالح: '+u);D.videos[k]={url:u,title:t}}else delete D.videos[k]});
-    if(admTab==='n'&&app.querySelector('#ntadd')){D.notice='';D.notices=[...app.querySelectorAll('[data-nr]')].map(r=>({t:r.querySelector('[data-nt]').value.trim(),to:r.querySelector('[data-nto]').value,until:r.querySelector('[data-ntu]').value||null})).filter(n=>n.t);}if($('#ce2'))D.contact=$('#ce2').value.trim();
+    if(admTab==='n'&&app.querySelector('#ntadd')){D.notice='';D.notices=[...app.querySelectorAll('[data-nr]')].map(r=>({t:r.querySelector('[data-nt]').value.trim(),to:r.querySelector('[data-nto]').value,until:r.querySelector('[data-ntu]').value||null})).filter(n=>n.t);}if($('#ce2'))D.contact=$('#ce2').value.trim();if($('#cp2'))D.phone=$('#cp2').value.trim();
     CT=D;try{localStorage.setItem(CKEY,JSON.stringify(D))}catch(e){}};
   app.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{collect();admTab=b.dataset.at;admin()});
   if($('#ntadd'))$('#ntadd').onclick=()=>{collect();D.notices.push({t:'',to:'all',until:null});CT=D;admin();const r=app.querySelectorAll('[data-nr]');if(r.length){const t=r[r.length-1].querySelector('[data-nt]');t.focus()}};
