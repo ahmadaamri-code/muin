@@ -134,6 +134,26 @@ svg[dir="ltr"] text{direction:ltr}
 .btn[disabled]{opacity:.55;cursor:default}
 .lex{background:#F8F5EC;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}.lex>b{color:var(--teal2);font-size:14px}.lst{margin:8px 0 10px;padding-inline-start:22px;line-height:1.9}.lst li{margin-bottom:4px}.ln h2{font-size:21px}
 .tmap{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+/* أنشطة اليد: رتّب، صِل، اسحب النقطة */
+.lgame{margin:10px 0;border-radius:14px}.gbar .btn{width:auto;flex:0 0 auto;min-width:140px}.lgame .qtext{margin-bottom:4px}.gbar{display:flex;gap:8px;justify-content:center;margin-top:10px}.gmsg:empty{display:none}
+.gol,.lgame .gol{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.gst{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:grab;touch-action:none;user-select:none;font-weight:600;line-height:1.7;transition:border-color .15s,background .15s,transform .15s}
+.gst>i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#E8F3EE;color:#1B3A32;font-style:normal;font-weight:700;font-size:14px}.gst>span{flex:1}.gst>em{flex:none;font-style:normal;color:#9AA39D;font-size:18px;letter-spacing:-2px}
+.gst:hover{border-color:#9CC9B4}.gst:focus-visible{outline:3px solid #FFC233;outline-offset:2px}.gst.sel{border-color:#B7791F;background:#FFF7E0;box-shadow:0 0 0 3px rgba(255,194,51,.35)}
+.gst.gok{cursor:default;border-color:#1E7A55;background:#EAF5EF;touch-action:auto}.gst.gok>i{background:#1E7A55;color:#fff}.gst.gov,.gmi.gov{border-color:#B7791F;background:#FFF7E0;border-style:dashed}.gst.gfrom,.gmi.gfrom{opacity:.35}
+.gghost{position:fixed;z-index:9999;pointer-events:none;margin:0;box-shadow:0 10px 24px rgba(15,30,25,.25);background:#fff;opacity:.95}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:8px 0}.gch{text-align:center;color:var(--soft);font-size:13px}.gcol{display:grid;gap:8px;align-content:start}
+.gmi{position:relative;display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:15px;line-height:1.6;text-align:start;cursor:pointer;touch-action:none;user-select:none;transition:border-color .15s,background .15s}
+.gmi:hover{border-color:#9CC9B4}.gmi:focus-visible{outline:3px solid #FFC233;outline-offset:2px}.gmi.sel{border-color:#B7791F;background:#FFF7E0;box-shadow:0 0 0 3px rgba(255,194,51,.35)}
+.gmi.on{cursor:default;border-color:var(--gc);background:color-mix(in srgb,var(--gc) 10%,#fff);color:#13231C}.gmi.on>i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gc);color:#fff;font-style:normal;font-size:13px}
+.gpw{display:flex;justify-content:center}.gpw svg{width:100%;max-width:360px;touch-action:none;cursor:crosshair;user-select:none}.gdr .gpw svg{cursor:grabbing}
+.gpd{fill:#FFC233;stroke:#1B3A32;stroke-width:2.5;cursor:grab;outline:none}.gpd:focus-visible{stroke:#C0571F;stroke-width:4}.gpd.ok{fill:#1E7A55;stroke:#fff}.gph{cursor:grab}
+.gread{text-align:center;font:700 15px/1.6 "STIX Two Text","IBM Plex Sans Arabic",sans-serif;color:#1B3A32;background:#F4F8F5;border-radius:10px;padding:6px 10px;margin:6px auto 0;max-width:360px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.gcols{gap:6px 8px}.gmi{font-size:14px;padding:7px 9px}.gst{padding:9px 10px}}
+@media (prefers-reduced-motion:no-preference){.gst.shk,.gmi.bnc{animation:gshk .45s ease}.gst.swp{animation:gswp .3s ease}.gmi.on>i,.gst.gok>i{animation:gpop .35s cubic-bezier(.3,1.6,.5,1)}
+ .gring{fill:none;stroke:#1E7A55;stroke-width:3;animation:gring 1.1s ease-out 2;transform-box:fill-box;transform-origin:center}.lgame.gwin{animation:gwin .9s ease}}
+@keyframes gshk{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}@keyframes gswp{from{transform:scale(.96);background:#FFF7E0}}
+@keyframes gpop{from{transform:scale(.3)}}@keyframes gring{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}@keyframes gwin{30%{box-shadow:0 0 0 6px rgba(255,194,51,.45)}}
 .tmap small{color:var(--soft);font-size:13px}
 .tmh{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;align-items:baseline}
 .tmh span{font-weight:700;color:var(--teal2);flex:none}
@@ -586,8 +606,8 @@ body.noscroll{overflow:hidden}
 .rdpg input{width:54px;text-align:center;border-radius:8px;border:2px solid transparent;padding:4px;font:inherit;font-size:15px;font-weight:700;color:#16201C;background:#fff}.rdpg input:focus{border-color:#F2C14E;outline:0}
 .rdhb.on{background:#F2C14E;color:#16201C;border-color:#F2C14E}.rdhb.on svg{fill:currentColor}
 .tlk{position:absolute;border-radius:8px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(30,122,85,.35)}.tlk:hover,.tlk:focus-visible{background:rgba(30,122,85,.1);box-shadow:inset 0 0 0 2.5px #1E7A55;outline:0}
-.tlk span{position:absolute;top:-11px;left:12px;display:flex;align-items:center;gap:4px;background:#1E7A55;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:tlkp 2.4s ease-in-out infinite}.tlk span svg{width:14px;height:14px}
-@keyframes tlkp{50%{transform:translateY(-2px)}}.tcl{position:absolute;inset:0}.tce{position:absolute;border-radius:6px;cursor:pointer}.tce:hover,.tce:focus-visible{background:rgba(31,122,90,.12);box-shadow:inset 0 0 0 2px rgba(31,122,90,.55);outline:0}
+.tlk span{position:absolute;top:-11px;left:12px;display:flex;align-items:center;gap:4px;background:#1E7A55;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:tlkp 2.4s ease-in-out 3}.tlk span svg{width:14px;height:14px}.tlk-m,.tlk-g{border-radius:12px}.tlk-m span,.tlk-g span{top:-14px;left:-6px;padding:2px 8px;font-size:11px}.mvp{display:grid;gap:10px}.mvst{position:relative;display:grid;place-items:center;min-height:220px;background:#F7FAF8;border:1px solid #DCE8E1;border-radius:14px;padding:10px;overflow:hidden}.mvst svg{grid-area:1/1;width:100%;max-width:560px;height:auto}.mvst svg.out{pointer-events:none}.mvsay{margin:0;min-height:2.6em;font-size:17px;line-height:1.7;text-align:center;color:#14532D;font-weight:600}.mvc{display:flex;align-items:center;justify-content:center;gap:12px}.mvd{display:flex;gap:6px}.mvend{color:#6B7B74;font-weight:500;font-size:.85em}.mvd button{position:relative;width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#C9D8CF;cursor:pointer}.mvd button::after{content:'';position:absolute;inset:-8px -3px}.mvd button.on{background:#1E7A55;width:22px;border-radius:5px}
+@keyframes tlkp{50%{transform:translateY(-2px)}}@media (prefers-reduced-motion:reduce){.tlk span,.hsf span,.hsq>button,.hscv span,.mvi{animation:none!important}}.tcl{position:absolute;inset:0}.tce{position:absolute;border-radius:6px;cursor:pointer}.tce:hover,.tce:focus-visible{background:rgba(31,122,90,.12);box-shadow:inset 0 0 0 2px rgba(31,122,90,.55);outline:0}
 .tch{position:absolute;top:1.4%;left:50%;transform:translateX(-50%);background:#1F7A5A;color:#fff;font-size:max(11px,1.7cqw);font-weight:600;padding:.5cqw 1.6cqw;border-radius:99px;white-space:nowrap;pointer-events:none;z-index:2}
 .rdgo .btn.sec{width:100%}
 @media (max-width:640px){.rdtt{display:none}.rdnav button span,.rdhb span,.rdpg>span{display:none}.rdnav button,.rdhb{padding:6px}.pdfh{gap:6px;padding:8px 10px}.rdnav{gap:4px}.rdpg input{width:46px}}
@@ -955,7 +975,7 @@ body.bwin #app{padding-top:0}
 @keyframes hstamp{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-12deg)}}
 .hso.no.stamp{animation:hshake .35s}@keyframes hshake{25%{transform:translateX(5px)}50%{transform:translateX(-5px)}75%{transform:translateX(3px)}}
 .hsq{position:absolute;pointer-events:none}.hsq>button{pointer-events:auto;position:absolute;top:-12px;left:10px;display:flex;align-items:center;gap:5px;border-radius:14px;padding:3px 11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18)}
-.hsq>button.ask{background:#fff;color:#1E7A55;border:1.5px solid #1E7A55;cursor:pointer}.hsq>button.exp{background:#FFC233;color:#1B3A32;animation:tlkp 2.4s ease-in-out infinite}.hsq>button svg{width:14px;height:14px}
+.hsq>button.ask{background:#fff;color:#1E7A55;border:1.5px solid #1E7A55;cursor:pointer}.hsq>button.exp{background:#FFC233;color:#1B3A32;animation:tlkp 2.4s ease-in-out 3}.hsq>button svg{width:14px;height:14px}
 .hsq>button.re{left:118px;background:#fff;color:#1B3A32;border:1px solid #cfd8d3;font-weight:600}.hsq>button.re[hidden]{display:none}.tplay{position:absolute;z-index:7;container-type:inline-size;background:#fff;color:#1B3A32;border-radius:6px;box-shadow:0 0 0 2px #1E7A55,0 8px 26px rgba(0,0,0,.16)}.tpin{position:relative;height:100%;display:flex;align-items:center;padding:0 2%}
 .tplay table{width:100%;border-collapse:collapse;font-size:2.6cqw;border-top:1.5px solid #1B3A32;border-bottom:1.5px solid #1B3A32}.tplay th{font-weight:700;text-align:start;padding:.25em .8em;line-height:1.45;border-bottom:1px solid #1B3A32}.tplay td{text-align:start;padding:.25em .8em;line-height:1.45;border-bottom:1px solid #e3e8e5;transition:background .3s}.tplay td:empty::after{content:'.';visibility:hidden}.tplay td.on{background:#FFF1CC}.tplay td.nw{animation:tpIn .45s cubic-bezier(.2,1.5,.4,1)}@keyframes tpIn{0%{transform:scale(.3);color:#C0571B}100%{transform:scale(1)}}
 .tpchip{position:absolute;left:0;top:0;padding:.25em .75em;border:1.5px solid #1E7A55;border-radius:.6em;background:#EAF5EF;color:#1B3A32;font-size:2.5cqw;font-weight:700;white-space:nowrap;pointer-events:none;transition:transform .75s cubic-bezier(.3,1.15,.5,1),opacity .3s;box-shadow:0 4px 12px rgba(0,0,0,.12)}.tpchip.nt{transition:none}.tpchip b{color:#C0571B}
@@ -1010,16 +1030,16 @@ body.bwin #app{padding-top:0}
 .tpbar{position:absolute;bottom:-15px;left:10px;display:flex;gap:6px}.tpbar button{display:flex;align-items:center;gap:4px;background:#fff;color:#1E7A55;border:1.5px solid #1E7A55;border-radius:14px;padding:3px 11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.15)}.tpbar button[hidden]{display:none}.tpbar button.exp{background:#FFC233;border-color:#FFC233;color:#1B3A32;animation:hpop .5s cubic-bezier(.2,1.6,.4,1)}.tpbar svg{width:14px;height:14px}
 .hsq.pop>button.exp{animation:hpop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes hpop{0%{transform:scale(.2)}100%{transform:scale(1)}}
 .hsf{position:absolute;border-radius:10px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(30,122,85,.25)}.hsf:hover,.hsf:focus-visible{background:rgba(30,122,85,.06);box-shadow:inset 0 0 0 2.5px #1E7A55;outline:0}
-.hsf span{position:absolute;top:-11px;left:12px;display:flex;align-items:center;gap:4px;background:#1E7A55;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:tlkp 2.4s ease-in-out infinite}.hsf span svg{width:14px;height:14px}
+.hsf span{position:absolute;top:-11px;left:12px;display:flex;align-items:center;gap:4px;background:#1E7A55;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:tlkp 2.4s ease-in-out 3}.hsf span svg{width:14px;height:14px}
 /* شارة صغيرة على زاوية الصندوق بدل الشريط الذي يغطي الكتابة؛ النص يظهر عند المرور */
-.hsq>button{top:calc(-1*clamp(7px,1.5cqw,13px));left:clamp(4px,1cqw,10px);font-size:clamp(8px,1.45cqw,12px);padding:0 clamp(4px,.9cqw,9px);gap:3px;border-radius:10px;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.hsq>button{top:calc(-1*clamp(3px,.6cqw,6px));left:clamp(4px,1cqw,10px);font-size:clamp(8px,1.45cqw,12px);padding:0 clamp(4px,.9cqw,9px);gap:3px;border-radius:10px;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.16)}
 .hsq>button svg{width:1.15em;height:1.15em}
 .hsq>button.ask,.hsf span{width:clamp(16px,3.2cqw,28px);height:clamp(16px,3.2cqw,28px);padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0;white-space:nowrap;overflow:hidden;transition:width .2s,border-radius .2s}
 .hsq>button.ask svg,.hsf span svg{width:clamp(10px,1.9cqw,16px);height:clamp(10px,1.9cqw,16px)}
-.hsq>button.ask{top:calc(-1*clamp(8px,1.6cqw,14px))}
+.hsq>button.ask{top:calc(-1*clamp(3px,.6cqw,6px))}.hsq>button.ask::after,.hsq>button.re::after{content:"";position:absolute;inset:-9px}
 .hsf span{top:calc(-1*clamp(8px,1.6cqw,14px));left:clamp(4px,1cqw,10px)}
 .hsq:hover>button.ask,.hsq>button.ask:focus-visible,.hsf:hover span,.hsf:focus-visible span{width:auto;padding:0 10px;gap:4px;border-radius:14px;font-size:12px}
-.hsq>button.re{left:clamp(4px,1cqw,10px);top:calc(-1*clamp(8px,1.6cqw,14px));width:clamp(16px,3.2cqw,28px);height:clamp(16px,3.2cqw,28px);padding:0;justify-content:center;border-radius:50%;font-size:0;overflow:hidden;white-space:nowrap}
+.hsq>button.re{left:clamp(4px,1cqw,10px);top:calc(-1*clamp(3px,.6cqw,6px));width:clamp(16px,3.2cqw,28px);height:clamp(16px,3.2cqw,28px);padding:0;justify-content:center;border-radius:50%;font-size:0;overflow:hidden;white-space:nowrap}
 .hsq>button.re::before{content:'↻';font-size:clamp(10px,1.9cqw,16px);line-height:1}
 .hsq>button.re:hover,.hsq>button.re:focus-visible{width:auto;padding:0 10px;border-radius:14px;font-size:12px}
 .hsq>button.re:hover::before,.hsq>button.re:focus-visible::before{content:none}
@@ -1161,7 +1181,7 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .bkrt button{font:inherit;font-size:.88em;font-weight:600;border:1px solid #C4CFC9;background:#fff;border-radius:10px;padding:1px 8px;margin-inline-end:4px;cursor:pointer;color:#1B3A32}.bkrt button.g{color:#B7791F;border-color:#F0D48A;background:#FFFBEE}
 .bkrd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.7em}.bkrd button{font:inherit;text-align:right;border:1px solid #D5DED9;border-radius:8px;padding:.4em .6em;background:#fff;cursor:pointer;color:#5F6D66;font-size:.9em}
 .bkrd button b{display:block;color:#1B3A32}.bkrd button.on{border:1.6px solid #FFC233;background:#FFF8E1}.bkrn{margin:.6em 0 0;font-weight:600;color:#1B3A32}
-.hscv{position:absolute;z-index:4;margin:-2px;padding:0;border:1.5px dashed #9cc9b4;border-radius:8px;background:#f7fbf9;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .25s}.hscv span{display:flex;align-items:center;gap:6px;background:#1E7A55;color:#fff;font-weight:700;font-size:clamp(10px,1.6cqw,13px);padding:4px 12px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.18);animation:tlkp 2.4s ease-in-out infinite}.hscv span svg{width:1.2em;height:1.2em}.hscv:hover{background:#eef7f2}.hscv.open{opacity:0;pointer-events:none}.bkpg:not(.ok)>.hscv{visibility:hidden}.hsc2.lk{background:#fff;box-shadow:0 0 0 3px #fff;pointer-events:none;border-radius:6px;outline:0}.hsc2{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0}.hsc2:hover,.hsc2:focus-visible{background:rgba(255,194,51,.22);outline:2px solid #FFC233}
+.hscv{position:absolute;z-index:4;margin:-2px;padding:0;border:1.5px dashed #9cc9b4;border-radius:8px;background:#f7fbf9;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .25s}.hscv span{display:flex;align-items:center;gap:6px;background:#1E7A55;color:#fff;font-weight:700;font-size:clamp(10px,1.6cqw,13px);padding:4px 12px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.18);animation:tlkp 2.4s ease-in-out 3}.hscv span svg{width:1.2em;height:1.2em}.hscv:hover{background:#eef7f2}.hscv.open{opacity:0;pointer-events:none}.bkpg:not(.ok)>.hscv{visibility:hidden}.hsc2.lk{background:rgba(255,255,255,.8);box-shadow:0 0 0 2px rgba(255,255,255,.8);pointer-events:none;border-radius:6px;outline:0;display:flex;align-items:center;justify-content:center;font-size:clamp(7px,1.3cqw,11px);font-weight:700;color:#6B7B74;white-space:nowrap;overflow:hidden}.hsc2.lk::after{content:'🔒 أجب أولًا'}.hsc2.lk[data-h$=":h"]::after{content:'🔒 حاول أولًا'}.hsc2{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0}.hsc2:hover,.hsc2:focus-visible{background:rgba(255,194,51,.22);outline:2px solid #FFC233}
 </style>
 </head>
 <body>
@@ -1739,7 +1759,7 @@ const NH_HTML=`<section class="hero">
    <h1>كتابٌ تقرؤه…<br>و<span class="u">يصحّح<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 10 C 40 3, 80 14, 120 8 S 180 6, 197 9"/></svg></span> لك.</h1>
    <p class="sub">كتاب التحصيلي وقدرات بعمق داخل مُعين. تجيب على صفحة الكتاب نفسها فيظهر الختم فورًا، وتضغط «وضّح لي» فتعرف لماذا.</p>
    <div class="row"><button class="btn gold" data-act="open:tahsili:math">تصفّح العينة</button><a class="btn line" href="#nh-plans">الكتب والباقات</a></div>
-   <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>العينة مفتوحة: الغلاف والفهرس وأول ثلاث وحدات من كل جزء، والتفاعل كاملًا في الوحدة الأولى.</p>
+   <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>العينة مفتوحة: الغلاف والفهرس، والدرس الأول في الرياضيات، وأول ثلاث وحدات في الفيزياء والكيمياء والأحياء، والتفاعل كاملًا في الوحدة الأولى.</p>
    <div class="books-mini" aria-hidden="true">
     <div class="cov" data-cov="tahsili/math"><div class="fb"><small>مُعين</small><b>الرياضيات</b></div></div>
     <div class="cov" data-cov="tahsili/chem"><div class="fb"><small>مُعين</small><b>الكيمياء</b></div></div>
@@ -1926,7 +1946,7 @@ const NH_HTML=`<section class="hero">
       <button data-act="open:tahsili:chem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>الكيمياء</button>
       <button data-act="open:tahsili:bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>الأحياء</button>
      </div>
-     <p class="sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg>العينة: الغلاف والفهرس وأول ثلاث وحدات من كل جزء، والتفاعل في الوحدة الأولى.</p>
+     <p class="sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg>العينة: الغلاف والفهرس، والدرس الأول في الرياضيات، وأول ثلاث وحدات في الفيزياء والكيمياء والأحياء، والتفاعل في الوحدة الأولى.</p>
      <div class="row"><button class="btn gold sm" data-act="open:tahsili:math">تصفّح العينة</button><a class="btn line sm" href="#nh-plans">اشترك</a></div>
     </div>
    </article>
@@ -2015,7 +2035,7 @@ const NH_HTML=`<section class="hero">
   <div class="faq" style="margin-top:20px">
    <details><summary>كيف أقرأ الكتاب؟</summary><p>داخل الموقع على جوالك أو حاسبك، على جهازين. لا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.</p></details>
    <details><summary>ماذا يشمل الاشتراك؟</summary><p>الكتاب كله، وكل ما تفتحه منه: الإجابة على الصفحة، و«وضّح لي»، والأدوات، والفيديو، والاختبارات، طوال مدة الاشتراك. والكتاب يبقى في مكتبتك بعدها.</p></details>
-   <details><summary>هل أجرّب قبل أن أشترك؟</summary><p>نعم. العينة مفتوحة: تقرأ الغلاف والفهرس وأول ثلاث وحدات من كل جزء، وتجرّب التفاعل كاملًا في الوحدة الأولى.</p></details>
+   <details><summary>هل أجرّب قبل أن أشترك؟</summary><p>نعم. العينة مفتوحة: تقرأ الغلاف والفهرس، والدرس الأول في الرياضيات، وأول ثلاث وحدات في الفيزياء والكيمياء والأحياء، وتجرّب التفاعل كاملًا في الوحدة الأولى.</p></details>
    <details><summary>هل أستعمل الآلة الحاسبة في الاختبار؟</summary><p>لا. الحاسبة في الكتاب للشرح فقط: تريك خطوات الحل.</p></details>
    <details><summary>هل أحتاج اسمي الحقيقي أو رقم جوالي؟</summary><p>لا. يكفي اسم مستعار وبريد إلكتروني.</p></details>
    <details><summary>هل يوجد كتاب مطبوع؟</summary><p>ليس الآن. اترك بريدك فنبلغك حين يتوفر.</p></details>
@@ -2036,7 +2056,7 @@ function bookHome(){const me=!!S.user;if(!me){nhHome();uiBadge();return}
      <div>${IC.book}<h3>شرح كامل بالأمثلة</h3><p>كل وحدة تبدأ بالفكرة، ثم أمثلة محلولة خطوة بخطوة.</p></div>
      <div>${IC.play}<h3>تجربة وفيديو من الصفحة</h3><p>زر في الصفحة ينقلك إلى التجربة أو الفيديو، وزر يعيدك إلى الصفحة نفسها.</p></div>
      <div>${IC.train}<h3>اختبار بشكل الكتاب</h3><p>مؤقت وتنبيه صوتي، ثم تظهر الإجابات مع الحل الموسّع والمبرر.</p></div></div></section>
-    <section class="bm-sec"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كيف أقرأ الكتاب؟','داخل الموقع على جوالك أو حاسبك، على جهازين. لا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.'],['ماذا يشمل الاشتراك؟','الكتاب كله، وكل ما تفتحه منه: الشرح التفاعلي والفيديو والاختبارات، طوال مدة الاشتراك.'],['هل أجرّب قبل أن أشترك؟','نعم. العينة مفتوحة: تقرأ الغلاف والفهرس وأول ثلاث وحدات من كل جزء، وتجرّب التفاعل كاملًا في الوحدة الأولى.'],['هل يوجد كتاب مطبوع؟','ليس الآن.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+    <section class="bm-sec"><h2>أسئلة شائعة</h2><div class="bh-faqs">${[['كيف أقرأ الكتاب؟','داخل الموقع على جوالك أو حاسبك، على جهازين. لا يُنزَّل ولا يُطبع، وعلى صفحاته اسم صاحب الحساب.'],['ماذا يشمل الاشتراك؟','الكتاب كله، وكل ما تفتحه منه: الشرح التفاعلي والفيديو والاختبارات، طوال مدة الاشتراك.'],['هل أجرّب قبل أن أشترك؟','نعم. العينة مفتوحة: تقرأ الغلاف والفهرس، والدرس الأول في الرياضيات، وأول ثلاث وحدات في الفيزياء والكيمياء والأحياء، وتجرّب التفاعل كاملًا في الوحدة الأولى.'],['هل يوجد كتاب مطبوع؟','ليس الآن.']].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
    bookCovers();
    app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(!b)return;const r=bkResume(b);r?openBook(b.id,r.p.id,r.r.l):openBook(b.id,(b.parts[0]||{}).id)});
    app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.rd),p=b&&b.parts.find(k=>k.id===x.dataset.pt),r=b&&p&&bkProg(b,p);openBook(x.dataset.rd,x.dataset.pt,r&&r.l>1?r.l:undefined)});
@@ -2173,7 +2193,7 @@ let BOOKS=[{id:'tahsili',title:'كتاب التحصيلي',subtitle:'الريا�
  {id:'qudurat',title:'قدرات بعمق',subtitle:'القسمان الكمي واللفظي في كتابين: افهم «لماذا» قبل «كيف»، واستراتيجيات الحل، وتسع وحدات في كل قسم، واختبارات تجريبية بحلول مشروحة.',price_halalas:3500,print_soon:true,
   parts:[{id:'quant',t:'القسم الكمي'},{id:'verbal',t:'القسم اللفظي'}]}];
 let OWNED={};
-async function loadBooks(){if(!sb)return;try{const {data}=await sb.from('books').select('*').eq('active',true).order('sort');
+async function loadBooks(){if(!sb)return;try{let data=null;for(let t=0;t<3&&!(data&&data.length);t++){if(t)await new Promise(r=>setTimeout(r,800*t));const q=await sb.from('books').select('*').eq('active',true).order('sort');data=q.data}
     if(data&&data.length){const old=Object.fromEntries(BOOKS.map(b=>[b.id,b]));BOOKS=data.map(b=>({...b,parts:b.parts&&b.parts.length?b.parts:((old[b.id]||{}).parts||[])}))}}catch(e){}
   if(UID){try{const {data}=await sb.from('book_owners').select('book_id');OWNED=Object.fromEntries((data||[]).map(r=>[r.book_id,true]))}catch(e){}}}
 const ownsBook=id=>IS_ADMIN||!!OWNED[id];
@@ -2226,7 +2246,7 @@ function buyBook(id){const b=BOOKS.find(x=>x.id===id);if(!b)return;trackBook(id,
    الإحداثيات نسبية (٠–١) من عرض الصفحة وارتفاعها، فتبقى في مكانها مع أي تكبير وعلى أي شاشة. */
 const RD_PEN=['#1F2328','#D93025','#1A6FD1','#188038','#E37400','#8E24AA'],RD_HL=['#FFE45C','#9BE7A8','#FFA6C9','#9CD3FF'],RD_NOTE=['#FFF1A8','#FFD3E2','#CDEFD6','#D6E8FF'];
 const RD_W={p:[.0022,.0042,.0075],h:[.012,.02,.03]};
-const RIC={bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.5-1.7L8 16"/>',
+const RIC={chk:'<path d="M5 12l5 5 9-10"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.5-1.7L8 16"/>',
   pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',hl:'<path d="M9 15l-4 5h6l2-2"/><path d="M8 14l8-8 4 4-8 8z"/>',
   er:'<path d="M8 20h12"/><path d="M5 16l9-9 5 5-6 6H9z"/>',note:'<path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/>',
   clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
@@ -2379,7 +2399,7 @@ function flowPlay(f,b){const pg=f.closest('.bkpg');if(!pg)return;pg.querySelecto
   const el=document.createElement('div');el.className='tplay fplay';el.style.cssText=f.getAttribute('style');
   const vt=(x,k,ri)=>x.val==='؟'||x.val==null?'؟':tx(x.val);
   el.innerHTML=`<div class="fpin">${R.map((r,ri)=>`${r.h?`<div class="fph">${tx(r.h)}</div>`:''}<div class="fprow" dir="ltr">${r.it.map((x,k)=>x.op?`<span class="fpa">→</span><span class="fpo" data-r="${ri}" data-k="${k}">${x.op.n?`<small>${tx(x.op.n)}</small>`:''}${tx(x.op.op)}</span><span class="fpa">→</span>`:`<span class="fpv" data-r="${ri}" data-k="${k}">${vt(x)}</span>`).join('')}</div>`).join('')}</div>
-    <div class="tpbar"><button data-tp="pp"></button><button data-tp="nx" hidden>التالية ‹</button><button data-tp="ex" class="exp" hidden>${rsv('bulb')} وضّح لي</button><button data-tp="re" title="من البداية">↻</button><button data-tp="x" title="أغلق">✕</button></div>`;
+    <div class="tpbar"><button data-tp="pp"></button><button data-tp="nx" hidden>التالية ‹</button><button data-tp="ex" class="exp" hidden>${rsv('chk')} وضّح لي</button><button data-tp="re" title="من البداية">↻</button><button data-tp="x" title="أغلق">✕</button></div>`;
   pg.appendChild(el);const tin=el.querySelector('.fpin');
   {let fs=2.6;for(let k=0;k<16&&tin.scrollHeight>el.clientHeight-4;k++){fs*=.93;tin.style.fontSize=fs+'cqw'}}
   const cell=(ri,k)=>el.querySelector(`[data-r="${ri}"][data-k="${k}"]`);
@@ -2411,10 +2431,10 @@ function flowPlay(f,b){const pg=f.closest('.bkpg');if(!pg)return;pg.querySelecto
     if(k==='ex')bkPop(t,'وضّح لي',say(Math.max(0,cur)))});
   show(-1);step()}
 /* «ضعها بيدك»: بدل تحريك المؤشرات، يضع الطالب النقطة على الشبكة بنفسه، ويُصحَّح فورًا ويُقال له لماذا */
-function plEq(fn,P){const a=P.a==null?1:P.a,h=P.h||0,k=P.k||0,f=mxFmt;const inner=h===0?'x':h>0?`x − ${f(h)}`:`x + ${f(-h)}`;
+function plEq(fn,P){if(!['sq','abs','sqrt'].includes(fn||'sq'))return eqFmt(fn,P.a??1,P.h||0,P.k||0,P.b,P.deg);const a=P.a==null?1:P.a,h=P.h||0,k=P.k||0,f=mxFmt;const inner=h===0?'x':h>0?`x − ${f(h)}`:`x + ${f(-h)}`;
   const base=fn==='abs'?`|${inner}|`:fn==='sqrt'?`√(${inner})`:(h===0?'x²':`(${inner})²`);const co=a===1?'':a===-1?'−':f(a);
   return`y = ${co}${base}${k===0?'':k>0?` + ${f(k)}`:` − ${f(-k)}`}`}
-function plFn(fn,P){const a=P.a==null?1:P.a,h=P.h||0,k=P.k||0;return x=>{const u=x-h;const b=fn==='abs'?Math.abs(u):fn==='sqrt'?(u<0?NaN:Math.sqrt(u)):u*u;return a*b+k}}
+function plFn(fn,P){if(['lin','sin','cos','exp','log','cube','recip'].includes(fn))return x=>fnAt(fn,P,x);const a=P.a==null?1:P.a,h=P.h||0,k=P.k||0;return x=>{const u=x-h;const b=fn==='abs'?Math.abs(u):fn==='sqrt'?(u<0?NaN:Math.sqrt(u)):u*u;return a*b+k}}
 /* سُلّم المساعدة في «ضعها بيدك»: كل خطأ أو ضغطة «تلميح» تكشف خطوة: الخط الرأسي (x)، ثم الأفقي (y)، ثم النقطة نفسها مع الشرح */
 function plHelp(svg,X,Y,W,H,lvl,a,b){const f=mxFmt;let s='';
   if(lvl>=1)s+=`<line x1="${X(a)}" y1="0" x2="${X(a)}" y2="${H}" class="hv"/><text x="${X(a)+4}" y="12" class="hvt">x = ${f(a)}</text>`;
@@ -2425,22 +2445,23 @@ function plHint(t,lvl,txt,act,m,svg,X,Y,W,H,a,b,wrong){lvl=Math.min(3,lvl);t.lvl
   act.innerHTML=lvl<3?`<button class="btn sm" data-plh>${rsv('bulb')} ${lvl?'تلميح آخر':'تلميح'}</button>`:''}
 function placePop(from,b){const fn=b.fn||'sq',D={};for(const n in (b.p||{}))D[n]=b.p[n][3];
   const T=[...(b.tasks||[]).map(t=>({P:Object.assign({},D,t.when),say:t.say})),...(b.goal?[{P:Object.assign({},D,{h:b.goal.h,k:b.goal.k}),say:b.goal.say}]:[])];
-  const vx=('h' in D)||('k' in D);let ti=0,miss=0,log=[];
+  const OLD=['sq','abs','sqrt'].includes(fn),vx=OLD&&(('h' in D)||('k' in D));let ti=0,miss=0,log=[];
+  const xq=P=>OLD?1:(P.h||0)+(fn==='sin'||fn==='cos'?0:1);
   const [x0,x1]=b.x||[-5,5],[y0,y1]=b.y||[-5,5],W=320,H=Math.round(W*(y1-y0)/(x1-x0)),X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
   const path=(P)=>{const g=plFn(fn,P);let d='',on=false;for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200,y=g(x);if(!isFinite(y)||y<y0-3||y>y1+3){on=false;continue}d+=(on?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1);on=true}return d};
-  const tgt=P=>vx?[P.h||0,P.k||0]:[1,plFn(fn,P)(1)];
-  const ask=P=>vx?`ضع رأس المنحنى <bdi dir="ltr">${plEq(fn,P)}</bdi> على الشبكة.`:`على منحنى <bdi dir="ltr">${plEq(fn,P)}</bdi>: ضع النقطة التي عند <bdi dir="ltr">x = 1</bdi>.`;
+  const tgt=P=>vx?[P.h||0,P.k||0]:[xq(P),plFn(fn,P)(xq(P))];
+  const ask=P=>vx?`ضع رأس المنحنى <bdi dir="ltr">${plEq(fn,P)}</bdi> على الشبكة.`:`على منحنى <bdi dir="ltr">${plEq(fn,P)}</bdi>: ضع النقطة التي عند <bdi dir="ltr">x = ${mxFmt(xq(P))}</bdi>.`;
   const why=(P,g)=>{const [tx_,ty]=tgt(P),f=mxFmt;if(vx){const h=P.h||0,k=P.k||0;
       if(g[0]===-h&&h!==0&&g[1]===k)return`عكست إشارة h. القوس <bdi dir="ltr">(${h>0?'x − '+f(h):'x + '+f(-h)})</bdi> يصير صفرًا عند <bdi dir="ltr">x = ${f(h)}</bdi>، فالرأس هناك. الإشارة داخل القوس عكس اتجاه الحركة.`;
       if(g[0]===h&&g[1]===-k&&k!==0)return`الإحداثي x صحيح، لكن k خارج القوس تُقرأ كما هي: <bdi dir="ltr">${k>0?'+ '+f(k):'− '+f(-k)}</bdi> تعني ${k>0?'أعلى':'أسفل'} بمقدار ${f(Math.abs(k))}.`;
       if(g[0]===k&&g[1]===h&&h!==k)return'بدّلت الإحداثيين: الأول x (أفقي) والثاني y (رأسي).';
       return`الرأس حيث يصير القوس صفرًا (<bdi dir="ltr">x = ${f(h)}</bdi>)، وارتفاعه هو ما خارج القوس (<bdi dir="ltr">y = ${f(k)}</bdi>).`}
-    const a=P.a==null?1:P.a;return`عوّض <bdi dir="ltr">x = 1</bdi>: <bdi dir="ltr">y = ${f(a)} × 1² = ${f(ty)}</bdi>. المعامل a يضرب كل مخرج.`};
+    const a=P.a==null?1:P.a;if(!OLD)return`عوّض <bdi dir="ltr">x = ${f(tx_)}</bdi> في <bdi dir="ltr">${plEq(fn,P)}</bdi> فيكون <bdi dir="ltr">y = ${f(ty)}</bdi>.`;return`عوّض <bdi dir="ltr">x = 1</bdi>: <bdi dir="ltr">y = ${f(a)} × 1² = ${f(ty)}</bdi>. المعامل a يضرب كل مخرج.`};
   const hint=(P,l)=>{const f=mxFmt,[a,c]=tgt(P);if(vx){const h=P.h||0,k=P.k||0,inner=h===0?'x':h>0?`x − ${f(h)}`:`x + ${f(-h)}`;
       if(l===1)return`ابدأ بالإحداثي x: صفّر القوس. <bdi dir="ltr">${inner} = 0</bdi> عند <bdi dir="ltr">x = ${f(h)}</bdi>. الرأس على الخط الرأسي المنقّط.`;
       if(l===2)return`ثم الإحداثي y: الرقم خارج القوس ${k===0?'لا يوجد، فـ <bdi dir="ltr">y = 0</bdi>':`<bdi dir="ltr">${k>0?'+ '+f(k):'− '+f(-k)}</bdi>، فـ <bdi dir="ltr">y = ${f(k)}</bdi>`}. الرأس عند تقاطع الخطين.`;
       return`الرأس <bdi dir="ltr">(${f(h)}, ${f(k)})</bdi>: x من تصفير القوس، و y مما خارجه. المس الدائرة لتكمل.`}
-    const A=P.a==null?1:P.a;if(l===1)return`النقطة على الخط الرأسي <bdi dir="ltr">x = 1</bdi>. بقي أن تعرف ارتفاعها.`;
+    const A=P.a==null?1:P.a;if(!OLD){if(l===1)return`النقطة على الخط الرأسي <bdi dir="ltr">x = ${f(a)}</bdi>. بقي أن تعرف ارتفاعها.`;if(l===2)return`عوّض <bdi dir="ltr">x = ${f(a)}</bdi> في المعادلة: <bdi dir="ltr">y = ${f(c)}</bdi>. النقطة عند تقاطع الخطين.`;return`النقطة <bdi dir="ltr">(${f(a)}, ${f(c)})</bdi>. المس الدائرة لتكمل.`}if(l===1)return`النقطة على الخط الرأسي <bdi dir="ltr">x = 1</bdi>. بقي أن تعرف ارتفاعها.`;
     if(l===2)return`عوّض: <bdi dir="ltr">y = ${f(A)} × 1² = ${f(c)}</bdi>. النقطة عند تقاطع الخطين.`;
     return`النقطة <bdi dir="ltr">(1, ${f(c)})</bdi>، لأن a تضرب كل مخرج. المس الدائرة لتكمل.`};
   const grid=()=>{let g='';for(let x=Math.ceil(x0);x<=x1;x++)g+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" class="${x===0?'ax':''}"/>`;for(let y=Math.ceil(y0);y<=y1;y++)g+=`<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" class="${y===0?'ax':''}"/>`;
@@ -2466,6 +2487,31 @@ function placePop(from,b){const fn=b.fn||'sq',D={};for(const n in (b.p||{}))D[n]
     else if(e.target.closest('[data-hb]'))bkPopClose();
     else if(e.target.closest('[data-plx]'))bd.innerHTML=`<div class="plx">${T.map((t,k)=>`<p><b>${AD(k+1)}.</b> <bdi dir="ltr">${plEq(fn,t.P)}</bdi> ← <bdi dir="ltr">(${tgt(t.P).map(mxFmt).join(', ')})</bdi>. ${tx(t.say||'')}</p>`).join('')}<p class="mt8"><b>القاعدة:</b> ${vx?'في <bdi dir="ltr">y = a(x − h)² + k</bdi> الرأس <bdi dir="ltr">(h, k)</bdi>: ما داخل القوس يحرّك أفقيًا بعكس إشارته، وما خارجه يحرّك رأسيًا بإشارته نفسها.':'في <bdi dir="ltr">y = a·x²</bdi> كل مخرج يُضرب في a: أكبر من 1 تمدد، وبين 0 و1 تضييق، والسالب يقلب المنحنى.'}</p></div>`});
   draw()}
+/* مشغّل «بالحركة»: mv = {s:[{svg, say, d?}]}. مشاهد SVG بالمقاس نفسه؛ العنصر الذي له data-k نفسه في مشهدين
+   ينزلق من مكانه القديم إلى الجديد (وإن تغيّر نصه نبض)، والجديد يظهر، والقديم يتلاشى. يتقدّم وحده، ويُوقف ويُعاد. */
+function mvPlay(host,mv){const S=(mv&&mv.s)||[];if(!S.length)return;let i=-1,tm=null,on=true;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  host.innerHTML=`<div class="mvp"><div class="mvst"></div><p class="mvsay"></p><div class="mvc"><button class="btn sm ghost" data-mvp aria-label="إيقاف">⏸</button><span class="mvd">${S.map((_,j)=>`<button data-j="${j}" aria-label="المشهد ${AD(j+1)}"></button>`).join('')}</span><button class="btn sm ghost" data-mvr aria-label="من البداية">↺</button></div></div>`;
+  const st=host.querySelector('.mvst'),say=host.querySelector('.mvsay'),pb=host.querySelector('[data-mvp]'),E='cubic-bezier(.22,.8,.24,1)';
+  const ui=()=>{pb.textContent=on?'⏸':'▶';pb.setAttribute('aria-label',on?'إيقاف':'تشغيل');host.querySelectorAll('.mvd button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+  const next=()=>{clearTimeout(tm);if(!on||!host.isConnected)return;const sc=S[i]||{};tm=setTimeout(()=>{if(i<S.length-1)show(i+1);else{on=false;ui();say.insertAdjacentHTML('beforeend','<span class="mvend"> · انتهى، المس ↺ لتعيده</span>')}},sc.d||Math.max(3600,1800+String(sc.say||'').length*85))};
+  const show=j=>{if(!host.isConnected)return;const old=st.querySelector('svg.cur'),prev={},ptx={};
+    if(old)old.querySelectorAll('[data-k]').forEach(e=>{prev[e.dataset.k]=e.getBoundingClientRect();ptx[e.dataset.k]=e.textContent});
+    st.querySelectorAll('svg.out').forEach(e=>e.remove());
+    if(old){old.classList.replace('cur','out');if(RM)old.remove();else{old.querySelectorAll('[data-k]').forEach(e=>{e.style.opacity=0});old.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-out',fill:'forwards'}).onfinish=()=>old.remove()}}
+    st.insertAdjacentHTML('beforeend',S[j].svg);const nw=st.lastElementChild;nw.classList.add('cur');i=j;say.innerHTML=tx(S[j].say||'');ui();
+    if(!RM){say.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:E});
+      const vb=nw.viewBox&&nw.viewBox.baseVal,sc=vb&&vb.width?nw.getBoundingClientRect().width/vb.width:1;let n=0;
+      nw.querySelectorAll('[data-k]').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='center';const k=e.dataset.k,p=prev[k];
+        if(p){const r=e.getBoundingClientRect(),dx=(p.left+p.width/2-r.left-r.width/2)/sc,dy=(p.top+p.height/2-r.top-r.height/2)/sc;
+          if(Math.abs(dx)+Math.abs(dy)>.5)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:720,easing:E});
+          if(ptx[k]!==e.textContent)e.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:520,delay:420,easing:E})}
+        else e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:520,delay:260+Math.min(n++,8)*70,easing:E,fill:'backwards'})});
+      nw.querySelectorAll(':scope > :not([data-k]):not(defs)').forEach(e=>{if(!e.querySelector('[data-k]'))e.animate([{opacity:0},{opacity:1}],{duration:480,delay:200,easing:'ease-out',fill:'backwards'})})}
+    next()};
+  pb.onclick=()=>{if(!on&&i>=S.length-1){on=true;show(0);return}on=!on;ui();if(on)next();else clearTimeout(tm)};
+  host.querySelector('[data-mvr]').onclick=()=>{on=true;show(0)};
+  host.querySelectorAll('.mvd button').forEach(b=>b.onclick=()=>{on=false;clearTimeout(tm);show(+b.dataset.j)});
+  show(0)}
 /* الحل يتحرك: خطوات q.anim = [[تعبير، جملة، مقطع يطير؟]]. الرموز المشتركة بين خطوتين تنزلق إلى مكانها الجديد،
    والجديدة تنزل (أو تطير من المقطع إلى مكانها، مثل (x + 1) تدخل مكان x)، والمحذوفة تتلاشى */
 const mxsTok=e=>String(e).match(/\d+(?:\.\d+)?|f⁻¹|⁻¹|[a-zA-Z]|[^\s]/g)||[];
@@ -2545,7 +2591,7 @@ function tabPlay(f,b){const pg=f.closest('.bkpg');if(!pg)return;pg.querySelector
   const P=b.play,R=b.rows,xi=P.x||0,yi=P.y==null?1:P.y,pi=P.pair,NS=pi==null?3:4,N=R.length*NS,DUR=[1400,1500,1500,1300];
   const el=document.createElement('div');el.className='tplay';el.style.cssText=f.getAttribute('style');
   el.innerHTML=`<div class="tpin"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${R.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td dir="ltr"></td>`).join('')}</tr>`).join('')}</tbody></table><div class="tpchip" dir="ltr"></div></div>
-    <div class="tpbar"><button data-tp="pp"></button><button data-tp="nx" hidden>التالية ‹</button><button data-tp="ex" class="exp" hidden>${rsv('bulb')} وضّح لي</button><button data-tp="re" title="من البداية">↻</button><button data-tp="x" title="أغلق">✕</button></div>`;
+    <div class="tpbar"><button data-tp="pp"></button><button data-tp="nx" hidden>التالية ‹</button><button data-tp="ex" class="exp" hidden>${rsv('chk')} وضّح لي</button><button data-tp="re" title="من البداية">↻</button><button data-tp="x" title="أغلق">✕</button></div>`;
   pg.appendChild(el);const tin=el.querySelector('.tpin'),chip=el.querySelector('.tpchip'),TR=[...el.querySelectorAll('tbody tr')];
   const fit=()=>{const tb=el.querySelector('table');let fs=parseFloat(tb.style.fontSize)||2.6;for(let k=0;k<16&&tb.offsetHeight>el.clientHeight-4;k++){fs*=.93;tb.style.fontSize=fs+'cqw'}chip.style.fontSize=tb.style.fontSize||''};fit();
   const at=x=>esc(P.at).split('{x}').join(`<b>${esc(x)}</b>`);
@@ -2612,7 +2658,7 @@ function hsExplain(d,q,pick,l){const why=q.why,arr=Array.isArray(why);
    ${mxsBox(q)}${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(typeof x==='string'?x:x.x)}</li>`).join('')}</ol>`:''}
    ${arr?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===pick?'no':''}"><i>${LET[j]})</i>${tfChip(q,j)}${tx(why[j]||'')}${xwBtn(q,j)}</li>`).join('')}</ul>`:why?`<h5>الحل والمبرر</h5><p>${tx(why)}</p>`:''}
    ${(q.show||[]).length&&l?`<h5>انظر</h5>${q.show.map(b=>lBlock(b,'bp',{},l)).join('')}`:''}${q.tw&&(pick!==q.a)?twHTML(q.tw):''}`}
-function twHTML(t){return`<h5>سؤال توأم: الفكرة نفسها بأعداد أسهل</h5><div class="bptw"><div>${tx(t.q)}</div><div class="hsc">${t.o.map((x,j)=>`<button data-twj="${j}"><i>${LET[j]}</i><span>${tx(x)}</span></button>`).join('')}</div><div class="twr"></div></div>`}
+function twHTML(t){return`<h5>سؤال توأم: الفكرة نفسها بأعداد أخرى</h5><div class="bptw"><div>${tx(t.q)}</div><div class="hsc">${t.o.map((x,j)=>`<button data-twj="${j}"><i>${LET[j]}</i><span>${tx(x)}</span></button>`).join('')}</div><div class="twr"></div></div>`}
 function twWire(bd,q){if(!bd||!q||!q.tw)return;const t=q.tw;bd.querySelectorAll('[data-twj]').forEach(b=>b.onclick=()=>{const j=+b.dataset.twj;hsTone(j===t.a);bd.querySelectorAll('[data-twj]').forEach(x=>{const k=+x.dataset.twj;x.disabled=true;x.classList.add(k===t.a?'ok':k===j?'no':'dim')});bd.querySelector('.bptw .twr').innerHTML=`<b class="${j===t.a?'y':'n'}">${j===t.a?'صحيح.':'ليست هذه، والصحيح ('+LET[t.a]+').'}</b> ${tx((t.why||[])[j]||'')}`})}
 /* التفاعل داخل الكتاب: لوحة تُفتح تحت الصفحة مباشرة، فيها الفيديو أو الخطوة الحركية أو التمارين، ويبقى الطالب في الكتاب.
    الضغطة الثانية على المربع نفسه تغلقها */
@@ -2637,13 +2683,13 @@ async function bkInline(pgEl,part,U,k,li,bt){if(!pgEl)return;const key=[U,k,li,b
         +PRO.map((i,j)=>`<p class="wqn">${AD(j+1)}.</p>`+tuQ(d.pr[i],'pr:'+i,st.pr[i])).join('')+`<div class="bkinend"><button class="btn" data-bkx="1">أغلق وتابع القراءة</button></div>`}
     el.innerHTML=h;
     el.querySelectorAll('[data-bkx]').forEach(b=>b.onclick=close);
-    if(K==='t'){learnWire(el,st,draw,d);el.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{st.ld[+b.dataset.lf]=1;save();toast('أحسنت! أنهيت الدرس');close()})}
+    if(K==='t'){LGSEC='t_'+part;learnWire(el,st,draw,d);el.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{st.ld[+b.dataset.lf]=1;save();toast('أحسنت! أنهيت الدرس');close()})}
     const ti=el.querySelector('[data-tryit]');if(ti)ti.onclick=()=>{K='t';initT(li,0);draw()};
     el.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [kk,i]=b.closest('.tq').dataset.k.split(':');st[kk][i]=+b.dataset.n;const q=d.pr[i];if(q)logAns('t_'+part,d.id+'.pr.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
     const rd=el.querySelector('[data-redo]');if(rd)rd.onclick=()=>{d.pr.forEach((q,i)=>{if(st.pr[i]!==q.a)delete st.pr[i]});save();draw()};
     if(!keep)el.scrollIntoView({block:'start',behavior:'smooth'})};
   draw()}
-async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)return;bkBack();const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
+async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.parts||[]).some(p=>p.pages)){await loadBooks();b=BOOKS.find(x=>x.id===id)}if(!b)return;bkBack();const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
   closePdf();let own=ownsBook(id),dev=null;
   /* صاحب الكتاب يقرؤه على جهازين؛ من جهاز ثالث يرى العينة ومعها طريقة استبدال جهاز */
   if(own&&sb&&UID&&!IS_ADMIN){dev=await bookDevice();if(!dev.ok)own=false}
@@ -2679,6 +2725,8 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
   ov._close=()=>{flush();document.removeEventListener('fullscreenchange',fsSync);document.removeEventListener('webkitfullscreenchange',fsSync);document.removeEventListener('keydown',onKey);window.removeEventListener('resize',onRs);
     if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}};
   const draw=async()=>{const p=P[pi];if(obs)obs.disconnect();let hiCheck=null;
+    /* المناطق الحيّة الكثيرة في ملف البحث (lkx): تُحمَّل مرة عند فتح الجزء */
+    if(p.lkx&&!p.lk&&sb){const ck=id+'/'+p.id;try{if(!BKIX[ck]){const {data}=await sb.storage.from('books').createSignedUrl(ck+'/idx.json',60);BKIX[ck]=await (await fetch(data.signedUrl)).json()}p.lk=BKIX[ck].lk||[]}catch(e){p.lk=null}}
     const N=p.pages||0,smp=own?N:Math.min(p.sample||0,N),W=p.w||1100,H=p.h||1556;
     ov.innerHTML=`<div class="pdfh"><button class="xbtn" id="pdfx" aria-label="إغلاق">×</button><span class="rdtt">${esc(b.title)}${own?'':' · عينة'}</span>
      <div class="rdnav" id="rdnav"><button id="rdprev" title="الصفحة السابقة (→)">${rsv('nx')}<span>السابقة</span></button>
@@ -2695,16 +2743,16 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
     await loadNotes(p.id);if(!$('#pdfov'))return;
     const box=$('#pdfp'),pn=$('#bkpn'),busy={},TOC=p.toc||[],OFF=p.off||0;
     /* مربعات «جرّبها بيدك في الموقع» في الشرح: زر فوق المربع يفتح الدرس نفسه في الموقع */
-    const LK=(p.lk||[]).filter(e=>e[7]!=='h'&&e[7]!=='r'),RPT=(p.lk||[]).filter(e=>e[7]==='r'),HSP=(p.lk||[]).filter(e=>e[7]==='h'),LKT={t:[()=>rsv('hand'),'اضغط لتجرّبها هنا'],v:[()=>IC.play,'اضغط لتشاهد الشرح'],d:[()=>IC.train,'اضغط لتحلّها هنا'],x:[()=>rsv('clock'),'اضغط لتبدأ الاختبار'],l:[()=>IC.play,'اضغط لتتعلّمها خطوة خطوة']},
+    const LK=(p.lk||[]).filter(e=>e[7]!=='h'&&e[7]!=='r'),RPT=(p.lk||[]).filter(e=>e[7]==='r'),HSP=(p.lk||[]).filter(e=>e[7]==='h'),LKT={t:[()=>rsv('hand'),'اضغط لتجرّبها هنا'],v:[()=>IC.play,'اضغط لتشاهد الشرح'],d:[()=>IC.train,'اضغط لتحلّها هنا'],x:[()=>rsv('clock'),'اضغط لتبدأ الاختبار'],l:[()=>IC.play,'اضغط لتتعلّمها خطوة خطوة'],m:[()=>IC.play,'شاهدها بالحركة'],g:[()=>rsv('hand'),'جرّبها بيدك']},
       lkL=n=>LK.filter(e=>e[0]===n).map(e=>{const k=LKT[e[7]||'t']||LKT.t;return`<button class="tlk tlk-${e[7]||'t'}" data-lk="${e[5]}|${e[6]}|${e[7]||'t'}|${e[8]||0}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="${k[1]}: الوحدة ${AD(e[5])}"><span>${k[0]()} ${k[1]}</span></button>`}).join('');
     /* المناطق الحيّة: رسم يتحرك، ثم السؤال وأيقونته، ثم خياراته فوقه */
     const rc=e=>`left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%`;
     const hsL=n=>{const E=HSP.filter(e=>e[0]===n);if(!E.length)return'';const k=t=>E.filter(e=>e[9][0]===t);
       return k('f').filter(e=>!/^f\d+:fx\d+s$/.test(e[9])).map(e=>`<button class="hsf" data-h="${e[9]}" style="${rc(e)}" aria-label="${/^f\d+:fx/.test(e[9])?'المس المثال لترى حله':'المس الرسم لتجرّبه'}"><span>${rsv('hand')} ${/^f\d+:fx/.test(e[9])?'المسه لترى الحل خطوة خطوة':'المسها لتجرّبها'}</span></button>`).join('')
-       +k('f').filter(e=>/^f\d+:fx\d+s$/.test(e[9])).map(e=>`<button class="hscv" data-h="${e[9]}" style="${rc(e)}"><span>${rsv('hand')} فكّر أولًا، ثم المس لترى الحل</span></button>`).join('')
+       +k('f').filter(e=>/^f\d+:fx\d+s$/.test(e[9])).map(e=>`<button class="hscv" data-h="${e[9]}" style="${rc(e)}"><span>${rsv('hand')} ما أول خطوة؟ فكّر فيها، ثم المس لترى الحل</span></button>`).join('')
        +k('q').map(e=>`<div class="hsq" data-h="${e[9]}" style="${rc(e)}"><button class="ask" tabindex="-1">${rsv('hand')} المس إجابتك</button><button class="re" hidden title="امسح إجابتك وحلّها من جديد">↻ حلّها من جديد</button></div>`).join('')
        +k('o').map(e=>`<button class="hso" data-h="${e[9]}" style="${rc(e)}" aria-label="اختر الخيار ${LET[+e[9].split(':').pop()]||''}"><i hidden></i></button>`).join('')
-       +k('c').map(e=>`<button class="hsc2${e[9].slice(-2)===':e'?' lk':''}" data-h="${e[9]}" style="${rc(e)}" aria-label="${({h:'لمّح لي',e:'وضّح لي',t:'سؤال توأم'})[e[9].slice(-1)]||''}"></button>`).join('')};
+       +k('c').map(e=>`<button class="hsc2 lk" data-h="${e[9]}" style="${rc(e)}" aria-label="${({h:'لمّح لي',e:'وضّح لي',t:'سؤال توأم'})[e[9].slice(-1)]||''}"></button>`).join('')};
     /* تقرير الدرس الحي فوق صندوق «تقريرك في هذا الدرس» (@@R<الوحدة>.<الدرس>@@) */
     const repL=n=>RPT.filter(e=>e[0]===n).map(e=>`<div class="bkrep" data-rep="${e[5]}.${e[6]}" style="${rc(e)}"></div>`).join('');
     const tocL=n=>{const E=TOC.filter(e=>e[0]===n);return E.length?`<div class="tcl"><span class="tch">اضغط أي موضوع لتنتقل إلى صفحته</span>${E.map(e=>`<button class="tce" data-to="${e[5]}" style="left:${e[1]*100}%;top:${e[2]*100}%;width:${(e[3]-e[1])*100}%;height:${(e[4]-e[2])*100}%" aria-label="انتقل إلى صفحة ${AD(e[5]+OFF)}"></button>`).join('')}</div>`:''};
@@ -2858,13 +2906,15 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       if(k==='l'){closePdf();bkBack({id,part:p.id,n:curN,pg:curN+OFF,t:b.title,pt:p.t});return go('tunit',{c:'tahsili',id:p.id,u:U,win:'t',li:+l-1,b:0})}
       if(k==='d')return toast('المس الخيار الذي تراه صحيحًا في كل تمرين، فتظهر النتيجة على الصفحة فورًا، ومعها «وضّح لي».');
       if(k==='v')return livePop(x,U,'v',+l-1);
+      if(k==='m')return mvPop(x,U,+l-1,+bt||0);
+      if(k==='g')return wgPop(x,U,+l-1,+bt||0);
       const f=HSP.find(e=>e[9].startsWith(`f${u}:${+l-1}.${+bt||0}.`));if(f)return livePop(x,U,'f',f[9].split(':')[1]);livePop(x,U,'b',+l-1,+bt||0)});
     /* بيانات الوحدات لهذا الجزء: إجابات الطالب المحفوظة تظهر أختامًا على الصفحات */
     let TUD=null;const hsU=id=>{const m=id.match(/^[qof](\d+):(.+)$/);return m&&TUD?{d:TUD.units[+m[1]-1],path:m[2],u:+m[1]-1}:null};
     const HTRY={};
-    const hsPaint=(root,fresh)=>{if(!TUD)return;root.querySelectorAll('.hsq').forEach(qe=>{const h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path);if(!q)return;
-        const pk=hsPick(h.d,h.path),done=pk!=null,pg=qe.parentNode,b=qe.querySelector('button');pg.querySelectorAll(`.hsc2[data-h="c${qe.dataset.h.slice(1)}:e"]`).forEach(x=>x.classList.toggle('lk',!done));
-        b.className=done?'exp':'ask';b.innerHTML=done?`${rsv('bulb')} وضّح لي`:`${rsv('hand')} المس إجابتك`;b.tabIndex=done?0:-1;qe.querySelector('.re').hidden=!done;if((q.calc||q.place)&&!qe.querySelector('.cal')){qe.insertAdjacentHTML('beforeend',q.calc?'<button class="cal" title="جرّبها بالآلة الحاسبة">🧮 جرّبها بالآلة</button>':'<button class="cal" title="ضع النقطة بيدك على الشبكة">📍 ضعها على الشبكة</button>')}{const cb=qe.querySelector('.cal');if(cb)cb.style.left=(10+b.offsetWidth+8+(done?qe.querySelector('.re').offsetWidth+8:0))+'px'}if(fresh===qe.dataset.h)qe.classList.add('pop');
+    const hsPaint=(root,fresh)=>{if(!TUD)return;try{if(root.querySelector('.hsq')&&!localStorage.mu_hs1){localStorage.mu_hs1=1;toast('حاول أولًا: المس الخيار الذي تراه صحيحًا، ثم تُفتح لك أدوات المساعدة')}}catch(e){}root.querySelectorAll('.hsq').forEach(qe=>{const h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path);if(!q)return;
+        const pk=hsPick(h.d,h.path),done=pk!=null,pg=qe.parentNode,b=qe.querySelector('button');const tried=done||!!HTRY[qe.dataset.h];pg.querySelectorAll(`.hsc2[data-h^="c${qe.dataset.h.slice(1)}:"]`).forEach(x=>x.classList.toggle('lk',x.dataset.h.slice(-2)===':h'?!tried:!done));
+        b.className=done?'exp':'ask';b.innerHTML=done?`${rsv('chk')} وضّح لي`:`${rsv('hand')} المس إجابتك`;b.tabIndex=done?0:-1;qe.querySelector('.re').hidden=!done;if((q.calc||q.place)&&!qe.querySelector('.cal')){qe.insertAdjacentHTML('beforeend',q.calc?'<button class="cal" title="جرّبها بالآلة الحاسبة">🧮 جرّبها بالآلة</button>':'<button class="cal" title="ضع النقطة بيدك على الشبكة">📍 ضعها على الشبكة</button>')}{const cb=qe.querySelector('.cal');if(cb)cb.style.left=(10+b.offsetWidth+8+(done?qe.querySelector('.re').offsetWidth+8:0))+'px'}if(fresh===qe.dataset.h)qe.classList.add('pop');
         pg.querySelectorAll(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`).forEach(o=>{const j=+o.dataset.h.split(':').pop(),i=o.querySelector('i');
           o.className='hso'+(done?(j===pk?(j===q.a?' ok':' no'):j===q.a?' ok2':''):'')+(fresh===qe.dataset.h&&j===pk?' stamp':'');o.disabled=done;
           i.hidden=!(done&&j===pk);i.textContent=j===q.a?'✓':'✗'})});repPaint()};
@@ -2898,21 +2948,21 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
       const cb=e.target.closest('.hsq>button.cal');
       const ab=e.target.closest('.hsq>button.ask'),gEl=o&&!o.disabled?o:rb||f||ab||cb;if(gEl&&TUD){const m=((gEl.closest('[data-h]')||{}).dataset||{}).h;const mu=m&&m.match(/^[qof](\d+):/);if(mu&&!tuCan(p.id,+mu[1]-1))return tuGate(gEl,p.id)}
       if(cb){const h=hsU(cb.closest('.hsq').dataset.h),q=h&&hsNode(h.d,h.path);if(q&&q.calc)calcPop(cb,q.calc);else if(q&&q.place)ptPop(cb,q.place);return}
-      if(ab){const qe=ab.closest('.hsq'),o1=qe.parentNode.querySelector(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`);if(o1&&!o1.disabled)o1.click();return}
+      if(ab){const qe=ab.closest('.hsq'),o1=qe.parentNode.querySelector(`.hso[data-h^="o${qe.dataset.h.slice(1)}:"]`);if(o1&&!o1.disabled){o1._card=1;o1.click();o1._card=0}return}
       if(rb){const qe=rb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;hsSet(h.d,h.path,null);save();qe.classList.remove('pop');hsPaint(rb.closest('.bkpg'));return}
       if(o&&!o.disabled){const qid='q'+o.dataset.h.slice(1).replace(/:\d+$/,''),h=hsU(qid);if(!h||!h.d)return toast(UID?'لحظة، نجهّز الصفحة':'سجّل الدخول لتجيب على الصفحة نفسها، وتتفاعل مع رسومها، وتُحفظ إجاباتك');const q=hsNode(h.d,h.path);if(!q)return;const pgEl=o.closest('.bkpg');
-        const ans=j=>{hsSet(h.d,h.path,j);save();if(!HTRY[qid])logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(pgEl,qid)};
-        const hint1=j=>{if(j===q.a||!q.hint||HTRY[qid])return false;HTRY[qid]=1;logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',false,j);const st=tuSt(h.d.id);st.lk['H:'+(q.id||h.path)]=1;save();hsTone(false);return true};
+        const ans=j=>{hsSet(h.d,h.path,j);save();if(!HTRY[qid])logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',j===q.a,j);hsTone(j===q.a);hsPaint(pgEl,qid);if(j!==q.a&&!o._card&&pgEl.offsetWidth>=640)toast('ليست هذه. المس «وضّح لي» لترى السبب'+(q.tw?'، ثم جرّب السؤال التوأم':''))};
+        const hint1=j=>{if(j===q.a||!q.hint||HTRY[qid])return false;HTRY[qid]=1;logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',false,j);const st=tuSt(h.d.id);st.lk['H:'+(q.id||h.path)]=1;save();hsTone(false);hsPaint(pgEl);return true};
         /* على الشاشة الضيقة الخيارات في الصفحة أصغر من الإصبع: لمسها يفتح بطاقة فيها الخيارات بحجم مريح، والختم يظهر على الصفحة بعد الإجابة */
-        if(pgEl.offsetWidth<640){const e=hsAt(h.d,h.path),l=e&&e.li>=0?(h.d.learn||[])[e.li]:null;
+        if(pgEl.offsetWidth<640||o._card){const e=hsAt(h.d,h.path),l=e&&e.li>=0?(h.d.learn||[])[e.li]:null;
           const bd=bkPop(o,'اختر إجابتك',`<div class="bpq">${q.q?`<div>${tx(q.q)}</div>`:''}${q.given?`<ol class="mt8">${q.given.map(x=>`<li>${tx(x)}</li>`).join('')}</ol><div class="mt8">${tx(q.ask||'')}</div>`:''}</div><div class="hsc">${q.o.map((x,j)=>`<button data-hj="${j}"><i>${LET[j]}</i><span>${tx(x)}</span></button>`).join('')}</div><div class="hscr"></div>`);if(!bd)return;
           bd.querySelectorAll('[data-hj]').forEach(bt=>bt.onclick=()=>{const j=+bt.dataset.hj;if(hint1(j)){bt.disabled=true;bt.classList.add('no');bd.querySelector('.hscr').innerHTML=`<p class="bph"><b>تلميح:</b> ${tx(q.hint)}</p><p class="muted mt8">اختر إجابة أخرى.</p>`;return}ans(j);bd.querySelectorAll('[data-hj]').forEach(x=>{const k=+x.dataset.hj;x.disabled=true;x.classList.add(k===q.a?'ok':k===j?'no':'dim')});
-            const r=bd.querySelector('.hscr');r.innerHTML=`<b class="${j===q.a?'y':'n'}">${j===q.a?'صحيح':'ليست هذه'}</b><button class="btn sm" data-hx>${rsv('bulb')} وضّح لي</button><button class="btn sm ghost" data-hb>عُد إلى الصفحة</button>`;
+            const r=bd.querySelector('.hscr');r.innerHTML=`<b class="${j===q.a?'y':'n'}">${j===q.a?'صحيح':'ليست هذه'}</b><button class="btn sm" data-hx>${rsv('chk')} وضّح لي</button><button class="btn sm ghost" data-hb>عُد إلى الصفحة</button>`;
             r.querySelector('[data-hb]').onclick=()=>bkPopClose();r.querySelector('[data-hx]').onclick=()=>{bd.innerHTML=hsExplain(h.d,q,j,l);twWire(bd,q)}});return}
         {const j=+o.dataset.h.split(':').pop();if(hint1(j)){o.classList.add('no');o.disabled=true;const bd=bkPop(o,'تلميح',`<p class="bph">${tx(q.hint)}</p><p class="muted mt8">اختر إجابة أخرى على الصفحة.</p><button class="btn sm mt8" data-hb>عُد إلى الصفحة</button>`);if(bd){const c=bd.querySelector('[data-hb]');if(c)c.onclick=()=>bkPopClose()}return}ans(j)}return}
       if(xb){const qe=xb.closest('.hsq'),h=hsU(qe.dataset.h);if(!h||!h.d)return;const q=hsNode(h.d,h.path),e=hsAt(h.d,h.path),l=e&&e.li>=0?(h.d.learn||[])[e.li]:null;
         twWire(bkPop(xb,'وضّح لي',hsExplain(h.d,q,hsPick(h.d,h.path),l)),q);return}
-      if(f){const h=hsU(f.dataset.h);if(!h)return;const nd=h.d&&hsNode(h.d,h.path);if(nd&&nd.k==='tab'&&nd.play)return tabPlay(f,nd);if(nd&&nd.k==='slide'&&(nd.tasks||[]).length)return placePop(f,nd);if(nd&&nd.k==='flow'&&(nd.rows||[]).some(r=>r.v&&r.v[0]!=='؟'))return flowPlay(f,nd);if(nd&&nd.k==='sort')return sortPlay(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['S:'+(nd.id||h.path)]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});livePop(f,h.u,'f',h.path)}});
+      if(f){const h=hsU(f.dataset.h);if(!h)return;const nd=h.d&&hsNode(h.d,h.path);if(nd&&nd.k==='tab'&&nd.play)return tabPlay(f,nd);if(nd&&nd.k==='slide'&&(nd.tasks||[]).length)return placePop(f,nd);if(nd&&nd.k==='flow'&&(nd.rows||[]).some(r=>r.v&&r.v[0]!=='؟'))return flowPlay(f,nd);if(nd&&GKT[nd.k])return gamePop(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['G:'+(nd.id||h.path)]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});if(nd&&nd.k==='sort')return sortPlay(f,nd,(ok,n)=>{const st=tuSt(h.d.id);st.lk['S:'+(nd.id||h.path)]={ok,n,at:Date.now()};save();logAns('t_'+p.id,h.d.id+'.'+h.path,'tahsili',ok===n,ok)});livePop(f,h.u,'f',h.path)}});
     /* بطاقة حيّة: الفيديو يغطي الصفحة ويُغلق حين ينتهي، والرسم يتحرك أمامك */
     const livePop=async(from,U,k,a1,a2)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها على الصفحة نفسها');const st=tuSt(d.id),L=d.learn||[];
       if(k==='v'){const l=L[a1],vid=l&&l.vid||(a1<0?d.vid:'');const bd=bkPop(from,l?'شرح الدرس '+AD(a1+1)+': '+l.t:'مقدمة الوحدة '+AD(U+1),vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="auto" playsinline autoplay crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p>فيديو هذا الدرس يُضاف قريبًا.</p>',{cls:'wide bvid'});
@@ -2926,6 +2976,12 @@ async function openBook(id,part,page){const b=BOOKS.find(x=>x.id===id);if(!b)ret
         st.li=li;learnWire(bd,k==='f'?ps:st,draw,d);bd.querySelectorAll('[data-bpx]').forEach(b=>b.onclick=()=>bkPopClose());
         if(auto){auto=false;const c=bd.querySelector('[data-mi]');if(c)setTimeout(()=>{if(c.isConnected)c.click()},650)}bd.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{st.ld[li]=1;save();bkPopClose()})};
       draw()};
+    /* «بيدك»: شارة بجانب مثال محلول له bk.wex[i].game، تفتح نشاطه فوق الصفحة */
+    const wgPop=async(from,U,li,ri)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها');const l=(d.learn||[])[li]||(d.bl||[])[li-(d.learn||[]).length],w=l&&l.bk&&[].concat(l.bk.wex||[])[ri-100],g=wexGame(w);if(!g)return;
+      if(g.k==='slide'&&(g.tasks||[]).length&&g.place)return placePop(from,g);
+      gamePop(from,g,(ok,n)=>{const st=tuSt(d.id),r='W'+li+'.'+(ri-100);st.lk['G:'+r]={ok,n,at:Date.now()};save();logAns('t_'+p.id,d.id+'.'+r,'tahsili',ok===n,ok)})};
+    /* «شاهدها بالحركة»: أيقونة بجانب قاعدة في الكتاب، تشغّل مشاهد bk.how[i].mv */
+    const mvPop=async(from,U,li,ri)=>{const S0=TUD||await tuLoad(p.id);TUD=S0;const d=S0&&S0.units[U];if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتشاهدها');const l=(d.learn||[])[li]||(d.bl||[])[li-(d.learn||[]).length],r=l&&l.bk&&(ri>=100?[].concat(l.bk.wex||[])[ri-100]:(l.bk.how||[])[ri]);if(!r||!r.mv)return;const bd=bkPop(from,'بالحركة · '+(ri>=100?'مثال محلول'+([].concat(l.bk.wex||[]).length>1?' '+AD(ri-99):''):tx(r.h)),'',{cls:'wide'});if(bd)mvPlay(bd,r.mv)};
     const toggleBm=()=>{if(!pages.length)return;const d=pg(curN);if(d.bm)delete d.bm;else d.bm=1;const el=pages[curN-1];if(el)el.classList.toggle('bm',!!d.bm);touch(curN);bmSync();toast(d.bm?'وُضعت علامة على صفحة '+AD(curN+OFF):'أُزيلت العلامة')};
     bmb.onclick=toggleBm;bmb.hidden=pn.hidden=!pages.length;$('#rdnav').hidden=!pages.length;
     const tp=TOC.length?TOC[0][0]:0;
@@ -3029,9 +3085,9 @@ function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
 
 /* ---------- tahsili pilot unit (content: bank row t_<id>, signed-in only) ---------- */
 // Latin/number runs (pH = 9, [H₃O⁺], 1×10⁻³ M) kept left-to-right inside Arabic sentences
-const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~¬⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√∛∜∫][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½°′!%|∞⟩⟧\])}]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=txc(x[0])}return o+esc(s.slice(k))};
+const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~∼¬∠△⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√∛∜∫½⅓¼⅙⅔¾][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡʰ-ˣ½⅓¼⅙⅔¾°′!%|∞⟩⟧\])}…]|[A-Za-z0-9½⅓¼⅙⅔¾]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=txc(x[0])}return o+esc(s.slice(k))};
 /* «مكان x: f(3) = ...»: النقطتان تفصلان الرمز عن المعادلة، فكل جزء في عزل مستقل حتى لا تنتقل «x:» إلى الطرف الآخر، والمعادلة تنزل سطرًا */
-const txw=m=>{let t='',h='';const n=c=>m.split(c).length;while(m.startsWith('(')&&n('(')>n(')')){h+='(';m=m.slice(1)}while(m.endsWith(')')&&n(')')>n('(')){t=')'+t;m=m.slice(0,-1)}MPH.length=0;return h+`<bdi class="lr${m.length>24?' lw':''}" dir="ltr">${mx(m)}</bdi>`+t};
+const txw=m=>{let t='',h='';const n=c=>m.split(c).length,op=()=>n('(')+n('['),cl=()=>n(')')+n(']');while(/^[(\[]/.test(m)&&op()>cl()){h+=m[0];m=m.slice(1)}while(/[)\]]$/.test(m)&&cl()>op()){t=m.slice(-1)+t;m=m.slice(0,-1)}MPH.length=0;const lw=m.length>24,bk=lw&&/[=<>≤≥≠≈]/.test(m),y=mx(m);return h+`<bdi class="lr${lw?' lw':''}" dir="ltr">${bk?('>'+y).replace(/>[^<]*/g,g=>g.replace(/ (?![=&≤≥≠≈≅])/g,' ')).slice(1):y}</bdi>`+t};
 const txc=m=>{const k=m.search(/\S:\s/);if(k<0)return txw(m);const a=m.slice(0,k+1),b=m.slice(k+2).trimStart();return b?txw(a)+':'+(/=/.test(b)?'<br>':' ')+txc(b):txw(m)};
 // √ with a bar over the whole radicand: √(…) / √[…] lose their brackets under the bar; √3/2 keeps the bar on 3 only
 function rt(s){if(!/[√∛∜]/.test(s))return s;let o='',i=0;const grp=j=>{const op=s[j],cl=op==='('?')':']';let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1};
@@ -3050,11 +3106,12 @@ function mLeaf(s){let o=rt(esc(s));
   return o}
 const MFT=/[0-9A-Za-zΑ-ωπ.⁰-⁹¹²³ⁿ⁺⁻₀-₉°′√∛∜!-]/,MSUP=/[⁰-⁹¹²³ⁿ⁺⁻-]/,MFN=/(?:sin|cos|tan|sec|csc|cot|log|ln)(?:⁻¹|[²³₀-₉]|[-])*\s*$/;
 /* أس أو دليل بين قوسين: 6^(1/4) و log_(3/4) يُكتبان فوق السطر وتحته، ويُحفظان مؤقتًا في رمز واحد حتى يعاملهما الكسر جزءًا من العدد */
-const MPH=[];function mPre(s){if(!/\^|_\(|[√∛∜]\(/.test(s))return s;let o='';for(let i=0;i<s.length;i++){const c=s[i];
+const MPH=[];function mPre(s){if(!/\^|_[(A-Za-z0-9]|[√∛∜]\(/.test(s))return s;let o='';for(let i=0;i<s.length;i++){const c=s[i];
   if((c==='^'||c==='_')&&s[i+1]==='('){const k=mGrp(s,i+1);if(k>0){const t=c==='^'?'sup':'sub';MPH.push(`<${t} class="msx">${mx(s.slice(i+2,k))}</${t}>`);o+=String.fromCharCode(0xE000+MPH.length-1);i=k;continue}}
   if((c==='√'||c==='∛'||c==='∜')&&s[i+1]==='('){const k=mGrp(s,i+1);if(k>0&&/[÷\/]/.test(s.slice(i+2,k))){let ix=c==='∛'?'3':c==='∜'?'4':'';
       if(!ix){const m=o.match(/(^|[^A-Za-z0-9)\]⁰-⁹¹²³])([⁰-⁹¹²³ⁿ]+)$/);if(m){ix=mUn(m[2]);o=o.slice(0,o.length-m[2].length)}}
       MPH.push(`<span class="rad${ix?' rx':''}">${ix?`<sup class="ridx">${ix}</sup>`:''}<svg class="rads" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13.5 L2.4 12 L5.2 23.2 L10 .6"/></svg><span class="radv">${mx(s.slice(i+2,k))}</span></span>`);o+=String.fromCharCode(0xE000+MPH.length-1);i=k;continue}}
+  if(c==='_'&&/[A-Za-z0-9]/.test(s[i+1]||'')&&/[A-Za-z)]/.test(s[i-1]||'')){MPH.push(`<sub class="msx">${esc(s[i+1])}</sub>`);o+=String.fromCharCode(0xE000+MPH.length-1);i+=1;continue}
   if(c==='^'){const m=s.slice(i+1).match(/^[−-]?[A-Za-z0-9Α-ω]+/);if(m){MPH.push(`<sup class="msx">${esc(m[0])}</sup>`);o+=String.fromCharCode(0xE000+MPH.length-1);i+=m[0].length;continue}}o+=c}return o}
 const mPost=o=>o.replace(/[-]/g,c=>MPH[c.charCodeAt(0)-0xE000]||'');
 /* دالة متعددة التعريف: {قاعدة , شرط ; قاعدة , شرط} بقوس كبير وصفوف */
@@ -3422,7 +3479,13 @@ const GFIG={
   g_flr:()=>{const s=[],dt=[];for(let k=-3;k<=3;k++){s.push([k,k,k+1,k,GN]);dt.push([k,k,GN],[k+1,k,GN,1])}return gplot({x:[-3,4],y:[-3,4],s,dt,l:[[-2.8,3.3,'y = ⟦x⟧',GN]]})}};
 const BASEF={sq:x=>x*x,sqrt:x=>x<0?NaN:Math.sqrt(x),abs:Math.abs,cube:x=>x**3,recip:x=>Math.abs(x)<1e-9?NaN:1/x,lin:x=>x};
 const GCOL=c=>({n:GN,a:GA,g:GG}[c]||c||GN);
-const curveOf=c=>({f:x=>{if(c.d&&(x<c.d[0]||x>c.d[1]))return NaN;const v=(c.a??1)*BASEF[c.fn||'sq']((c.b??1)*(x-(c.h??0)))+(c.k??0);return c.fn==='recip'&&Math.abs(v)>40?NaN:v},col:GCOL(c.col),dash:c.dash,w:c.w});
+/* قيمة الدالة a·f(b(x−h))+k. الأُسية a·b^(x−h)+k واللوغاريتمية a·log_b(x−h)+k: b هي الأساس (2 و10 افتراضًا). الجيب وجيب التمام a·sin(b(x−h))+k، وبالدرجات إن كان deg */
+const fnB=fn=>fn==='exp'?2:fn==='log'?10:1;
+function fnAt(fn,P,x){fn=fn||'sq';const a=P.a??1,h=P.h??0,k=P.k??0,b=P.b??fnB(fn),u=x-h;let v;
+  if(fn==='exp')v=Math.pow(b,u);else if(fn==='log')v=u>0&&b>0&&b!==1?Math.log(u)/Math.log(b):NaN;
+  else if(fn==='sin'||fn==='cos'){const t=b*u*(P.deg?Math.PI/180:1);v=fn==='sin'?Math.sin(t):Math.cos(t)}
+  else v=(BASEF[fn]||BASEF.sq)(b*u);return a*v+k}
+const curveOf=c=>({f:x=>{if(c.d&&(x<c.d[0]||x>c.d[1]))return NaN;const v=fnAt(c.fn,c,x);return c.fn==='recip'&&Math.abs(v)>40?NaN:v},col:GCOL(c.col),dash:c.dash,w:c.w});
 function lNL(b){const [r0,r1]=b.r,W=320,H=64,P=18,sx=v=>P+(v-r0)*(W-2*P)/(r1-r0);let g=`<line x1="${P-8}" y1="30" x2="${W-P+8}" y2="30" stroke="#66706A" stroke-width="1.4"/>`;
   for(let v=Math.ceil(r0);v<=r1;v++)g+=`<line x1="${sx(v)}" y1="25" x2="${sx(v)}" y2="35" stroke="#66706A"/><text x="${sx(v)}" y="52" font-size="11" text-anchor="middle" fill="#5C6660">${v<0?'−'+(-v):v}</text>`;
   (b.seg||[]).forEach(([a,c,ca,cc])=>{const x1=a==null?P-8:sx(a),x2=c==null?W-P+8:sx(c);g+=`<line x1="${x1}" y1="30" x2="${x2}" y2="30" stroke="${GA}" stroke-width="5" stroke-linecap="round"/>`;
@@ -3434,7 +3497,14 @@ function lNL(b){const [r0,r1]=b.r,W=320,H=64,P=18,sx=v=>P+(v-r0)*(W-2*P)/(r1-r0)
   return`<div class="lnl"><svg viewBox="0 ${b.arrow?-4:0} ${W} ${H+(b.arrow?8:0)}" dir="ltr" style="max-width:360px;width:100%">${g}</svg>${b.cap?`<div class="lcap">${tx(b.cap)}</div>`:''}</div>`}
 const mN=v=>typeof v==='number'?fmtN(v):String(v).replace(/(^|\s)-(?=\d)/g,'$1−');
 const fmtN=v=>{const s=Math.abs(v)%1===0?String(Math.abs(v)):String(Math.abs(v));return(v<0?'−':'')+s};
-function eqFmt(fn,a,h,k){const X=h===0?'x':`x ${h>0?'−':'+'} ${fmtN(Math.abs(h))}`,P=h===0;let core={sq:P?'x²':`(${X})²`,sqrt:`√${P?'x':'('+X+')'}`,abs:`|${X}|`,cube:P?'x³':`(${X})³`,recip:`1/${P?'x':'('+X+')'}`,lin:X}[fn];
+const SUPC={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹',x:'ˣ','−':'⁻','+':'⁺','(':'⁽',')':'⁾','.':'·',' ':''},SUBC='₀₁₂₃₄₅₆₇₈₉';
+function eqFmt(fn,a,h,k,b,deg){const X=h===0?'x':`x ${h>0?'−':'+'} ${fmtN(Math.abs(h))}`,P=h===0;b=b??fnB(fn);
+  if(['sin','cos','exp','log'].includes(fn)){const A=a===1?'':a===-1?'−':fmtN(a);let core;
+    if(fn==='exp'){core=fmtN(b)+[...(P?'x':X)].map(c=>SUPC[c]??c).join('');if(A&&A!=='−')core='·'+core}
+    else if(fn==='log')core=`log${b===10?'':String(fmtN(b)).replace(/\d/g,d=>SUBC[d])}(${X})`;
+    else{const B=b===1?'':fmtN(b);core=`${fn}(${B}${B&&!P?'('+X+')':X}${deg?'°':''})`}
+    let s=`y = ${A}${core}`;if(k)s+=` ${k>0?'+':'−'} ${fmtN(Math.abs(k))}`;return s}
+  let core={sq:P?'x²':`(${X})²`,sqrt:`√${P?'x':'('+X+')'}`,abs:`|${X}|`,cube:P?'x³':`(${X})³`,recip:`1/${P?'x':'('+X+')'}`,lin:X}[fn];
   const A=a===1?'':a===-1?'−':fmtN(a)+(fn==='lin'&&P?'':'');let s=`y = ${A}${a!==1&&a!==-1&&fn==='lin'&&!P?'('+core+')':core}`;if(k)s+=` ${k>0?'+':'−'} ${fmtN(Math.abs(k))}`;return s}
 let MKN=0;
 const svT=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||13}" font-weight="${o.fw||600}" fill="${o.c||GN}" text-anchor="${o.a||'middle'}" style="direction:${o.ar?'rtl':'ltr'};unicode-bidi:plaintext">${esc(t)}</text>`;
@@ -3496,7 +3566,7 @@ function lPlot(b){const an=anOnce(b),C=b.c||[],gh=C.find(c=>c.dash);let mo=0;
 const gMap=(xr,yr)=>{const W=300,H=220,P=16;return[v=>P+(v-xr[0])*(W-2*P)/(xr[1]-xr[0]),v=>H-P-(v-yr[0])*(H-2*P)/(yr[1]-yr[0])]};
 function runMotion(root){
   root.querySelectorAll('path[data-mo]').forEach(p=>{const m=JSON.parse(p.getAttribute('data-mo'));p.removeAttribute('data-mo');const orig=p.getAttribute('d'),fr={a:1,b:1,h:0,k:0},to=m.to,[sx,sy]=gMap(m.x,m.y),[x0,x1]=m.x,[y0,y1]=m.y;
-    const dOf=q=>{let d='',pen=0;for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240,y=q.a*BASEF[m.fn](q.b*(x-q.h))+q.k;if(!isFinite(y)||y<y0-.5||y>y1+.5){pen=0;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1);pen=1}return d||'M0 0'};
+    const dOf=q=>{let d='',pen=0;for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240,y=fnAt(m.fn,q,x);if(!isFinite(y)||y<y0-.5||y>y1+.5){pen=0;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1);pen=1}return d||'M0 0'};
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     p.setAttribute('d',dOf(fr));const t0=performance.now()+450,D=1700;
     const step=now=>{if(!p.isConnected)return;let u=Math.min(1,Math.max(0,(now-t0)/D));const e=u<.5?2*u*u:1-(-2*u+2)**2/2,q={};for(const k in fr)q[k]=fr[k]+(to[k]-fr[k])*e;p.setAttribute('d',u<1?dOf(q):orig);if(u<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
@@ -3526,7 +3596,7 @@ function lMC(q,key,pick,o={}){const done=pick!=null,P=lPerm(q.o.length,key),pos=
 function lHelp(q,key,pick,lk){const need=pick!==q.a||(lk[key+':t']||[]).length;if(!need)return'';
   const A=(q.anim||[]).filter(r=>r&&r[0]);
   return(A.length>1?`<details class="lsteps"${pick!==q.a?' open':''}><summary>الحل خطوة خطوة</summary><ol>${A.map(r=>`<li><b>${tx(r[0])}</b>${r[1]?' · '+tx(r[1]):''}</li>`).join('')}</ol></details>`:'')
-   +(q.tw?`<div class="ltwin">${lMC(q.tw,key+':tw',lk[key+':tw'],{lbl:'سؤال توأم: الفكرة نفسها بأعداد أسهل، لتتأكد أنك فهمت'})}</div>`:'')}
+   +(q.tw?`<div class="ltwin">${lMC(q.tw,key+':tw',lk[key+':tw'],{lbl:'سؤال توأم: الفكرة نفسها بأعداد أخرى، لتتأكد أنك فهمت'})}</div>`:'')}
 /* أسئلة الدرس بمفاتيحها في حالة الطالب: لـ«خلاصتي» و«من أخطائك» */
 function lQs(l,li){const R=[];lBeatsOf(l).forEach((bt,bi)=>bt.b.forEach((b,j)=>{const k=`L${li}:${bi}:${j}`;
   if(b.k==='_check')R.push({q:l.check,key:`L${li}:c`});
@@ -3549,17 +3619,120 @@ function lTch(t){return`<details class="ltch"><summary>دليل المعلم ل�
   ${t.trap?`<dt>الفخ المتوقع</dt><dd>${tx(t.trap)}</dd>`:''}${t.exit?`<dt>سؤال الخروج</dt><dd>${tx(t.exit)}</dd>`:''}${t.next?`<dt>بعد الحصة</dt><dd>${tx(t.next)}</dd>`:''}</dl></details>`}
 let LMLK=null,LMD=null;
 function lTab(b){const hl=new Set((b.hl||[]).map(([r,c])=>r+':'+c));return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td class="${hl.has(ri+':'+ci)?'hl':''}">${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
-function slideState(b,v){v=v||{};const P=b.p||{},val=n=>v[n]!=null?v[n]:(P[n]?P[n][3]:n==='a'?1:0);return{a:val('a'),h:val('h'),k:val('k')}}
-function slideInner(b,key,lk){const v=slideState(b,lk[key]),tn=lk[key+':t']||0,T=b.tasks||[],cur=T[tn],gl=b.goal,gok=gl&&tn>=T.length&&['a','h','k'].every(n=>gl[n]==null||gl[n]===v[n]);
-  const c=[];if(b.ghost)c.push({fn:b.fn,col:'g',dash:1,w:1.6});if(gl&&tn>=T.length)c.push({fn:b.fn,a:gl.a??1,h:gl.h??0,k:gl.k??0,col:'g',dash:1,w:2.2});
-  const zero=v.a===0;if(!zero)c.push({fn:b.fn,a:v.a,h:v.h,k:v.k,col:'a'});
+function slideState(b,v){v=v||{};const P=b.p||{},val=n=>v[n]!=null?v[n]:(P[n]?P[n][3]:n==='a'?1:n==='b'?fnB(b.fn):0);return{a:val('a'),b:val('b'),h:val('h'),k:val('k')}}
+function slideInner(b,key,lk){const v=slideState(b,lk[key]),tn=lk[key+':t']||0,T=b.tasks||[],cur=T[tn],gl=b.goal,gok=gl&&tn>=T.length&&['a','b','h','k'].every(n=>gl[n]==null||gl[n]===v[n]);
+  const c=[];if(b.ghost)c.push({fn:b.fn,deg:b.deg,col:'g',dash:1,w:1.6});if(gl&&tn>=T.length)c.push({fn:b.fn,a:gl.a??1,b:gl.b??fnB(b.fn),h:gl.h??0,k:gl.k??0,deg:b.deg,col:'g',dash:1,w:2.2});
+  const zero=v.a===0;if(!zero)c.push({fn:b.fn,a:v.a,b:v.b,h:v.h,k:v.k,deg:b.deg,col:'a'});
   const vx=['sq','abs','sqrt','cube'].includes(b.fn)?[[v.h,v.k,'a']]:[];
-  return`<div class="leq" dir="ltr">${esc(eqFmt(b.fn,v.a,v.h,v.k))}</div>${lPlot({x:b.x,y:b.y,c,dt:zero?[]:vx,l:zero?[]:vx.map(([x,y])=>[x+0.25,y+0.45,`(${fmtN(x)}, ${fmtN(y)})`,'a'])})}
+  return`<div class="leq" dir="ltr">${esc(eqFmt(b.fn,v.a,v.h,v.k,v.b,b.deg))}</div>${lPlot({x:b.x,y:b.y,c,dt:zero?[]:vx,l:zero?[]:vx.map(([x,y])=>[x+0.25,y+0.45,`(${fmtN(x)}, ${fmtN(y)})`,'a'])})}
    ${zero?'<div class="tw n">a = 0 تجعل الدالة ثابتة، فليست تحويلًا للمنحنى.</div>':''}
    ${T.slice(0,tn).map(t=>`<div class="tw y"><b>✓</b> ${tx(t.say)}</div>`).join('')}${cur?`<div class="ltask">${tx(cur.do)}</div>`:''}
    ${gl&&tn>=T.length?(gok?`<div class="tw y"><b>✓</b> ${tx(gl.say)}</div>`:`<div class="ltask">التحدي: طابق المنحنى المتقطع.</div>`):''}`}
 function lSlide(b,key,lk){const v=slideState(b,lk[key]);return`<div class="lsl" data-slk="${key}"><div class="lslv">${slideInner(b,key,lk)}</div>
   ${Object.entries(b.p||{}).map(([n,[mn,mx,stp]])=>`<label class="lrg"><b dir="ltr">${n} = <span>${fmtN(v[n])}</span></b><input type="range" dir="ltr" min="${mn}" max="${mx}" step="${stp}" value="${v[n]}" data-sl="${key}" data-p="${n}"></label>`).join('')}</div>`}
+/* ---------- أنشطة اليد: «رتّب الخطوات» و«صِل بين الزوجين» و«اسحب النقطة» ----------
+   يُركَّب كل نشاط في عنصر (درس الموقع أو نافذة الكتاب). done(ok,n) تُستدعى مرة واحدة عند الإنجاز: ok ما أصابه من أول محاولة من n.
+   saved = ما حُفظ سابقًا، فيُعرض النشاط محلولًا ومعه «من جديد» */
+const GBLK={},GKT={order:'رتّب الخطوات',match:'صِل بين الزوجين',drag:'اسحب النقطة'};let LGSEC=null;
+const gRM=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gTone=ok=>{try{hsTone(ok)}catch(e){}};
+function gShuf(n){const a=[...Array(n).keys()];if(n<2)return a;for(let t=0;t<9;t++){for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.some((v,i)=>v!==i))return a}return a.reverse()}
+/* السحب بالإصبع أو الفأرة: يُنسخ العنصر ويتبع المؤشر، وما تحته من sel يُضاء، والإفلات فوقه يستدعي drop */
+function gDrag(src,sel,root,drop){src.addEventListener('pointerdown',e=>{if(e.button||src.disabled||src.classList.contains('gok'))return;const x0=e.clientX,y0=e.clientY,r=src.getBoundingClientRect();let g=null,over=null;
+  const mv=ev=>{if(!g){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<7)return;g=src.cloneNode(true);g.classList.add('gghost');g.removeAttribute('data-gp');g.style.cssText=`width:${r.width}px;left:${r.left}px;top:${r.top}px`;document.body.appendChild(g);src.classList.add('gfrom')}
+    ev.preventDefault();g.style.transform=`translate(${ev.clientX-x0}px,${ev.clientY-y0}px) rotate(-1.5deg)`;g.style.visibility='hidden';const u=document.elementFromPoint(ev.clientX,ev.clientY);g.style.visibility='';
+    const t=u&&u.closest(sel),ok=t&&t!==src&&root.contains(t)&&!t.disabled&&!t.classList.contains('gok')?t:null;if(over!==ok){over&&over.classList.remove('gov');over=ok;over&&over.classList.add('gov')}};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!g)return;g.remove();src.classList.remove('gfrom');over&&over.classList.remove('gov');
+    const sup=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',sup,{capture:true,once:true});setTimeout(()=>removeEventListener('click',sup,{capture:true}),60);if(over)drop(over)};
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
+const gAgain=`<button class="btn sec sm" data-gre>↻ أعِدها</button>`;
+function gMount(host,b,saved,done){host.classList.add('lgame');host.classList.remove('gwin');let once=done;const fin=(ok,n)=>{host.classList.add('gwin');gTone(true);if(once){const f=once;once=null;f(ok,n)}};
+  const re=()=>gMount(host,b,null,null);
+  if(b.k==='order')return gOrder(host,b,saved,fin,re);if(b.k==='match')return gMatch(host,b,saved,fin,re);if(b.k==='drag')return gPoint(host,b,saved,fin,re);if(b.k==='slide')return gSlide(host,b,saved,fin,re)}
+/* رتّب: الخطوات مخلوطة، يسحب الطالب خطوة فوق أخرى (أو يلمس خطوتين) فتتبادلان، ثم «تحقّق»: الصحيحة تُقفل خضراء، والخاطئة تهتز */
+function gOrder(host,b,saved,fin,re){const S=b.steps||[],N=S.length,lock=new Set(),miss=new Set();let A=saved?S.map((_,i)=>i):gShuf(N),sel=null,chk=0,msg='',bad=[],end=!!saved;
+  if(end){A.forEach((_,p)=>lock.add(p));if(saved.n)msg=`<div class="tw y"><b>رتّبتها.</b> في مكانها من أول محاولة: ${AD(saved.ok)} من ${AD(saved.n)}. ${b.why?tx(b.why):''}</div>`}
+  const draw=()=>{host.innerHTML=`<div class="gord">${b.q?`<div class="qtext">${tx(b.q)}</div>`:''}${end?'':'<p class="lsm">اسحب الخطوة إلى مكانها، أو المس خطوتين لتتبادلا، ثم اضغط «تحقّق».</p>'}
+    <ol class="gol">${A.map((s,p)=>{const L=lock.has(p);return`<li class="gst${L?' gok':''}${sel===p?' sel':''}${bad.includes(p)?' shk':''}" data-gp="${p}"${L?'':' tabindex="0" role="button" aria-label="الخطوة في الموضع '+(p+1)+'"'}><i>${L?'✓':AD(p+1)}</i><span>${tx(S[s])}</span>${L?'':'<em aria-hidden="true">⠿</em>'}</li>`}).join('')}</ol>
+    <div class="gmsg" aria-live="polite">${msg}</div><div class="gbar">${end?gAgain:`<button class="btn" data-gc>تحقّق</button>`}</div></div>`;wire()};
+  const swap=(p,q)=>{if(p===q||lock.has(p)||lock.has(q))return;[A[p],A[q]]=[A[q],A[p]];sel=null;bad=[];msg='';draw();[p,q].forEach(i=>{const e=host.querySelector(`[data-gp="${i}"]`);e&&e.classList.add('swp')})};
+  const check=()=>{chk++;bad=[];A.forEach((s,p)=>{if(lock.has(p))return;if(s===p)lock.add(p);else{bad.push(p);miss.add(s)}});sel=null;
+    if(!bad.length){end=true;const ok=N-miss.size;msg=`<div class="tw y"><b>${ok===N?'رتّبتها كلها من أول محاولة!':'رتّبتها كلها.'}</b> ${ok<N?`في مكانها من أول محاولة: ${AD(ok)} من ${AD(N)}. `:''}${b.why?tx(b.why):''}</div>`;draw();fin(ok,N);return}
+    gTone(false);const g=N-bad.length;msg=`<div class="tw n">${g?`${AD(g)} من ${AD(N)} في مكانها الصحيح، وأقفلناها. `:'لا خطوة في مكانها بعد. '}رتّب الخطوات التي تهتز، ثم تحقّق مرة أخرى.${chk>=2&&b.hint?' <b>تلميح:</b> '+tx(b.hint):chk>=2?' <b>تلميح:</b> اسأل نفسك: ما الذي يجب أن أعرفه قبل هذه الخطوة؟':''}</div>`;draw()};
+  const wire=()=>{const C=host.querySelector('[data-gc]');if(C)C.onclick=check;const R=host.querySelector('[data-gre]');if(R)R.onclick=re;
+    host.querySelectorAll('.gst:not(.gok)').forEach(li=>{const p=+li.dataset.gp,tap=()=>{if(sel==null){sel=p;bad=[];draw();const e=host.querySelector(`[data-gp="${p}"]`);e&&e.focus()}else if(sel===p){sel=null;draw()}else swap(sel,p)};
+      li.onclick=tap;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}};gDrag(li,'.gst',host,t=>swap(p,+t.dataset.gp))})};
+  draw()}
+/* صِل: العمود الأول بترتيبه والثاني مخلوط. المس عنصرًا ثم شريكه (أو اسحبه إليه): الزوج الصحيح يأخذ لونًا ورقمًا واحدًا، والخطأ يرتدّ */
+const GMC=['#1E7A55','#C0571F','#B7791F','#1B3A32','#2FA77A','#8A5A00'];
+function gMatch(host,b,saved,fin,re){const P=b.pairs||[],N=P.length,R=saved?P.map((_,i)=>i):gShuf(N),on={},miss=new Set();let sL=null,sR=null,msg='',bnc=null,ord=0;
+  if(saved){P.forEach((_,i)=>on[i]=++ord);if(saved.n)msg=`<div class="tw y"><b>وصلتها كلها.</b> من أول محاولة: ${AD(saved.ok)} من ${AD(saved.n)}. ${b.why?tx(b.why):''}</div>`}const end=()=>Object.keys(on).length===N;
+  const it=(i,side)=>{const m=on[i],sel=side==='l'?sL===i:sR===i,bb=bnc&&bnc[side==='l'?0:1]===i;return`<button class="gmi${m?' on':''}${sel?' sel':''}${bb?' bnc':''}" data-g${side}="${i}" ${m?`disabled style="--gc:${GMC[(m-1)%GMC.length]}"`:''}>${m?`<i>${AD(m)}</i>`:''}<span>${tx(P[i][side==='l'?0:1])}</span></button>`};
+  const draw=()=>{const E=end();host.innerHTML=`<div class="gmat">${b.q?`<div class="qtext">${tx(b.q)}</div>`:''}${E?'':'<p class="lsm">المس عنصرًا من العمود الأول ثم شريكه من الثاني، أو اسحبه إليه.</p>'}
+    <div class="gcols">${b.h?`<b class="gch">${tx(b.h[0]||'')}</b><b class="gch">${tx(b.h[1]||'')}</b>`:''}<div class="gcol">${P.map((_,i)=>it(i,'l')).join('')}</div><div class="gcol">${R.map(j=>it(j,'r')).join('')}</div></div>
+    <div class="gmsg" aria-live="polite">${msg}</div>${E?`<div class="gbar">${gAgain}</div>`:''}</div>`;bnc=null;wire()};
+  const tryP=(i,j)=>{sL=sR=null;if(i===j){on[i]=++ord;gTone(true);msg=`<div class="tw y"><b>صحيح.</b> ${tx(P[i][0])} ↔ ${tx(P[i][1])}${P[i][2]?'. '+tx(P[i][2]):''}</div>`;
+      if(end()){const ok=N-miss.size;msg=`<div class="tw y"><b>${ok===N?'وصلت الأزواج كلها من أول محاولة!':'وصلت الأزواج كلها.'}</b> ${ok<N?`من أول محاولة: ${AD(ok)} من ${AD(N)}. `:''}${b.why?tx(b.why):''}</div>`;draw();fin(ok,N);return}draw();return}
+    miss.add(i);gTone(false);bnc=[i,j];msg=`<div class="tw n">«${tx(P[i][0])}» و«${tx(P[j][1])}» ليسا زوجين. جرّب شريكًا آخر.</div>`;draw()};
+  const wire=()=>{const Rb=host.querySelector('[data-gre]');if(Rb)Rb.onclick=re;
+    host.querySelectorAll('[data-gl]:not([disabled])').forEach(x=>{const i=+x.dataset.gl;x.onclick=()=>{if(sR!=null)return tryP(i,sR);sL=sL===i?null:i;msg='';draw()};gDrag(x,'[data-gr]',host,t=>tryP(i,+t.dataset.gr))});
+    host.querySelectorAll('[data-gr]:not([disabled])').forEach(x=>{const j=+x.dataset.gr;x.onclick=()=>{if(sL!=null)return tryP(sL,j);sR=sR===j?null:j;msg='';draw()};gDrag(x,'[data-gl]',host,t=>tryP(+t.dataset.gl,j))})};
+  draw()}
+/* اسحب النقطة: على المستوى (plane) أو خط الأعداد (nl) أو دائرة الوحدة (circle). القراءة تتبع النقطة، والإفلات قرب الهدف نجاح، وبعد محاولتين تلميح، وبعد الثالثة دليل مرسوم */
+const gTrig=v=>{const a=Math.abs(v),s=v<-1e-9?'−':'';if(a<1e-9)return'0';if(Math.abs(a-1)<1e-9)return s+'1';if(Math.abs(a-.5)<1e-9)return s+'1/2';if(Math.abs(a-Math.SQRT1_2)<1e-9)return s+'√2/2';if(Math.abs(a-Math.sqrt(3)/2)<1e-9)return s+'√3/2';return s+a.toFixed(2)};
+function gPoint(host,b,saved,fin,re){const M=b.mode||'plane',st=b.step||(M==='circle'?5:.5),tol=b.tol!=null?b.tol:(M==='circle'?st/2+.01:st/2+.01),T=b.target;let miss=0,end=!!saved,p,msg='';
+  const snap=v=>Math.round(v/st)*st,r6=v=>Math.round(v*1e6)/1e6;
+  let W,H,toS,fromS,svg0;
+  if(M==='plane'){const xr=b.x||[-5,5],yr=b.y||[-5,5],[sx,sy]=gMap(xr,yr);W=300;H=220;toS=([x,y])=>[sx(x),sy(y)];
+    fromS=(X,Y)=>{const x=xr[0]+(X-16)*(xr[1]-xr[0])/(W-32),y=yr[0]+(H-16-Y)*(yr[1]-yr[0])/(H-32);return[r6(Math.min(xr[1],Math.max(xr[0],snap(x)))),r6(Math.min(yr[1],Math.max(yr[0],snap(y))))]};
+    svg0=gplot({x:xr,y:yr,tk:1,c:(b.c||[]).map(curveOf),l:(b.l||[]).map(([x,y,t,c,ar])=>[x,y,t,GCOL(c),ar]),ov:'<g class="gpov"></g>'});
+    p=b.at||[snap(xr[0]+(xr[1]-xr[0])*.2),snap(yr[0]+(yr[1]-yr[0])*.2)];if(Math.hypot(p[0]-T[0],p[1]-T[1])<=tol)p=[snap(xr[1]-(xr[1]-xr[0])*.2),snap(yr[1]-(yr[1]-yr[0])*.2)]}
+  else if(M==='nl'){const [r0,r1]=b.r||[-5,5],P=20;W=320;H=70;const sx=v=>P+(v-r0)*(W-2*P)/(r1-r0);toS=v=>[sx(v),34];fromS=X=>r6(Math.min(r1,Math.max(r0,snap(r0+(X-P)*(r1-r0)/(W-2*P)))));
+    const sp=r1-r0>20?2:1;let g=`<line x1="${P-10}" y1="34" x2="${W-P+10}" y2="34" stroke="#66706A" stroke-width="1.6"/>`;for(let v=Math.ceil(r0/sp)*sp;v<=r1;v+=sp)g+=`<line x1="${sx(v)}" y1="28" x2="${sx(v)}" y2="40" stroke="#66706A"/><text x="${sx(v)}" y="58" font-size="11" text-anchor="middle" fill="#5C6660">${v<0?'−'+(-v):v}</text>`;
+    svg0=`<svg class="phf" viewBox="0 0 ${W} ${H}" dir="ltr">${g}<g class="gpov"></g></svg>`;p=b.at!=null?b.at:snap(r0+(r1-r0)*.15);if(Math.abs(p-T)<=tol)p=snap(r1-(r1-r0)*.15)}
+  else{W=H=260;const C=130,R=100;toS=d=>[C+R*Math.cos(d*Math.PI/180),C-R*Math.sin(d*Math.PI/180)];fromS=(X,Y)=>{let d=Math.atan2(C-Y,X-C)*180/Math.PI;if(d<0)d+=360;d=snap(d);return d>=360?0:d};
+    let g=`<line x1="${C-R-12}" y1="${C}" x2="${C+R+12}" y2="${C}" stroke="#66706A" stroke-width="1.3"/><line x1="${C}" y1="${C-R-12}" x2="${C}" y2="${C+R+12}" stroke="#66706A" stroke-width="1.3"/><circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="${GN}" stroke-width="2"/>`;
+    for(let d=0;d<360;d+=30){const [x,y]=toS(d),[x2,y2]=[C+(R+6)*Math.cos(d*Math.PI/180),C-(R+6)*Math.sin(d*Math.PI/180)];g+=`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#9AA39D" stroke-width="1.2"/>`}
+    g+=[[C+R+14,C+4,'start','0°'],[C-6,C-R-6,'end','90°'],[C-R-14,C+4,'end','180°'],[C-6,C+R+14,'end','270°'],[C+R+3,C+14,'start','1'],[C+5,C-R-4,'start','1']].map(([x,y,a,t])=>`<text x="${x}" y="${y}" font-size="10.5" text-anchor="${a}" fill="#5C6660">${t}</text>`).join('');
+    svg0=`<svg class="phf" viewBox="-24 0 ${W+48} ${H}" dir="ltr">${g}<g class="gpov"></g></svg>`;p=b.at!=null?b.at:0;if(Math.abs(p-T)<=tol)p=180}
+  if(end)p=T;
+  const dist=v=>M==='plane'?Math.hypot(v[0]-T[0],v[1]-T[1]):M==='nl'?Math.abs(v-T):Math.min(Math.abs(v-T),360-Math.abs(v-T));
+  const read=v=>M==='plane'?`(x, y) = (${fmtN(v[0])}, ${fmtN(v[1])})`:M==='nl'?`x = ${fmtN(v)}`:`θ = ${v}°  ·  (cos θ, sin θ) = (${gTrig(Math.cos(v*Math.PI/180))}, ${gTrig(Math.sin(v*Math.PI/180))})`;
+  host.innerHTML=`<div class="gpt">${b.q?`<div class="qtext">${tx(b.q)}</div>`:''}<p class="lsm">${end?'':'اسحب النقطة بإصبعك أو بالفأرة، أو المس مكانها. وبالأسهم من لوحة المفاتيح.'}</p><div class="gpw">${svg0}</div><div class="gread" dir="ltr" aria-live="polite"></div><div class="gmsg" aria-live="polite"></div><div class="gbar"></div></div>`;
+  const svg=host.querySelector('.gpw svg'),ov=svg.querySelector('.gpov'),rd=host.querySelector('.gread'),mg=host.querySelector('.gmsg'),bar=host.querySelector('.gbar');svg.classList.add('gpsv');
+  const guide=()=>{if(miss<3||end)return'';const col='#B7791F';if(M==='plane'){const [X,Y]=toS(T);return`<line x1="${X}" y1="16" x2="${X}" y2="${H-16}" stroke="${col}" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="16" y1="${Y}" x2="${W-16}" y2="${Y}" stroke="${col}" stroke-width="1.6" stroke-dasharray="5 4"/>`}
+    if(M==='nl'){const [X]=toS(T);return`<line x1="${X}" y1="16" x2="${X}" y2="52" stroke="${col}" stroke-width="2" stroke-dasharray="4 3"/>`}const [X,Y]=toS(T);return`<line x1="130" y1="130" x2="${X}" y2="${Y}" stroke="${col}" stroke-width="2" stroke-dasharray="5 4"/>`};
+  const paint=()=>{const [X,Y]=toS(p);let g=guide();
+    if(M==='circle'){const big=p>180?1:0,[ax,ay]=[130+28*Math.cos(p*Math.PI/180),130-28*Math.sin(p*Math.PI/180)];g+=`<line x1="${X}" y1="${Y}" x2="${X}" y2="130" stroke="${GA}" stroke-width="1.4" stroke-dasharray="3 3"/><line x1="130" y1="130" x2="${X}" y2="130" stroke="${GA}" stroke-width="1.4" stroke-dasharray="3 3"/><line x1="130" y1="130" x2="${X}" y2="${Y}" stroke="${GN}" stroke-width="2.2"/>`+(p?`<path d="M158 130 A28 28 0 ${big} 0 ${ax} ${ay}" fill="none" stroke="${GA}" stroke-width="1.8"/>`:'')}
+    if(M==='plane')g+=`<line x1="${X}" y1="${Y}" x2="${X}" y2="${toS([0,Math.min(Math.max(0,(b.y||[-5,5])[0]),(b.y||[-5,5])[1])])[1]}" stroke="${GA}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>`;
+    g+=`<circle cx="${X}" cy="${Y}" r="20" fill="transparent" class="gph"/><circle cx="${X}" cy="${Y}" r="9" class="gpd${end?' ok':''}" tabindex="${end?-1:0}" role="slider" aria-label="النقطة" aria-valuetext="${esc(read(p))}"/>`+(end&&!gRM()?`<circle cx="${X}" cy="${Y}" r="9" class="gring"/>`:'');
+    ov.innerHTML=g;rd.textContent=read(p);const d=ov.querySelector('.gpd');if(d&&!end)d.onkeydown=key};
+  const win=()=>{end=true;p=T;paint();mg.innerHTML=`<div class="tw y"><b>${miss?'أصبت!':'أصبت من أول محاولة!'}</b> ${b.say?tx(b.say):''}</div>`;bar.innerHTML=gAgain;bar.querySelector('[data-gre]').onclick=re;fin(miss?0:1,1)};
+  const judge=()=>{if(end)return;if(dist(p)<=tol)return win();miss++;gTone(false);paint();
+    mg.innerHTML=`<div class="tw n">${miss===1?'ليست هنا بعد. انظر إلى القراءة تحت الرسم، وجرّب مرة أخرى.':miss===2?`<b>تلميح:</b> ${b.hint?tx(b.hint):M==='circle'?'الزاوية تُقاس من محور x الموجب عكس عقارب الساعة.':M==='nl'?'اقرأ الأعداد تحت الخط، وتذكّر أن السالب على اليسار.':'حرّك النقطة أفقيًا حتى تصل إلى x الصحيحة، ثم رأسيًا إلى y.'}`:`رسمنا لك دليلًا متقطّعًا: ضع النقطة عليه.${b.hint?' '+tx(b.hint):''}`}</div>`};
+  const at=e=>{const m=svg.getScreenCTM();if(!m)return null;const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(m.inverse());return M==='nl'?fromS(r.x):fromS(r.x,r.y)};
+  let drag=false,moved=false;
+  svg.addEventListener('pointerdown',e=>{if(end||e.button)return;e.preventDefault();drag=true;moved=false;try{svg.setPointerCapture(e.pointerId)}catch(_){}const v=at(e);if(v!=null){p=v;paint()}host.classList.add('gdr')});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const v=at(e);if(v!=null&&JSON.stringify(v)!==JSON.stringify(p)){p=v;moved=true;paint()}});
+  const up=()=>{if(!drag)return;drag=false;host.classList.remove('gdr');judge()};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',()=>{drag=false;host.classList.remove('gdr')});
+  const key=e=>{const k=e.key;let v=p;if(M==='plane'){const [x,y]=p,xr=b.x||[-5,5],yr=b.y||[-5,5],c=(a,r)=>Math.min(r[1],Math.max(r[0],r6(a)));if(k==='ArrowRight')v=[c(x+st,xr),y];else if(k==='ArrowLeft')v=[c(x-st,xr),y];else if(k==='ArrowUp')v=[x,c(y+st,yr)];else if(k==='ArrowDown')v=[x,c(y-st,yr)]}
+    else if(M==='nl'){const [r0,r1]=b.r||[-5,5];if(k==='ArrowRight'||k==='ArrowUp')v=Math.min(r1,r6(p+st));else if(k==='ArrowLeft'||k==='ArrowDown')v=Math.max(r0,r6(p-st))}
+    else{if(k==='ArrowLeft'||k==='ArrowUp')v=(p+st)%360;else if(k==='ArrowRight'||k==='ArrowDown')v=(p-st+360)%360}
+    if(k==='Enter'||k===' '){e.preventDefault();return judge()}if(v!==p){e.preventDefault();p=v;paint();const d=ov.querySelector('.gpd');d&&d.focus()}};
+  paint();if(end){mg.innerHTML=`<div class="tw y"><b>أصبت.</b> ${b.say?tx(b.say):''}</div>`;bar.innerHTML=gAgain;bar.querySelector('[data-gre]').onclick=re}}
+/* نافذة النشاط فوق صفحة الكتاب الرقمي */
+function gamePop(f,b,save1){const bd=bkPop(f,GKT[b.k]||(b.k==='slide'?'حرّك المؤشر':'جرّبها بيدك'),'<div></div><div class="gpend"></div>',{cls:'wide'});if(!bd)return;
+  gMount(bd.firstElementChild,b,null,(ok,n)=>{save1&&save1(ok,n);const e=bd.querySelector('.gpend');if(e){e.innerHTML=`<div class="bpq">أحسنت. جرّب أكثر إن شئت، أو عُد إلى الصفحة.<button class="btn sm" data-bpx>عُد إلى الصفحة</button></div>`;e.querySelector('[data-bpx]').onclick=()=>bkPopClose()}})}
+/* «حرّك المؤشر» داخل نافذة (نشاط على مثال محلول): نفس رسم الدرس ومؤشراته، والمهام بالترتيب */
+function gSlide(host,b,saved,fin,re){const lk={},k='gs';const draw=()=>{host.innerHTML=lSlide(b,k,lk)+((b.tasks||[]).length&&lDone(b,k,lk)?`<div class="gbar">${gAgain}</div>`:'');
+  const R=host.querySelector('[data-gre]');if(R)R.onclick=re;
+  host.querySelectorAll('[data-sl]').forEach(inp=>{inp.oninput=()=>{const v=lk[k]=Object.assign(slideState(b,lk[k]),{[inp.dataset.p]:+inp.value});inp.previousElementSibling.querySelector('span').textContent=fmtN(+inp.value);
+    const T=b.tasks||[],tn=lk[k+':t']||0,t=T[tn];host.querySelector('.lslv').innerHTML=slideInner(b,k,lk);if(t&&Object.entries(t.when).every(([n,x])=>v[n]===x)){lk[k+':t']=tn+1;gTone(true);host.querySelector('.lslv').innerHTML=slideInner(b,k,lk);if(lk[k+':t']>=T.length){fin(T.length,T.length);setTimeout(()=>{if(host.isConnected)draw()},900)}}}})};
+  if(saved)lk[k+':t']=(b.tasks||[]).length;draw()}
+/* نشاط مثال محلول (bk.wex[i].game): «رتّب» تأخذ خطوات المثال نفسه، والباقي يأخذ نص المثال سؤالًا إن لم يكن له q */
+function wexGame(w){const g=w&&w.game;if(!g||!GKT[g.k]&&g.k!=='slide')return null;
+  if(g.k==='order')return{k:'order',id:g.id,q:g.q||'رتّب خطوات حل هذا المثال: '+w.q,steps:g.steps||w.steps,why:g.why||(w.ans?'النتيجة: '+w.ans:''),hint:g.hint};
+  return Object.assign({q:w.q},g)}
 function lBlock(b,key,lk,lsn){switch(b.k){
   case'vid':return`<div class="vwrap" data-vk="${key}"><div class="vcap"><i>فيديو</i>شاهد شرح الدرس على السبورة، ثم انتقل إلى الأنشطة.</div><div class="vid"><video data-lv="${esc(b.id)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div></div>`;
   case'plot':return lPlot(b);
@@ -3581,6 +3754,7 @@ function lBlock(b,key,lk,lsn){switch(b.k){
      ${io&&io[1]==null?`<div class="tw n">${tx(io[2]||'')}</div>`:''}${tr.length<need?`<p class="lsm">اختر عددًا وأدخله في الآلة (${AD(tr.length)} من ${AD(need)}).</p>`:''}
      ${b.ask&&new Set(tr).size>=need?lMC(b.ask,key+':a',lk[key+':a']):''}</div>`}
   case'slide':return lSlide(b,key,lk);
+  case'order':case'match':case'drag':GBLK[key]=b;return`<div class="lgame" data-gk="${key}"></div>`;
   case'wex':{const n=lk[key+':n']||0,S=b.steps,nx=S[n],all=n>=S.length,askK=key+':s'+n;
     return`<div class="lex"><b>مثال</b><div class="qtext">${tx(b.q)}</div><ol class="lst">${S.slice(0,n).map(s=>`<li>${tx(s.x)}</li>`).join('')}</ol>
      ${all?`<div class="tw y"><b>النتيجة:</b> ${tx(b.ans)}</div>${(b.after||[]).map((x,j)=>lBlock(x,key+'f'+j,lk)).join('')}`
@@ -3608,6 +3782,7 @@ function lDone(b,key,lk){switch(b.k){
   case'pair':return!b.ask||lk[key]!=null;
   case'sort':{const pl=lk[key]||{};return b.items.every((_,n)=>pl[n]!=null)}
   case'err':return(lk[key]||[]).includes(b.bad);
+  case'order':case'match':case'drag':return lk[key]!=null;
   default:return true}}
 function lBeatsOf(l){if(l._B)return l._B;const B=(l.vid?[{n:'شاهد',b:[{k:'vid',id:l.vid}]}]:[]).concat(l.beats),last=B[B.length-1],hasT=l.beats.some(x=>x.b.some(y=>y.k==='take'));if(last&&last.n==='تحقّق'){const i=last.b.findIndex(y=>y.k==='take');const bb=last.b.slice();bb.splice(i<0?bb.length:i,0,{k:'_check'});B[B.length-1]={n:last.n,b:bb}}else B.push({n:'تحقّق',b:[{k:'_check'},...(l.take&&!hasT?[{k:'take',x:l.take}]:[])]});return l._B=B}
 function learnView(d,st){const L=d.learn,li=st.li;
@@ -3625,7 +3800,7 @@ function learnView(d,st){const L=d.learn,li=st.li;
   return lHead(l,li,L.length)+`<div class="ldots">${B.map((x,j)=>`<button class="${j===bi?'c':j<=lm?'d':''}" data-bd="${j}" title="${esc(x.n)}${j>lm?' · أنجز ما قبلها أولًا':''}" aria-label="${esc(x.n)}" ${j>lm?'disabled':''}></button>`).join('')}</div>
    <section class="card mt8 tu ln"><span class="lbl">${tx(beat.n)}</span>${html}${done&&act?`<div class="lyay">✓ ${praise(li*3+bi)}</div>`:''}</section>
    <div class="row mt12">${bi>0?`<button class="btn sec" data-bt="${bi-1}">‹ السابق</button>`:''}${bi<B.length-1?`<button class="btn" data-bt="${bi+1}" data-nn="${esc('التالي: '+B[bi+1].n)}" ${done?'':'disabled'}>${done?'التالي: '+tx(B[bi+1].n):B[bi].b.some(b=>b.k==='vid')?'شاهد الفيديو أولًا':'تفاعل مع النشاط أولًا'}</button>`:''}</div>`+(bi===B.length-1?lFoot(li,L.length,false,false,done):'')}
-const LACT=new Set(['vid','predict','recall','q','vline','fade','machine','slide','wex','pair','sort','err','_check']);
+const LACT=new Set(['vid','predict','recall','q','vline','fade','machine','slide','wex','pair','sort','err','order','match','drag','_check']);
 const PRAISE=['أحسنت! أنجزت هذه الخطوة.','ممتاز، فهمت الفكرة. واصل.','رائع، تقدّمت خطوة جديدة.','عمل جميل! أنت على الطريق الصحيح.','أحسنت، كل خطوة تقرّبك من الإتقان.','ممتاز! هذا هو التفكير الصحيح.'];
 const praise=n=>PRAISE[Math.abs(n)%PRAISE.length];
 function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?' · '+AD(l.min)+' دقائق':''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>${l.tch&&canTeach()?lTch(l.tch):''}`}
@@ -3661,6 +3836,8 @@ function learnWire(app,st,draw,d){
       const T=blk.tasks||[],tn=st.lk[k+':t']||0,t=T[tn];let adv=false;if(t&&Object.entries(t.when).every(([n,x])=>v[n]===x)){st.lk[k+':t']=tn+1;adv=true}
       const box=inp.closest('.lsl').querySelector('.lslv');box.innerHTML=slideInner(blk,k,st.lk);if(adv){sv();const nb=app.querySelector('[data-bt]:not(.sec)');if(nb&&lDone(blk,k,st.lk)){draw(true)}}};
     inp.onchange=()=>sv()});
+  app.querySelectorAll('[data-gk]').forEach(el=>{const k=el.dataset.gk,blk=GBLK[k];if(!blk)return;const sec=LGSEC;
+    gMount(el,blk,st.lk[k],(ok,n)=>{if(st.lk[k]!=null)return;st.lk[k]={ok,n};sv();if(sec)logAns(sec,(d.id+'.'+(blk.id||k)).slice(0,60),'tahsili',ok===n,ok);setTimeout(()=>{if(el.isConnected)draw(true)},1500)})});
   vlWire(app,st,draw,d);runMotion(app)}
 function findBlk(d,st,k){const m=k.match(/^L(\d+):(\d+):(\d+)/);const l=d.learn[+m[1]];return lBeatsOf(l)[+m[2]].b[+m[3]]}
 
@@ -4112,7 +4289,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       app.querySelectorAll('.tq .opt').forEach(b=>b.onclick=()=>{const [k,i]=b.closest('.tq').dataset.k.split(':');
         if(k==='bk'){const q=(d.bank||[]).find(x=>x.id===i),n=+b.dataset.n;st.lk['B:'+i]=n;if(q)logAns('t_'+a.id,d.id+'.bk.'+i,'tahsili',n===q.a,n);save();draw(true);return}st[k][i]=+b.dataset.n;const q=(d[k]||[])[i];if(q)logAns('t_'+a.id,d.id+'.'+k+'.'+i,'tahsili',+b.dataset.n===q.a,+b.dataset.n);save();draw(true)});
       app.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ls;st.lr[i]=(st.lr[i]||0)+1;save();draw(true)});
-      if(s===5)learnWire(app,st,draw,d);
+      if(s===5){LGSEC='t_'+a.id;learnWire(app,st,draw,d)}
       if(W){if($('#wtry'))$('#wtry').onclick=()=>go('tunit',{c:a.c,id:a.id,u:a.u,win:'t',li:a.li,b:0});
         app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;st.ld[i]=1;save();toast('أحسنت! أنهيت درس «'+d.learn[i].t+'»');wBack()})}
       app.querySelectorAll('[data-bl]').forEach(b=>b.onclick=()=>{st.bl=+b.dataset.bl;st.bp=0;save();draw(true)});
@@ -5171,7 +5348,7 @@ const fbPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;co
 /* صورة الكتاب: تُقص من الصفحة نفسها عند العرض، وعليها اسم القارئ */
 const NBIMG={};
 async function nbCrop(it){const key=[it.book,it.part,it.page,it.r.join(',')].join('/');if(key in NBIMG)return NBIMG[key];
-  const pr=(async()=>{if(!BOOKS.length)await loadBooks();const b=BOOKS.find(x=>x.id===it.book),p=b&&(b.parts||[]).find(x=>x.id===it.part);if(!p||!sb)return false;
+  const pr=(async()=>{if(!BOOKS.some(b=>(b.parts||[]).some(p=>p.pages)))await loadBooks();const b=BOOKS.find(x=>x.id===it.book),p=b&&(b.parts||[]).find(x=>x.id===it.part);if(!p||!sb)return false;
     const smp=it.page<=(p.sample||0);if(!smp&&!ownsBook(it.book))return false;
     const {data,error}=await sb.storage.from('books').createSignedUrl(`${it.book}/${it.part}/${smp?'s':'p'}/${String(it.page).padStart(3,'0')}.jpg`,60);if(error)return null;
     const r=await fetch(data.signedUrl);if(!r.ok)return null;const bm=await createImageBitmap(await r.blob());
