@@ -1016,7 +1016,7 @@ body.bwin #app{padding-top:0}
 .mxs .mxrow{color:#fff;border:0;box-shadow:none}.mxrow{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;opacity:.62;transition:opacity .4s,background .4s}
 .mxrow.cur{opacity:1;background:rgba(255,255,255,.07)}
 .mxn{width:24px;height:24px;border-radius:50%;background:#2f5a4c;color:#d8ebe2;font-size:13px;display:grid;place-items:center}.mxrow.cur .mxn{background:#FFC93C;color:#1B3A32}
-.mxe{font:600 clamp(17px,3.6vw,23px)/1.35 Plex,system-ui;white-space:nowrap;text-align:left}
+.mxe{font:600 clamp(17px,3.6vw,23px)/1.35 Plex,system-ui;white-space:nowrap;text-align:left}.mt.un{margin-left:.25em}.mxg{display:inline-block;unicode-bidi:isolate;margin:0 .2em}.mt.ar{margin:0 .28em;font-family:Tajawal,Plex,system-ui}
 .mxw{font-size:15px;line-height:1.6;color:#d8ebe2;transition:opacity .45s}.mxw bdi{color:#fff}
 .mxe .mt{display:inline-block;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,color .6s}
 .mxe .op,.mxchip .op{margin:0 .2em}.mxe .nw{color:#FFC93C}.mxe .bd{color:#ff8f7d;text-decoration:underline wavy #ff8f7d;text-underline-offset:5px}
@@ -2548,9 +2548,14 @@ function mvPlay(host,mv){const S=(mv&&mv.s)||[];if(!S.length)return;let i=-1,tm=
   show(0)}
 /* الحل يتحرك: خطوات q.anim = [[تعبير، جملة، مقطع يطير؟]]. الرموز المشتركة بين خطوتين تنزلق إلى مكانها الجديد،
    والجديدة تنزل (أو تطير من المقطع إلى مكانها، مثل (x + 1) تدخل مكان x)، والمحذوفة تتلاشى */
-const mxsTok=e=>String(e).match(/\d+(?:\.\d+)?|f⁻¹|⁻¹|[a-zA-Z]|[^\s]/g)||[];
+const mxsTok=e=>String(e).match(/\d+(?:\.\d+)?|f⁻¹|⁻¹|[a-zA-Z]|[؀-ۿـ]+(?:\s+[؀-ۿـ]+)*|[^\s]/g)||[];
 const MXOP=new Set(['=','+','−','×','÷','≥','≤','≠','<','>','→','⟹',',','±']);
-function mxsHTML(e){let prev='';return mxsTok(e).map(t=>{const op=MXOP.has(t)&&!(t==='−'&&(prev===''||prev==='('||MXOP.has(prev)));prev=t;return`<span class="mt${op?' op':''}">${esc(t)}</span>`}).join('')}
+function mxsHTML(e){let prev='';const T0=mxsTok(e),AR=MXAR.test(String(e));const H=T0.map((t,i)=>{/* في السطر العربي: وحدة بعد رقم (2 mol) تُفصل بمسافة */const un=AR&&/^[A-Za-z]$/.test(t)&&/^\d/.test(T0[i-1]||'')&&/^[A-Za-z]$/.test(T0[i+1]||'');const op=MXOP.has(t)&&!(t==='−'&&(prev===''||prev==='('||MXOP.has(prev)));prev=t;const ar=MXAR.test(t);return`<span class="mt${op?' op':''}${ar?' ar':''}${un?' un':''}"${ar?' dir="rtl"':''}>${esc(t)}</span>`});
+  /* السطر العربي: يبقى الحساب فيه (أرقام وحروف لاتينية ورموز) مجموعة واحدة تُقرأ من اليسار، مثل «المتفاعلات: 1 + 1 = 2 mol» */
+  if(mxsDir(e)!=='rtl')return H.join('');const T=mxsTok(e);let o='',g=[];const fl=()=>{if(g.length){o+=`<span class="mxg" dir="ltr">${g.join('')}</span>`;g=[]}};
+  T.forEach((t,i)=>{if(MXAR.test(t)||(!g.length&&!/[0-9A-Za-z(√−]/.test(t))){fl();o+=H[i]}else g.push(H[i])});fl();return o}
+/* الكلمات العربية في خطوات الحل كلمة واحدة متصلة الحروف، والسطر الذي يبدأ بالعربية يُقرأ من اليمين */
+const MXAR=/[؀-ۿ]/,mxsDir=e=>{const m=String(e).match(/[A-Za-z؀-ۿ]/);return m&&MXAR.test(m[0])?'rtl':'ltr'};
 function mxsLCS(a,b){const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
   const M=new Array(m).fill(-1);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){M[j]=i;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return M}
@@ -2559,7 +2564,7 @@ function mxsInit(){document.querySelectorAll('.mxs:not(.on)').forEach(el=>{el.cl
   el.innerHTML=`<div class="mxst"><div class="mxchip" dir="ltr"></div><div class="mxls" role="list"></div></div>
     <div class="mxc"><button class="mxp" aria-label="إيقاف">⏸</button><span class="mxd">${A.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</span><button class="mxrp" aria-label="من البداية">↻</button></div>`;
   const ls=el.querySelector('.mxls'),chip=el.querySelector('.mxchip'),pb=el.querySelector('.mxp');let k=-1,tm=null,run=true;
-  const row=n=>{const [e,sy,,fl]=A[n],li=document.createElement('div');li.setAttribute('role','listitem');li.className='mxrow'+(fl==='x'?' bad':fl==='ok'?' good':'');li.innerHTML=`<span class="mxn">${fl==='x'?'✗':fl==='ok'?'✓':AD(n+1)}</span><span class="mxw">${tx(sy||'')}</span><span class="mxe" dir="ltr">${mxsHTML(e)}</span>`;return li};
+  const row=n=>{const [e,sy,,fl]=A[n],li=document.createElement('div');li.setAttribute('role','listitem');li.className='mxrow'+(fl==='x'?' bad':fl==='ok'?' good':'');li.innerHTML=`<span class="mxn">${fl==='x'?'✗':fl==='ok'?'✓':AD(n+1)}</span><span class="mxw">${tx(sy||'')}</span><span class="mxe" dir="${mxsDir(e)}">${mxsHTML(e)}</span>`;return li};
   const mark=n=>{[...ls.children].forEach((r,j)=>r.classList.toggle('cur',j===n));el.querySelectorAll('.mxd i').forEach((d,j)=>d.className=j<n?'d':j===n?'c':'')};
   const show=(n,anim=true)=>{const mv=A[n][2],prev=ls.lastElementChild,pS=prev?[...prev.querySelectorAll('.mxe .mt')]:[],pR=pS.map(x=>x.getBoundingClientRect());
     const go=()=>{const li=row(n);ls.appendChild(li);mark(n);const BAD=A[n][3]==='x',NC='nw',nw=[...li.querySelectorAll('.mxe .mt')],M=mxsLCS(pS.map(x=>x.textContent),nw.map(x=>x.textContent)),cr=chip.getBoundingClientRect(),fromChip=chip.classList.contains('in');
