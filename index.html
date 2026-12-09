@@ -1588,7 +1588,7 @@ const QROUTES=['dash','plan','setup','learn','unit','strat','strats','train']; /
 const GOF={profile:'profile',texam:'courses',admin:'admin',home:'home',courses:'courses',course:'courses',quant:'courses',tsubj:'courses',tunit:'courses',tplan:'courses',tdrill:'courses',pickDiag:'courses',diagIntro:'courses',board:'board',growth:'board',retest:'board',howto:'howto',pricing:'pricing',checkout:'pricing',store:'store',notebook:'notebook',teach:'teach'};
 QROUTES.concat(['lesson','practice']).forEach(r=>GOF[r]='courses');
 function renderGnav(r){const g=$('#gnav');if(!g)return;
-  const L=UI_BOOK&&!(IS_ADMIN&&!isPrev())?(S.user?[['home','book','مكتبتي'],['courses','train','التدريب'],['notebook','nb','دفاتري'],['profile','user','حسابي']]:[['home','book','الكتب']]):IS_ADMIN?(isPrev()?[['home','home','الرئيسية'],['courses','book','البرامج'],['store','bag','المتجر']]:[['admin','chart','لوحة المالك'],['home','home','الواجهة']]):S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['notebook','nb','دفاتري'],['board','board','لوحتي'],['store','bag','المتجر']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات'],['store','bag','المتجر']];
+  const L=UI_BOOK&&!(IS_ADMIN&&!isPrev())?(S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['notebook','nb','دفاتري'],['profile','user','حسابي']]:[['home','book','الكتب']]):IS_ADMIN?(isPrev()?[['home','home','الرئيسية'],['courses','book','البرامج'],['store','bag','المتجر']]:[['admin','chart','لوحة المالك'],['home','home','الواجهة']]):S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['notebook','nb','دفاتري'],['board','board','لوحتي'],['store','bag','المتجر']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات'],['store','bag','المتجر']];
   if(S.user&&TCH.prof&&!(IS_ADMIN&&!isPrev()))L.splice(Math.max(1,L.length-1),0,['teach','users','فصولي']);
   g.classList.toggle('gv',!S.user);
   g.innerHTML=L.map(([x,i,t])=>`<button data-go="${x}"${GOF[r]===x?' class="on" aria-current="page"':''}>${IC[i]}<span>${t}</span></button>`).join('')}
@@ -2074,6 +2074,20 @@ const NH_HTML=`<section class="hero">
   </div>
  </div>
 </section>`;
+/* الدورة تدخل «دوراتي» بالاشتراك فقط (قرار ٩ ديسمبر)؛ المشترك يرى في كتابه بالرئيسية زرًا يفتحها بدل «اشترك» */
+function nhEnroll(){const R=app.querySelector('.nh');if(!R)return;
+  R.querySelectorAll('.bk .row').forEach(row=>{const o=row.querySelector('[data-act^="open:"]');if(!o)return;const c=o.dataset.act.split(':')[1],C=COURSES.find(x=>x.id===c);if(!C||!ownsBook(c))return;const b=document.createElement('button');b.className='btn gold sm';b.style.cssText='flex:1 0 100%;white-space:nowrap';b.textContent='✓ مشترك · افتحها في دوراتي ←';b.onclick=e=>{e.preventDefault();e.stopPropagation();go('courses')};row.prepend(b);const sub=row.querySelector('a[href="#nh-plans"]');if(sub)sub.remove()})}
+function bmBind(){app.querySelectorAll('[data-hb]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.hb);if(!b)return;const r=bkResume(b);r?openBook(b.id,r.p.id,r.r.l):openBook(b.id,(b.parts[0]||{}).id)});
+  app.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>{const b=BOOKS.find(k=>k.id===x.dataset.rd),p=b&&b.parts.find(k=>k.id===x.dataset.pt),r=b&&p&&bkProg(b,p);openBook(x.dataset.rd,x.dataset.pt,r&&r.l>1?r.l:undefined)});
+  app.querySelectorAll('[data-buy]').forEach(x=>x.onclick=()=>buyBook(x.dataset.buy))}
+/* «دوراتي»: الدورات التي سجّلها الطالب فقط، كتاب كل دورة ثم دروسها وتدريبها */
+function myBookCourses(){const draw=()=>{const B=BOOKS.filter(b=>ownsBook(b.id));B.forEach(b=>{const C=COURSES.find(x=>x.id===b.id);if(C&&!IS_ADMIN)C.secs.filter(x=>x.live||x.tah).forEach(x=>enroll(C.id+'.'+x.id))});const M=B.length?myCoursesHTML(m=>ownsBook(m.k.split('.')[0])):'';
+  app.innerHTML=`<section class="bm-sec" style="border:0;padding-top:20px"><h1 style="font-size:30px;color:var(--navy)">دوراتي</h1><p class="muted">أهلًا ${esc(S.user.name||'')}. هنا الدورات التي اشتركت فيها: كتاب كل دورة، ودروسها وتدريبها واختباراتها.</p></section>
+   ${B.length?`<section class="bm-books">${B.map(b=>bmBook(b,true)).join('')}</section>`:''}
+   ${M?`<h3 class="mt16 mb8">الدروس والتدريب</h3>${M}`:`<p class="muted mb8">لم تشترك في دورة بعد. اختر دورتك من الرئيسية واشترك فيها، فتظهر هنا مع كتابها. وقبل ذلك تستطيع أن تتصفّح العينة من الرئيسية.</p>`}
+   <button class="btn sec mt16" data-go="pricing">الاشتراك والباقات</button>`;
+  bookCovers();bmBind();bindMy()};
+  draw();loadBooks().then(()=>{if(route==='courses')draw()})}
 function bookHome(){const me=!!S.user;if(!me){nhHome();uiBadge();return}
   const draw=()=>{app.innerHTML=me?`<section class="bm-sec" style="border:0;padding-top:20px"><h1 style="font-size:30px;color:var(--navy)">مكتبتي</h1><p class="muted">أهلًا ${esc(S.user.name||'')}. افتح كتابك وتابع من حيث توقفت؛ وكل شرح وتجربة واختبار تصل إليه من صفحاته.</p></section>
      <section class="bm-books">${BOOKS.map(b=>bmBook(b,true)).join('')}</section>
@@ -2100,7 +2114,8 @@ function bookHome(){const me=!!S.user;if(!me){nhHome();uiBadge();return}
     if(me&&!$('#pdfov')){let f=0;try{f=sessionStorage.getItem('muin_auto');sessionStorage.setItem('muin_auto','1')}catch(e){}
       const b=!f&&BOOKS.find(x=>bkResume(x)&&ownsBook(x.id));if(b){const r=bkResume(b);openBook(b.id,r.p.id,r.r.l)}}})}
 function home(){ // الصفحة الرئيسية للموقع، للزائر وللطالب المسجّل
-  if(UI_BOOK)return bookHome();
+  /* قرار ٩ ديسمبر: الرئيسية للجميع، والطالب المسجّل يضيف منها دوراته فتظهر في «دوراتي» */
+  if(UI_BOOK){nhHome();if(S.user)nhEnroll();uiBadge();return}
     const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
    <div class="bh-say">
@@ -3101,12 +3116,13 @@ function unlock(a){const {u,i}=a;const L=U[u].ls[i];const n=TRIAL_N-TRIAL_LEFT+1
       if(!data||!data.ok)return go('pricing',{why:'trial'});
       await reloadBank();go('lesson',a)}
     catch(err){b.disabled=false;toast('تعذّر فتح الدرس. تحقق من اتصالك ثم حاول مرة أخرى.')}}}
-function myCoursesHTML(){const M=myCourses();if(!M.length)return'';
+function myCoursesHTML(f){const M=myCourses().filter(f||(()=>true));if(!M.length)return'';
   return`<div class="mycs">${M.map(m=>{const live=m.X.live||m.X.tah;const tah=!m.X.live&&m.X.tah;const st=m.X.id==='verbal'?ROOT.v:ROOT;const p=st.mpct||0;
     return`<button class="myc ${live?'lv':''}" style="--cc:${m.C.c}" data-mc="${m.k}"><span class="ci">${IC[m.C.ic]}</span><div><b>${m.C.t} · ${m.X.t}</b><span>${tah?'متاح · افتح دروسك وتمارينك':live?(st.diag&&st.diag.done?'إتقانك '+AD(p)+'٪':'لم تبدأ التشخيص'):'قريبًا · سنبلغك عند الإطلاق'}</span>${!tah&&live&&st.diag&&st.diag.done?`<i class="pg"><i style="width:${p}%"></i></i>`:''}</div><em>${live?'افتح ←':'في الانتظار'}</em></button>`}).join('')}</div>`}
 function bindMy(){app.querySelectorAll('[data-mc]').forEach(b=>b.onclick=()=>{const [c,x]=b.dataset.mc.split('.');const C=COURSES.find(y=>y.id===c);const X=C.secs.find(y=>y.id===x);X.live?startSection(C,X):X.tah?go('tsubj',{c,id:X.tah.id}):go('course',{id:c})})}
 function courses(){if(!S.user&&!IS_ADMIN)return go('home');
   if(isPrev()){app.innerHTML=`<h2 class="mb8">البرامج</h2><p class="muted mb12">كل البرامج والأقسام مفتوحة لك في المعاينة، دون تسجيل ولا تشخيص.</p><div class="grid3">${COURSES.map(courseCard).join('')}</div>`;bindCourses();return}
+  if(UI_BOOK&&S.user)return myBookCourses();
   app.innerHTML=`<h2 class="mb8">دوراتي</h2>${myCoursesHTML()||'<p class="muted mb8">لم تسجّل في أي دورة بعد.</p>'}
   <h3 class="mt16 mb8">أضف دورة</h3><div class="grid3">${COURSES.map(courseCard).join('')}</div>`;bindCourses();bindMy()}
 function course(a){const c=COURSES.find(x=>x.id===a.id)||COURSES[0];
