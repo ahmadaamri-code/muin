@@ -1217,6 +1217,7 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .cfic{display:inline-grid;place-items:center;min-width:72px;height:48px;padding:0 8px;border-radius:10px;background:#E8F3EE;color:#1B3A32;font-weight:700;font-size:13px}
 .cfimg{flex-basis:100%;max-width:100%;max-height:300px;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#fff}
 .cfst{min-height:1.3em;color:var(--soft);font-size:14px;margin:4px 0}.nbk-k.k-tfile{background:#E5EEF9;color:#1F4E8C}
+.tch [hidden]{display:none!important}.tch-wait{border-color:#E8C77A;background:#FFF8E6}.tch-wait b{color:#8A5A00}
 </style>
 </head>
 <body>
@@ -1574,7 +1575,7 @@ const IC={bag:sv('<path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 
  out:sv('<path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 17l-5-5 5-5M5 12h11"/>'),gear:sv('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12a7 7 0 00.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>'),
  x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),nb:sv('<path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6z"/><path d="M9 3v18M4 7h4M4 12h4M4 17h4M12 8h4M12 12h4"/>'),check:sv('<path d="M5 12l5 5 9-10"/>'),users:sv('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>')};
 function closeMenu(){const m=$('#umenu');if(m)m.classList.remove('open')}
-function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}setPrev(false);UID=null;IS_ADMIN=false;cfStop();TCH={ok:false,on:false,prof:null,classes:[],teachers:[],feed:[],inbox:[],sols:[],files:[],cf:false};resetBanks();resetState();try{localStorage.removeItem(KEY)}catch(e){}go('home')})()}
+function logout(){(async()=>{try{if(sb)await sb.auth.signOut()}catch(e){}setPrev(false);UID=null;IS_ADMIN=false;cfStop();TCH={ok:false,on:false,prof:null,classes:[],teachers:[],feed:[],inbox:[],sols:[],files:[],cf:false,appr:true,blk:false,sname:'',codes:{},sch:null};resetBanks();resetState();try{localStorage.removeItem(KEY)}catch(e){}go('home')})()}
 function renderPrev(r){let b=$('#prevbar');if(!isPrev()||r==='admin'){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='prevbar';$('.top').after(b)}
   b.innerHTML=`<div class="wrap">${IC.eye}<span><b>وضع المعاينة:</b> المنصة كما يراها الطالب، وكل المحتوى مفتوح لك. نشاطك هنا لا يُحسب في الإحصاءات.</span><button id="prevx">ارجع إلى لوحة المالك</button></div>`;
@@ -1595,7 +1596,7 @@ const GOF={profile:'profile',texam:'courses',admin:'admin',home:'home',courses:'
 QROUTES.concat(['lesson','practice']).forEach(r=>GOF[r]='courses');
 function renderGnav(r){const g=$('#gnav');if(!g)return;
   const L=UI_BOOK&&!(IS_ADMIN&&!isPrev())?(S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['notebook','nb','دفاتري'],['profile','user','حسابي']]:[['home','book','الكتب']]):IS_ADMIN?(isPrev()?[['home','home','الرئيسية'],['courses','book','البرامج'],['store','bag','المتجر']]:[['admin','chart','لوحة المالك'],['home','home','الواجهة']]):S.user?[['home','home','الرئيسية'],['courses','book','دوراتي'],['notebook','nb','دفاتري'],['board','board','لوحتي'],['store','bag','المتجر']]:[['home','home','الرئيسية'],['howto','learn','كيف يعمل'],['pricing','star','الباقات'],['store','bag','المتجر']];
-  if(S.user&&TCH.prof&&!(IS_ADMIN&&!isPrev()))L.splice(Math.max(1,L.length-1),0,['teach','users','فصولي']);
+  if(S.user&&(TCH.prof||TCH.sch)&&!(IS_ADMIN&&!isPrev()))L.splice(Math.max(1,L.length-1),0,['teach','users',TCH.prof?'فصولي':'مدرستي']);
   g.classList.toggle('gv',!S.user);
   g.innerHTML=L.map(([x,i,t])=>`<button data-go="${x}"${GOF[r]===x?' class="on" aria-current="page"':''}>${IC[i]}<span>${t}</span></button>`).join('')}
 function secLabel(){return`<span class="ci">${IC.bolt}</span><span>القدرات العامة</span><div class="ssw" role="group" aria-label="القسم">${['q','v'].map(k=>`<button data-sec="${k}"${SEC===k?' class="on"':''}>${SECS[k].name}</button>`).join('')}</div>`}
@@ -2246,10 +2247,11 @@ let BOOKS=[{id:'tahsili',title:'كتاب التحصيلي',subtitle:'الريا�
   parts:[{id:'math',t:'الرياضيات'},{id:'phys',t:'الفيزياء'},{id:'chem',t:'الكيمياء'},{id:'bio',t:'الأحياء'}]},
  {id:'qudurat',title:'قدرات بعمق',subtitle:'القسمان الكمي واللفظي في كتابين: افهم «لماذا» قبل «كيف»، واستراتيجيات الحل، وتسع وحدات في كل قسم، واختبارات تجريبية بحلول مشروحة.',price_halalas:3500,print_soon:true,
   parts:[{id:'quant',t:'القسم الكمي'},{id:'verbal',t:'القسم اللفظي'}]}];
-let OWNED={};
+let OWNED={},SCHBK={};
 async function loadBooks(){if(!sb)return;try{let data=null;for(let t=0;t<3&&!(data&&data.length);t++){if(t)await new Promise(r=>setTimeout(r,800*t));const q=await sb.from('books').select('*').eq('active',true).order('sort');data=q.data}
     if(data&&data.length){const old=Object.fromEntries(BOOKS.map(b=>[b.id,b]));BOOKS=data.map(b=>({...b,parts:b.parts&&b.parts.length?b.parts:((old[b.id]||{}).parts||[])}))}}catch(e){}
-  if(UID){try{const {data}=await sb.from('book_owners').select('book_id');OWNED=Object.fromEntries((data||[]).map(r=>[r.book_id,true]))}catch(e){}}}
+  if(UID){try{const {data}=await sb.from('book_owners').select('book_id');OWNED=Object.fromEntries((data||[]).map(r=>[r.book_id,true]))}catch(e){}
+    try{const {data,error}=await sb.rpc('my_school_books');SCHBK=error?{}:Object.fromEntries((data||[]).map(r=>[r.book_id,{school:r.school_name,shared:!!r.shared_devices}]))}catch(e){SCHBK={}}}}
 const ownsBook=id=>IS_ADMIN||!!OWNED[id];
 function bookCover(b){const P=b.parts||[];return`<div class="bkc" data-cov="${esc(b.id)}" aria-hidden="true"><span class="bkk">مُعين</span><b>${esc(b.title)}</b><span class="bks">${P.map(p=>esc(p.t)).join(' · ')}</span><i></i></div>`}
 /* الغلاف الحقيقي: الصفحة الأولى من عينة الجزء الأول (يقرؤها كل زائر) */
@@ -2752,7 +2754,7 @@ async function bkInline(pgEl,part,U,k,li,bt){if(!pgEl)return;const key=[U,k,li,b
 async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.parts||[]).some(p=>p.pages)){await loadBooks();b=BOOKS.find(x=>x.id===id)}if(!b)return;bkBack();const P=b.parts||[];let pi=Math.max(0,P.findIndex(p=>p.id===part));
   closePdf();let own=ownsBook(id),dev=null;
   /* صاحب الكتاب يقرؤه على جهازين؛ من جهاز ثالث يرى العينة ومعها طريقة استبدال جهاز */
-  if(own&&sb&&UID&&!IS_ADMIN){dev=await bookDevice();if(!dev.ok)own=false}
+  if(own&&sb&&UID&&!IS_ADMIN&&!(SCHBK[id]&&SCHBK[id].shared)){dev=await bookDevice();if(!dev.ok)own=false}
   if(!own)trackBook(id,'open');
   const mark=own&&sb&&UID?await pdfMark():'عينة · مُعين';
   const ov=document.createElement('div');ov.className='pdfov rdr';ov.id='pdfov';
@@ -4509,7 +4511,7 @@ function profile(){if(!S.user)return go('home');
     <label class="lbl" for="pn">الاسم المستعار</label><div class="field"><input id="pn" maxlength="30" value="${esc(S.user.name)}"></div><button class="btn sec" id="psn">احفظ الاسم</button>
     ${dg!=null?`<p class="muted mt12">نتيجة التشخيص: ${AD(dg)} من ${AD(DIAG_N)} · موعد الاختبار: ${S.exam?AD(S.exam.split('-').reverse().join('/')):'—'} <button class="chip" data-go="setup">تغيير</button></p>`:''}</section>
   ${sb&&UID?`<section class="card"><h3 class="mb8">كلمة المرور</h3><label class="lbl" for="pp">كلمة مرور جديدة</label><div class="field"><input id="pp" type="password" dir="ltr" autocomplete="new-password" placeholder="٦ أحرف على الأقل"></div><button class="btn sec" id="psp">غيّر كلمة المرور</button></section>`:''}
-  ${sb&&UID?`<section class="card"><h3 class="mb8">${TCH.prof?'فصولي':'هل أنت معلم؟'}</h3><p class="muted mb8">${TCH.prof?'فصولك وطلابك والحلول التي أرسلوها إليك.':'أنشئ فصلًا برمز تعطيه لطلابك، وأرسل إليهم حلولك على السبورة، واستقبل حلولهم.'}</p><button class="btn sec" data-go="teach">${TCH.prof?'افتح فصولي':'سجّلني معلمًا'}</button></section>`:''}
+  ${sb&&UID?`<section class="card"><h3 class="mb8">${TCH.prof?'فصولي':'هل أنت معلم؟'}</h3><p class="muted mb8">${TCH.prof?'فصولك وطلابك والحلول التي أرسلوها إليك.':'أنشئ فصلًا برمز تعطيه لطلابك، وأرسل إليهم حلولك على السبورة، واستقبل حلولهم.'}</p><button class="btn sec" data-go="teach">${TCH.prof?'افتح فصولي':TCH.sch?'افتح مدرستي':'سجّلني معلمًا أو مدرستي'}</button></section>`:''}
   <section class="card"><h3 class="mb8">حسابي</h3><div class="sc"><button id="pout">${IC.out}تسجيل الخروج</button><button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button><button id="pdel" class="dang">${IC.trash}احذف حسابي</button></div></section></div>`;
   if(sb&&UID)sb.auth.getUser().then(({data})=>{const e=$('#pem');if(e&&data&&data.user)e.textContent=data.user.email}).catch(()=>{});
   $('#psn').onclick=async()=>{const n=$('#pn').value.trim();if(n.length<2)return toast('الاسم المستعار حرفان على الأقل');S.user.name=n;save();
@@ -5233,7 +5235,7 @@ async function admCoupons(){const x=$('#cpx');if(!x)return;
 
 /* ---------- لوحة المالك: مرتبة كما الموقع (البرنامج ثم القسم). الأرقام مجمّعة من دوال admin_* في الخادم، ولا تفتح بيانات طالب بعينه ---------- */
 let admTab='st',admSub='perf',admTSec='math',admOther='step';
-const ADM_TABS=[['st','نظرة عامة'],['pg','البرامج'],['stu','الطلاب'],['c','المبيعات والتسويق'],['n','الإعلانات'],['s','الإعدادات']];
+const ADM_TABS=[['st','نظرة عامة'],['pg','البرامج'],['stu','الطلاب'],['tch','المدارس والمعلمون'],['c','المبيعات والتسويق'],['n','الإعلانات'],['s','الإعدادات']];
 const TSEC=['math','phys','chem','bio'];
 const admPc=(a,b)=>b?AD(Math.round(a/b*100))+'٪':'—';
 const admKpi=(k,v,sub,hi)=>`<div class="kpi"${hi?' style="border:2px solid var(--acc)"':''}><div class="k">${k}</div><div class="v">${v}</div><div class="k">${sub}</div></div>`;
@@ -5353,6 +5355,27 @@ async function admRefs(){const o=await sb.rpc('admin_overview');if(!$('#mkx')||a
   const refs=((o.data&&o.data.refs)||[]).filter(r=>r.clicks||r.signups||r.paid);
   $('#mkx').outerHTML=refs.length?`<div class="otw" id="mkx"><table class="otb"><thead><tr><th>الكود</th><th>صاحبه</th><th>زيارات ٣٠ يومًا</th><th>سجّلوا</th><th>دفعوا</th><th>التحويل</th></tr></thead><tbody>${refs.map(r=>`<tr><td><bdi dir="ltr">${esc(r.code)}</bdi></td><td>${esc(r.owner||'—')}</td><td>${AD(r.clicks)}</td><td>${AD(r.signups)}</td><td>${AD(r.paid)}</td><td>${admPc(r.paid,r.signups)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted" id="mkx">لا زيارات ولا تسجيلات من روابط المسوّقين بعد. انسخ رابط أي كود من القائمة أدناه.</p>'}
 
+/* لوحة المالك: المدارس والمعلمون */
+async function admTeachers(){const x=$('#tchx');if(!x)return;const [sc,tc,ac]=await Promise.all([sb.rpc('admin_schools'),sb.rpc('admin_teachers'),sb.rpc('activity_list',{p_school:null,p_limit:100})]);if(!$('#tchx')||admTab!=='tch')return;
+  if(sc.error||tc.error){x.innerHTML='<p class="muted">المدارس والمعلمون لم تُفعَّل بعد في الخادم. شغّل ملف supabase-class-files.sql في Supabase.</p>';return}
+  const S=sc.data||[],T=tc.data||[];
+  const sst=r=>r.approved?'مفعّلة':r.decided_at?'<span class="tch-p">موقوفة</span>':'<span class="tch-p">تنتظر موافقتك</span>';
+  const tst=t=>t.decision===false?'<span class="tch-p">أوقفته أنت</span>':t.school?(t.school_active?'مع مدرسته':'<span class="tch-p">أوقفته مدرسته</span>'):t.decision?'مستقل، وافقت عليه':'<span class="tch-p">مستقل، ينتظر موافقتك</span>';
+  const tbt=t=>t.decision===false?`<button class="btn sec" data-tset="${t.user_id}" data-v="">ألغِ الإيقاف</button>`:(!t.school&&!t.decision)?`<button class="btn" data-tset="${t.user_id}" data-v="1">وافق</button>`:`<button class="btn sec nbk-red" data-tset="${t.user_id}" data-v="0">أوقف</button>`;
+  x.innerHTML=`<p class="muted mb8">توافق على المدرسة مرة واحدة وتحدد مقاعدها وكتبها، فيقرأ طلابها المقبولون في فصولها تلك الكتب كاملة دون شراء. وإدارة المدرسة تضيف معلميها برمز وتوقفهم. والمعلم المستقل لا يعمل حتى توافق عليه. لا ينشئ المعلم فصلًا، ولا يقبل طلابًا، ولا يرفع ملفًا، ولا يرسل حلًا إلا إذا كان مفعّلًا.</p>
+   <h3 class="mb8">المدارس (${AD(S.length)})</h3>${S.length?`<div class="otw"><table class="otb"><thead><tr><th>المدرسة</th><th>الحالة</th><th>المعلمون</th><th>الطلاب</th><th>المقاعد: طلاب · معلمون</th><th></th></tr></thead><tbody>${S.map(r=>`<tr><td><b>${esc(r.name)}</b><br><small class="muted" dir="ltr">${esc(r.admin_email||'')}</small></td><td>${sst(r)}</td><td>${AD(r.teachers)}</td><td>${AD(r.students)}</td>
+     <td><input type="number" min="0" max="100000" value="${r.student_seats}" data-ss="${r.id}" style="width:5.5em" aria-label="مقاعد الطلاب"> · <input type="number" min="0" max="10000" value="${r.teacher_seats}" data-ts="${r.id}" style="width:4.5em" aria-label="مقاعد المعلمين"></td>
+     <td>${r.approved?`<button class="btn sec" data-sset="${r.id}" data-v="">احفظ المقاعد</button> <button class="btn sec nbk-red" data-sset="${r.id}" data-v="0">أوقف</button>`:`<button class="btn" data-sset="${r.id}" data-v="1">${r.decided_at?'أعد تفعيلها':'وافق'}</button>`}</td></tr><tr class="schbk"><td colspan="6"><small class="muted">كتب المدرسة لطلابها:</small> ${BOOKS.map(b=>`<label class="fbck" style="display:inline-flex"><input type="checkbox" data-sbk="${r.id}" value="${esc(b.id)}"${(r.books||[]).includes(b.id)?' checked':''}><span>${esc(b.title)}</span></label>`).join(' ')}
+     <label class="fbck" style="display:inline-flex"><input type="checkbox" data-sdv="${r.id}"${r.shared_devices?' checked':''}><span>أجهزة مشتركة (بلا حد الجهازين)</span></label> <button class="btn sec" data-sbks="${r.id}">احفظ الكتب</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لا طلبات مدارس بعد. تطلب إدارة المدرسة حسابها من صفحة «فصولي» في حسابها.</p>'}
+   <h3 class="mb8 mt12">المعلمون (${AD(T.length)})</h3>${T.length?`<div class="otw"><table class="otb"><thead><tr><th>المعلم</th><th>المدرسة</th><th>الحالة</th><th>الفصول</th><th></th></tr></thead><tbody>${T.map(t=>`<tr><td><b>${esc(t.name||'—')}</b><br><small class="muted" dir="ltr">${esc(t.email||'')}</small></td><td>${esc(t.school||'—')}</td><td>${tst(t)}</td><td>${AD(t.classes||0)}</td><td>${tbt(t)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لا معلمين بعد.</p>'}
+   <h3 class="mb8 mt12">سجل النشاط</h3>${actList(ac.data||[],true)}`;
+  x.querySelectorAll('[data-sset]').forEach(b=>b.onclick=async()=>{const id=b.dataset.sset,v=b.dataset.v,r=S.find(z=>z.id===id)||{},ns=+x.querySelector(`[data-ss="${id}"]`).value,nt=+x.querySelector(`[data-ts="${id}"]`).value;
+    if(!(ns>=0&&nt>=0))return toast('اكتب عدد المقاعد');if(v==='0'&&!confirm(`تُوقف «${r.name}»: لا يعمل معلموها حتى تعيد تفعيلها، وتبقى فصولهم كما هي. نتابع؟`))return;b.disabled=true;
+    const {error}=await sb.rpc('admin_set_school',{p_school:id,p_ok:v===''?null:v==='1',p_students:ns,p_teachers:nt});if(error){b.disabled=false;return toast(tchErr(error))}toast(v==='1'?`وافقت على «${r.name}»`:v==='0'?`أوقفت «${r.name}»`:'حُفظت المقاعد');admTeachers()});
+  x.querySelectorAll('[data-sbks]').forEach(b=>b.onclick=async()=>{const id=b.dataset.sbks,r=S.find(z=>z.id===id)||{},bk=[...x.querySelectorAll(`[data-sbk="${id}"]:checked`)].map(i=>i.value),sh=x.querySelector(`[data-sdv="${id}"]`).checked;b.disabled=true;
+    const {error}=await sb.rpc('admin_set_school_books',{p_school:id,p_books:bk,p_shared:sh});if(error){b.disabled=false;return toast(tchErr(error))}toast(bk.length?`طلاب «${r.name}» المقبولون يقرؤون ${bk.length===1?'كتابًا واحدًا':bk.length===2?'كتابين':AD(bk.length)+' كتب'} كاملة`:`أُزيلت كتب «${r.name}»`);admTeachers()});
+  x.querySelectorAll('[data-tset]').forEach(b=>b.onclick=async()=>{const id=b.dataset.tset,v=b.dataset.v,t=T.find(z=>z.user_id===id)||{};if(v==='0'&&!confirm(`تُوقف ${t.name||'المعلم'}: لا ينشئ فصلًا، ولا يقبل طلابًا، ولا يرسل حلولًا أو ملفات، حتى تلغي الإيقاف. نتابع؟`))return;b.disabled=true;
+    const {error}=await sb.rpc('admin_set_teacher',{p_user:id,p_ok:v===''?null:v==='1'});if(error){b.disabled=false;return toast(tchErr(error))}toast(v==='1'?`وافقت على ${t.name||'المعلم'}`:v==='0'?`أوقفت ${t.name||'المعلم'}`:`ألغيت إيقاف ${t.name||'المعلم'}`);admTeachers()})}
 function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin');
   if(sb&&!IS_ADMIN){app.innerHTML=`<section class="card"><h2>لوحة المالك</h2><p class="muted mt8">${UID?'هذا الحساب ليس حساب مشرف.':'سجّل الدخول بحساب المشرف أولًا.'}</p>${UID?'<button class="btn mt12" id="rc">تحقق مرة أخرى</button>':'<button class="btn mt12" id="al">تسجيل الدخول</button>'}</section>`;
     if($('#al'))$('#al').onclick=()=>{loginMode='in';go('login')};
@@ -5384,6 +5407,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
     else inner='<div id="pgx" class="muted">جارٍ التحميل...</div>';
     body=`${chips(COURSES.map(c=>[c.id,c.t]),C.id,'data-ap')}${C.id==='qudurat'||C.id==='tahsili'?chips(C.secs.map(x=>[x.id,x.t]),curSec,'data-as'):''}${SUBS.length?chips(SUBS,admSub,'data-asub'):''}<div class="mt12">${inner}</div>`}
   if(admTab==='stu')body=sb?`<div id="sux" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم.</p>`;
+  if(admTab==='tch')body=sb?`<div id="tchx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم.</p>`;
   if(admTab==='c')body=sb?`<h3 class="mb8">طلبات العروض من المدارس</h3><div id="ldx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">الباقات والأسعار</h3><div id="plx" class="muted">جارٍ التحميل...</div>
     <h3 class="mt16 mb8">المتجر</h3><div id="stx" class="muted">جارٍ التحميل...</div>
     <h3 class="mt16 mb8">روابط المسوّقين</h3><div id="mkx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">أكواد الخصم</h3><div id="cpx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم لإدارة الأكواد.</p>`;
@@ -5403,7 +5427,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   <p class="muted mb8">البرامج والطلاب والمبيعات والمحتوى، مرتبة كما في الموقع.</p>${tabs}<section class="card">${body}</section>
   ${pub?`<div class="bar2">${sb?'<button class="btn" id="pub">انشر للطلاب</button><button class="btn sec" id="dl">نسخة احتياطية</button>':'<button class="btn sec" id="sv">حفظ ومعاينة</button><button class="btn" id="dl">تنزيل content.json</button>'}</div>`:''}</div>`;
   $('#admPrev').onclick=()=>{setPrev(true);go('courses')};
-  if(sb){if(admTab==='st')admOverview();if(admTab==='stu')admStudents();if(admTab==='c'){admPlans();admStore();admRefs();admCoupons();admLeads()}
+  if(sb){if(admTab==='st')admOverview();if(admTab==='stu')admStudents();if(admTab==='tch')admTeachers();if(admTab==='c'){admPlans();admStore();admRefs();admCoupons();admLeads()}
     if(admTab==='pg'){const p=admProg();if(p==='qudurat'&&admSub==='perf')admPerfQ();else if(p==='tahsili')(admSub==='perf'?admPerfT:admContT)();else if(p!=='qudurat')admWait(COURSES.find(c=>c.id===p))}}
   const collect=()=>{app.querySelectorAll('[data-vu]').forEach(i=>{const k=i.dataset.vu,u=i.value.trim(),t=app.querySelector(`[data-vt="${k}"]`).value.trim();
       if(u){if(embed(u)===null&&!/^https?:\/\//.test(u))toast('رابط غير صالح: '+u);D.videos[k]={url:u,title:t}}else delete D.videos[k]});
@@ -5529,7 +5553,7 @@ function fbPlayer(box,sol){const tl=fbTimeline(sol.items),n=tl.length,total=n?tl
 /* السبورة نفسها */
 const FBX={el:null,items:[],grid:true,tool:{k:'pen',c:'#D6453A'},sel:null,t0:0,img:{},lastNb:null};
 function fbOpen(){if(!S.user){toast('سجّل الدخول لتحفظ حلولك في دفترك');}fbBuild();FBX.el.hidden=false;FBX.el.classList.remove('mini');fbDraw();
-  if(S.user&&sb&&UID)tchLoad().then(()=>{const b=FBX.el&&FBX.el.querySelector('[data-fb=file]');if(b)b.hidden=!(TCH.prof&&TCH.cf)})}
+  if(S.user&&sb&&UID)tchLoad().then(()=>{const b=FBX.el&&FBX.el.querySelector('[data-fb=file]');if(b)b.hidden=!(TCH.prof&&TCH.cf&&TCH.appr)})}
 function fbDraw(){const E=FBX.el;if(!E)return;const svg=E.querySelector('svg.fbs'),sel=FBX.sel&&FBX.items.includes(FBX.sel)&&FBX.tool.k==='mv'?FBX.sel:null;
   let h=fbBg(FBX.grid)+FBX.items.map(it=>fbItem(it,FBX.img)).join('');
   if(sel){const b=fbBox(sel);h+=`<rect x="${b[0]-4}" y="${b[1]-4}" width="${b[2]-b[0]+8}" height="${b[3]-b[1]+8}" fill="none" stroke="#2F6FD6" stroke-width="1.5" stroke-dasharray="6 4"/>${sel.k==='bk'||sel.k==='html'||sel.k==='img'?`<rect x="${b[2]-8}" y="${b[3]-8}" width="16" height="16" rx="3" fill="#2F6FD6"/>`:''}`}
@@ -5661,7 +5685,7 @@ function nbRender(){const L=nbList(),C=L.find(x=>x.id===NBV.nb)||L[0];NBV.nb=C.i
    الخادم: supabase-classes.sql. كل الكتابة عبر دوال الخادم، فلا يصل حل إلا إلى فصل المعلم وطلابه المقبولين.
    - المعلم: صفحة «فصولي» (teach): ينشئ فصلًا برمز، ويقبل الطلاب، ويرى «حلول أرسلها طلابي» و«حلولي المحفوظة».
    - الطالب: ينضم برمز المعلم من «دفاتري»، وحلول المعلم تدخل دفتر مادتها، ويرسل حله إلى معلميه عند الحفظ. */
-let TCH={ok:false,on:false,prof:null,classes:[],teachers:[],feed:[],inbox:[],sols:[],files:[],cf:false};
+let TCH={ok:false,on:false,prof:null,classes:[],teachers:[],feed:[],inbox:[],sols:[],files:[],cf:false,appr:true,blk:false,sname:'',codes:{},sch:null};
 const tchErr=e=>{const m=(e&&e.message)||'';return /[؀-ۿ]/.test(m)?m:'تعذّر الاتصال. تحقق من اتصالك وحاول مرة أخرى'};
 const stuN=n=>n===0?'لا طلاب بعد':n===1?'طالب واحد':n===2?'طالبان':n<=10?AD(n)+' طلاب':AD(n)+' طالبًا';
 const nbCourse=k=>{const r=NBR.find(x=>x[0]===k);return r?r[1]+' · '+r[2]:'—'};
@@ -5670,7 +5694,9 @@ async function tchLoad(force){if(TCH.ok&&!force)return TCH;
   try{const [p,t,f]=await Promise.all([sb.from('teacher_profiles').select('name,subject').eq('user_id',UID).maybeSingle(),sb.rpc('my_teachers'),sb.rpc('class_feed')]);
     if(p.error||t.error){TCH.ok=true;TCH.on=false;return TCH}
     TCH.on=true;TCH.prof=p.data||null;TCH.teachers=t.data||[];TCH.feed=f.data||[];
-    if(TCH.prof){const c=await sb.rpc('my_classes');TCH.classes=c.data||[]}
+    TCH.appr=true;TCH.blk=false;TCH.sname='';TCH.codes={};const ms=await sb.rpc('my_school');TCH.sch=(!ms.error&&(ms.data||[])[0])||null;
+    if(TCH.prof){const [c,st,cc]=await Promise.all([sb.rpc('my_classes'),sb.rpc('my_teacher_status'),sb.rpc('my_class_codes')]);TCH.classes=c.data||[];
+      if(!st.error){const r=(st.data||[])[0]||{};TCH.appr=!!r.approved;TCH.blk=!!r.blocked;TCH.sname=r.school_name||''}if(!cc.error)(cc.data||[]).forEach(x=>TCH.codes[x.id]=x.code_expires_at)}
     await cfLoad();
   }catch(e){TCH.on=false}
   TCH.ok=true;try{renderGnav(route)}catch(e){}return TCH}
@@ -5693,10 +5719,10 @@ function tchJoinDlg(after){fbDialog(`<h3>انضم إلى معلمك</h3><p class
    d.querySelector('[data-ok]').onclick=go1;inp.onkeydown=e=>{if(e.key==='Enter')go1()}})}
 
 /* الحفظ: المعلم يُسأل هل يرسل الحل لفصوله، والطالب يختار دفتره ومعلميه */
-function tchSaveTeacher(sol,g0){const C=TCH.classes;
+function tchSaveTeacher(sol,g0){const C=TCH.appr?TCH.classes:[];
   fbDialog(`<h3>احفظ الحل</h3><label class="fbl">العنوان<input data-t maxlength="120" value="${esc(sol.title)}"></label>
    <label class="fbl">المادة<select data-c>${NBR.map(r=>`<option value="${r[0]}"${r[0]===g0?' selected':''}>${r[1]} · ${r[2]}</option>`).join('')}</select></label>
-   <fieldset class="fbfs"><legend>هل ترسل هذا الحل إلى طلابك؟</legend>${C.length?C.map(c=>`<label class="fbck"><input type="checkbox" value="${c.id}"${c.course===g0?' checked':''}><span><b>${esc(c.name)}</b> · ${esc(nbCourse(c.course))} · ${stuN(c.active)}</span></label>`).join(''):'<p class="muted fbsm">ليس لك فصول بعد. أنشئ فصلًا من صفحة «فصولي» ثم أرسل إليه حلولك المحفوظة.</p>'}
+   <fieldset class="fbfs"><legend>هل ترسل هذا الحل إلى طلابك؟</legend>${C.length?C.map(c=>`<label class="fbck"><input type="checkbox" value="${c.id}"${c.course===g0?' checked':''}><span><b>${esc(c.name)}</b> · ${esc(nbCourse(c.course))} · ${stuN(c.active)}</span></label>`).join(''):`<p class="muted fbsm">${TCH.appr?'ليس لك فصول بعد. أنشئ فصلًا من صفحة «فصولي» ثم أرسل إليه حلولك المحفوظة.':TCH_WAIT}</p>`}
     <p class="muted fbsm">يصل الحل إلى الطلاب الذين قبلتهم في الفصول المختارة فقط، ويُعاد عندهم خطوة خطوة.</p></fieldset>
    <div class="fbda">${C.length?'<button class="btn" data-send>احفظ وأرسل</button>':''}<button class="btn ${C.length?'sec':''}" data-keep>احفظ عندي فقط</button><button class="btn sec" data-x>رجوع</button></div>`,(d,close)=>{
    d.querySelector('[data-x]').onclick=close;
@@ -5722,10 +5748,15 @@ function tchSaveStudent(sol,g0,L){const T=TCH.on?TCH.teachers:[],act=T.filter(t=
 
 /* صفحة «فصولي» للمعلم */
 let TV={tab:'classes',open:null};
+const TCH_WAIT='إن كنت معلمًا في مدرسة فاطلب رمزها من إدارة مدرستك وانضم به. وإن كنت معلمًا مستقلًا فستراجع إدارة مُعين حسابك. بعدها تستطيع أن تنشئ فصولًا، وتقبل طلابك، وترسل إليهم حلولك وملفاتك. وتستطيع الآن أن تستعمل السبورة وتحفظ حلولك عندك.';
+const TCH_BLK='أوقفت إدارة مدرستك أو إدارة مُعين حسابك، فلا تستطيع الآن أن تنشئ فصلًا أو تقبل طلابًا أو ترسل حلولًا وملفات. فصولك وحلولك المحفوظة باقية. تواصل مع إدارة مدرستك.';
+const fmtD=d=>new Date(d).toLocaleDateString('ar-SA',{day:'numeric',month:'long'});
+const ACT={school_requested:'طلب حساب مدرسة',school_approved:'وافقت إدارة مُعين على المدرسة',school_suspended:'أوقفت إدارة مُعين المدرسة',school_seats:'عُدّلت حدود المقاعد',school_code_renewed:'أصدر رمزًا جديدًا للمعلمين',teacher_joined:'انضم إلى المدرسة',teacher_suspended:'أوقف معلمًا',teacher_reactivated:'أعاد تفعيل معلم',teacher_approved:'وافق على معلم',teacher_blocked:'أوقف معلمًا',teacher_cleared:'ألغى إيقاف معلم',class_created:'أنشأ فصلًا',student_accepted:'قبل طالبًا في فصل',class_code_renewed:'جدّد رمز فصل',solution_sent:'أرسل حلًا إلى فصل',file_uploaded:'رفع ملفًا'};
+const actList=(L,sc)=>L.length?`<div class="otw"><table class="otb"><thead><tr><th>الوقت</th><th>من</th>${sc?'<th>المدرسة</th>':''}<th>ماذا</th></tr></thead><tbody>${L.map(r=>`<tr><td>${fmtD(r.at)} · ${new Date(r.at).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(r.actor_name||'')}</td>${sc?`<td>${esc(r.school_name||'—')}</td>`:''}<td>${ACT[r.action]||esc(r.action)}${r.detail?` <span class="muted">«${esc(r.detail)}»</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لا نشاط بعد.</p>';
 async function teach(arg){if(!S.user){toast('سجّل الدخول أولًا');return go('login')}if(arg&&arg.tab)TV.tab=arg.tab;
   app.innerHTML='<section class="card center"><p class="muted">جارٍ فتح فصولك…</p></section>';await tchLoad(true);if(route!=='teach')return;
   if(!TCH.on){app.innerHTML='<section class="card center"><h2>فصولي</h2><p class="muted">صفحة الفصول لم تُفعَّل بعد. جرّب لاحقًا.</p></section>';return}
-  if(!TCH.prof)return tchBecome();
+  if(!TCH.prof){if(TCH.sch)return schPage();return tchBecome()}
   try{const [ib,sl,sd]=await Promise.all([sb.rpc('teacher_inbox'),sb.from('tsolutions').select('id,title,course,data,created_at').order('created_at',{ascending:false}).limit(300),sb.from('tsol_sends').select('sol_id,class_id')]);
     TCH.inbox=ib.data||[];TCH.sols=(sl.data||[]).map(s=>Object.assign(s,{to:(sd.data||[]).filter(x=>x.sol_id===s.id).map(x=>x.class_id)}))}catch(e){}
   if(route==='teach')tchRender()}
@@ -5733,30 +5764,64 @@ function tchBecome(){app.innerHTML=`<div class="tch"><section class="card"><h2>�
   <p class="muted">صفحة «فصولي» تعطيك رمزًا لكل فصل تعطيه لطلابك. تقبل من ينضم، ثم تحل على سبورتك وترسل الحل إليهم فيُعاد في دفاترهم خطوة خطوة، وترفع لهم ملفات الدرس، ويرسلون إليك حلولهم.</p>
   <label class="lbl" for="tn">اسمك كما يراه طلابك</label><div class="field"><input id="tn" maxlength="60" value="${esc('أ. '+(S.user.name||''))}"></div>
   <label class="lbl" for="ts">مادتك (اختياري)</label><div class="field"><input id="ts" maxlength="60" placeholder="مثلًا: الرياضيات"></div>
-  <button class="btn" id="tgo">سجّلني معلمًا</button></section></div>`;
-  $('#tgo').onclick=async()=>{const n=$('#tn').value.trim();if(n.length<2)return toast('اكتب اسمك');$('#tgo').disabled=true;
-    try{const {error}=await sb.rpc('become_teacher',{p_name:n,p_subject:$('#ts').value.trim()});if(error)throw error;toast('صرت معلمًا في مُعين. أنشئ فصلك الأول');teach()}catch(e){$('#tgo').disabled=false;toast(tchErr(e))}}}
+  <label class="lbl" for="tsc">رمز مدرستك (إن كنت معلمًا في مدرسة)</label><div class="field"><input id="tsc" maxlength="8" dir="ltr" autocomplete="off" placeholder="ثمانية أحرف من إدارة مدرستك" style="text-transform:uppercase;letter-spacing:.15em"></div>
+  <p class="muted fbsm">بلا رمز مدرسة تراجع إدارة مُعين حسابك قبل أن تنشئ فصولك.</p>
+  <button class="btn" id="tgo">سجّلني معلمًا</button></section>
+  <section class="card"><h3 class="mb8">هل تدير مدرسة؟</h3><p class="muted fbsm">اطلب حساب مدرسة. بعد موافقة إدارة مُعين تحصل على رمز تعطيه لمعلمي مدرستك، وترى معلميك وطلابهم وسجل النشاط، وتوقف أي معلم عندك.</p>
+  <label class="lbl" for="scn">اسم المدرسة</label><div class="field"><input id="scn" maxlength="120" placeholder="مثلًا: ثانوية النور"></div><button class="btn sec" id="sreq">اطلب حساب مدرسة</button></section></div>`;
+  $('#tgo').onclick=async()=>{const n=$('#tn').value.trim(),code=$('#tsc').value.trim().toUpperCase();if(n.length<2)return toast('اكتب اسمك');if(code&&!/^[A-Z2-9]{8}$/.test(code))return toast('رمز المدرسة ثمانية أحرف وأرقام إنجليزية');$('#tgo').disabled=true;
+    try{const {error}=await sb.rpc('become_teacher',{p_name:n,p_subject:$('#ts').value.trim()});if(error)throw error}catch(e){$('#tgo').disabled=false;return toast(tchErr(e))}
+    if(code){const {data,error}=await sb.rpc('join_school',{p_code:code});toast(error?'سُجّلت معلمًا، ولم تنضم إلى المدرسة: '+tchErr(error):`انضممت إلى ${data}. أنشئ فصلك الأول`)}else toast('سُجّلت معلمًا في مُعين');teach()};
+  $('#sreq').onclick=async()=>{const n=$('#scn').value.trim();if(n.length<2)return toast('اكتب اسم المدرسة');$('#sreq').disabled=true;
+    const {error}=await sb.rpc('request_school',{p_name:n});if(error){$('#sreq').disabled=false;return toast(tchErr(error))}toast('وصل طلبك إلى إدارة مُعين');await tchLoad(true);teach()}}
+function tchJoinSchool(){fbDialog(`<h3>انضم إلى مدرستك</h3><p class="muted fbsm">اطلب رمز المعلمين من إدارة مدرستك (ثمانية أحرف وأرقام).</p>
+   <label class="fbl">رمز المدرسة<input data-code maxlength="8" dir="ltr" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700"></label>
+   <div class="fbda"><button class="btn" data-ok>انضم</button><button class="btn sec" data-x>رجوع</button></div>`,(d,close)=>{const inp=d.querySelector('[data-code]');inp.focus();d.querySelector('[data-x]').onclick=close;
+   d.querySelector('[data-ok]').onclick=async()=>{const c=inp.value.trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(c))return toast('الرمز ثمانية أحرف وأرقام إنجليزية');d.querySelector('[data-ok]').disabled=true;
+     const {data,error}=await sb.rpc('join_school',{p_code:c});if(error){d.querySelector('[data-ok]').disabled=false;return toast(tchErr(error))}close();toast(`انضممت إلى ${data}`);await tchLoad(true);tchRender()}})}
+/* صفحة «مدرستي» لإدارة المدرسة */
+function schPage(){TV.tab='school';app.innerHTML=`<div class="tch"><div class="tch-top"><div><h1>مدرستي</h1></div></div><div id="schx"><p class="muted">جارٍ التحميل…</p></div></div>`;schLoad()}
+async function schLoad(){const x=$('#schx'),s=TCH.sch;if(!x||!s)return;
+  if(!s.approved){x.innerHTML=`<section class="card tch-wait"><b>طلب حساب «${esc(s.name)}» عند إدارة مُعين</b><p class="muted fbsm">بعد الموافقة تحصل هنا على رمز تعطيه لمعلمي مدرستك، وترى معلميك وطلابهم وسجل النشاط.</p></section>`;return}
+  const [t,l]=await Promise.all([sb.rpc('school_teachers_list'),sb.rpc('activity_list',{p_school:null,p_limit:60})]);if(!$('#schx'))return;
+  const T=t.data||[],exp=s.teacher_code_expires?new Date(s.teacher_code_expires):null,live=!!(s.teacher_code&&exp&&exp>new Date());
+  x.innerHTML=`<section class="card"><h3>${esc(s.name)}</h3><p class="muted mt8">المعلمون ${AD(s.teachers)} من ${AD(s.teacher_seats)} · الطلاب ${AD(s.students)} من ${AD(s.student_seats)} · الفصول ${AD(s.classes)}</p><p class="muted fbsm">الحدود حسب اتفاقك مع إدارة مُعين. يُعد الطالب مرة واحدة مهما كان عدد فصوله.</p>
+    <p class="mt8"><b>كتب طلابك:</b> ${(s.books||[]).length?(s.books||[]).map(id=>esc((BOOKS.find(b=>b.id===id)||{title:id}).title)).join('، ')+'. يقرؤها كاملة كل طالب يقبله معلم في فصل من فصول مدرستك.':'لم تُحدد بعد. تحددها إدارة مُعين حسب اتفاقكم.'}</p></section>
+   <section class="card"><h3 class="mb8">رمز المعلمين</h3><p class="muted fbsm">أعطِ هذا الرمز لمعلمي مدرستك فقط. يكتبه المعلم عند تسجيله فينضم إلى مدرستك. ينتهي بعد ٧ أيام، وإذا أصدرت رمزًا جديدًا توقف القديم.</p>
+    ${live?`<div class="tch-code"><b dir="ltr">${esc(s.teacher_code)}</b><button class="chip" data-copy="${esc(s.teacher_code)}">انسخ</button></div><p class="muted fbsm">ينتهي ${fmtD(exp)}</p>`:'<p class="muted fbsm">لا رمز صالح الآن.</p>'}<button class="btn sec" id="scode">${live?'أصدر رمزًا جديدًا':'أصدر رمزًا'}</button></section>
+   <section class="card"><h3 class="mb8">معلمو المدرسة</h3>${T.length?`<div class="otw"><table class="otb"><thead><tr><th>المعلم</th><th>الفصول</th><th>الطلاب</th><th></th></tr></thead><tbody>${T.map(r=>`<tr><td><b>${esc(r.name||'—')}</b>${r.subject?`<br><small class="muted">${esc(r.subject)}</small>`:''}${r.active?'':' <small class="tch-p">موقوف</small>'}</td><td>${AD(r.classes)}</td><td>${AD(r.students)}</td><td>${r.active?`<button class="btn sec nbk-red" data-sst="${r.user_id}">أوقف</button>`:`<button class="btn sec" data-ssa="${r.user_id}">أعد تفعيله</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لم ينضم معلم بعد. أصدر رمزًا وأعطه لمعلميك.</p>'}
+    <p class="muted fbsm">المعلم الموقوف لا ينشئ فصلًا، ولا يقبل طلابًا، ولا يرسل حلولًا أو ملفات، وتبقى فصوله كما هي.</p></section>
+   <section class="card"><h3 class="mb8">سجل النشاط</h3>${actList(l.data||[],false)}</section>`;
+  x.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('نُسخ الرمز'),()=>toast('الرمز: '+b.dataset.copy))});
+  const again=async()=>{await tchLoad(true);schLoad()};
+  $('#scode').onclick=async()=>{if(live&&!confirm('يتوقف الرمز الحالي، ولا ينضم به أحد بعد الآن. نتابع؟'))return;$('#scode').disabled=true;const {error}=await sb.rpc('school_renew_code');if(error){$('#scode').disabled=false;return toast(tchErr(error))}toast('أصدرت رمزًا جديدًا');again()};
+  const set=async(b,id,on)=>{const r=T.find(z=>z.user_id===id)||{};if(!on&&!confirm(`يُوقف ${r.name||'المعلم'}: لا ينشئ فصلًا، ولا يقبل طلابًا، ولا يرسل حلولًا أو ملفات، حتى تعيد تفعيله. نتابع؟`))return;b.disabled=true;
+    const {error}=await sb.rpc('school_set_teacher',{p_user:id,p_active:on});if(error){b.disabled=false;return toast(tchErr(error))}toast(on?`أعدت تفعيل ${r.name||'المعلم'}`:`أوقفت ${r.name||'المعلم'}`);again()};
+  x.querySelectorAll('[data-sst]').forEach(b=>b.onclick=()=>set(b,b.dataset.sst,false));x.querySelectorAll('[data-ssa]').forEach(b=>b.onclick=()=>set(b,b.dataset.ssa,true))}
+const tchExp=c=>{const e=TCH.codes[c.id];if(!e)return '';const old=new Date(e)<new Date();return `<small class="${old?'tch-p':'muted'}">${old?'انتهى الرمز':'ينتهي '+fmtD(e)}</small>${TCH.appr?`<button class="chip" data-rc="${c.id}">رمز جديد</button>`:''}`};
 function tchRender(){const C=TCH.classes,unseen=TCH.inbox.filter(s=>!s.seen_at).length,pend=C.reduce((a,c)=>a+c.pending,0);
   const dt=s=>new Date(s).toLocaleDateString('ar-SA',{day:'numeric',month:'long'})+' · '+new Date(s).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
-  const tabs=[['classes','فصولي',pend?`${AD(pend)} طلب`:AD(C.length)],['inbox','حلول أرسلها طلابي',unseen?`${AD(unseen)} جديد`:AD(TCH.inbox.length)],['sols','حلولي المحفوظة',AD(TCH.sols.length)]].concat(TCH.cf?[['files','ملفات فصولي',AD((TCH.files||[]).filter(f=>f.teacher_id===UID).length)]]:[]);if(TV.tab==='files'&&!TCH.cf)TV.tab='classes';
+  const tabs=[['classes','فصولي',pend?`${AD(pend)} طلب`:AD(C.length)],['inbox','حلول أرسلها طلابي',unseen?`${AD(unseen)} جديد`:AD(TCH.inbox.length)],['sols','حلولي المحفوظة',AD(TCH.sols.length)]].concat(TCH.cf?[['files','ملفات فصولي',AD((TCH.files||[]).filter(f=>f.teacher_id===UID).length)]]:[]).concat(TCH.sch?[['school','مدرستي',TCH.sch.approved?AD(TCH.sch.teachers)+' معلم':'قيد المراجعة']]:[]);if(TV.tab==='files'&&!TCH.cf||TV.tab==='school'&&!TCH.sch)TV.tab='classes';
   let body='';
-  if(TV.tab==='classes')body=`<section class="card"><h3 class="mb8">فصل جديد</h3><div class="tch-new"><div class="field"><input id="cn" maxlength="60" placeholder="اسم الفصل، مثلًا: ثالث ثانوي ١"></div>
+  if(TV.tab==='classes')body=`<section class="card"${TCH.appr?'':' hidden'}><h3 class="mb8">فصل جديد</h3><div class="tch-new"><div class="field"><input id="cn" maxlength="60" placeholder="اسم الفصل، مثلًا: ثالث ثانوي ١"></div>
      <select id="cc" aria-label="مادة الفصل">${NBR.map(r=>`<option value="${r[0]}">${r[1]} · ${r[2]}</option>`).join('')}</select><button class="btn" id="cmk">أنشئ الفصل</button></div></section>
     ${C.length?C.map(c=>`<section class="card tch-cl"><div class="tch-clh"><div><h3>${esc(c.name)}</h3><p class="muted">${esc(nbCourse(c.course))} · ${stuN(c.active)}${c.pending?` · <b class="tch-p">${AD(c.pending)} بانتظار موافقتك</b>`:''}</p></div>
-      <div class="tch-code"><small>رمز الفصل</small><b dir="ltr">${c.code}</b><button class="chip" data-copy="${c.code}">انسخ</button></div></div>
+      <div class="tch-code"><small>رمز الفصل</small><b dir="ltr">${c.code}</b><button class="chip" data-copy="${c.code}">انسخ</button>${tchExp(c)}</div></div>
       <div class="tch-act"><button class="btn sec" data-ros="${c.id}">${TV.open===c.id?'أخفِ الطلاب':'الطلاب'}</button><button class="btn sec" data-arc="${c.id}">أغلق الفصل</button></div><div data-rl="${c.id}"></div></section>`).join(''):'<p class="muted center">أنشئ فصلك الأول، ثم أعطِ طلابك رمزه لينضموا من صفحة «دفاتري».</p>'}`;
   if(TV.tab==='inbox')body=TCH.inbox.length?TCH.inbox.map(s=>`<section class="card tch-sub${s.seen_at?'':' new'}"><div class="tch-subh"><b>${esc(s.nick||'طالب')}</b><span class="muted">${esc(s.class_name)} · ${dt(s.created_at)}</span>${s.seen_at?'':'<span class="tch-p">جديد</span>'}</div>
       <h4>${esc(s.title)}</h4>${s.note?`<p class="tch-note">«${esc(s.note)}»</p>`:''}<button class="btn sec" data-ib="${s.id}">افتح الحل</button><div data-ibp="${s.id}"></div></section>`).join(''):'<p class="muted center card">لم يرسل إليك طلابك حلولًا بعد. حين يحفظ طالب حله يستطيع أن يختارك ليصلك هنا.</p>';
   if(TV.tab==='files')body=cfTab(C,dt);
+  if(TV.tab==='school')body='<div id="schx"><p class="muted center card">جارٍ التحميل…</p></div>';
   if(TV.tab==='sols')body=TCH.sols.length?TCH.sols.map(s=>`<section class="card tch-sub"><div class="tch-subh"><b>${esc(s.title)}</b><span class="muted">${esc(nbCourse(s.course))} · ${dt(s.created_at)}</span></div>
       <p class="muted fbsm">${s.to.length?'أُرسل إلى: '+s.to.map(id=>{const c=C.find(x=>x.id===id);return c?esc(c.name):'فصل مغلق'}).join('، '):'لم يُرسل إلى أي فصل بعد'}</p>
       <div class="tch-act"><button class="btn sec" data-sp="${s.id}">اعرض الحل</button><button class="btn" data-ss="${s.id}">أرسله إلى فصل</button><button class="btn sec" data-se="${s.id}">أكمله على السبورة</button><button class="btn sec nbk-red" data-sx="${s.id}">احذف</button></div><div data-spp="${s.id}"></div></section>`).join(''):'<p class="muted center card">حلولك المحفوظة تظهر هنا. افتح سبورتك من أي درس أو من الكتاب، وحلّ سؤالًا، ثم احفظه.</p>';
-  app.innerHTML=`<div class="tch"><div class="tch-top"><div><h1>فصولي</h1><p class="muted">${esc(TCH.prof.name)}${TCH.prof.subject?' · '+esc(TCH.prof.subject):''}</p></div><button class="btn" id="tfb">✂ افتح السبورة</button></div>
-   <div class="tch-tabs" role="tablist">${tabs.map(([k,t,n])=>`<button role="tab" data-tt="${k}" aria-selected="${TV.tab===k}" class="${TV.tab===k?'on':''}">${t} <small>${n}</small></button>`).join('')}</div>${body}</div>`;
-  $('#tfb').onclick=fbOpen;if(TV.tab==='files')cfWireTab(C);app.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.tt;tchRender()});
+  app.innerHTML=`<div class="tch"><div class="tch-top"><div><h1>فصولي</h1><p class="muted">${esc(TCH.prof.name)}${TCH.prof.subject?' · '+esc(TCH.prof.subject):''}${TCH.sname?' · '+esc(TCH.sname):''}</p></div><button class="btn" id="tfb">✂ افتح السبورة</button></div>
+   ${TCH.appr?'':`<section class="card tch-wait"><b>${TCH.blk?'حسابك كمعلم موقوف الآن':'حسابك كمعلم ينتظر الموافقة'}</b><p class="muted fbsm">${TCH.blk?TCH_BLK:TCH_WAIT}</p>${TCH.blk?'':'<button class="btn sec" id="tjs">انضم إلى مدرستك برمزها</button>'}</section>`}<div class="tch-tabs" role="tablist">${tabs.map(([k,t,n])=>`<button role="tab" data-tt="${k}" aria-selected="${TV.tab===k}" class="${TV.tab===k?'on':''}">${t} <small>${n}</small></button>`).join('')}</div>${body}</div>`;
+  $('#tfb').onclick=fbOpen;if(TV.tab==='files')cfWireTab(C);if(TV.tab==='school')schLoad();const tj=$('#tjs');if(tj)tj.onclick=tchJoinSchool;app.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.tt;tchRender()});
   const mk=$('#cmk');if(mk)mk.onclick=async()=>{const n=$('#cn').value.trim();if(!n)return toast('اكتب اسم الفصل');mk.disabled=true;
     try{const {data,error}=await sb.rpc('create_class',{p_name:n,p_course:$('#cc').value});if(error)throw error;toast('أُنشئ الفصل. رمزه '+((data||[])[0]||{}).code);await tchLoad(true);tchRender()}catch(e){mk.disabled=false;toast(tchErr(e))}};
   app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('نُسخ الرمز'),()=>toast('الرمز: '+b.dataset.copy))});
+  app.querySelectorAll('[data-rc]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {data,error}=await sb.rpc('renew_class_code',{p_class:b.dataset.rc});if(error){b.disabled=false;return toast(tchErr(error))}toast('رمز الفصل الجديد '+data+'، والقديم لم يعد يعمل');await tchLoad(true);tchRender()});
   app.querySelectorAll('[data-arc]').forEach(b=>b.onclick=async()=>{const c=C.find(x=>x.id===b.dataset.arc);if(!confirm(`يُغلق فصل «${c.name}»: لا ينضم إليه أحد، ولا تصله حلول جديدة. نتابع؟`))return;
     try{const {error}=await sb.rpc('archive_class',{p_class:c.id});if(error)throw error;await tchLoad(true);tchRender()}catch(e){toast(tchErr(e))}});
   const roster=async id=>{const box=app.querySelector(`[data-rl="${id}"]`);if(!box)return;box.innerHTML='<p class="muted">…</p>';
@@ -5864,7 +5929,7 @@ async function cfDel(f){let paths=[f.path];
 const cfTo=n=>n===1?'فصل واحد':n===2?'فصلين':AD(n)+' فصول';
 
 /* نافذة الرفع: من السبورة (board) أو من «ملفات فصولي» */
-async function cfDlg(o){o=o||{};await tchLoad();if(!TCH.prof)return toast('رفع الملفات للمعلمين');if(!TCH.cf)return toast('ملفات الفصول لم تُفعَّل بعد في الخادم');
+async function cfDlg(o){o=o||{};await tchLoad();if(!TCH.prof)return toast('رفع الملفات للمعلمين');if(!TCH.cf)return toast('ملفات الفصول لم تُفعَّل بعد في الخادم');if(!TCH.appr)return toast(TCH.blk?'حسابك كمعلم موقوف الآن، فلا تستطيع رفع الملفات':'تستطيع رفع الملفات بعد الموافقة على حسابك كمعلم');
   const C=TCH.classes||[];if(!o.board&&!C.length)return toast('أنشئ فصلًا أولًا، ثم ارفع ملفاته');const g0=o.board?nbGuess():null;
   fbDialog(`<h3>${o.board?'اعرض ملفًا على السبورة':'ارفع ملفًا لطلابك'}</h3>
    <label class="fbl">الملف<input type="file" data-f accept="${o.board?'.pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf':'.pdf,.jpg,.jpeg,.png,.webp,.pptx,.docx,.xlsx,image/*,application/pdf'}"></label>
@@ -5887,7 +5952,7 @@ function cfPageDlg(f){fbDialog(`<h3>أي صفحة تعرضها على السبو
    ok.onclick=async()=>{ok.disabled=true;d.querySelector('[data-st]').textContent='جارٍ تجهيز الصفحة…';try{await cfToBoard(f,+d.querySelector('[data-pg]').value||1);close()}catch(e){ok.disabled=false;d.querySelector('[data-st]').textContent='';toast(cfErr(e))}}})}
 /* تبويب «ملفات فصولي» في صفحة المعلم */
 function cfTab(C,dt){const F=(TCH.files||[]).filter(f=>f.teacher_id===UID);
-  return `<section class="card"><div class="tch-clh"><div><h3>ملفات فصولي</h3><p class="muted fbsm">ارفع ورقة عمل أو عرضًا أو صورة، فتصل إلى دفاتر طلاب الفصول التي تختارها. واعرض الصورة أو صفحة الـPDF على السبورة واشرح عليها.</p></div><button class="btn" id="cfup">+ ارفع ملفًا</button></div></section>`+
+  return `<section class="card"><div class="tch-clh"><div><h3>ملفات فصولي</h3><p class="muted fbsm">ارفع ورقة عمل أو عرضًا أو صورة، فتصل إلى دفاتر طلاب الفصول التي تختارها. واعرض الصورة أو صفحة الـPDF على السبورة واشرح عليها.</p></div>${TCH.appr?'<button class="btn" id="cfup">+ ارفع ملفًا</button>':''}</div></section>`+
    (F.length?F.map(f=>`<section class="card tch-sub">${cfCard(f)}<p class="muted fbsm">${dt(f.created_at)} · ${f.class_ids.length?'وصل إلى: '+f.class_ids.map(id=>{const c=C.find(x=>x.id===id);return c?esc(c.name):'فصل مغلق'}).join('، '):'على السبورة فقط، لم يُرسل إلى فصل'}</p>
      <div class="tch-act">${cfShow(f.mime)?`<button class="btn sec" data-cfb="${f.id}">اعرضه على السبورة</button>`:''}<button class="btn sec" data-cfs="${f.id}">أرسله إلى فصل</button><button class="btn sec nbk-red" data-cfx="${f.id}">احذف</button></div></section>`).join('')
     :'<p class="muted center card">لم ترفع ملفات بعد. ارفع ملفًا من هنا، أو من زر «📎 ملف» في السبورة أثناء الشرح.</p>')}
