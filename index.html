@@ -301,6 +301,27 @@ details.idea[open] summary::after{content:" ⌄"}
 .pth.p0{background:#FCE4E1;color:#A3312A}.pth.p1{background:#FDEBD6;color:#A85A12}.pth.p2{background:#E2F3EA;color:#1E6E48}
 /* board */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+/* لوحة الطالب: الخطوة التالية، القوة والتركيز، لون كل دورة، حلقة النتيجة (sd-) */
+.sd-in{animation:sdIn .35s var(--eo) both}@keyframes sdIn{from{opacity:0;transform:translateY(8px)}}
+.sd-u{position:relative;display:inline-block;white-space:nowrap}.sd-u svg{position:absolute;right:-2px;bottom:-6px;width:calc(100% + 4px);height:9px;overflow:visible}
+.sd-u path{fill:none;stroke:var(--cc,var(--acc));stroke-width:3;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:110;animation:sdDraw .5s .3s ease-out forwards}@keyframes sdDraw{to{stroke-dashoffset:0}}
+.sd-top{display:grid;gap:14px;margin-bottom:14px}@media (min-width:760px){.sd-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card.sd-next{border-top:4px solid var(--cc);margin:0;display:flex;flex-direction:column}.sd-next h2{font-size:20px;margin:8px 0 4px;line-height:1.4}.sd-next .btn{margin-top:auto}.sd-next .muted{margin-bottom:12px}
+.btn.sd-b{background:var(--cc);color:var(--ci)}
+.card.sd-score{display:flex;gap:18px;align-items:center;margin:0}.sd-st{min-width:0}.sd-st .lbl{margin:0 0 4px}
+.sd-ring{position:relative;width:128px;height:128px;flex:none}.sd-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.sd-ring circle{fill:none;stroke-width:11}.sd-ring .tk{stroke:#E5ECE8}.sd-ring .fl{stroke:var(--cc);stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.sd-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.sd-ring b{font-size:34px;line-height:1;color:var(--navy)}.sd-ring span{font-size:12px;color:var(--soft);margin-top:4px}
+.sd-pm{font-size:13.5px;color:var(--navy);font-weight:600;margin:2px 0 6px}.sd-how{font-size:13px;color:var(--soft);line-height:1.75}
+.sd-sk2{display:grid;gap:14px;margin-bottom:14px}@media (min-width:640px){.sd-sk2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card.sd-sk{margin:0;border-top:4px solid var(--ok)}.card.sd-sk.fx{border-top-color:#D9822B}
+.sd-sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.sd-sh h3{margin:0;font-size:17px}.sd-sh i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none;background:#E2F3EA;color:#1E6E48}.sd-sk.fx .sd-sh i{background:#FDEBD6;color:#A85A12}.sd-sh svg{width:15px;height:15px}
+.sd-sr{display:grid;grid-template-columns:minmax(0,1fr) 32% 44px;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}.sd-sr .bar{width:100%}.sd-sr b{text-align:left;font-size:14px}
+.sd-sr .bar i,.sd-cc .bar i,.card.next.sd-c .bar i{background:var(--cc)}
+.sd-bb{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:12px}.sd-bb .btn{width:100%;min-height:48px;font-size:15.5px;min-width:0}
+.card.next.sd-c{border-top-color:var(--cc)}.sd-sta{font-size:13.5px;color:var(--navy);font-weight:600;margin-top:6px}
+@media (max-width:480px){.card.sd-score{flex-direction:column;text-align:center;gap:10px;padding:18px 16px}.sd-ring{width:112px;height:112px}.sd-ring b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.sd-in{animation:none}.sd-u path{animation:none;stroke-dashoffset:0}.sd-ring .fl{transition:none}}
 .kpi{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 1px 2px rgba(10,35,64,.06)}
 .kpi .v{font-size:32px;font-weight:700;color:var(--navy);line-height:1.2}
 .kpi .v small{font-size:15px;color:var(--soft);font-weight:500}
@@ -1620,6 +1641,63 @@ function ring(v,max,label,sub){const r=34,c=2*Math.PI*r,p=max?Math.max(0,Math.mi
   return`<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" stroke="rgba(255,255,255,.14)" stroke-width="7" fill="none"/><circle cx="42" cy="42" r="${r}" stroke="#FFC233" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 42 42)"/></svg><div><b>${label}</b><span>${sub}</span></div></div>`}
 function diagNudge(){const at=S.diag?S.diag.ans.filter(a=>a!=null).length:0;
   return`<section class="card nxd mb12"><div><b>خطتك الآن عامة</b><p class="muted">${at?`أجبت ${AD(at)} من ${AD(DIAG_N)} في التشخيص. أكمله`:`أجرِ التشخيص (نحو ${AD(DIAG_MIN)} دقيقة)`} لنعرف أي الوحدات تختصرها وأيها تحتاج وقتًا أطول، فنخصّص خطتك لك.</p></div><button class="btn sec" data-go="diagIntro">${at?'أكمل التشخيص':'ابدأ التشخيص'}</button></section>`}
+/* ---------- لوحة الطالب: الخطوة التالية، والقوة والتركيز، ولون كل دورة، وحلقة النتيجة ---------- */
+// لون ثابت لكل دورة وقسم، يتكرر في الحلقة والشريط والأزرار
+const SDC={qudurat:'#FFC233',quant:'#E5A00D',q:'#E5A00D',verbal:'#2C86A6',v:'#2C86A6',tahsili:'#1E7A55',step:'#C2557E',rukhas:'#B7791F'};
+const SDL=new Set(['#FFC233','#E5A00D']); // ألوان فاتحة، فنص الزر عليها داكن
+const sdC=k=>SDC[k]||'#2FA77A';
+const sdV=k=>`--cc:${sdC(k)};--ci:${SDL.has(sdC(k))?'#1B3A32':'#fff'}`;
+const sdK=()=>SECS[SEC].sec;
+const sdRM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+// خط تحت الكلمة المهمة، يُرسم كضربة قلم
+const sdU=w=>`<span class="sd-u">${w}<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C22 4 46 10 70 6.5S92 5 98 6" fill="none"/></svg></span>`;
+function sdRing(v,k){return`<div class="sd-ring" data-v="${v}" style="${sdV(k)}" role="img" aria-label="${AD(v)} من ${AD(100)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="tk" fill="none"/><circle cx="60" cy="60" r="50" class="fl" fill="none"/></svg><div aria-hidden="true"><b>${AD(sdRM()?v:0)}</b><span>من ${AD(100)}</span></div></div>`}
+// الحلقة تمتلئ ورقمها يعدّ من الصفر، والبطاقات تظهر متتابعة
+function sdAnim(root){root=root||app;const R=sdRM();
+  root.querySelectorAll('.sd-ring[data-v]').forEach(r=>{const v=Math.max(0,Math.min(100,+r.dataset.v||0)),f=r.querySelector('.fl'),b=r.querySelector('b');r.removeAttribute('data-v');
+    if(R){f.style.strokeDashoffset=3.1416*(100-v);b.textContent=AD(v);return}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.strokeDashoffset=3.1416*(100-v)}));
+    const t0=performance.now();(function tick(t){const p=Math.max(0,Math.min(1,(t-t0)/1100));b.textContent=AD(Math.round(v*(1-Math.pow(1-p,3))));if(p<1&&document.body.contains(b))requestAnimationFrame(tick)})(t0)});
+  root.querySelectorAll('.sd-in').forEach((e,i)=>{e.style.animationDelay=i*60+'ms'})}
+// المحطة القريبة: كم بقي لتنهي الوحدة التي فيها خطوتك التالية
+function sdStation(nx){if(!nx)return'';
+  if(nx.k==='l'){const L=U[nx.u].ls,left=L.filter((l,i)=>!l.soon&&!S.done[nx.u+'.'+i]).length;
+    return left>1?`بقي ${nn(left,'درس')} لتنهي وحدة «${U[nx.u].n}»`:`هذا آخر درس في وحدة «${U[nx.u].n}»`}
+  if(nx.k==='s')return'أسلوب حل قصير، ثم تعود إلى دروسك';
+  const left=TESTS.filter((_,k)=>S['t'+k]==null).length;return left>1?`بقي ${AD(left)} اختبارات شاملة في خطتك`:'آخر اختبار شامل في خطتك'}
+function sdTitle(nx){return nx.k==='l'?(U[nx.u].ls[nx.i].w||U[nx.u].ls[nx.i].t):itemTitle(nx)}
+// بطاقة «خطوتك التالية» في لوحة القسم: مهمة واحدة وزر واحد
+function sdNextCard(K){const k=sdK(),nx=todayTask(buildPlan()).next[0];
+  if(!nx)return`<section class="card sd-next sd-in" style="${sdV(k)}"><span class="lbl">خطوتك ${sdU('التالية')}</span><h2>أنهيت خطتك في ${SN()}</h2><p class="muted">أعد اختبارًا شاملًا، أو راجع أسئلة «أخطائي».</p><button class="btn sd-b" data-go="train">إلى التدريب</button></section>`;
+  return`<section class="card sd-next sd-in" style="${sdV(k)}"><span class="lbl">خطوتك ${sdU('التالية')} في ${SN()}</span><h2>${sdTitle(nx)}</h2><p class="muted">${sdStation(nx)}</p><button class="btn sd-b" data-bk="${K(()=>openItem(nx))}">${nx.k==='t'?'ابدأ الاختبار':'ابدأ الآن'}</button></section>`}
+// حلقة الدرجة المتوقعة، وتحتها طريقة الحساب
+function sdScore(){const k=sdK(),est=Math.round(overall()*100),n=Math.min(40,Object.values(S.stats).reduce((a,s)=>a+s.n,0)),pm=Math.round(14-n*.2),dg=!!(S.diag&&S.diag.done);
+  return`<section class="card sd-score sd-in" style="${sdV(k)}">${sdRing(est,k)}<div class="sd-st"><span class="lbl">درجتك المتوقعة في ${SN()}</span>
+    <p class="sd-pm">تقدير تقريبي <span dir="ltr">±${AD(pm)}</span>، ويدق كلما تدربت</p>
+    <p class="sd-how">نحسبها متوسطًا لإتقانك في ${nn(NU,'وحدة')}، لكل وحدة الوزن نفسه. ${dg?'تبدأ كل وحدة من نتيجتك في أسئلة التشخيص الثلاثة':'تبدأ كل وحدة من ٥٠٪ لأنك لم تُجرِ التشخيص بعد'}، ثم يُضاف إليها كل سؤال تحله في تدريبها.</p></div></section>`}
+// «أقوى ما لديك» و«ركّز عليها الآن» على مستوى الوحدة، وزر يفتح تدريبًا على الأضعف
+function sdSkills(K){const k=sdK(),ans=Object.values(S.stats).reduce((a,x)=>a+x.n,0);
+  if(!(S.diag&&S.diag.done)&&ans<15)return`<section class="card sd-sk fx sd-in mb12" style="${sdV(k)}"><div class="sd-sh"><i>!</i><h3>أقوى ما لديك، وما تركّز عليه</h3></div><p class="muted">يظهران بعد التشخيص، أو بعد أن تحل ${AD(15)} سؤالًا في التدريب (حللت ${AD(ans)}).</p></section>`;
+  const o=[...Array(NU).keys()].filter(u=>U[u].ls.some(l=>!l.soon)).map(u=>({u,m:mastery(u)})).sort((a,b)=>b.m-a.m||a.u-b.u);if(!o.length)return'';
+  let st=o.filter(x=>x.m>=.6).slice(0,2);if(!st.length)st=o.slice(0,1);
+  const wk=o.slice().reverse().filter(x=>!st.includes(x)).slice(0,2);if(!wk.length)return'';
+  const w=wk[0].u,L=U[w].ls,acc=j=>{const z=(S.lst||{})[w+'.'+j];return z&&z.n?z.c/z.n:1};
+  let i=L.findIndex((l,j)=>!l.soon&&!S.done[w+'.'+j]);if(i<0)i=L.map((l,j)=>j).filter(j=>!L[j].soon).sort((a,b)=>acc(a)-acc(b))[0];
+  const li=x=>`<div class="sd-sr"><span>${U[x.u].n}</span><div class="bar"><i style="width:${Math.round(x.m*100)}%"></i></div><b>${AD(Math.round(x.m*100))}٪</b></div>`;
+  const up='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11l4-4 3 3 4-5M10 5h4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return`<div class="sd-sk2"><section class="card sd-sk sd-in" style="${sdV(k)}"><div class="sd-sh"><i>${up}</i><h3>أقوى ما لديك</h3></div>${st.map(li).join('')}<p class="muted mt8">${st[0].m>=.6?'حافظ عليها بسؤال منها في كل مراجعة.':'لم تبلغ وحدة ٦٠٪ بعد، وهذه أقربها.'}</p></section>
+    <section class="card sd-sk fx sd-in" style="${sdV(k)}"><div class="sd-sh"><i>!</i><h3>ركّز عليها الآن</h3></div>${wk.map(li).join('')}
+    <div class="sd-bb"><button class="btn sd-b" data-bk="${K(()=>FULL?go('practice',{kind:'lesson',u:w,i,refs:pickQs(w,i)}):go('lesson',{u:w,i}))}">تدرّب على «${U[w].n}»</button>${hasVid(vidKey('unit',w))?`<button class="btn sec" data-bk="${K(()=>go('unit',{u:w}))}">▶ شاهد مقطع الوحدة</button>`:''}</div></section></div>`}
+// «خطوتك التالية» في دورة القدرات: أي قسم تبدأ به اليوم
+function sdQNext(C,P,K){const z0=C.secs.map((x,i)=>({x,p:P[i]})).filter(z=>z.x.live),st=z0.filter(z=>z.p.on);if(!z0.length)return'';let z,why;
+  if(!st.length){z=z0[0];why=`ابدأ بتشخيص قصير في ${z.x.t}، فنبني خطتك منه.`}
+  else if(st.length===1){z=st[0];const o=z0.find(y=>!y.p.on);why=`تابع خطتك في ${z.x.t}${o?`، وابدأ ${o.x.t} متى شئت`:''}.`}
+  else{z=st.slice().sort((a,b)=>a.p.m-b.p.m||a.p.f-b.p.f)[0];const o=st.find(y=>y!==z);why=z.p.m===o.p.m?`إتقانك متقارب في القسمين، و${z.x.t} أقل إنجازًا في الخطة.`:`إتقانك المتوقع ${AD(z.p.m)}٪ في ${z.x.t}، و${AD(o.p.m)}٪ في ${o.x.t}. ابدأ اليوم بالأضعف.`}
+  return`<section class="card sd-next sd-in mb12" style="${sdV(z.x.id)}"><span class="lbl">خطوتك ${sdU('التالية')}</span><h2>${z.p.on?'تابع':'ابدأ'} ${z.x.t}</h2><p class="muted">${why}</p><button class="btn sd-b" data-bk="${K(()=>startSection(C,z.x))}">${z.p.on?'افتح مهمة اليوم':'ابدأ التشخيص'}</button></section>`}
+// «خطوتك التالية» في التحصيلي: المادة الأقل تقدمًا
+function sdTNext(C,T,Ds,K){const z=T.map((x,i)=>({x,d:Ds[i]})).filter(y=>y.d).map(y=>Object.assign(y,{p:tuSubjProg(y.d)})).filter(y=>y.p.fu<y.p.n).sort((a,b)=>a.p.f-b.p.f)[0];if(!z)return'';
+  const left=z.p.n-z.p.fu;
+  return`<section class="card sd-next sd-in mb12" style="${sdV('tahsili')}"><span class="lbl">خطوتك ${sdU('التالية')}</span><h2>${z.p.on?'تابع':'ابدأ'} ${z.x.t}</h2><p class="muted">${z.p.on?'أقل موادك تقدمًا. ':''}بقي ${nn(left,'وحدة')} لتنهي المادة.</p><button class="btn sd-b" data-bk="${K(()=>go('tsubj',{c:C.id,id:z.x.tah.id}))}">${z.p.on?'تابع المادة':'ابدأ المادة'}</button></section>`}
 function dash(){
   if(!S.user)return go('home');if(!ready())return go('diagIntro');if(!S.planStart)return go('setup');
   visit();const P=buildPlan();const T=todayTask(P);const st=streakNow();const hr=new Date().getHours();
@@ -1637,9 +1715,9 @@ function dash(){
      ${left!=null?`<div class="cdown">${left?`<b>${AD(left)}</b><span>${left===1?'يوم':left<=10?'أيام':'يومًا'} على اختبارك</span>`:'<b class="sm">اليوم</b><span>موعد اختبارك، بالتوفيق</span>'}</div>`:''}</section>
   <div class="tgrid mt16"><div>
   ${FULL&&!PAID?`<div class="trialbar">${IC.star}<span>${TRIAL_LEFT?`بقي لك ${AD(TRIAL_LEFT)} من ${AD(TRIAL_N)} دروس تجريبية`:'أنهيت دروسك التجريبية'}</span><button data-go="pricing">اعرض الباقات</button></div>`:''}
-  <section class="card next">${nx?`<span class="lbl">أكمل من حيث توقفت</span><h2>${nxTitle}</h2>
-     <p class="muted">${nx.k==='l'?'الدرس '+AD((nx.u+1)+'.'+(nx.i+1))+' · '+U[nx.u].n:nx.k==='s'?'أسلوب حل':'اختبار شامل'}${T.next.length>1?' · و'+AD(T.next.length-1)+' '+(T.next.length-1===1?'مهمة أخرى':'مهام أخرى')+' اليوم':''}</p>
-     <button class="btn mt12" id="go1">${nx.k==='t'?'ابدأ الاختبار':'ابدأ الآن'}</button>`:`<h2>أنهيت خطتك كلها</h2><p class="muted">أعد الاختبارات الشاملة، وراجع «أخطائي».</p><button class="btn mt12" data-go="train">إلى التدريب</button>`}
+  <section class="card next sd-c" style="${sdV(sdK())}">${nx?`<span class="lbl">أكمل من حيث توقفت</span><h2>${nxTitle}</h2>
+     <p class="muted">${nx.k==='l'?'الدرس '+AD((nx.u+1)+'.'+(nx.i+1))+' · '+U[nx.u].n:nx.k==='s'?'أسلوب حل':'اختبار شامل'}${T.next.length>1?' · و'+AD(T.next.length-1)+' '+(T.next.length-1===1?'مهمة أخرى':'مهام أخرى')+' اليوم':''}</p>${nx.k==='s'?'':`<p class="sd-sta">${sdStation(nx)}</p>`}
+     <button class="btn sd-b mt12" id="go1">${nx.k==='t'?'ابدأ الاختبار':'ابدأ الآن'}</button>`:`<h2>أنهيت خطتك كلها</h2><p class="muted">أعد الاختبارات الشاملة، وراجع «أخطائي».</p><button class="btn mt12" data-go="train">إلى التدريب</button>`}
      <div class="bar mt12"><i style="width:${dn/P.items.length*100}%"></i></div><p class="muted mt8">أنجزت ${AD(dn)} من ${AD(P.items.length)} مهمة في خطتك · <a href="#" data-go="plan">اعرض الخطة</a></p></section>
   ${S.diag&&S.diag.done?'':diagNudge()}
   ${answered<15?`<div class="tip"><b>هدفك هذا الأسبوع</b>أنجز ${AD(Math.max(3,Math.round(P.perDay*6)))} مهام من خطتك. درجتك المتوقعة تظهر بعد أن تحل ${AD(15)} سؤالًا في التدريب (حللت ${AD(answered)}).</div>`:`<div class="minis"><button class="mini" data-go="board"><span>درجتك المتوقعة الآن</span><b>${AD(est)}<small> من ١٠٠</small></b></button><button class="mini" data-go="plan"><span>إنجاز الخطة</span><b>${AD(Math.round(dn/P.items.length*100))}٪</b></button><button class="mini" data-go="train"><span>أخطاء مفتوحة</span><b>${AD(open.length)}</b></button></div>`}
@@ -1666,7 +1744,7 @@ const COURSES=[
  {id:'tahsili',t:'التحصيلي',en:'SAAT',c:'#1E7A55',ic:'learn',sub:'يقيس ما حصّلته من مفاهيم المواد العلمية في المرحلة الثانوية.',
   about:'الاختبار التحصيلي من هيئة تقويم التعليم والتدريب، ويغطي المفاهيم الأساسية في مواد المرحلة الثانوية العلمية.',
   secs:[{id:'math',t:'الرياضيات',d:'',live:false,tah:{id:'math',t:'وحدات الرياضيات لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'phys',t:'الفيزياء',d:'',live:false,tah:{id:'phys',t:'وحدات الفيزياء لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'chem',t:'الكيمياء',d:'',live:false,tah:{id:'chem',t:'وحدات الكيمياء، لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}},{id:'bio',t:'الأحياء',d:'',live:false,tah:{id:'bio',t:'وحدات الأحياء وعلم البيئة لكل وحدة منها: خريطة، وملخص، وتشريح أنماط السؤال، وتدريب متدرج، ومراجعة.'}}]},
- {id:'step',t:'اختبار STEP',en:'STEP',c:'#2FA77A',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
+ {id:'step',t:'اختبار STEP',en:'STEP',c:'#C2557E',ic:'book',sub:'اختبار كفايات اللغة الإنجليزية.',
   about:'اختبار STEP من هيئة تقويم التعليم والتدريب، ويقيس كفايتك في اللغة الإنجليزية: القراءة، والتراكيب، والاستماع، وتحليل الكتابة.',
   secs:[{id:'read',t:'القراءة',d:'Reading',live:false},{id:'struct',t:'التراكيب',d:'Structure',live:false},{id:'listen',t:'الاستماع',d:'Listening',live:false},{id:'write',t:'تحليل الكتابة',d:'Compositional Analysis',live:false}]},
  {id:'rukhas',t:'الرخص المهنية',en:'Teaching License',c:'#B7791F',ic:'shield',sub:'اختبارات الرخصة المهنية للمعلمين.',
@@ -4974,7 +5052,7 @@ function myCourseIds(){const s=new Set(myCourses().map(x=>x.C.id));if(ROOT.tunit
 function board(a){a=a||{};if(!S.user){loginMode='in';return go('login')}visit();
   const tok=board.tok=(board.tok||0)+1,live=()=>route==='board'&&board.tok===tok;
   const NX=[],K=f=>NX.push(f);
-  const row=o=>`<button class="brow" ${o.go?`data-bk="${K(o.go)}"`:'disabled'}><div class="bt"><b>${o.t}</b>${o.tag?`<span class="pth ${o.tc||'p1'}">${o.tag}</span>`:''}${o.f==null?'':`<span class="bp">${bpc(o.f)}</span>`}</div>${o.f==null?'':`<div class="bar"><i style="width:${Math.round(o.f*100)}%"></i></div>`}${o.sub?`<p class="muted">${o.sub}</p>`:''}${o.dots||''}</button>`;
+  const row=o=>`<button class="brow${o.cc?' sd-cc':''}"${o.cc?` style="--cc:${o.cc}"`:''} ${o.go?`data-bk="${K(o.go)}"`:'disabled'}><div class="bt"><b>${o.t}</b>${o.tag?`<span class="pth ${o.tc||'p1'}">${o.tag}</span>`:''}${o.f==null?'':`<span class="bp">${bpc(o.f)}</span>`}</div>${o.f==null?'':`<div class="bar"><i style="width:${Math.round(o.f*100)}%"></i></div>`}${o.sub?`<p class="muted">${o.sub}</p>`:''}${o.dots||''}</button>`;
   const C=a.c&&COURSES.find(x=>x.id===a.c),X=C&&a.s&&C.secs.find(x=>x.id===a.s);
   const cr=[['لوحتي',a.c?()=>go('board'):null]];
   if(C)cr.push([C.t,a.s?()=>go('board',{c:a.c}):null]);
@@ -4988,17 +5066,17 @@ function board(a){a=a||{};if(!S.user){loginMode='in';return go('login')}visit();
     Promise.all(cs.map(bCourse)).then(P=>{const st=streakNow(),wk=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length;
       paint(`<h2 class="mb8">لوحتي</h2><p class="muted mb8">تقدّمك في كل دوراتك. اضغط أي دورة لترى أقسامها، ثم ادخل أعمق حتى الدرس.</p>
         <div class="kpis"><div class="kpi"><div class="k">أيام متتالية</div><div class="v">${AD(st)}</div></div><div class="kpi"><div class="k">أيام دراستك هذا الأسبوع</div><div class="v">${AD(wk)}<small> من ${AD(7)}</small></div></div></div>`,
-        (cs.length?cs.map((c,i)=>row({t:`<span class="bci" style="--cc:${c.c}">${IC[c.ic]}</span>${c.t}`,f:P[i].f,sub:P[i].sub,tag:P[i].soon?'قريبًا':'',go:P[i].soon?null:()=>go('board',{c:c.id})})).join(''):`<section class="card center"><p class="muted">لم تسجّل في أي دورة بعد.</p></section>`)
+        (cs.length?cs.map((c,i)=>row({t:`<span class="bci" style="--cc:${c.c}">${IC[c.ic]}</span>${c.t}`,cc:c.c,f:P[i].f,sub:P[i].sub,tag:P[i].soon?'قريبًا':'',go:P[i].soon?null:()=>go('board',{c:c.id})})).join(''):`<section class="card center"><p class="muted">لم تسجّل في أي دورة بعد.</p></section>`)
         +`<button class="btn sec mt8" data-go="courses">+ أضف دورة</button>`)});return}
   /* المستوى ٢: أقسام الدورة */
   if(!X){if(C.id==='qudurat'){Promise.all(C.secs.map(x=>bQSec(x.id))).then(P=>{const tot=P.reduce((s,p)=>s+p.tot,0),dn=P.reduce((s,p)=>s+p.dn,0);
-        paint(top(C.t,'',tot?dn/tot:0,`أتقنت ${AD(dn)} من ${nn(tot,'درس')} في القسمين`),C.secs.map((x,i)=>{const p=P[i];
-          return row({t:x.t,f:p.f,tag:p.on?'':'لم تبدأ',tc:'p1',sub:p.on?`أتقنت ${AD(p.dn)} من ${nn(p.tot,'درس')} · إتقانك المتوقع ${AD(p.m)}٪`:'ابدأ بالتشخيص لنبني خطتك في هذا القسم',go:()=>go('board',{c:C.id,s:x.id})})}).join(''))});return}
+        paint(sdQNext(C,P,K)+top(C.t,'',tot?dn/tot:0,`أتقنت ${AD(dn)} من ${nn(tot,'درس')} في القسمين`),C.secs.map((x,i)=>{const p=P[i];
+          return row({t:x.t,cc:sdC(x.id),f:p.f,tag:p.on?'':'لم تبدأ',tc:'p1',sub:p.on?`أتقنت ${AD(p.dn)} من ${nn(p.tot,'درس')} · إتقانك المتوقع ${AD(p.m)}٪`:'ابدأ بالتشخيص لنبني خطتك في هذا القسم',go:()=>go('board',{c:C.id,s:x.id})})}).join(''));sdAnim(app)});return}
     const T=C.secs.filter(x=>x.tah);
     if(!T.length){paint(top(C.t,'هذه الدورة قريبًا. سنبلغك عند إطلاقها، وتظهر هنا أقسامها وتقدّمك فيها.'),C.secs.map(x=>row({t:x.t,sub:x.d,tag:'قريبًا'})).join(''));return}
     Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{let n=0,F=0;const rows=T.map((x,i)=>{const d=Ds[i];if(!d)return row({t:x.t,sub:'تعذّر تحميل المادة. تحقق من اتصالك.'});
-        const p=tuSubjProg(d);n+=p.n;F+=p.f*p.n;return row({t:x.t,f:p.f,sub:`أنهيت ${AD(p.fu)} من ${nn(p.n,'وحدة')}${p.on?` · بدأت ${AD(p.on)}`:''}${p.L?` · ${AD(p.ld)} من ${nn(p.L,'درس')}`:''}`,dots:p.dots,go:()=>go('board',{c:C.id,s:x.id})})});
-      paint(top(C.t,'كل نقطة وحدة: الخضراء أنهيتها، والصفراء بدأتها.',n?F/n:0),rows.join(''))});return}
+        const p=tuSubjProg(d);n+=p.n;F+=p.f*p.n;return row({t:x.t,cc:sdC('tahsili'),f:p.f,sub:`أنهيت ${AD(p.fu)} من ${nn(p.n,'وحدة')}${p.on?` · بدأت ${AD(p.on)}`:''}${p.L?` · ${AD(p.ld)} من ${nn(p.L,'درس')}`:''}`,dots:p.dots,go:()=>go('board',{c:C.id,s:x.id})})});
+      paint(sdTNext(C,T,Ds,K)+top(C.t,'كل نقطة وحدة: الخضراء أنهيتها، والصفراء بدأتها.',n?F/n:0),rows.join(''));sdAnim(app)});return}
   cr.push([X.t,a.u!=null?()=>go('board',{c:a.c,s:a.s}):null]);
   /* القدرات: القسم ← الوحدة ← الدرس */
   if(C.id==='qudurat'){useSec(QSEC[X.id]).then(ok=>{if(!live())return;
@@ -5046,18 +5124,18 @@ function bQSecView(C,X,row,top,paint,K){
   const P=buildPlan();const dn=P.items.filter(itemDone).length;const open=S.mist.filter(m=>!m.fixed);
   let days='—';if(S.exam){const d=Math.ceil((parseD(S.exam)-new Date())/864e5);days=d>=0?AD(d):'انتهى'}
   const wk=weakest();
-  paint(`<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-    <div class="kpi"><div class="k">الدرجة المتوقعة في ${SN()}</div><div class="v">${AD(est)}<small>٪ ± ${AD(pm)}</small></div><div class="k">تقدير تقريبي يدق كلما تدربت</div></div>
+  paint(`<div class="sd-top">${sdScore()}${sdNextCard(K)}</div>${sdSkills(K)}<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
     <div class="kpi"><div class="k">الأيام الباقية</div><div class="v">${days}</div><div class="k">على اختبارك</div></div>
     <div class="kpi"><div class="k">إنجاز الخطة</div><div class="v">${AD(Math.round(dn/P.items.length*100))}<small>٪</small></div><div class="k">${AD(dn)} من ${AD(P.items.length)} مهمة</div></div>
     <div class="kpi"><div class="k">أخطاء مفتوحة</div><div class="v">${AD(open.length)}</div><div class="k">تعود إليك حتى تحلها</div></div></div>`,
     `<h3 class="mb8">وحدات ${X.t}</h3>`+U.map((un,u)=>{const L=un.ls,d=L.filter((l,i)=>S.done[u+'.'+i]).length;
-      return row({t:un.n,f:unitProg(u),tag:u===wk?'تحتاج تركيزًا':'',tc:'p0',sub:`أتقنت ${AD(d)} من ${nn(L.length,'درس')} · ${bacc(S.stats[u],1)}`,go:()=>go('board',{c:C.id,s:X.id,u})})}).join(''),
+      return row({t:un.n,cc:sdC(X.id),f:unitProg(u),tag:u===wk?'تحتاج تركيزًا':'',tc:'p0',sub:`أتقنت ${AD(d)} من ${nn(L.length,'درس')} · ${bacc(S.stats[u],1)}`,go:()=>go('board',{c:C.id,s:X.id,u})})}).join(''),
     `<section class="card"><h3>ولي الأمر</h3><p class="muted mb8">أرسل له ملخص الأسبوع برسالة واحدة.</p><button class="btn sec" id="wa">أرسل الملخص عبر واتساب</button></section>
      ${S.diag&&S.diag.done?`<section class="card"><h3 class="mb8">قبل وبعد</h3>${growthMini()}<button class="btn sec" data-go="growth">${lastG()?'اعرض المقارنة':'قِس تحسّنك'}</button></section>
      <p class="center mt12"><button class="muted" id="rs" style="text-decoration:underline">إعادة التشخيص من البداية</button></p>`:`<section class="card"><h3 class="mb8">قبل وبعد</h3><p class="muted mb8">لتقيس تحسّنك تحتاج نقطة بداية: أجرِ التشخيص، ثم أعد القياس بعد أن تدرس.</p><button class="btn sec" data-go="diagIntro">ابدأ التشخيص</button></section>`}`);
+  sdAnim(app);
   $('#wa').onclick=()=>{const w=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length,g=lastG();
-    const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(w)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا${g?`\n• التشخيص الأول ${AD(dsum(S.diag))} ← آخر قياس ${AD(g.tot)} من ${AD(DIAG_N)}`:''}\n• تحتاج تركيزًا: ${U[wk].n}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
+    const txt=`ملخص ${S.user.name} في القدرات ${SN()} هذا الأسبوع (مُعين):\n• أيام التدريب: ${AD(w)} من ${AD(7)}\n• إنجاز الخطة: ${AD(dn)} من ${AD(P.items.length)} مهمة\n• الدرجة المتوقعة: ${AD(est)}٪ تقريبًا${g?`\n• التشخيص الأول ${AD(dsum(S.diag))} ← آخر قياس ${AD(g.tot)} من ${AD(DIAG_N)}`:''}\n• تحتاج تركيزًا: ${U[wk].n}${(x=>x?`\n• خطوته التالية: ${sdTitle(x)}`:'')(todayTask(P).next[0])}\n• أخطاء لم تُحل بعد: ${AD(open.length)}`;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
   if($('#rs'))$('#rs').onclick=()=>{if(confirm('ستُحذف نتيجة التشخيص الحالية وقياسات «قبل وبعد»، وتُبنى خطتك من جديد. لتقيس تحسّنك دون حذف شيء استعمل «قبل وبعد». هل تريد المتابعة؟')){S.diag=null;S.planStart=null;S.growth=[];S.rt=null;save();go('diagIntro')}}}
 
