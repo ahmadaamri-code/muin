@@ -6324,7 +6324,7 @@ async function match(arg){if(!S.user){toast('سجّل الدخول أولًا');
   let r=await sb.rpc('match_state',{p_match:id});if(r.error){const j=await sb.rpc('match_join',{p_match:id});if(j.error)return mtFail(mtErr(j.error));r=await sb.rpc('match_state',{p_match:id})}
   if(route!=='match'||MT.id!==id)return;if(r.error)return mtFail(mtErr(r.error));
   try{MT.ch=sb.channel('match-'+id).on('broadcast',{event:'x'},()=>mtPull()).subscribe()}catch(e){MT.ch=null}
-  MT.poll=setInterval(()=>{if(route!=='match')return mtStop();mtPull()},r.data.teacher?3000:7000);MT.tk=setInterval(mtTick,250);mtSet(r.data)}
+  MT.poll=setInterval(()=>{if(route!=='match')return mtStop();mtPull()},r.data.viewer?3000:7000);MT.tk=setInterval(mtTick,250);mtSet(r.data)}
 function mtFail(m){app.innerHTML=`<section class="card center"><h2>مسابقة الفصل</h2><p class="muted">${esc(m)}</p><button class="btn sec" onclick="go(TCH.prof?'teach':'notebook')">رجوع</button></section>`}
 const mtPing=()=>{try{MT.ch&&MT.ch.send({type:'broadcast',event:'x',payload:{}})}catch(e){}};
 async function mtPull(){if(MT.busy||!MT.id)return;MT.busy=true;const id=MT.id;try{const r=await sb.rpc('match_state',{p_match:id});if(!r.error&&MT.id===id&&route==='match')mtSet(r.data)}catch(e){}MT.busy=false}
@@ -6335,7 +6335,7 @@ function mtSet(s){const k=s.status+':'+s.cur,ch=k!==MT.key;MT.st=s;if(ch){MT.key
 const mtLeft=()=>Math.max(0,MT.end-Date.now());
 function mtTick(){const s=MT.st;if(!s||route!=='match')return;const ring=app.querySelector('.mtring');
   if(ring&&s.status==='q'){const l=mtLeft(),f=l/(s.sec*1000);ring.querySelector('b').textContent=AD(Math.ceil(l/1000));ring.querySelector('circle+circle').style.strokeDashoffset=String(100-100*f);ring.classList.toggle('low',l<5500)}
-  if(s.status==='q'&&!s.teacher&&s.me&&s.me.pick==null&&MT.pick==null&&mtLeft()<=0&&!app.querySelector('.mtover'))mtDraw();
+  if(s.status==='q'&&!s.viewer&&s.me&&s.me.pick==null&&MT.pick==null&&mtLeft()<=0&&!app.querySelector('.mtover'))mtDraw();
   if(s.teacher&&s.status==='q'&&!MT.adv){const P=s.players,all=P.length&&P.every(p=>p.done);if(mtLeft()<=0||all){MT.adv=true;setTimeout(()=>mtNext(),all?900:300)}}}
 async function mtNext(){const {error}=await sb.rpc('match_next',{p_match:MT.id});if(error){MT.adv=false;return toast(mtErr(error))}mtPing();MT.busy=false;mtPull()}
 /* النقاط: الفريق بمتوسط أفراده، والطالب بمجموعه */
@@ -6348,7 +6348,7 @@ function mtTeams(s,big){const B=mtBoard(s),mx=Math.max(1,...B.map(b=>b.avg));
 function mtSolo(s,k){const B=mtBoard(s).slice(0,k);return`<ol class="mtsolo">${B.map((p,i)=>`<li class="${p.me?'me':''}"><span>${AD(i+1)}</span><b>${esc(p.nick)}</b><em>${AD(p.pts)}</em></li>`).join('')}</ol>`}
 function mtDraw(){const s=MT.st;if(!s)return;const q=s.q,P=s.players,hd=`<div class="mth"><div><small>مسابقة الفصل</small><b>${esc(s.title||'')}</b></div>${s.cur>=0&&s.status!=='done'?`<span class="mtno">السؤال ${AD(s.cur+1)} من ${AD(s.n)}</span>`:''}${s.status==='q'?mtRing(s):''}</div>`;
   let h='';const done=P.filter(p=>p.done).length;
-  if(s.teacher){
+  if(s.viewer){
     if(s.status==='lobby')h=`<div class="mtlob"><h2>انضم ${AD(P.length)} ${P.length===1?'طالب':'من طلابك'}</h2><p class="muted">اطلب من طلابك أن يفتحوا مُعين على جوالاتهم وهم مسجّلون. تظهر لهم المسابقة في أعلى الصفحة، أو في «دفاتري».</p>
       <div class="mtppl">${P.map(p=>`<span>${esc(p.nick)}</span>`).join('')||'<span class="muted">لم ينضم أحد بعد…</span>'}</div>
       <div class="mtctl"><button class="btn" data-mgo${P.length?'':' disabled'}>ابدأ المسابقة</button><button class="btn sec" data-mend>ألغِ</button></div>${s.mode==='teams'?'<p class="muted fbsm">عند البدء يقسمهم مُعين فريقين متكافئين حسب مستوى كل طالب في المادة.</p>':''}</div>`;
@@ -6381,7 +6381,8 @@ function mtDraw(){const s=MT.st;if(!s)return;const q=s.q,P=s.players,hd=`<div cl
         ${s.mode==='teams'?mtTeams(s):`<p class="mtwait">نقاطك ${AD(mine.pts)}، وترتيبك ${AD(mtBoard(s).findIndex(p=>p.me)+1)} من ${AD(P.length)}</p>`}`}
     else{const B=mtBoard(s);let r='';if(s.mode==='teams'&&me.team!=null){const a=B[me.team].avg,b=B[1-me.team].avg;r=a>b?'فاز فريقك! 🎉':a===b?'تعادل الفريقان':'فاز الفريق الآخر هذه المرة'}else r=`ترتيبك ${AD(B.findIndex(p=>p.me)+1)} من ${AD(P.length)}`;
       h=`<div class="mtwin">${r}</div>${tb}<p class="mtwait">مجموع نقاطك ${AD(mine.pts)}</p>${s.mode==='teams'?mtTeams(s,true):mtSolo(s,5)}<p class="muted fbsm center">إجاباتك دخلت سجلّك في مُعين.</p><div class="mtctl"><button class="btn" onclick="go('notebook')">تم</button></div>`}}
-  app.innerHTML=`<div class="mt${s.teacher?' mtt':' mts'}">${hd}${h}</div>`;mtWire()}
+  if(s.viewer&&!s.teacher)h=h.replace(/<div class="mtctl">[\s\S]*?<\/div>/g,'')+'<p class="muted fbsm center">تشاهد المسابقة. يديرها معلم الفصل.</p>';
+  app.innerHTML=`<div class="mt${s.viewer?' mtt':' mts'}">${hd}${h}</div>`;mtWire()}
 function mtWire(){const s=MT.st,b=(q,f)=>{const e=app.querySelector(q);if(e)e.onclick=f};
   b('[data-mgo]',async e=>{e.target.disabled=true;const {error}=await sb.rpc('match_start',{p_match:MT.id});if(error){e.target.disabled=false;return toast(mtErr(error))}mtPing();MT.busy=false;mtPull()});
   b('[data-mnx]',e=>{e.target.disabled=true;MT.adv=true;mtNext()});
