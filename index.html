@@ -1843,7 +1843,7 @@ const COURSES=[
 function liveCount(c){return c.secs.filter(x=>x.live||x.tah).length}
 function courseCard(c){const l=liveCount(c);
   return`<button class="crs" data-c="${c.id}" style="--cc:${c.c}"><span class="ci">${IC[c.ic]}</span><span class="cen">${c.en}</span><h3>${c.t}</h3><p>${c.sub}</p>
-   <div class="cs">${c.secs.map(x=>`<span class="${x.live||x.tah?'lv':''}">${x.t}${x.live||x.tah?'':' · قريبًا'}</span>`).join('')}</div>
+   <div class="cs">${c.secs.map(x=>`<span class="${x.live||x.tah?'lv':''}">${x.t}${x.live||x.tah||!l?'':' · قريبًا'}</span>`).join('')}</div>
    <span class="cgo">${l?'ابدأ الآن ←':'قريبًا · أبلغني ←'}</span></button>`}
 function bindCourses(){app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go('course',{id:b.dataset.c}))}
 let intent=null;
@@ -2112,15 +2112,15 @@ const NH_HTML=`<section class="hero">
  <div class="wrap">
   <div class="rule"></div>
   <div class="sh"><span class="no">٣</span><h2>من صفحة الكتاب إلى يوم الاختبار</h2></div>
-  <p class="lede">تتدرّب بعد كل وحدة، ثم تختبر الكتاب كله، ثم تحاكي الاختبار الحقيقي ساعتين وخمس دقائق، وتعرف بعدها ما تحسّن وما بقي.</p>
+  <p class="lede">تتدرّب بعد كل وحدة، ثم تختبر نفسك بأوراق كاملة بزمن الاختبار الحقيقي، وتعرف بعدها ما تحسّن وما بقي.</p>
   <ol class="stairs">
    <li><span class="sn">١</span><b>تدريبات الوحدة</b><p>بعد كل وحدة، بشكل الاختبار. الخطأ يُشرح فورًا، و«ارجع إلى الدرس» يفتح صفحته في الكتاب، ثم تعود إلى سؤالك.</p><span class="sv sv1" aria-hidden="true"><i>✗</i><em>ارجع إلى الدرس · ص ٧٤</em></span></li>
-   <li><span class="sn">٢</span><b>اختبار الكتاب الشامل</b><p>الكتاب كله في اختبار واحد بمؤقت، وكل سؤال يدلّك على وحدته.</p><span class="sv sv2" aria-hidden="true"></span></li>
+   <li><span class="sn">٢</span><b>ورقة بمستوى يوم الاختبار</b><p>أسئلة من الوحدات كلها بمؤقت، وتُحفظ ورقتك في دفترك «اختباراتي» لتعود إليها.</p><span class="sv sv2" aria-hidden="true"></span></li>
    <li><span class="sn">٣</span><b>الكمي واللفظي</b><p>اختبار شامل لكل قسم، بزمنه الحقيقي.</p><span class="sv sv3" aria-hidden="true"><i>كمي</i><i>لفظي</i></span></li>
-   <li class="hi"><span class="sn">٤</span><b>المحاكاة الكاملة</b><p>القسمان معًا، ساعتان وخمس دقائق، بلا شرح أثناءها. ثم مراجعة كل سؤال، ومعه أيقونة إلى درسه في الكتاب.</p><span class="sv sv4 m" aria-hidden="true">2:05:00</span></li>
-   <li><span class="sn">٥</span><b>المحاكاة التالية</b><p>تُقارن بما قبلها: ما تحسّن، وما بقي، وأين وقتك.</p><span class="sv sv5" aria-hidden="true"><b class="m">64 → 71</b><em>+٧</em></span></li>
+   <li class="hi"><span class="sn">٤</span><b>المحاكاة الكاملة <em class="bh-tag">قريبًا</em></b><p>القسمان معًا، ساعتان وخمس دقائق، بلا شرح أثناءها. ثم مراجعة كل سؤال، ومعه أيقونة إلى درسه في الكتاب.</p><span class="sv sv4 m" aria-hidden="true">2:05:00</span></li>
+   <li><span class="sn">٥</span><b>المحاكاة التالية <em class="bh-tag">قريبًا</em></b><p>تُقارن بما قبلها: ما تحسّن، وما بقي، وأين وقتك.</p><span class="sv sv5" aria-hidden="true"><b class="m">64 → 71</b><em>+٧</em></span></li>
   </ol>
-  <p class="plannote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>خطتك تقرر الكمية: كم يومًا في الأسبوع، وكم دقيقة في اليوم. فنعطيك المحتوى كاملًا أو مسارًا موجَّهًا، ونقترح لك عدد المحاكاة ومواعيدها حتى يوم اختبارك.</p>
+  <p class="plannote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>خطتك تقرر الكمية: كم يومًا في الأسبوع، وكم دقيقة في اليوم. فنعطيك المحتوى كاملًا أو مسارًا موجَّهًا، ونوزّع لك الاختبارات الشاملة حتى يوم اختبارك.</p>
  </div>
 </section>
 
@@ -2904,7 +2904,7 @@ async function bkInline(pgEl,part,U,k,li,bt){if(!pgEl)return;const key=[U,k,li,b
   const head=t=>`<div class="bkinh"><b>${tx(t)}</b><button class="bkinx" data-bkx="1" aria-label="أغلق وتابع القراءة">× أغلق</button></div>`;
   const draw=keep=>{let h;
     if(K==='v'){const l0=L[li],vid=l0&&l0.vid||(li<0?d.vid:'');
-      h=head(l0?'شرح الدرس '+AD(li+1)+': '+l0.t:'مقدمة الوحدة '+AD(U+1))+(vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p class="muted">فيديو هذا الدرس يُضاف قريبًا.</p>')
+      h=head(l0?'شرح الدرس '+AD(li+1)+': '+l0.t:'مقدمة الوحدة '+AD(U+1))+(vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p class="muted">شرح هذا الدرس مكتوب وتفاعلي، بلا فيديو.</p>')
         +(l0&&l0.beats?`<div class="bkinend"><button class="btn" data-tryit="1">جرّب الدرس خطوة خطوة</button></div>`:'')}
     else if(K==='t'){const l=L[st.li];h=head('جرّبها · الدرس '+AD(st.li+1)+': '+(l?l.t:''))+learnView(d,st)}
     else{const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
@@ -3230,7 +3230,7 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
     /* بطاقة حيّة: الفيديو يغطي الصفحة ويُغلق حين ينتهي، والرسم يتحرك أمامك */
     const tuR=async U=>{const d=await tuUnit(p.id,U,()=>toast('جارٍ التحميل...'));TUD=TU[p.id]||TUD;return d};
     const livePop=async(from,U,k,a1,a2)=>{const d=await tuR(U);if(!d)return toast(UID?'تعذّر التحميل. تحقق من اتصالك':'سجّل الدخول لتجرّبها على الصفحة نفسها');const st=tuSt(d.id),L=d.learn||[];
-      if(k==='v'){const l=L[a1],vid=l&&l.vid||(a1<0?d.vid:'');const bd=bkPop(from,l?'شرح الدرس '+AD(a1+1)+': '+l.t:'مقدمة الوحدة '+AD(U+1),vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="auto" playsinline autoplay crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p>فيديو هذا الدرس يُضاف قريبًا.</p>',{cls:'wide bvid'});
+      if(k==='v'){const l=L[a1],vid=l&&l.vid||(a1<0?d.vid:'');const bd=bkPop(from,l?'شرح الدرس '+AD(a1+1)+': '+l.t:'مقدمة الوحدة '+AD(U+1),vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="auto" playsinline autoplay crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p>شرح هذا الدرس مكتوب وتفاعلي، بلا فيديو.</p>',{cls:'wide bvid'});
         if(bd){const wv=()=>{const v=bd.querySelector('video');if(!v)return;v.addEventListener('loadeddata',()=>{v.play().catch(()=>{})},{once:true});v.addEventListener('ended',()=>setTimeout(()=>bkPopClose(),700),{once:true})};setTimeout(wv,0)}return}
       let li,bi,node;if(k==='f'){const e=hsAt(d,String(a1));if(!e||e.li<0)return;li=e.li;bi=e.bi;node=e.n;if(node&&node.k==='flow')node=(L[li].beats[bi].b||[]).find(x=>x.k==='machine')||node}else{li=a1;bi=a2}
       const l=L[li];if(!l)return;const B=lBeatsOf(l),sbi=bi+(l.vid?1:0);st.li=li;
@@ -4748,7 +4748,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       if(W==='d')st.st=3;save()}
     const PRO=d.pr.map((q,i)=>i).sort((x,y)=>((d.pr[x].lv||0)-(d.pr[y].lv||0))||((d.pr[x].hot?1:0)-(d.pr[y].hot?1:0))||x-y);
     const wHTML=()=>{const L=d.learn||[],l=L[a.li|0];
-      if(W==='v'){const vid=l&&l.vid||d.vid;return wbar(l?'الدرس '+AD((a.li|0)+1)+': '+l.t:'مقدمة الوحدة '+U1)+`<section class="card">${vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p class="muted">فيديو هذا الدرس يُضاف قريبًا.</p>'}
+      if(W==='v'){const vid=l&&l.vid||d.vid;return wbar(l?'الدرس '+AD((a.li|0)+1)+': '+l.t:'مقدمة الوحدة '+U1)+`<section class="card">${vid?`<div class="vid"><video data-lv="${esc(vid)}" controls preload="metadata" playsinline crossorigin="anonymous" controlslist="nodownload" oncontextmenu="return false"></video></div>`:'<p class="muted">شرح هذا الدرس مكتوب وتفاعلي، بلا فيديو.</p>'}
         ${l&&l.beats?`<p class="muted mt12">بعد المشاهدة جرّب الفكرة بيدك خطوة خطوة.</p><button class="btn mt8" id="wtry">جرّب الدرس تفاعليًا</button>`:''}</section>`}
       if(W==='t')return wbar(l?'جرّبها · الدرس '+AD((a.li|0)+1)+': '+l.t:'الشرح')+learnView(d,st);
       const prN=d.pr.length,prA=Object.keys(st.pr).length,prOk=d.pr.filter((q,i)=>st.pr[i]===q.a).length;
@@ -5288,7 +5288,7 @@ function train(){const open=S.mist.filter(m=>!m.fixed&&getQ(m.ref));const P=buil
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">أخطائي</span><span class="chip o">${AD(open.length)}</span></div><h3>أعد حل ما أخطأت فيه</h3><p class="muted mb8">السؤال يخرج من القائمة حين تحله صحيحًا.</p><button class="btn dark" id="rm" ${open.length?'':'disabled'}>أعد حل ${AD(Math.min(open.length,SESSION_N))} أسئلة</button></section></div>
   ${open.length?`<section class="card mt12"><h3 class="mb8">قائمة أخطائي</h3><div class="mlist">${open.slice(0,8).map(m=>{const q=getQ(m.ref);const u=unitOf(m.ref);const lo=lessonOf(m.ref);return`<div class="mi"><div class="mt"><span class="chip">${u!=null?U[u].n:m.ref[0]==='s'?'أساليب الحل':'اختبار'}</span><span class="muted">${m.n>1?'تكرر '+AD(m.n)+' مرات':''}</span></div><div class="mq">${qStem(q)}</div>${q.f?`<div class="mf">${q.f}</div>`:''}${lo?`<button class="reveal" data-rl="${lo[0]}.${lo[1]}">راجع شرح الدرس ${AD((lo[0]+1)+'.'+(lo[1]+1))}</button>`:''}</div>`}).join('')}</div></section>`:''}
   ${TESTS.length?`<section class="card mt12"><h3>الاختبارات الشاملة</h3><p class="muted mb8">${AD(TESTS.length)} اختبارات من ${AD(TESTS[0].length)} سؤالًا، بلا تلميحات، ويظهر التصحيح في النهاية مع رقم الدرس الذي تراجعه.</p>
-    <div class="route">${TESTS.map((t,k)=>`<div><span>الاختبار ${AD(k+1)}</span><button class="chip" data-t="${k}">${S['t'+k]!=null?'نتيجتك '+AD(S['t'+k])+' · أعده':'ابدأ'}</button></div>`).join('')}</div></section>`:'<section class="card mt12"><h3>الاختبارات الشاملة</h3><p class="muted">تُضاف قريبًا.</p></section>'}`;
+    <div class="route">${TESTS.map((t,k)=>`<div><span>الاختبار ${AD(k+1)}</span><button class="chip" data-t="${k}">${S['t'+k]!=null?'نتيجتك '+AD(S['t'+k])+' · أعده':'ابدأ'}</button></div>`).join('')}</div></section>`:''}`;
   $('#td').onclick=()=>{if(nl)go('practice',{kind:'lesson',u:nl.u,i:nl.i,refs:pickQs(nl.u,nl.i)});else go('learn')};
   $('#rm').onclick=()=>go('practice',{kind:'mist',refs:open.slice(0,SESSION_N).map(m=>m.ref)});
   app.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const [u,i]=b.dataset.rl.split('.').map(Number);go('lesson',{u,i,from:'unit'})});
