@@ -302,7 +302,7 @@ details.idea[open] summary::after{content:" ⌄"}
 /* board */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 /* لوحة الطالب: الخطوة التالية، القوة والتركيز، لون كل دورة، حلقة النتيجة (sd-) */
-.sd-in{animation:sdIn .35s var(--eo) both}@keyframes sdIn{from{opacity:0;transform:translateY(8px)}}
+.sd-in{animation:sdIn .5s var(--eo) both}@keyframes sdIn{from{opacity:0;transform:translateY(14px)}}
 .sd-u{position:relative;display:inline-block;white-space:nowrap}.sd-u svg{position:absolute;right:-2px;bottom:-6px;width:calc(100% + 4px);height:9px;overflow:visible}
 .sd-u path{fill:none;stroke:var(--cc,var(--acc));stroke-width:3;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:110;animation:sdDraw .5s .3s ease-out forwards}@keyframes sdDraw{to{stroke-dashoffset:0}}
 .sd-top{display:grid;gap:14px;margin-bottom:14px}@media (min-width:760px){.sd-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -1228,9 +1228,13 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .fz2{background:#fff;border-color:#9FD3B6;color:#1B3A32}.fzt.fz2:before{content:'';position:absolute;inset-inline:0;bottom:0;height:var(--f);background:var(--fc);border-top:2px solid var(--fe);animation:fzfill 1s cubic-bezier(.2,.7,.2,1) both}@keyframes fzfill{from{height:0}}
 .fzL1{--fc:#E4F3EA;--fe:#BFE3CE;border-color:#BFE3CE}.fzL2{--fc:#C6E9D5;--fe:#8FD3AE;border-color:#8FD3AE}.fzL3{--fc:#A2DCBC;--fe:#4FB884;border-color:#4FB884}.fzL4{--fc:linear-gradient(0deg,#9ED9B5,#FFE3A0);--fe:#E0B23A;border-color:#D9B13F}.fzL4:before{background:linear-gradient(0deg,#9ED9B5 0%,#FFE3A0 100%)!important}.fzkey .fz2{background:#CFEBDD;border:1px solid #9FD3B6}
 .fz3{background:linear-gradient(135deg,#FFE08A,#F5B532);border-color:#E0A21E;color:#1B3A32;box-shadow:0 2px 6px rgba(197,138,20,.25)}.fz3 small{color:#1B3A32;font-size:.85rem}
-.fznew{animation:fzglow 1.6s ease 2}@keyframes fzglow{0%,100%{box-shadow:0 0 0 0 rgba(255,194,51,0)}50%{box-shadow:0 0 0 6px rgba(255,194,51,.45)}}@keyframes fzin{from{opacity:0;transform:translateY(6px)}}
+.fzpop{animation:fzpop .45s cubic-bezier(.2,.8,.3,1.2) both}@keyframes fzpop{from{opacity:0;transform:scale(.82) translateY(6px)}}
+.fznew{overflow:visible;z-index:2;animation:fzpop .45s both,fzglow 1.4s ease 1.3s 2}.fznew:before{content:'';position:absolute;inset:0;border-radius:inherit;background:#E4F3EA;transform-origin:top;animation:fzrev .9s cubic-bezier(.5,0,.2,1) .35s both}@keyframes fzrev{to{transform:scaleY(0)}}
+.fznew small{animation:fzdia .5s cubic-bezier(.2,.8,.3,1.6) 1.15s both}@keyframes fzdia{from{transform:scale(0) rotate(-90deg)}}
+.fzsp{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;background:#FFC233;border-radius:1px;pointer-events:none;animation:fzsp .85s ease-out both}.fzsp:nth-child(3n){background:#1E7A55}@keyframes fzsp{0%{transform:translate(0,0) rotate(45deg) scale(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(45deg) scale(var(--s));opacity:0}}
+.jzit .bar i,.fzbar i{animation:lvbar 1.1s var(--eo) both}@keyframes lvbar{from{width:0}}@keyframes fzglow{0%,100%{box-shadow:0 0 0 0 rgba(255,194,51,0)}50%{box-shadow:0 0 0 6px rgba(255,194,51,.45)}}@keyframes fzin{from{opacity:0;transform:translateY(6px)}}
 @media(max-width:500px){.fzgrid{grid-template-columns:repeat(3,1fr)}}
-@media(prefers-reduced-motion:reduce){.fznew,.fzcheer,.fzt.fz2:before{animation:none}.fzt{transition:none}}
+@media(prefers-reduced-motion:reduce){.fznew,.fzcheer,.fzt.fz2:before,.fzpop,.fznew:before,.fznew small,.fzsp,.jzit .bar i,.fzbar i{animation:none}.fznew:before,.fzsp{display:none}.fzt{transition:none}}
 .jz{padding:20px;border-top:4px solid var(--navy)}.jztop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.jztop h2{font-size:1.25rem;margin-top:2px}.jzd{background:#FFF4DA;color:#7A4A06;border-radius:999px;padding:6px 14px;font-size:.88rem;white-space:nowrap}.jzd b{font-size:1.1rem}
 .jzmid{display:flex;gap:18px;align-items:center;margin-top:10px}.jzgw{position:relative;width:230px;flex:none}.jzg{width:100%;display:block;overflow:visible}.jzsc{position:absolute;inset-inline:0;bottom:4px;text-align:center}.jzsc b{font-size:2.3rem;line-height:1;color:var(--navy)}.jzsc small{display:block;color:var(--soft);font-size:.8rem}
 .jzarc{stroke-dasharray:var(--v) 100;animation:rdfill 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes rdfill{from{stroke-dasharray:0 100}}
@@ -1800,7 +1804,14 @@ const sdRM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matche
 const sdU=w=>`<span class="sd-u">${w}<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C22 4 46 10 70 6.5S92 5 98 6" fill="none"/></svg></span>`;
 function sdRing(v,k){return`<div class="sd-ring" data-v="${v}" style="${sdV(k)}" role="img" aria-label="${AD(v)} من ${AD(100)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="tk" fill="none"/><circle cx="60" cy="60" r="50" class="fl" fill="none"/></svg><div aria-hidden="true"><b>${AD(sdRM()?v:0)}</b><span>من ${AD(100)}</span></div></div>`}
 // الحلقة تمتلئ ورقمها يعدّ من الصفر، والبطاقات تظهر متتابعة
-function sdAnim(root){root=root||app;const R=sdRM();
+/* حيوية اللوحة (١١ ديسمبر ٢٠٢٦): عدّادات تعدّ من الصفر، وظهور متتابع للبطاقات والأحجار، ولحظة التذهيب ببريق. تحترم «تقليل الحركة». */
+function lvFx(root,R){root.querySelectorAll('.jzsw>.card,.brow').forEach(e=>e.classList.add('sd-in'));
+  root.querySelectorAll('[data-cnt]').forEach(b=>{const v=+b.dataset.cnt||0;b.removeAttribute('data-cnt');if(R||!v)return;b.textContent=AD(0);
+    const t0=performance.now();(function tick(t){const p=Math.max(0,Math.min(1,(t-t0)/1100));b.textContent=AD(Math.round(v*(1-Math.pow(1-p,3))));if(p<1&&document.body.contains(b))requestAnimationFrame(tick)})(t0)});
+  if(R)return;root.querySelectorAll('.fzg[open]').forEach(g=>g.querySelectorAll('.fzt').forEach((t,i)=>{t.classList.add('fzpop');t.style.animationDelay=Math.min(i*25,700)+'ms'}));
+  root.querySelectorAll('.fznew').forEach(t=>{for(let k=0;k<12;k++){const a=k/12*Math.PI*2+Math.random()*.4,d=60+Math.random()*40,u=document.createElement('u');u.className='fzsp';
+    u.style.cssText=`--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--s:${(.6+Math.random()*.7).toFixed(2)};animation-delay:${1150+Math.random()*150|0}ms`;t.appendChild(u)}})}
+function sdAnim(root){root=root||app;const R=sdRM();lvFx(root,R);
   root.querySelectorAll('.sd-ring[data-v]').forEach(r=>{const v=Math.max(0,Math.min(100,+r.dataset.v||0)),f=r.querySelector('.fl'),b=r.querySelector('b');r.removeAttribute('data-v');
     if(R){f.style.strokeDashoffset=3.1416*(100-v);b.textContent=AD(v);return}
     requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.strokeDashoffset=3.1416*(100-v)}));
@@ -5577,13 +5588,13 @@ function rdHTML(m,K){const z=rdState(m);if(!z)return'';const lock=!PAID&&!IS_ADM
   const msg=sc==null?'تظهر درجتك التقديرية بعد أول اختبار شامل في كل '+(m.cid==='qudurat'?'قسم':'مادة'):goal?(sc>=goal?'وصلت إلى هدفك. حافظ عليه باختبار شامل كل أسبوع.':`بينك وبين هدفك ${AD(goal-sc)} ${goal-sc>2&&goal-sc<11?'درجات':'درجة'}`):'حدّد هدفك لنقيس المسافة إليه';
   const path=`<div class="jzp"><div class="jzl"><i style="width:${Math.round(fr*100)}%"></i></div>${[0,1,2,3].map(k=>`<div class="jzn${k<=st?' on':''}${k===st?' cur':''}"><span>${k?AD(k*2):'٠'}</span><b>${RD_ST[k]}</b><small>${RD_SUB[k]}</small>${k===st?'<em>أنت هنا</em>':''}</div>`).join('')}</div>`;
   const body=`<div class="jztop"><div><span class="lbl">مؤشر الجاهزية</span><h2>هل أنت جاهز لاختبار ${m.name}؟</h2></div>${days!=null?`<span class="jzd"><b>${AD(days)}</b> ${days>2&&days<11?'أيام':'يومًا'} على اختبارك</span>`:`<button class="chip" data-bk="${K(()=>rdExam(m))}">حدّد موعد اختبارك</button>`}</div>
-    <div class="jzmid"><div class="jzgw">${rdGauge(sc,goal)}<div class="jzsc">${sc==null?'<b>—</b>':`<b>${AD(sc)}</b><small>من ١٠٠</small>`}</div></div>
+    <div class="jzmid"><div class="jzgw">${rdGauge(sc,goal)}<div class="jzsc">${sc==null?'<b>—</b>':`<b data-cnt="${sc}">${AD(sc)}</b><small>من ١٠٠</small>`}</div></div>
      <div class="jzinfo"><p class="jzmsg">${msg}</p><p class="muted">${st<3?`${need?`بقي ${need===1?'اختبار شامل واحد':need===2?'اختباران شاملان':`${AD(need)} ${need<11?'اختبارات شاملة':'اختبارًا شاملًا'}`} للوصول إلى «${RD_ST[st+1]}».`:''}`:'أنهيت المحطات كلها. أعد الاختبارات لتتابع ثبات مستواك.'}</p>
       <div class="jztr">${m.tr.map(t=>`<span class="chip"><b>${esc(t.t)}</b> ${AD(Math.min(t.done,t.T))}/${AD(t.T)}${t.pc.length?` · ${AD(Math.round(100*rdAvg(t.pc.slice(-3))))}٪`:''}</span>`).join('')}</div>
       <div class="row mt8">${nx?`<button class="btn" data-bk="${K(nx.go)}">ابدأ اختبارًا شاملًا في ${esc(nx.t)}</button>`:''}<button class="btn sec" data-bk="${K(()=>rdGoal(m))}">${goal?`هدفك ${AD(goal)} · غيّره`:'⚑ حدّد هدفك'}</button></div></div></div>
     ${path}<p class="jznote">نحسب الدرجة التقديرية من متوسط آخر ثلاثة اختبارات شاملة في كل ${m.cid==='qudurat'?'قسم، والأقسام':'مادة، والمواد'} بالتساوي. هذا تقييم تدريبي، ولا يضمن درجتك في الاختبار الرسمي.</p>`;
   const U=m.un.slice().sort((a,b)=>b.acc-a.acc),S1=U.filter(u=>u.acc>=.7).slice(0,3),W=U.filter(u=>u.acc<.7).reverse().slice(0,3);
-  const it=(u,w)=>`<div class="jzit"><div><b>${u.t}</b><small>${esc(u.sec)} · ${nn(u.n,'سؤال')}</small></div><span class="jzpc ${w?'w':'s'}">${AD(Math.round(u.acc*100))}٪</span>${w?`<button class="btn sec jzgo" data-bk="${K(u.go)}">تدرّب عليها الآن</button>`:''}<div class="bar"><i style="width:${Math.round(u.acc*100)}%"></i></div></div>`;
+  const it=(u,w)=>`<div class="jzit"><div><b>${u.t}</b><small>${esc(u.sec)} · ${nn(u.n,'سؤال')}</small></div><span class="jzpc ${w?'w':'s'}"><span data-cnt="${Math.round(u.acc*100)}">${AD(Math.round(u.acc*100))}</span>٪</span>${w?`<button class="btn sec jzgo" data-bk="${K(u.go)}">تدرّب عليها الآن</button>`:''}<div class="bar"><i style="width:${Math.round(u.acc*100)}%"></i></div></div>`;
   const sw=`<div class="jzsw"><section class="card jzs"><span class="lbl">أقوى ما لديك</span><h3>نقاط القوة</h3>${S1.length?S1.map(u=>it(u,0)).join(''):'<p class="muted">تظهر هنا الوحدات التي تجيب فيها صوابًا ٧٠٪ فأكثر.</p>'}</section>
     <section class="card jzw"><span class="lbl">ركّز عليها الآن</span><h3>أمور تحتاج تحسينًا</h3>${W.length?W.map(u=>it(u,1)).join(''):`<p class="muted">${U.length?'لا وحدة تحت ٧٠٪. أحسنت!':'تظهر هنا بعد أن تحلّ ٤ أسئلة على الأقل في وحدة.'}</p>`}</section></div>`;
   if(!lock)return`<section class="card jz sd-in">${body}</section>${sw}`;
@@ -5615,12 +5626,12 @@ function fzHTML(m,K){if(!m.G.length)return'';const all=m.G.flatMap(g=>g.un.flatM
   all.forEach(t=>{if(t.s===3&&!(t.k in seen)){seen[t.k]=first?0:td;if(!first)nw.push(t)}});if(nw.length||first)save();
   const wk=Object.values(seen).filter(d=>d&&(new Date()-parseD(d))<7*864e5).length,cnt=[0,1,2,3].map(s=>all.filter(t=>t.s===s).length),nws=new Set(nw.map(t=>t.k));
   const pc=t=>t.acc==null?'':`${AD(Math.round(t.acc*100))}٪`;
-  const lv=f=>f<.25?1:f<.5?2:f<.75?3:4,tile=t=>`<button class="fzt fz${t.s}${t.s===2?' fzL'+lv(t.f):''}${nws.has(t.k)?' fznew':''}" style="--f:${Math.max(6,Math.round(t.f*100))}%" data-bk="${K(t.go)}" title="${esc(String(t.t).replace(/<[^>]+>/g,''))} · ${FZ_N[t.s]}"><i>${t.n}</i><b>${t.t}</b><small>${t.s===3?'◆':t.s===2?`${AD(Math.round(t.f*100))}٪`:''}</small></button>`;
+  const lv=f=>f<.25?1:f<.5?2:f<.75?3:4,tile=t=>`<button class="fzt fz${t.s}${t.s===2?' fzL'+lv(t.f):''}${nws.has(t.k)?' fznew':''}" style="--f:${Math.max(6,Math.round(t.f*100))}%" data-bk="${K(t.go)}" title="${esc(String(t.t).replace(/<[^>]+>/g,''))} · ${FZ_N[t.s]}"><i>${t.n}</i><b>${t.t}</b><small>${t.s===3?'◆':t.s===2?`<span data-cnt="${Math.round(t.f*100)}">${AD(Math.round(t.f*100))}</span>٪`:''}</small></button>`;
   const grp=(g,gi)=>{const tl=g.un.flatMap(u=>u.tl),gd=tl.filter(t=>t.s===3).length;
     return`<details class="fzg"${gi===0||g.un.some(u=>u.tl.some(t=>nws.has(t.k)))?' open':''}><summary><b>${esc(g.t)}</b><span>${AD(gd)} من ${AD(tl.length)} ذهبية</span><em class="fzbar"><i style="width:${tl.length?Math.round(gd/tl.length*100):0}%"></i></em></summary>
       ${g.un.map(u=>`${u.t?`<div class="fzu">${u.t}</div>`:''}<div class="fzgrid">${u.tl.map(tile).join('')}</div>`).join('')}</details>`};
   const cheer=nw.length?`<div class="fzcheer"><span>✦</span><div><b>أحسنت! ${nw.length===1?`صار «${nw[0].t}» ذهبيًا`:`صار ${nn(nw.length,m.w)} ذهبيًا`} في فسيفسائك.</b><small>كل حجر ذهبي خطوة ثابتة نحو اختبارك.</small></div></div>`:'';
-  return`<section class="card fz sd-in"><div class="fzh"><div><span class="lbl">فسيفساء إتقانك</span><h2>${AD(cnt[3])} من ${nn(all.length,m.w==='درس'?'درس':'وحدة')} صارت ذهبية</h2>
+  return`<section class="card fz sd-in"><div class="fzh"><div><span class="lbl">فسيفساء إتقانك</span><h2><span data-cnt="${cnt[3]}">${AD(cnt[3])}</span> من ${nn(all.length,m.w==='درس'?'درس':'وحدة')} صارت ذهبية</h2>
       <p class="muted">كل حجر ${m.w==='درس'?'درس':'وحدة'}، ويصير ذهبيًا حين ${m.w==='درس'?'تتقن تدريبه (٦٠٪ فأكثر)':'تنهيها'}. اضغط أي حجر لتفتحه.</p></div>
       ${wk?`<span class="fzwk">${wk===1?'<b>حجر ذهبي واحد</b>':wk===2?'<b>حجران ذهبيان</b>':`<b>${AD(wk)}</b> ${wk<11?'أحجار ذهبية':'حجرًا ذهبيًا'}`} هذا الأسبوع</span>`:''}</div>${cheer}
     <div class="fzkey">${[3,2,0].map(s=>`<span><i class="fz${s}"></i>${FZ_N[s]} ${AD(cnt[s])}</span>`).join('')}</div>
