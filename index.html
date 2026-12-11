@@ -6307,7 +6307,7 @@ const mtErr=e=>/match_|function|schema cache/i.test((e&&e.message)||'')&&!/[؀-�
 const mtPct=(a,b)=>b?Math.round(100*a/b):0;
 async function mtNew(c){let r;try{r=await sb.rpc('match_units',{p_class:c.id})}catch(e){r={error:e}}if(r.error)return toast(mtErr(r.error));
   const Us=(r.data||[]).filter(u=>u.cnt>=3);if(!Us.length)return toast('لا أسئلة كافية في مادة هذا الفصل بعد');
-  fbDialog(`<h3>مسابقة «${esc(c.name)}»</h3><p class="muted fbsm">يختار مُعين أسئلة من الوحدة، ويجيب طلابك المقبولون في الفصل من جوالاتهم، وتعرض أنت المسابقة على شاشة الفصل. بعد كل سؤال تظهر الإجابة، وكم طالبًا اختار كل خيار، والفخ الذي وقعوا فيه.</p>
+  fbDialog(`<h3>مسابقة «${esc(c.name)}»</h3><p class="muted fbsm">يختار مُعين أسئلة من الوحدة، ويجيب طلابك المقبولون في الفصل من جوالاتهم، وتعرض أنت المسابقة على شاشة الفصل. بعد كل سؤال تظهر الإجابة، وكم طالبًا اختار كل خيار، والخطأ الشائع الذي وقعوا فيه.</p>
    <label class="fbl">الوحدة<select data-u>${Us.length>1?'<option value="0">من كل الوحدات</option>':''}${Us.map(u=>`<option value="${u.n}">${esc(u.title)} · ${AD(u.cnt)} سؤالًا</option>`).join('')}</select></label>
    <div class="mtnr"><label class="fbl">عدد الأسئلة<select data-n>${[5,10,15,20].map(n=>`<option value="${n}"${n===10?' selected':''}>${AD(n)}</option>`).join('')}</select></label>
    <label class="fbl">وقت السؤال<select data-s>${[20,30,45,60,90].map(n=>`<option value="${n}"${n===45?' selected':''}>${AD(n)} ثانية</option>`).join('')}</select></label></div>
@@ -6358,15 +6358,15 @@ function mtDraw(){const s=MT.st;if(!s)return;const q=s.q,P=s.players,hd=`<div cl
     else if(s.status==='reveal'){const D=s.dist||[],tot=D.reduce((a,x)=>a+x.n,0),T=[0,1].map(t=>D.reduce((a,x)=>a+x['t'+t],0));
       let ins='';const W=D.map((x,j)=>({j,n:x.n,x})).filter(x=>x.j!==s.a&&x.n>0).sort((a,b)=>b.n-a.n)[0];
       if(W){const tn=(s.traps||[])[W.j];let who=`${AD(mtPct(W.n,tot))}٪ من الفصل`;if(s.mode==='teams'){const sh=[0,1].map(t=>mtPct(W.x['t'+t],T[t])),t=sh[0]>=sh[1]?0:1;if(sh[t]>0)who=`${AD(sh[t])}٪ من ${MT_TEAM[t][0]}`}
-        ins=`<div class="mtins">اختار ${who} الخيار (${mtL(W.j)})${tn?`، ووقعوا في فخ «${esc(tn)}»`:''}.</div>`}
+        ins=`<div class="mtins">اختار ${who} الخيار (${mtL(W.j)})${tn?`، ووقعوا في الخطأ الشائع «${esc(tn)}»`:''}.</div>`}
       else if(tot)ins=`<div class="mtins ok">أصاب الجميع. ممتاز!</div>`;
-      h=`${mtQ(q)}<div class="mtopts rv">${q.o.map((o,j)=>{const x=D[j]||{n:0},ok=j===s.a;return`<div class="mtop${ok?' ok':''}"><span>${ok?'✓':mtL(j)}</span><div>${tx(o)}${!ok&&x.n&&(s.traps||[])[j]?`<small class="mttr">فخ «${esc(s.traps[j])}»</small>`:''}</div><div class="mtdb"><i style="width:${mtPct(x.n,tot)}%"></i></div><b>${AD(x.n)}</b></div>`}).join('')}</div>
+      h=`${mtQ(q)}<div class="mtopts rv">${q.o.map((o,j)=>{const x=D[j]||{n:0},ok=j===s.a;return`<div class="mtop${ok?' ok':''}"><span>${ok?'✓':mtL(j)}</span><div>${tx(o)}${!ok&&x.n&&(s.traps||[])[j]?`<small class="mttr">خطأ «${esc(s.traps[j])}»</small>`:''}</div><div class="mtdb"><i style="width:${mtPct(x.n,tot)}%"></i></div><b>${AD(x.n)}</b></div>`}).join('')}</div>
         ${ins}${s.why?`<div class="mtwhy"><b>لماذا (${mtL(s.a)})؟ </b>${tx(s.why)}</div>`:''}${s.mode==='teams'?mtTeams(s):mtSolo(s,5)}
         <div class="mtctl"><button class="btn" data-mnx>${s.cur<s.n-1?'السؤال التالي':'النتيجة النهائية'}</button><button class="btn sec" data-mend>أنهِ المسابقة</button></div>`}
     else{const B=mtBoard(s),PQ=s.per_q||[];let win='';if(s.mode==='teams'){win=B[0].avg===B[1].avg?'تعادل الفريقان!':`فاز ${MT_TEAM[B[0].avg>B[1].avg?0:1][0]}!`}else if(B[0])win=`الأول: ${esc(B[0].nick)}`;
       const tc={};PQ.forEach(x=>{if(x.trap)tc[x.trap]=(tc[x.trap]||0)+1});const top=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
       h=`<div class="mtwin">${win}</div>${s.mode==='teams'?mtTeams(s,true):mtSolo(s,10)}
-        ${top?`<div class="mtins">أكثر فخ وقع فيه الفصل: «${esc(top[0])}». راجعه معهم في الحصة.</div>`:''}
+        ${top?`<div class="mtins">أكثر خطأ شائع وقع فيه الفصل: «${esc(top[0])}». راجعه معهم في الحصة.</div>`:''}
         <h3 class="mt8">الأسئلة</h3><ul class="mtpq">${PQ.map(x=>`<li><b>س${AD(x.qi+1)}</b><span>أصاب ${AD(x.ok)} من ${AD(x.n)}</span><div class="mtdb"><i style="width:${mtPct(x.ok,x.n)}%"></i></div>${x.trap?`<em>«${esc(x.trap)}»</em>`:''}</li>`).join('')}</ul>
         <p class="muted fbsm">إجابات الطلاب دخلت سجلّهم، وتظهر في تقرير الفصل.</p><div class="mtctl"><button class="btn" onclick="go('teach')">رجوع إلى فصولي</button></div>`}
   }else{const me=s.me||{},mine=P.find(p=>p.me)||{pts:0},tb=me.team!=null&&s.mode==='teams'?`<div class="mtme" style="--c:${MT_TEAM[me.team][1]}">أنت في <b>${MT_TEAM[me.team][0]}</b></div>`:'';
@@ -6377,7 +6377,7 @@ function mtDraw(){const s=MT.st;if(!s)return;const q=s.q,P=s.players,hd=`<div cl
     else if(s.status==='reveal'){const pk=me.pick,ok=me.ok;
       h=`${tb}<div class="mtres ${pk==null?'no':ok?'ok':'bad'}">${pk==null?'لم تُجب عن هذا السؤال':ok?`صحيحة! <b>+${AD(me.pts||0)}</b>`:'ليست هذه'}</div>${mtQ(q)}
         <div class="mtopts st rv">${q.o.map((o,j)=>`<div class="mtop${j===s.a?' ok':''}${j===pk&&!ok?' bad':''}"><span>${j===s.a?'✓':mtL(j)}</span><div>${tx(o)}</div></div>`).join('')}</div>
-        ${pk!=null&&!ok&&(s.traps||[])[pk]?`<div class="mtins">وقعت في فخ «${esc(s.traps[pk])}».</div>`:''}${s.why?`<div class="mtwhy"><b>لماذا (${mtL(s.a)})؟ </b>${tx(s.why)}</div>`:''}
+        ${pk!=null&&!ok&&(s.traps||[])[pk]?`<div class="mtins">وقعت في الخطأ الشائع «${esc(s.traps[pk])}».</div>`:''}${s.why?`<div class="mtwhy"><b>لماذا (${mtL(s.a)})؟ </b>${tx(s.why)}</div>`:''}
         ${s.mode==='teams'?mtTeams(s):`<p class="mtwait">نقاطك ${AD(mine.pts)}، وترتيبك ${AD(mtBoard(s).findIndex(p=>p.me)+1)} من ${AD(P.length)}</p>`}`}
     else{const B=mtBoard(s);let r='';if(s.mode==='teams'&&me.team!=null){const a=B[me.team].avg,b=B[1-me.team].avg;r=a>b?'فاز فريقك! 🎉':a===b?'تعادل الفريقان':'فاز الفريق الآخر هذه المرة'}else r=`ترتيبك ${AD(B.findIndex(p=>p.me)+1)} من ${AD(P.length)}`;
       h=`<div class="mtwin">${r}</div>${tb}<p class="mtwait">مجموع نقاطك ${AD(mine.pts)}</p>${s.mode==='teams'?mtTeams(s,true):mtSolo(s,5)}<p class="muted fbsm center">إجاباتك دخلت سجلّك في مُعين.</p><div class="mtctl"><button class="btn" onclick="go('notebook')">تم</button></div>`}}
