@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مُعين · القدرات والتحصيلي</title>
-<meta name="description" content="مُعين: القدرات العامة (الكمي واللفظي) والتحصيلي (الرياضيات والفيزياء والكيمياء والأحياء). تشخيص يكشف أين تخطئ، وشروح تفاعلية متدرجة، وتدريب على فخاخك أنت، وكتب مُعين الرقمية. جرّب ثلاثة دروس قبل الاشتراك.">
+<meta name="description" content="مُعين: القدرات العامة (الكمي واللفظي) والتحصيلي (الرياضيات والفيزياء والكيمياء والأحياء). تشخيص يكشف أين تخطئ، وشروح تفاعلية متدرجة، وتدريب على أخطائك الشائعة أنت، وكتب مُعين الرقمية. جرّب ثلاثة دروس قبل الاشتراك.">
 <meta name="theme-color" content="#1B3A32">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://wgcmtdipoxnwzjjgbzzx.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1B3A32;--navy2:#24493F;--teal:#1B3A32;--teal2:#2A6F7F;--acc:#F5B532;--or:#A8650F;--sky:#A8DCC0;--ink:#1F2A25;--soft:#5F6D66;--line:#E2DCCB;--bg:#F3F0E6;--card:#fff;--ok:#1E8E5A;--bad:#D0453A;--r:16px}
@@ -605,6 +605,7 @@ body.noscroll{overflow:hidden}
 .bktabs .rdbar{position:relative;left:auto;bottom:auto;top:auto;transform:none;margin-inline-start:auto;max-width:100%;flex:none}
 .bktabs .rdbar{flex-direction:row-reverse;flex-wrap:wrap-reverse;justify-content:flex-start;gap:6px}
 .bktabs .rdt,.bktabs .rdo{box-shadow:none;background:#0F1714}
+@media (max-width:640px){.rdbar:not(.d-r):not(.d-l) .rdt{flex-wrap:wrap;justify-content:center;overflow-x:visible}.bktabs .rdbar{flex:1 1 100%;margin-inline-start:0}.bktabs .rdbar .rdt{width:100%}}
 @media (max-width:1280px){.bktabs .rdt button span{display:none}.bktabs .rdt button{padding:7px}}.rdr .pdfp[data-dock=r],.rdr .pdfp[data-dock=l]{padding-bottom:60px}
 .rdtt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rdnav{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex:none}
@@ -1235,7 +1236,7 @@ let PUBB=JSON.parse(document.getElementById('bank').textContent);setBank(PUBB,fa
 /* two sections of القدرات: q = الكمي (bank rows public/full), v = اللفظي (rows v_public/v_full) */
 let SEC='q';
 const SECS={q:{name:'الكمي',sec:'quant',pre:'',err:'اكتشف الخطأ',errT:'هذا حل طالب. اضغط الخطوة الخاطئة'},
-            v:{name:'اللفظي',sec:'verbal',pre:'v',err:'اكتشف الفخ',errT:'هذا تفكير طالب. اضغط السطر الذي انحرف فيه'}};
+            v:{name:'اللفظي',sec:'verbal',pre:'v',err:'اكتشف الخطأ',errT:'هذا تفكير طالب. اضغط السطر الذي انحرف فيه'}};
 const SN=()=>SECS[SEC].name;
 const BANKS={q:{pub:PUBB},v:{pub:null}};
 function skeleton(b){return{units:b.units.map(u=>({n:u.n,intro:u.intro||'',goal:u.goal||'',ls:u.ls.map(l=>({t:l.t||'',w:l.w||''}))})),diag:b.diag,tests:b.tests.map(t=>t.map(()=>null)),strats:b.strats.map(x=>({t:x.t,when:x.when})),chart:b.chart,intro0:b.intro0}}
@@ -1759,16 +1760,16 @@ function nhHome(){app.innerHTML=`<div class="nh">${NH_HTML}</div>`;document.body
   /* صفحة اللفظي */
   const pan=q('#nh-panb'),V={a:0,o:['نار : دخان','مطر : سحاب','ماء : نهر','سماء : غيم'],
     why:['السحاب يُنتج المطر، والنار تُنتج الدخان. العلاقة نفسها، والاتجاه نفسه.','الكلمتان صحيحتان، لكن الترتيب معكوس: المطر لا يُنتج السحاب.','الموضوع قريب، لكن العلاقة غيرها: النهر يتكوّن من الماء، والماء لا يُنتجه.','الكلمتان من الموضوع نفسه، لكن العلاقة مكان: الغيم يكون في السماء.'],
-    trap:[null,'فخ المرآة','فخ الجار','فخ الجار']};
+    trap:[null,'خطأ المرآة','خطأ الجار','خطأ الجار']};
   const VQ=q('#nh-vq'),vb=[...VQ.querySelectorAll('.op1')],bulb='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>';
   vb.forEach(b=>b.onclick=()=>{const j=+b.dataset.v,ok=j===V.a;hsTone(ok);VQ.querySelector('.touch').style.display='none';
     vb.forEach(o=>{o.disabled=true;o.classList.toggle('right',!ok&&+o.dataset.v===V.a);const s=o.querySelector('.stamp');s&&s.remove()});b.appendChild(stampEl(ok));
     pan.innerHTML=`<p class="res ${ok?'y':'n'}">${ok?'صحيح':'ليست هذه'}</p><p style="font-size:14px;color:var(--soft)">اخترت: <b>${V.o[j]}</b></p><div class="bar2"><button class="exp" data-vx>${bulb}وضّح لي</button><button class="again" data-vr>أعد المحاولة</button></div><div data-vb></div>`;
     q('#nh-after').classList.add('on');
-    pan.querySelector('[data-vx]').onclick=()=>{pan.querySelector('[data-vb]').innerHTML=`<div class="xpl on">${V.trap[j]?`<span class="trap">${V.trap[j]}</span>`:''}${V.why[j]}${ok?'':'<br><b>الصحيح: نار : دخان</b>'}<br><small style="color:var(--soft)">لكل خيار خاطئ في اللفظي اسم من عشرة فخاخ، تتعلمها في الكتاب.</small></div>`};
+    pan.querySelector('[data-vx]').onclick=()=>{pan.querySelector('[data-vb]').innerHTML=`<div class="xpl on">${V.trap[j]?`<span class="trap">${V.trap[j]}</span>`:''}${V.why[j]}${ok?'':'<br><b>الصحيح: نار : دخان</b>'}<br><small style="color:var(--soft)">لكل خيار خاطئ في اللفظي اسم من عشرة أخطاء شائعة، تتعلمها في الكتاب.</small></div>`};
     pan.querySelector('[data-vr]').onclick=()=>{vb.forEach(o=>{o.disabled=false;o.classList.remove('right');const s=o.querySelector('.stamp');s&&s.remove()});pan.innerHTML='<p>المس خيارًا آخر على الصفحة.</p>'}});
   qa('[data-tab]').forEach(t=>t.onclick=()=>{qa('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));qa('[data-tabp]').forEach(p=>p.hidden=p.dataset.tabp!==t.dataset.tab);
-    pan.innerHTML=t.dataset.tab==='math'?'<p>افتح صفحة حقيقية من كتاب الرياضيات في القارئ، وأجب على صفحاتها في الوحدة الأولى.</p>':'<p>المس خيارًا في <b>تدريب ٣</b>. ولكل خيار خاطئ اسم فخ.</p>'});
+    pan.innerHTML=t.dataset.tab==='math'?'<p>افتح صفحة حقيقية من كتاب الرياضيات في القارئ، وأجب على صفحاتها في الوحدة الأولى.</p>':'<p>المس خيارًا في <b>تدريب ٣</b>. ولكل خيار خاطئ اسم من الأخطاء الشائعة.</p>'});
   /* اللفظي أولًا: تجربة على الصفحة نفسها دون تحميل */
   const vt=q('[data-tab="verbal"]');if(vt)vt.click();
   /* الفيديو قيد التسجيل */
@@ -1853,7 +1854,7 @@ const NH_HTML=`<section class="hero">
     <!-- تبويب اللفظي: صفحة مرسومة بـ HTML -->
     <article class="page" data-tabp="verbal" hidden style="transform:none" aria-label="صفحة من قدرات بعمق، القسم اللفظي">
      <div class="rh"><span>الوحدة ٢: التناظر اللفظي</span><span>القسم اللفظي</span></div>
-     <h4>الاتجاه وفخ المرآة</h4>
+     <h4>الاتجاه وخطأ المرآة</h4>
      <p>لا يكفي أن تجد العلاقة بين الكلمتين. انظر إلى اتجاهها: أيّ الكلمتين تُنتج الأخرى؟ ثم ابحث عن خيار اتجاهه مثل اتجاه السؤال.</p>
      <div class="qb" id="nh-vq">
       <div class="qh"><b>تدريب ٣</b><span class="touch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 15a1.5 1.5 0 0 1 2.5-1.7L8 16"/></svg>المس إجابتك</span></div>
@@ -2116,7 +2117,7 @@ function bookHome(){const me=!!S.user;if(!me){nhHome();uiBadge();return}
 function home(){ // الصفحة الرئيسية للموقع، للزائر وللطالب المسجّل
   /* قرار ٩ ديسمبر: الرئيسية للجميع، والطالب المسجّل يضيف منها دوراته فتظهر في «دوراتي» */
   if(UI_BOOK){nhHome();if(S.user)nhEnroll();uiBadge();return}
-    const tn=n=>`<b class="bh-tn">فخ ${n}${BH_CIRC}</b>`;
+    const tn=n=>`<b class="bh-tn">خطأ ${n}${BH_CIRC}</b>`;
   app.innerHTML=`<section class="bh-hero">
    <div class="bh-say">
     <h1>افهم الفكرة<br>وهي <span class="bh-u">تتحرك<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 30 3, 52 16, 80 9 S 130 4, 158 11 S 188 13, 197 7"/></svg></span>.</h1>
@@ -2139,15 +2140,15 @@ function home(){ // الصفحة الرئيسية للموقع، للزائر و
   <section class="bh-books" id="bhB">${homeBooksHTML()}</section>
   <section class="bh-trap">
    <div class="bh-say2"><h2>لكل خيار خاطئ اسم.</h2>
-    <p>لا نكتفي بقول «خطأ». نسمّي الفخ الذي وقعت فيه ونشرحه، فلا تقع فيه مرة أخرى. جرّب هذا السؤال من اللفظي.</p></div>
+    <p>لا نكتفي بقول «خطأ». نسمّي الخطأ الشائع الذي وقعت فيه ونشرحه، فلا تقع فيه مرة أخرى. جرّب هذا السؤال من اللفظي.</p></div>
    <div class="bh-q" id="bhQ"><p class="bh-ask">اختر الزوج الذي بين كلمتيه العلاقة نفسها:</p><p class="bh-qs">سحاب : مطر</p>
     <div class="bh-opts">${[['نار : دخان','ok','<b class="bh-tok">صحيح.</b> السحاب يُنتج المطر، والنار تُنتج الدخان.'],['مطر : سحاب','bad',tn('المرآة')+' الكلمتان صحيحتان لكن الترتيب معكوس: المطر لا يُنتج السحاب.'],['ماء : نهر','bad',tn('الجار')+' الموضوع قريب، لكن العلاقة غيرها: النهر يتكوّن من الماء، ولا يُنتجه الماء.'],['سماء : غيم','bad',tn('الجار')+' الكلمتان من الموضوع نفسه، لكن العلاقة مكان: الغيم يكون في السماء.']].map(([t,k,w])=>`<button class="bh-op" data-k="${k}" aria-pressed="false"><span>${t}</span><em>${w}</em></button>`).join('')}</div>
     <p class="bh-live" id="bhQL" aria-live="polite"></p>
-    <button class="bh-next" id="bhQN" hidden>هذا من درس «الاتجاه وفخ المرآة» ← ابدأ تشخيص اللفظي</button></div></section>
-  <section class="bh-wall bh-cont" id="bhW"><div class="bh-say2"><h3>والفخاخ العشرة كلها، بأسمائها</h3>
+    <button class="bh-next" id="bhQN" hidden>هذا من درس «الاتجاه وخطأ المرآة» ← ابدأ تشخيص اللفظي</button></div></section>
+  <section class="bh-wall bh-cont" id="bhW"><div class="bh-say2"><h3>والأخطاء الشائعة العشرة كلها، بأسمائها</h3>
     <p>كل خيار خاطئ في اللفظي يقع في واحد منها. المس اسمًا لترى مثالًا عليه.</p></div>
    <div class="bh-names">${BH_TRAPS.map((t,i)=>`<button class="bh-nm" data-t="${i}" aria-pressed="false" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2][i]}deg;--s:${[34,26,30,24,36,28,22,30,25,27][i]}px">${t[0]}</button>`).join('')}</div>
-   <div class="bh-slate" id="bhS" aria-live="polite"><p class="bh-hint">اختر فخًّا من الأسماء أعلاه.</p></div>
+   <div class="bh-slate" id="bhS" aria-live="polite"><p class="bh-hint">اختر خطأً من الأسماء أعلاه.</p></div>
    <button class="bh-next" id="bhWN">تتعلّمها كلها في دروس اللفظي ← ابدأ التشخيص</button></section>
   ${noticeHTML(['all'],'mt16')}
   <section class="bh-how"><h2>كيف يعمل مُعين؟</h2>${bhHowHTML()}</section>
@@ -2174,8 +2175,8 @@ function bhWire(){const M=$('#bhM');if(!M)return;const inE=$('#bhIn'),outE=$('#b
   W.querySelectorAll('.bh-nm').forEach(b=>b.onclick=()=>{const [n,d,q,w,c]=BH_TRAPS[+b.dataset.t];
     W.querySelectorAll('.bh-nm').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     clearTimeout(wt);SL.classList.add('er');
-    wt=setTimeout(()=>{SL.innerHTML=`<h3>فخ ${n}</h3><p class="bh-def">${d}</p><p class="bh-ex">${q}</p>
-      <p class="bh-pair"><span class="bh-x">الفخ: <b class="bh-tn">${w}${BH_CIRC}</b></span><span class="bh-v">الصحيح: <b>${c}</b></span></p>`;
+    wt=setTimeout(()=>{SL.innerHTML=`<h3>خطأ ${n}</h3><p class="bh-def">${d}</p><p class="bh-ex">${q}</p>
+      <p class="bh-pair"><span class="bh-x">الخطأ الشائع: <b class="bh-tn">${w}${BH_CIRC}</b></span><span class="bh-v">الصحيح: <b>${c}</b></span></p>`;
       SL.classList.remove('er');SL.classList.remove('wr');void SL.offsetWidth;SL.classList.add('wr')},still?0:160)})}
 /* ---------- plans page (paywall) ---------- */
 function pricing(a){a=a||{};const why=a.why;const answered=Object.values(S.stats).reduce((x,s)=>x+s.n,0);
@@ -2301,6 +2302,7 @@ const RIC={chk:'<path d="M5 12l5 5 9-10"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a
   clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/>',
   fit:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fsx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',pv:'<path d="M15 6l-6 6 6 6"/>',nx:'<path d="M9 6l6 6-6 6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',play:'<path d="M7 5l12 7-12 7z"/>',qz:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',grip:'<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></g>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',txt:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',min:'<path d="M5 12h14"/>'};
 const rsv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${RIC[k]}</svg>`;
+const RD_IMG=new Map();/* صور الصفحات التي نُزّلت في هذه الجلسة، فلا تُنزَّل مرة ثانية عند العودة إليها */
 let RD={tool:'hand',pc:0,hc:0,ps:1,hs:1,nc:0,zoom:1,dock:'top'};
 try{Object.assign(RD,JSON.parse(localStorage.getItem('muin_rd')||'{}'),{tool:'hand'})}catch(e){}
 const rdSaveCfg=()=>{try{localStorage.setItem('muin_rd',JSON.stringify({pc:RD.pc,hc:RD.hc,ps:RD.ps,hs:RD.hs,nc:RD.nc,zoom:RD.zoom,dock:RD.dock,th:RD.th}))}catch(e){}};
@@ -2917,24 +2919,25 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
           h.onpointerup=()=>{h.onpointermove=null;if(nt.x!==o.x||nt.y!==o.y){undo.push({n,k:'nm',v:nt,o});touch(n);renderBar()}}}})};
     /* تحميل الصور عند الاقتراب منها */
     /* الصفحة صورة تُرسم على لوحة وعليها اسم القارئ. ١١٠٠ بكسل، وعند التكبير نسخة أوضح (p.hi) للصفحات الظاهرة فقط */
-    const paintImg=async(e,u)=>{const r=await fetch(u);if(!r.ok)throw 0;const bm=await createImageBitmap(await r.blob());
+    const paintImg=async(e,u,ck)=>{let b=ck&&RD_IMG.get(ck);if(!b){const r=await fetch(u);if(!r.ok)throw 0;b=await r.blob();if(ck){RD_IMG.set(ck,b);if(RD_IMG.size>80)RD_IMG.delete(RD_IMG.keys().next().value)}}const bm=await createImageBitmap(b);
       const cv=document.createElement('canvas');cv.className='pim';cv.width=bm.width;cv.height=bm.height;const cx=cv.getContext('2d');cx.drawImage(bm,0,0);bm.close&&bm.close();
       cx.save();cx.globalAlpha=.1;cx.fillStyle='#1B3A32';cx.font=`700 ${Math.round(cv.width/48)}px "IBM Plex Sans Arabic",Tahoma,sans-serif`;cx.textAlign='center';cx.translate(cv.width/2,cv.height/2);cx.rotate(-Math.PI/6);
       const st=cv.width/5;for(let y=-cv.height;y<cv.height;y+=st)for(let x=-cv.width;x<cv.width;x+=st*2.6)cx.fillText(mark,x+(y/st%2?st*1.3:0),y);cx.restore();
       const old=e.querySelector('.pim');if(old)old.replaceWith(cv);else{const s_=e.querySelector('.bkld');if(s_)s_.remove();e.prepend(cv)}e.classList.add('ok')};
-    const urls=async(els,hi)=>{const path=n=>`${id}/${p.id}/${n<=(p.sample||0)?'s':'p'}${hi?'2':''}/${String(n).padStart(3,'0')}.jpg`;
-      const {data,error}=await sb.storage.from('books').createSignedUrls(els.map(e=>path(+e.dataset.n)),60);return error?null:data};
+    const path=(n,hi)=>`${id}/${p.id}/${n<=(p.sample||0)?'s':'p'}${hi?'2':''}/${String(n).padStart(3,'0')}.jpg`;
+    const urls=async(els,hi)=>{const todo=els.filter(e=>!RD_IMG.has(path(+e.dataset.n,hi)));const res=els.map(e=>({path:path(+e.dataset.n,hi),signedUrl:RD_IMG.has(path(+e.dataset.n,hi))?'cached':null}));if(!todo.length)return res;
+      const {data,error}=await sb.storage.from('books').createSignedUrls(todo.map(e=>path(+e.dataset.n,hi)),60);if(error)return null;let j=0;res.forEach(r=>{if(!r.signedUrl){r.signedUrl=data[j]&&data[j].signedUrl;j++}});return res};
     const load=async els=>{els=els.filter(e=>!busy[e.dataset.n]);if(!els.length||!sb)return;els.forEach(e=>busy[e.dataset.n]=1);
       const data=await urls(els);
       if(!data){els.forEach(e=>{busy[e.dataset.n]=0;const s_=e.querySelector('.bkld');if(s_)s_.textContent='تعذّر التحميل'});return}
-      await Promise.all(els.map(async(e,k)=>{try{const u=data[k]&&data[k].signedUrl;if(!u)throw 0;await paintImg(e,u)}catch(err){busy[e.dataset.n]=0;
+      await Promise.all(els.map(async(e,k)=>{try{const u=data[k]&&data[k].signedUrl;if(!u)throw 0;await paintImg(e,u,data[k].path)}catch(err){busy[e.dataset.n]=0;
         /* صفحة بعد العينة لا يسمح بها الخادم: بطاقة «انتهت العينة» وزر الاشتراك بدل «تعذّر التحميل» */
         if(+e.dataset.n>(p.sample||0)&&!IS_ADMIN){if(!box.querySelector('.bkend2')){const S0=p.sample||0,f=box.querySelector(`.bkpg[data-n="${S0+1}"]`)||e;box.querySelectorAll('.bkpg,.lsb').forEach(x=>{const n=+(x.dataset.n||0);if(x!==f&&x.classList.contains('bkpg')&&n>S0)x.remove()});e=f;e.outerHTML=`<section class="card center bkend bkend2"><h3>انتهت العينة</h3><p class="muted mt8">بقية ${esc(p.t)} للمشتركين. اشترك ويبقى الكتاب في حسابك للأبد.</p><button class="btn mt12" data-bkbuy>اشترك ويصير الكتاب لك · ${subP()} ريالًا</button></section>`;const bb=box.querySelector('[data-bkbuy]');if(bb)bb.onclick=()=>{closePdf();buyBook(id)};let x=box.querySelector('.bkend2');while(x&&x.nextElementSibling){const y=x.nextElementSibling;if(y.classList.contains('lsb')||y.classList.contains('bkpg'))y.remove();else x=y}}else e.remove();return}
         const s_=e.querySelector('.bkld');if(s_)s_.textContent='تعذّر التحميل'}}));
       if(hiCheck)hiCheck(els)};
     const needHi=()=>p.hi&&parseFloat(box.style.getPropertyValue('--pgw'))*(devicePixelRatio||1)>W*1.15;
     const hiLoad=async els=>{els=els.filter(e=>e.classList.contains('ok')&&!e.dataset.hi);if(!els.length)return;els.forEach(e=>e.dataset.hi='1');
-      const data=await urls(els,true);if(!data)return;await Promise.all(els.map(async(e,k)=>{try{const u=data[k]&&data[k].signedUrl;if(!u)throw 0;await paintImg(e,u)}catch(err){e.dataset.hi='x'}}))};
+      const data=await urls(els,true);if(!data)return;await Promise.all(els.map(async(e,k)=>{try{const u=data[k]&&data[k].signedUrl;if(!u)throw 0;await paintImg(e,u,data[k].path)}catch(err){e.dataset.hi='x'}}))};
     hiCheck=els=>{if(!needHi())return;els=els||[...box.querySelectorAll('.bkpg.ok')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>-600&&r.top<innerHeight+600});hiLoad(els)};
     box.querySelectorAll('.bkpg').forEach(el=>{bindInk(el);paint(el);notesOf(el)});
     /* الصفحة الحالية، والانتقال إلى صفحة، والعلامات، والمتابعة من آخر صفحة */
@@ -3103,7 +3106,7 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
     const last=+(localStorage.getItem(lastK)||0);if(want){const w=want;want=0;jump(w)}else if(last>1&&last<=smp){goPage(last);toast('تابعت من حيث توقفت: صفحة '+AD(last+OFF))}track();
     let q=[],t=null;
     obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){ovl(en.target);q.push(en.target)}});
-      clearTimeout(t);t=setTimeout(()=>{const x=q;q=[];load(x);if(hiCheck)hiCheck(x)},80)},{root:box,rootMargin:'900px 0px'});
+      clearTimeout(t);t=setTimeout(()=>{const x=q;q=[];load(x);if(hiCheck)hiCheck(x)},30)},{root:box,rootMargin:'2000px 0px'});
     box.querySelectorAll('.bkpg').forEach(e=>obs.observe(e))};
   if(!P.length){ov.innerHTML='<div class="pdfh"><button class="xbtn" id="pdfx">×</button><span>الكتاب يُضاف قريبًا</span></div>';$('#pdfx').onclick=closePdf;return}
   draw()}
@@ -3699,7 +3702,7 @@ function lMistake(key,lk){const m=key.match(/^L(\d+):/),d=LMD;if(!m||!d)return''
 function canTeach(){return!!IS_ADMIN||ROOT.role==='teacher'}
 function lTch(t){return`<details class="ltch"><summary>دليل المعلم لهذا الدرس<small>يظهر لحساب المعلم فقط</small></summary><dl>
   ${t.open?`<dt>افتتح الحصة</dt><dd>${tx(t.open)}</dd>`:''}${(t.plan||[]).length?`<dt>خطة الحصة</dt><dd>${t.plan.map(r=>`<span><b>${tx(r[0])}</b>${tx(r[1])}</span>`).join('')}</dd>`:''}
-  ${t.trap?`<dt>الفخ المتوقع</dt><dd>${tx(t.trap)}</dd>`:''}${t.exit?`<dt>سؤال الخروج</dt><dd>${tx(t.exit)}</dd>`:''}${t.next?`<dt>بعد الحصة</dt><dd>${tx(t.next)}</dd>`:''}</dl></details>`}
+  ${t.trap?`<dt>الخطأ الشائع المتوقع</dt><dd>${tx(t.trap)}</dd>`:''}${t.exit?`<dt>سؤال الخروج</dt><dd>${tx(t.exit)}</dd>`:''}${t.next?`<dt>بعد الحصة</dt><dd>${tx(t.next)}</dd>`:''}</dl></details>`}
 let LMLK=null,LMD=null;
 function lTab(b){const hl=new Set((b.hl||[]).map(([r,c])=>r+':'+c));return`<div class="tt"><table><thead><tr>${b.head.map(h=>`<th>${tx(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr>${r.map((c,ci)=>`<td class="${hl.has(ri+':'+ci)?'hl':''}">${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function slideState(b,v){v=v||{};const P=b.p||{},val=n=>v[n]!=null?v[n]:(P[n]?P[n][3]:n==='a'?1:n==='b'?fnB(b.fn):0);return{a:val('a'),b:val('b'),h:val('h'),k:val('k')}}
@@ -4349,7 +4352,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       else if(s===1)body=d.sum.map((g,i)=>`<section class="card mt12 tu"><span class="lbl">${AD(i+1)} · ${tx(g.h)}</span>${g.b.map(tuBlock).join('')}</section>`).join('');
       else if(s===2)body=`<p class="muted">أمثلة محلولة على أنواع الأسئلة. أجب أولًا، ثم اقرأ لماذا وُضع كل خيار خاطئ، فهذا يساعدك على تمييز الخطأ قبل أن تقع فيه.</p>`+d.ex.map((q,i)=>tuQ(q,'ex:'+i,st.ex[i])).join('');
       else if(s===3)body=`<section class="card"><div class="tmh"><b>تدريب متدرّج · ${nn(prN,'سؤال')}</b><span>${AD(prOk)} من ${AD(prA)}</span></div><div class="bar mt8"><i style="width:${prA*100/prN}%"></i></div>
-         ${prA===prN?`<p class="mt8">${prOk>=prN*.8?'ممتاز، أنت جاهز لأسئلة هذا الفصل.':prOk>=prN*.6?'جيد، راجع بطاقات الفخاخ ثم أعد أخطاءك.':'راجع الملخص والأنماط ثم أعد أخطاءك.'}</p>`:''}
+         ${prA===prN?`<p class="mt8">${prOk>=prN*.8?'ممتاز، أنت جاهز لأسئلة هذا الفصل.':prOk>=prN*.6?'جيد، راجع بطاقات الأخطاء الشائعة ثم أعد أخطاءك.':'راجع الملخص والأنماط ثم أعد أخطاءك.'}</p>`:''}
          ${prA>prOk?`<button class="btn sec mt12" id="tre">أعد الأسئلة التي أخطأت فيها (${AD(prA-prOk)})</button>`:''}</section>`+d.pr.map((q,i)=>tuQ(q,'pr:'+i,st.pr[i])).join('');
       else if(s===6&&!d.bank){body=`<section class="card center" id="bkld"><p class="muted">${d.bkErr?'تعذّر تحميل بنك الأسئلة. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.':'نحمّل بنك الأسئلة…'}</p>${d.bkErr?'<button class="btn sec mt8" id="bkre">حاول مرة أخرى</button>':''}</section>`;
         if(!d.bkErr&&!d.bkIn){d.bkIn=1;tuBankLoad(a.id,a.u|0,d).then(b=>{d.bkIn=0;if(!b)d.bkErr=1;if(st.st===6&&document.getElementById('bkld'))draw(true)})}}
@@ -4361,7 +4364,7 @@ function tunit(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
          ${A.length>ok?`<button class="btn sec mt12" id="bre">أعد الأسئلة التي أخطأت فيها (${AD(A.length-ok)})</button>`:''}</section>`
          +F.slice(pg*BK_PG,(pg+1)*BK_PG).map((q,j)=>`<p class="wqn">سؤال ${AD(pg*BK_PG+j+1)}</p>`+tuQ(q,'bk:'+q.id,st.lk['B:'+q.id])).join('')+nav}
       else body=`<section class="card"><span class="lbl">بطاقات المراجعة</span><p class="muted mb8">راجعها بعد يوم، ثم بعد أسبوع، ثم ليلة الاختبار.</p><div class="tcards">${d.cards.map(([h,x])=>`<div class="tcard"><h4>${tx(h)}</h4><p>${tx(x)}</p></div>`).join('')}</div></section>
-        <section class="card mt12"><span class="lbl">فخاخ الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+        <section class="card mt12"><span class="lbl">الأخطاء الشائعة في الفصل</span><div class="tt"><table><thead><tr><th>الخلط</th><th>ما يفعله الطالب</th><th>كيف تنجو</th></tr></thead><tbody>${d.traps.map(r=>`<tr>${r.map(c=>`<td>${tx(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
         <h3 class="mt16">أسئلة جسور مع المواد الأخرى</h3>${d.bridge.map((q,i)=>tuQ(q,'br:'+i,st.br[i])).join('')}`;
       const inL=s===5&&st.li!=null&&d.learn&&d.learn[st.li];
       app.innerHTML=W?wHTML():`${crumb([['الرئيسية',()=>go('home')],[C.t,()=>go('course',{id:C.id})],[S0.subj,()=>go('tsubj',{c:C.id,id:a.id})],['الوحدة '+AD((a.u|0)+1)+': '+d.t.split(':')[0],()=>{st.st=0;st.li=null;save();draw()}],...(s!==0?[[TSTEPS[s],s===5&&st.li!=null?()=>{st.li=null;save();draw()}:null]]:[]),...(inL?[[d.learn[st.li].t]]:[])])}
@@ -4654,11 +4657,11 @@ function fpHTML(mode){
   const tot=S.diag&&S.diag.done?S.diag.ans.filter(a=>a===1).length:null;
   return`<div class="fp"><div class="fph"><b>${S.user?'بصمة '+esc(S.user.name)+' في '+SN():'بصمتك في '+SN()}</b><span>مُعين</span></div>${rows}
   <div class="fpfoot"><div>صحيح التشخيص<b>${tot==null?'لم تُجرِه بعد':AD(tot)+' / '+AD(DIAG_N)}</b></div><div>${mode==='diag'?'أضعف وحدة':'الإتقان الحالي'}<b>${mode==='diag'?U[weakest()].n:AD(Math.round(overall()*100))+'٪'}</b></div></div></div>`}
-/* ---------- بصمة الفخاخ والتمرين العلاجي ----------
-   كل خيار خاطئ في السؤال له رمز فخ في q.tr (بطول الخيارات، و0 للصحيح أو لما لا فخ له).
-   الكمي والتحصيلي: فخاخ الحل العشرة (TRS). اللفظي: فخاخ الكتاب العشرة (BH_TRAPS).
+/* ---------- بصمة الأخطاء الشائعة والتمرين العلاجي ----------
+   كل خيار خاطئ في السؤال له رمز خطأ شائع في q.tr (بطول الخيارات، و0 للصحيح أو لما لا خطأ شائعًا له).
+   الكمي والتحصيلي: أخطاء الحل العشرة (TRS). اللفظي: أخطاء الكتاب العشرة (BH_TRAPS).
    القدرات: تُسجَّل مع كل إجابة في S.tf. التحصيلي: تُحسب من إجابات الطالب المحفوظة في ROOT.tunit.
-   التمرين العلاجي: أسئلة فيها الفخ نفسه، ونتيجته في ROOT.tfd لنريه أن الفخ يقلّ عنده. */
+   التمرين العلاجي: أسئلة فيها الخطأ نفسه، ونتيجته في ROOT.tfd لنريه أن الخطأ يقلّ عنده. */
 const TRS=[null,
  ['الإشارة','يقلب إشارة حد، أو اتجاه متباينة، أو اتجاه كمية.','قبل أن تختار، راجع إشارة كل حد نقلته أو ضربته في سالب.'],
  ['نصف الطريق','يتوقف عند خطوة وسطى ويختار ناتجها.','بعد آخر خطوة، اقرأ المطلوب مرة أخرى: هل وصلت إليه فعلًا؟'],
@@ -4672,8 +4675,8 @@ const TRS=[null,
  ['الحدس','يتبع إحساسًا شائعًا يخالف القانون أو الحقيقة العلمية.','اسأل: ماذا يقول القانون، لا ماذا أتوقع أنا؟']];
 const tfV=v=>v?BH_TRAPS.map(t=>[t[0],t[1],'']):TRS.slice(1);
 function tfName(c,v){const L=tfV(v);return c>0&&L[c-1]?L[c-1][0]:''}
-const tfChip=(q,j,v)=>{const c=q&&q.tr&&q.tr[j];return c&&j!==q.a&&tfName(c,v)?`<em class="trp">فخ «${tfName(c,v)}»</em>`:''};
-/* تسجيل القدرات: لكل فخ في السؤال، هل وقع فيه (f) ومن كم مرة واجهه (n) */
+const tfChip=(q,j,v)=>{const c=q&&q.tr&&q.tr[j];return c&&j!==q.a&&tfName(c,v)?`<em class="trp">خطأ «${tfName(c,v)}»</em>`:''};
+/* تسجيل القدرات: لكل خطأ شائع في السؤال، هل وقع فيه (f) ومن كم مرة واجهه (n) */
 let TFD=0;
 function tfLog(T,tr,pick){if(!tr)return;const seen=new Set();tr.forEach(c=>{if(!c||seen.has(c))return;seen.add(c);const e=T[c]=T[c]||[0,0];e[1]++;if(tr[pick]===c)e[0]++})}
 function tfDrillLog(key,fell){ROOT.tfd=ROOT.tfd||{};const h=ROOT.tfd[key]=ROOT.tfd[key]||[];h.push(fell?1:0);if(h.length>40)h.splice(0,h.length-40)}
@@ -4683,39 +4686,39 @@ function tfTah(Ds){const T={};
     [['ex','ex'],['pr','pr'],['bridge','br']].forEach(([dk,sk])=>(u[dk]||[]).forEach((q,i)=>{if(q.id)byId[q.id]=q;const p=(st[sk]||{})[i];if(p!=null&&q.tr)tfLog(T,q.tr,p)}));
     Object.keys(st.lk||{}).forEach(k=>{const m=k.match(/^B:(.+)$/),q=m&&byId[m[1]];if(q&&q.tr&&(u.pr||[]).indexOf(q)<0)tfLog(T,q.tr,st.lk[k])})}));
   return T}
-/* البطاقة: أكثر الفخاخ وقوعًا، وأولها مع وصفه ونصيحته وزر التمرين العلاجي */
+/* البطاقة: أكثر الأخطاء الشائعة وقوعًا، وأولها مع وصفه ونصيحته وزر التمرين العلاجي */
 function tfCard(T,v,key){const L=tfV(v),rows=Object.keys(T).map(c=>({c:+c,f:T[c][0],n:T[c][1]})).filter(r=>r.n>0&&L[r.c-1]),tot=rows.reduce((a,r)=>a+r.n,0);
-  const head=`<div class="tfh"><h3>بصمة الفخاخ</h3><span class="chip">${v?'اللفظي':'فخاخ الحل'}</span></div>`;
-  if(tot<4)return`<section class="card tfc">${head}<p class="muted mt8">لكل خيار خاطئ في أسئلتنا اسم فخ. أجب عن أسئلة أكثر، فنريك الفخاخ التي تقع فيها أكثر من غيرها، ونعطيك تمرينًا يعالجها.</p></section>`;
+  const head=`<div class="tfh"><h3>بصمة الأخطاء الشائعة</h3><span class="chip">${v?'اللفظي':'أخطاء الحل'}</span></div>`;
+  if(tot<4)return`<section class="card tfc">${head}<p class="muted mt8">لكل خيار خاطئ في أسئلتنا اسم من الأخطاء الشائعة. أجب عن أسئلة أكثر، فنريك الأخطاء الشائعة التي تقع فيها أكثر من غيرها، ونعطيك تمرينًا يعالجها.</p></section>`;
   rows.sort((a,b)=>b.f/b.n-a.f/a.n||b.f-a.f||b.n-a.n);const top=rows.find(r=>r.f>0);
   const h=top&&ROOT.tfd&&ROOT.tfd[key+top.c],last=h&&h.slice(-5);
-  return`<section class="card tfc">${head}<p class="muted mt8">كم مرة وقعت في كل فخ من المرات التي واجهته فيها.</p>
+  return`<section class="card tfc">${head}<p class="muted mt8">كم مرة وقعت في كل خطأ شائع من المرات التي واجهته فيها.</p>
    <div class="tfl">${rows.slice(0,6).map(r=>`<div class="tfr ${top&&r.c===top.c?'top':''}"><b>${L[r.c-1][0]}</b><span class="tfb"><i style="width:${Math.round(r.f/r.n*100)}%"></i></span><small>${AD(r.f)} من ${AD(r.n)}</small></div>`).join('')}</div>
-   ${top?`<div class="tft"><b>أكثر فخ تقع فيه: «${L[top.c-1][0]}»</b><p>${L[top.c-1][1]}</p>${L[top.c-1][2]?`<p class="tip">${L[top.c-1][2]}</p>`:''}
+   ${top?`<div class="tft"><b>أكثر خطأ شائع تقع فيه: «${L[top.c-1][0]}»</b><p>${L[top.c-1][1]}</p>${L[top.c-1][2]?`<p class="tip">${L[top.c-1][2]}</p>`:''}
     ${last&&last.length?`<p class="tfp">في آخر تمرين علاجي تجنّبته ${AD(last.filter(x=>!x).length)} من ${AD(last.length)}.</p>`:''}
-    <button class="btn mt8" data-tf="${top.c}">تمرين علاجي على هذا الفخ</button></div>`:'<p class="mt8">لم تقع في أي فخ حتى الآن. أحسنت.</p>'}
-   ${rows.filter(r=>r.f>0&&(!top||r.c!==top.c)).length?`<details class="mt8"><summary class="muted">تمرين على فخ آخر</summary><div class="tfo">${rows.filter(r=>r.f>0&&r.c!==top.c).map(r=>`<button class="chip" data-tf="${r.c}">${L[r.c-1][0]}</button>`).join('')}</div></details>`:''}</section>`}
-/* تمرين القدرات: أسئلة الدروس المفتوحة التي فيها الفخ، وأخطاؤه السابقة أولًا */
+    <button class="btn mt8" data-tf="${top.c}">تمرين علاجي على هذا الخطأ</button></div>`:'<p class="mt8">لم تقع في أي خطأ شائع حتى الآن. أحسنت.</p>'}
+   ${rows.filter(r=>r.f>0&&(!top||r.c!==top.c)).length?`<details class="mt8"><summary class="muted">تمرين على خطأ شائع آخر</summary><div class="tfo">${rows.filter(r=>r.f>0&&r.c!==top.c).map(r=>`<button class="chip" data-tf="${r.c}">${L[r.c-1][0]}</button>`).join('')}</div></details>`:''}</section>`}
+/* تمرين القدرات: أسئلة الدروس المفتوحة التي فيها الخطأ الشائع، وأخطاؤه السابقة أولًا */
 function tfDrillQ(c){const refs=[];U.forEach((un,u)=>un.ls.forEach((l,i)=>{if(isSoon&&isSoon(u,i)||isLocked(u,i))return;(l.q||[]).forEach((q,k)=>{if(q.tr&&q.tr.includes(c))refs.push(u+'.'+i+'.'+k)})}));
-  if(!refs.length)return toast('لا توجد أسئلة مفتوحة لهذا الفخ بعد');
+  if(!refs.length)return toast('لا توجد أسئلة مفتوحة لهذا الخطأ بعد');
   const mi=new Set(S.mist.filter(m=>!m.fixed).map(m=>m.ref)),pick=[...refs.filter(r=>mi.has(r)),...shuffle(refs.filter(r=>!mi.has(r)).map(r=>({t:r})),Date.now()%997).map(x=>x.t)].slice(0,6);
   go('practice',{kind:'practice',refs:pick,tf:c})}
 function tfBind(el,fn){el.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>fn(+b.dataset.tf))}
 /* تمرين التحصيلي: صفحة واحدة فيها ستة أسئلة من الوحدات التي بدأها في المواد التي يذاكرها */
 function tdrill(a){a=a||{};const c=+a.c;if(!S.user){loginMode='up';return go('login')}
-  app.innerHTML='<section class="card center"><p class="muted">نجمع أسئلة هذا الفخ...</p></section>';
+  app.innerHTML='<section class="card center"><p class="muted">نجمع أسئلة هذا الخطأ...</p></section>';
   const T=TSUBJ().filter(x=>!ROOT.tp||ROOT.tp.subj.includes(x.id));
   Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{if(route!=='tdrill')return;const C=[];
     Ds.forEach((d,si)=>d&&d.units.forEach((u,ui)=>{const st=ROOT.tunit&&ROOT.tunit[u.id];
       [['pr','pr'],['ex','ex'],['bridge','br']].forEach(([dk,sk])=>(u[dk]||[]).forEach((q,i)=>{if(!q.tr||!q.tr.includes(c))return;const p=st&&(st[sk]||{})[i];
         C.push({x:T[si],u,ui,sk,i,q,w:(st?0:2)+(p==null?1:p===q.a?3:0)+Math.random()})}))}));
-    if(!C.length){app.innerHTML=`<section class="card center"><h2>لا توجد أسئلة لهذا الفخ بعد</h2><button class="btn mt12" id="bk">رجوع</button></section>`;$('#bk').onclick=()=>go('tplan');return}
+    if(!C.length){app.innerHTML=`<section class="card center"><h2>لا توجد أسئلة لهذا الخطأ بعد</h2><button class="btn mt12" id="bk">رجوع</button></section>`;$('#bk').onclick=()=>go('tplan');return}
     C.sort((p,q)=>p.w-q.w);const Q=C.slice(0,6),pk={};
     const draw=()=>{const dn=Object.keys(pk).length,av=Q.filter((o,n)=>pk[n]!=null&&o.q.tr[pk[n]]!==c).length;
       app.innerHTML=`${crumb([['التحصيلي',()=>go('course',{id:'tahsili'})],['خطتي',()=>go('tplan')],['تمرين علاجي']])}
-      <section class="card"><span class="chip o">تمرين علاجي</span><h2 class="mt8">فخ «${tfName(c)}»</h2><p class="mt8">${TRS[c][1]}</p><p class="note mt8">${TRS[c][2]}</p></section>
+      <section class="card"><span class="chip o">تمرين علاجي</span><h2 class="mt8">خطأ «${tfName(c)}»</h2><p class="mt8">${TRS[c][1]}</p><p class="note mt8">${TRS[c][2]}</p></section>
       ${Q.map((o,n)=>`<div data-z="${n}"><p class="wqn">${AD(n+1)}. <small class="muted">${o.x.t} · الوحدة ${AD(o.ui+1)}</small></p>${tuQ(o.q,o.sk+':'+o.i,pk[n])}</div>`).join('')}
-      ${dn===Q.length?`<section class="card center"><div class="big">${AD(av)} / ${AD(Q.length)}</div><p class="mt8">${av===Q.length?'تجنّبت الفخ في كل الأسئلة. أحسنت.':av>=Q.length-1?'تحسّن واضح. فخ واحد بقي، راجع شرحه.':'هذا الفخ ما زال يصطادك. اقرأ لماذا وُضع كل خيار، ثم أعد التمرين بعد يوم.'}</p>
+      ${dn===Q.length?`<section class="card center"><div class="big">${AD(av)} / ${AD(Q.length)}</div><p class="mt8">${av===Q.length?'تجنّبت الخطأ في كل الأسئلة. أحسنت.':av>=Q.length-1?'تحسّن واضح. بقي خطأ واحد، راجع شرحه.':'ما زلت تقع في هذا الخطأ. اقرأ لماذا وُضع كل خيار، ثم أعد التمرين بعد يوم.'}</p>
         <div class="row mt12"><button class="btn sec" id="ag">تمرين آخر</button><button class="btn" id="bk">إلى خطتي</button></div></section>`:''}`;
       app.querySelectorAll('[data-z]').forEach(z=>{const n=+z.dataset.z,o=Q[n];z.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(pk[n]!=null)return;const j=+b.dataset.n;pk[n]=j;
         const st=tuSt(o.u.id);st[o.sk][o.i]=j;logAns('t_'+o.x.tah.id,o.u.id+'.'+o.sk+'.'+o.i,'tahsili',j===o.q.a,j);tfDrillLog('t'+c,o.q.tr[j]===c);save();const y=scrollY;draw();scrollTo(0,y)})});
@@ -4914,7 +4917,7 @@ function practice(cfg){const test=cfg.kind==='test';let k=0,score=0,curDone=fals
     return{lo,L,hints,tag}};
   function fbHTML(it,pick,ok,hintN,L,lo){const common=!ok&&isCommon(it,pick);
     let h=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(hintN?'إجابة صحيحة بعد تلميح':'إجابة صحيحة!'):'ليست هذه الإجابة'}</h3><div>${it.q.s}</div>`;
-    if(!ok&&it.q.tr&&pick>=0){const c=it.q.tr[it.opts[pick].i];if(c&&tfName(c,SEC==='v'))h+=`<div class="why"><b>وقعت في فخ «${tfName(c,SEC==='v')}»: </b>${tfV(SEC==='v')[c-1][1]}</div>`}
+    if(!ok&&it.q.tr&&pick>=0){const c=it.q.tr[it.opts[pick].i];if(c&&tfName(c,SEC==='v'))h+=`<div class="why"><b>وقعت في خطأ «${tfName(c,SEC==='v')}»: </b>${tfV(SEC==='v')[c-1][1]}</div>`}
     if(!ok&&it.q.f)h+=`<div class="why"><b>${common?'وقعت في الخطأ الشائع: ':'الخطأ الشائع هنا: '}</b>${it.q.f}</div>`;h+='</div>';
     if(common&&L){const vk=vidKey('lesson',lo[0],lo[1]);h+=`<div class="deep"><h4>◆ عمق: لماذا يحدث هذا الخطأ؟</h4><div style="font-size:14.5px;color:#D3DDD6">${L.mis}</div>
       <details class="idea" style="background:#fff;margin-top:10px"><summary>${hasVid(vk)?'شاهد شرح الفكرة':'اقرأ الفكرة بالصورة'}</summary><div class="ideabox">${hasVid(vk)?videoHTML(vk,''):''}${L.idea}</div></details></div>`}
@@ -5289,7 +5292,7 @@ async function admPerfQ(){const sec=SEC==='v'?'v':'q';
   const hard=hq.error?admErr('تعذّر جلب الأسئلة.'):!(hq.data||[]).length?'<p class="muted">لا يكفي عدد الإجابات بعد. يظهر السؤال هنا بعد أن يجيب عنه ٥ طلاب على الأقل.</p>':
     (hq.data||[]).map(r=>{const q=qOf(r.ref),wo=q&&q.o&&r.top_pick!=null?q.o[r.top_pick]:null,tr=q&&Array.isArray(q.f)&&r.top_pick>0?q.f[r.top_pick-1]:null,lo=lessonOf(r.ref);
       return`<div class="mi"><div class="mt"><b>${lo?'الدرس '+AD((lo[0]+1)+'.'+(lo[1]+1)):r.ref[0]==='d'?'التشخيص':r.ref[0]==='t'?'اختبار شامل':''} <bdi dir="ltr" class="muted">${esc(r.ref)}</bdi></b><span class="pth p0">${AD(r.pct)}٪ خطأ من ${AD(r.n)}</span></div>
-        <div class="mq">${q?qStem(q):'(نص السؤال يظهر بعد تحميل البنك الكامل)'}</div>${wo?`<div class="mf">أكثر خيار خاطئ (${AD(r.top_n)}): ${wo}${tr?' · فخ '+esc(tr):''}</div>`:''}${r.idk?`<div class="muted mt8">«لا أعرف»: ${AD(r.idk)}</div>`:''}</div>`}).join('');
+        <div class="mq">${q?qStem(q):'(نص السؤال يظهر بعد تحميل البنك الكامل)'}</div>${wo?`<div class="mf">أكثر خيار خاطئ (${AD(r.top_n)}): ${wo}${tr?' · الخطأ الشائع: '+esc(tr):''}</div>`:''}${r.idk?`<div class="muted mt8">«لا أعرف»: ${AD(r.idk)}</div>`:''}</div>`}).join('');
   $('#pgx').outerHTML=`<div id="pgx"><h3 class="mb8">أين يتوقف الطلاب</h3><p class="muted mb8"><i class="olg o1"></i> فتح الدرس <i class="olg o2"></i> أتقنه. الدرس الذي يهبط عنده العدد فجأة يستحق المراجعة.</p>${lessons}
     <h3 class="mt16 mb8">أصعب الأسئلة (آخر ٩٠ يومًا)</h3><p class="muted mb8">أعلى نسبة خطأ، وأكثر خيار خاطئ اختاره الطلاب. يصلح لتحسين الشرح، أو لاكتشاف سؤال ملتبس.</p><div class="mlist">${hard}</div></div>`}
 
