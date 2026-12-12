@@ -1393,6 +1393,7 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .tdst li{counter-increment:td;display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:start}
 .tdst li::before{content:counter(td,arabic-indic);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--navy);display:grid;place-items:center;font-weight:700}
 .tdst b{display:block}
+.edf{position:relative}.edf .edb{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 14px;color:var(--soft)}.edf .edb.set{color:var(--ink);font-weight:700}.edf .edb svg{width:22px;height:22px;color:var(--teal2)}.edf input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -4608,18 +4609,27 @@ function tpBuild(D){const tp=ROOT.tp,items=tpItems(D),start=parseD(tp.start);let
   return{items,weeks,start,days,perDay}}
 function tpWrong(u){const st=ROOT.tunit&&ROOT.tunit[u.id];return st?u.pr.filter((q,i)=>st.pr[i]!=null&&st.pr[i]!==q.a).length:0}
 function tpOpen(x,stage){if(stage!=null){const t=tuSt(x.u.id);t.st=stage;save()}go('tunit',{c:'tahsili',id:x.x.tah.id,u:x.ui})}
-function tpSetup(edit){const tp=ROOT.tp||{},sel=new Set(tp.subj||TSUBJ().map(x=>x.id));let date=tp.exam||null;
+/* حقل التاريخ في «متى اختبارك؟»: زر عربي يفتح التقويم، ويعرض التاريخ المختار بالعربية (بدل «يوم/شهر/yyyy» المختلط) */
+const ED0='اضغط لتختار التاريخ';
+function edPick(){const ed=$('#ed');if(!ed||ed.dataset.up)return;ed.dataset.up=1;const f=ed.parentNode;f.classList.add('edf');
+  ed.min=new Date().toISOString().slice(0,10);ed.setAttribute('aria-label','تاريخ اختبارك');
+  const b=document.createElement('div');b.className='edb';b.setAttribute('aria-hidden','true');b.innerHTML=`<span>${ED0}</span>${IC.plan}`;f.insertBefore(b,ed);
+  ed.addEventListener('click',()=>{try{ed.showPicker()}catch(e){}});
+  ed.addEventListener('change',()=>{const v=ed.value;let t=ED0;if(v){const [y,m,d]=v.split('-').map(Number);t=new Date(y,m-1,d).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',year:'numeric'})}
+    b.firstChild.textContent=t;b.classList.toggle('set',!!v)})}
+function edClr(){const ed=$('#ed');if(!ed||!ed.value)return;ed.value='';ed.dispatchEvent(new Event('change'))}
+function tpSetup(edit){const tp=ROOT.tp||{},sel=new Set(tp.subj&&tp.subj.length?tp.subj:TSUBJ().map(x=>x.id));let date=tp.exam||null;
   app.innerHTML=`<button class="muted mb8" id="bk">‹ التحصيلي</button><section class="card"><span class="chip">${edit?'تعديل خطتك':'خطتك في التحصيلي'}</span><h2 class="mt8">أي المواد تذاكرها، ومتى اختبارك؟</h2>
   <p class="muted mb8">نوزّع وحدات المواد التي تختارها على الأيام الباقية، ونتنقّل بين المواد كل أسبوع حتى لا تنسى مادة وأنت تذاكر غيرها، مع يوم مراجعة كل أسبوع.</p>
-  <label class="lbl">المواد</label><div class="tpsub">${TSUBJ().map(x=>`<button class="chip ${sel.has(x.id)?'on':''}" data-sj="${x.id}">${x.t}</button>`).join('')}</div>
+  <label class="lbl">المواد <span class="muted" style="font-weight:400">· اضغط المادة لتضيفها أو تزيلها</span></label><div class="tpsub">${TSUBJ().map(x=>`<button class="chip ${sel.has(x.id)?'on':''}" data-sj="${x.id}" aria-pressed="${sel.has(x.id)}">${sel.has(x.id)?'✓ ':''}${x.t}</button>`).join('')}</div>
   <label class="lbl mt16">موعد اختبارك</label><div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
   <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div></section>
-  <button class="btn" id="ok" ${date?'':'disabled'}>اعرض خطتي</button>`;
-  $('#bk').onclick=()=>{go(edit&&ROOT.tp?'tplan':'course',{id:'tahsili'})};
-  const okB=()=>{$('#ok').disabled=!(date&&sel.size)};
-  app.querySelectorAll('[data-sj]').forEach(b=>b.onclick=()=>{const k=b.dataset.sj;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on',sel.has(k));okB()});
-  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);date=dkey(d);$('#ed').value='';okB()});
-  $('#ed').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);date=y+'-'+m+'-'+d;okB()}};
+  <button class="btn" id="ok" ${date?'':'disabled'}>اعرض خطتي</button><p class="muted center mt8" id="okh"></p>`;
+  edPick();$('#bk').onclick=()=>{go(edit&&ROOT.tp?'tplan':'course',{id:'tahsili'})};
+  const okB=()=>{$('#ok').disabled=!(date&&sel.size);$('#okh').textContent=!sel.size?'اختر مادة واحدة على الأقل لنبني خطتك.':!date?'اختر موعد اختبارك: مدة تقريبية أو تاريخًا بالضبط.':''};okB();
+  app.querySelectorAll('[data-sj]').forEach(b=>b.onclick=()=>{const k=b.dataset.sj;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on',sel.has(k));b.setAttribute('aria-pressed',sel.has(k));b.textContent=(sel.has(k)?'✓ ':'')+TSUBJ().find(x=>x.id===k).t;okB()});
+  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);date=dkey(d);edClr();okB()});
+  $('#ed').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);date=y+'-'+m+'-'+d;app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor='transparent');okB()}};
   $('#ok').onclick=()=>{const keep=ROOT.tp&&ROOT.tp.start;ROOT.tp={start:keep||today(),exam:date,subj:TSUBJ().map(x=>x.id).filter(k=>sel.has(k))};
     ROOT.tp.subj.forEach(k=>enroll('tahsili.'+k));save();go('tplan')}}
 function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){loginMode='up';return go('login')}
@@ -5403,8 +5413,8 @@ function setup(){
   <div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
   <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div></section>
   <button class="btn" id="ok" disabled>اعرض خطتي</button>`;
-  let date=null;const set=d=>{date=d;$('#ok').disabled=false};
-  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);set(dkey(d));$('#ed').value=''});
+  edPick();let date=null;const set=d=>{date=d;$('#ok').disabled=false};
+  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);set(dkey(d));edClr()});
   $('#ed').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);set(y+'-'+m+'-'+d)}};
   $('#ok').onclick=()=>{S.exam=date;S.planStart=today();save();go('dash')}}
 
