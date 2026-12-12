@@ -6684,7 +6684,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
        `<div class="ftx${ak.on?'':' off'}" id="ftask"><span class="lbl">في الاختبارات</span><div class="ftck">${EXAMS().map(([id,t])=>`<label><input type="checkbox" data-fae value="${id}"${(ak.exams||[]).includes(id)?' checked':''}> ${esc(t)}</label>`).join('')}</div>
         <div class="pl2"><div><label class="lbl">تُفتح من</label><input class="w" type="date" dir="ltr" data-faf value="${esc(ak.from||'')}"></div><div><label class="lbl">إلى</label><input class="w" type="date" dir="ltr" data-fau value="${esc(ak.until||'')}"></div></div>
         <label class="ftone"><input type="checkbox" data-faa${ak.after?' checked':''}> وتُفتح أيضًا لكل طالب بعد موعد اختباره بـ <input type="number" min="1" max="90" data-fad value="${ak.days||30}" style="width:4em"> يومًا</label></div>`)}
-     ${sw('report','أبلغ عن خطأ','زر تحت حل كل سؤال، وبطاقة في لوحة الطالب ولوحة المعلم. يصل البلاغ إلى مراجع المادة.')}
+     ${sw('report','أبلغ عن خطأ','سطر في لوحة الطالب ولوحة المعلم. يكتب فيه المادة ومكان الخطأ، ويصل البلاغ إلى مراجع المادة.')}
      ${sw('mine','أسئلتك وبلاغاتك','بطاقة في صفحة «اليوم» يرى فيها الطالب أسئلته وبلاغاته والرد عليها.')}
      ${sw('track','تحليلات الزيارات','عدّ الزيارات ومصدرها بلا بيانات شخصية، لتبويب «الزيارات والمنصات».')}
      ${sw('ga','Google Analytics','يعمل برقم القياس من «الإعدادات»، وبعد موافقة الزائر.')}
@@ -6929,7 +6929,8 @@ function myExamDate(id){try{if(id==='tahsili')return ROOT.tp&&ROOT.tp.exam?parse
 /* الاختبارات التي «اسأل عن السؤال» مفتوحة فيها لهذا الطالب الآن */
 function askExams(){const f=FL('ask');if(!f.on||!S.user)return [];const t=isoDay(),win=(!f.from||t>=f.from)&&(!f.until||t<=f.until)&&(f.from||f.until);
   return (f.exams||[]).filter(id=>{if(win)return true;if(!f.after)return false;const d=myExamDate(id);if(!d)return false;const k=(Date.now()-d)/864e5;return k>=0&&k<=(f.days||30)})}
-const repBtn=(subj,ref)=>FL('report').on?`<div class="repr"><button type="button" class="repb" data-rep="${esc(subj)}" data-ref="${esc(ref)}">⚑ أبلغ عن خطأ</button></div>`:'';
+/* «أبلغ عن خطأ» في اللوحة فقط، لا تحت كل سؤال (قرار المستخدم ١٢ ديسمبر) */
+const repBtn=()=>'';
 function ticketForm(o){if(!sb||!UID){toast('سجّل الدخول لترسل رسالتك');return go('login')}
   const ask=o.kind==='ask',q=o.kind==='question',pick=q&&!o.subj,EX=ask?(o.exams||[]):[];
   const exT=id=>(EXAMS().find(x=>x[0]===id)||[id,id])[1];
