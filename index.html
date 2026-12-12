@@ -6448,7 +6448,7 @@ async function admReport(reset){const x=$('#rpx');if(!x||RP.busy)return;if(!RP.r
   const calls=[sb.rpc('admin_report',{p_from:iso(f),p_to:iso(t),p_grain:grain})];
   if(RP.g==='day')calls.push(sb.rpc('admin_report',{p_from:iso(rpAdd(f,-13)),p_to:iso(t),p_grain:'day'}));
   const res=await Promise.all(calls);RP.busy=false;if(!$('#rpx'))return;
-  const e=res.find(r=>r.error);if(e){x.classList.remove('rpload');x.innerHTML=`<p class="note">التقارير تحتاج تشغيل ملف supabase-owner-panel.sql في Supabase.${/للمالك|مدة/.test(e.error.message||'')?' '+esc(e.error.message):''}</p>`;return}
+  const e=res.find(r=>r.error);if(e){x.classList.remove('rpload');x.innerHTML=`<p class="note">التقارير تحتاج تشغيل ملف supabase-owner-panel.sql في Supabase.<br><small class="muted" dir="auto">رسالة الخادم: ${esc(e.error.message||e.error.code||'')}</small></p>`;return}
   RP.d=res[0].data||{};RP.tr=(res[1]?res[1].data:RP.d).series||[];RP.at=Date.now();rpDraw(f,t)}
 function rpDraw(f,t){const x=$('#rpx');if(!x)return;const d=RP.d,C=d.cur||{},P=d.prev||{},cur=iso(new Date())>=iso(f)&&iso(new Date())<=iso(t);
   const M=RP_M.find(m=>m[0]===RP.m)||RP_M[0],S=RP.tr.map(z=>({b:z.b,v:(z.m||{})[M[0]]|0})),mx=Math.max(1,...S.map(z=>z.v));
