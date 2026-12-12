@@ -1296,7 +1296,7 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .rpseg{display:inline-flex;background:#EDE8D8;border-radius:12px;padding:3px}.rpseg button{border:0;background:none;padding:7px 14px;border-radius:9px;font:inherit;font-size:14px;color:var(--soft);cursor:pointer;min-height:36px}.rpseg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .rpc .row{align-items:center;gap:8px}.rpc h3{font-size:16px}.rpbar .chip,.rpc .chip{flex:0 0 auto;min-height:36px;height:auto;padding:6px 12px;font-size:13px;width:auto}.rpnav{display:flex;align-items:center;gap:8px}.rpnav b{font-size:15px}.rpnav .chip[disabled]{opacity:.35;cursor:default}.rpact{display:flex;gap:6px}
 #rpx{transition:opacity .2s}#rpx.rpload{opacity:.55}
-.rpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sdhead h2{margin:0 0 8px}.sdtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line);scrollbar-width:none}.sdtab{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;color:var(--soft);background:transparent;border:1px solid transparent;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}.sdtab svg{width:18px;height:18px}.sdtab.on{background:var(--navy);color:#fff}.sdtab:not(.on):hover{border-color:var(--line);color:var(--ink)}.sdbar{padding:12px 14px}.sdflt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sdflt .ovseg{flex:1 1 240px}.sdflt select{width:auto;min-height:44px}.sdks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}@media(max-width:560px){.sdks{grid-template-columns:1fr 1fr;gap:8px}.sdk{padding:12px}.sdk b{font-size:24px}.sdk>span{font-size:12px}.sddl small{display:none}}.sdk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}.sdk::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--chart)}.sdk.warn::before{background:var(--acc)}.sdk small{color:var(--soft);font-size:13px}.sdk b{font-size:30px;line-height:1.15;color:var(--ink)}.sdk b small{font-size:15px;color:var(--soft);font-weight:500}.sdk>span{font-size:13px}.sddl{font-style:normal;font-size:13px;font-weight:700}.sddl small{font-weight:400;color:var(--soft)}.sddl.up{color:var(--ok)}.sddl.dn{color:var(--bad)}.sddl.eq{color:var(--soft)}.sdgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sdgrid>.card{margin:0}.sdwide{grid-column:1/-1}@media(max-width:899px){.sdgrid{grid-template-columns:1fr}}.sdch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}.sdch h3{margin:0}.sdtw{position:relative}.sdsvg{width:100%;height:auto;display:block}.sdgl{stroke:var(--line);stroke-width:1}.sdax{font-size:12px;fill:var(--soft);font-family:inherit}.sdhit{fill:transparent;cursor:pointer}.sdbar1{fill:var(--chart)}.sdb.on .sdbar1,.sdb:hover .sdbar1{fill:var(--chart2)}.sdb.on .sdhit{fill:rgba(42,138,102,.08)}.sdtip{position:absolute;top:0;width:150px;background:var(--navy);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}.sdstk{display:flex;gap:2px;height:18px;border-radius:9px;overflow:hidden;margin:4px 0 12px}.sdstk i{display:block;min-width:4px}.sd1{background:var(--chart)}.sd2{background:var(--acc)}.sd3{background:#C8643B}.sd4{background:#B9B3A2}.sdlg{list-style:none;margin:0;padding:0;display:grid;gap:6px}.sdlg li{display:flex;align-items:center;gap:8px}.sdlg li>i{width:12px;height:12px;border-radius:3px;flex:0 0 auto}.sdlg li span{flex:1}.sdlg .chip{min-height:32px;padding:4px 10px}.sdhb{display:grid;gap:10px}.sdhr{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr auto;gap:10px;align-items:center}.sdhr b{min-width:3em;text-align:end}.sdtrk{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.sdtrk i{display:block;height:100%;background:var(--chart);border-radius:6px}.rpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .rpt{text-align:start;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
 .rpt small{color:var(--soft);font-size:12.5px}.rpt b{font-size:22px;color:var(--ink)}.rpt.on{border-color:var(--chart);box-shadow:inset 0 0 0 1px var(--chart)}.rpt:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
 .rpd{font-style:normal;font-size:12px;color:var(--soft)}.rpd span{color:var(--soft);font-weight:400}.rpd.up{color:var(--ok);font-weight:700}.rpd.dn{color:var(--bad);font-weight:700}
@@ -6766,6 +6766,86 @@ async function admRefs(){const o=await sb.rpc('admin_overview');if(!$('#mkx')||a
   const refs=((o.data&&o.data.refs)||[]).filter(r=>r.clicks||r.signups||r.paid);
   $('#mkx').outerHTML=refs.length?`<div class="otw" id="mkx"><table class="otb"><thead><tr><th>الكود</th><th>صاحبه</th><th>زيارات ٣٠ يومًا</th><th>سجّلوا</th><th>دفعوا</th><th>التحويل</th></tr></thead><tbody>${refs.map(r=>`<tr><td><bdi dir="ltr">${esc(r.code)}</bdi></td><td>${esc(r.owner||'—')}</td><td>${AD(r.clicks)}</td><td>${AD(r.signups)}</td><td>${AD(r.paid)}</td><td>${admPc(r.paid,r.signups)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted" id="mkx">لا زيارات ولا تسجيلات من روابط المسوّقين بعد. انسخ رابط أي كود من القائمة أدناه.</p>'}
 
+
+/* ===== «مدرستي»: التبويبات، و«اللوحة» (مؤشرات ورسوم) — supabase-school-dash.sql ===== */
+const SD_TABS=[['dash','اللوحة','chart'],['stu','الطلاب','user'],['tch','المعلمون','book'],['nt','الإعلانات','bolt'],['set','الإعدادات','gear']];
+const SD={tab:'dash',d:30,g:'',m:'n',M:null,cache:{}};
+function schTab(k){SD.tab=k;const x=$('#schx');if(!x)return;
+  x.querySelectorAll('[data-sdt]').forEach(b=>{const on=b.dataset.sdt===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  x.querySelectorAll('[data-st]').forEach(e=>e.hidden=e.dataset.st!==k);if(k==='dash')schDash()}
+const sdSec=k=>(typeof SUBJ_N!=='undefined'&&SUBJ_N[k])||SEC_N[k]||k;
+const sdN=n=>AD((n|0).toLocaleString('en-US')).replace(/,/g,'٬');
+const sdSt=r=>!r.j?'never':ovLate(r)?'late':ovWeak(r)?'weak':'act';
+const SD_ST=[['act','نشطون','sd1'],['weak','يحتاجون دعمًا','sd2'],['late','متأخرون','sd3'],['never','لم يسجّلوا','sd4']];
+function sdDelta(c,p,pt){if(p==null||c==null)return '';const d=pt?Math.round(c-p):(p?Math.round(100*(c-p)/p):null);if(d==null||!isFinite(d))return '';
+  const cls=d>0?'up':d<0?'dn':'eq',ar=d>0?'▲':d<0?'▼':'●';return `<em class="sddl ${cls}">${ar} ${AD(Math.abs(d))}${pt?' نقطة':'٪'} <small>عن الفترة السابقة</small></em>`}
+async function schDash(){const x=$('#schdash');if(!x||!TCH.sch)return;const t=new Date(),f=rpAdd(t,-(SD.d-1)),pf=rpAdd(f,-SD.d),pt=rpAdd(f,-1);
+  const [g,sc]=SD.g.split('|');const key=SD.d+'#'+SD.g;
+  if(!SD.cache[key])x.innerHTML='<div class="card"><p class="muted">جارٍ تجهيز اللوحة…</p></div>';
+  const C=SD.cache[key]||await (async()=>{const [ov,dc,dp,st]=await Promise.all([sb.rpc('school_overview',{p_from:iso(f),p_to:iso(t)}),
+      sb.rpc('school_daily',{p_from:iso(f),p_to:iso(t),p_grade:g||null,p_section:sc||null}),sb.rpc('school_daily',{p_from:iso(pf),p_to:iso(pt),p_grade:g||null,p_section:sc||null}),
+      SD.g?Promise.resolve({data:null}):sb.rpc('school_stats',{p_from:iso(f),p_to:iso(t)})]);
+    return {ov,dc,dp,st}})();
+  if(!$('#schdash'))return;
+  if(C.ov.error){x.innerHTML=`<div class="card"><p class="muted">${esc(tchErr(C.ov.error))}</p></div>`;return}
+  SD.cache[key]=C;OV.data=C.ov.data||{};OV.M=SD.M;OV.d=SD.d;
+  const ALL=OV.data.students||[],S=ALL.filter(r=>!SD.g||(sc?r.g===g&&r.s===sc:r.g===g)),T=(OV.data.teachers||[]).filter(z=>z.on);
+  const D=C.dc.error?null:(C.dc.data||[]),P=C.dp.error?null:(C.dp.data||[]);
+  const j=S.filter(r=>r.j),act=S.filter(r=>r.n>0),n=S.reduce((a,r)=>a+r.n,0),k=S.reduce((a,r)=>a+r.ok,0);
+  const pn=P?P.reduce((a,r)=>a+r.answered,0):null,pk=P?P.reduce((a,r)=>a+r.correct,0):null;
+  const ta=T.filter(z=>z.last&&daysAgo(z.last)<SD.d);const M=SD.M;const lk=M&&M.license_until?Math.ceil((new Date(M.license_until)-new Date())/864e5):null;
+  const G={};ALL.forEach(r=>{const gk=r.g||'بلا صف';(G[gk]=G[gk]||{}) ;(G[gk][r.s||'']=G[gk][r.s||'']||[]).push(r)});
+  const opt=Object.keys(G).sort().map(gk=>`<option value="${esc(gk)}">${esc(gk)}</option>`+Object.keys(G[gk]).filter(Boolean).sort().map(s2=>`<option value="${esc(gk+'|'+s2)}">— ${esc(gk)} / فصل ${esc(s2)}</option>`).join('')).join('');
+  const tile=(lbl,val,sub,dl,cls)=>`<div class="sdk${cls?' '+cls:''}"><small>${lbl}</small><b>${val}</b>${sub?`<span class="muted">${sub}</span>`:''}${dl||''}</div>`;
+  const cnt={};SD_ST.forEach(([s2])=>cnt[s2]=0);S.forEach(r=>cnt[sdSt(r)]++);
+  x.innerHTML=`<div class="card sdbar"><div class="sdflt"><div class="ovseg" role="group" aria-label="المدة">${[7,30,90].map(d=>`<button class="chip${SD.d===d?' o':''}" data-sdd="${d}">آخر ${dN(d)}</button>`).join('')}</div>
+      ${opt?`<select id="sdg" aria-label="الصف أو الفصل"><option value="">كل المدرسة</option>${opt}</select>`:''}<button class="chip" id="sdrep">تقرير تقدّم الطلاب ‹</button></div></div>
+    <div class="sdks">${tile('الطلاب النشطون',`${AD(act.length)} <small>من ${AD(j.length)}</small>`,`${pct(act.length,j.length)} ممن دخلوا · ${AD(S.length)} في القائمة`,'')}
+      ${tile('الأسئلة المحلولة',sdN(n),act.length?`${AD(Math.round(n/act.length))} للطالب النشط`:'',sdDelta(n,pn))}
+      ${tile('الإجابات الصحيحة',pct(k,n),`${sdN(k)} إجابة صحيحة`,n&&pn?sdDelta(100*k/n,100*pk/pn,1):'')}
+      ${tile('المعلمون النشطون',`${AD(ta.length)} <small>من ${AD(T.length)}</small>`,`دخلوا في آخر ${dN(SD.d)}`,'')}
+      ${tile('الترخيص',lk==null?'مفتوح':lk<0?'منتهٍ':`${AD(lk)} <small>يومًا</small>`,lk==null?'بلا تاريخ انتهاء':`حتى ${fmtD(M.license_until)}`,'',lk!=null&&lk<=30?'warn':'')}</div>
+    <div class="sdgrid">
+      <div class="card sdwide"><div class="sdch"><h3>النشاط يومًا بيوم</h3><div class="ovseg" role="group" aria-label="المؤشر">${[['n','الأسئلة'],['a','الطلاب النشطون'],['p','الصحيحة ٪']].map(([m,tt])=>`<button class="chip${SD.m===m?' o':''}" data-sdm="${m}">${tt}</button>`).join('')}</div></div><div id="sdtr"></div></div>
+      <div class="card"><h3 class="mb8">حالة الطلاب</h3>${S.length?sdStack(cnt,S.length):'<p class="muted">أضف طلابك من تبويب «الطلاب».</p>'}</div>
+      <div class="card"><h3 class="mb8">يحتاج انتباهك</h3>${ovAttention().replace(/<h3[^>]*>يحتاج انتباهك<\/h3>/,'')}</div>
+      <div class="card"><h3 class="mb8">الإجابات الصحيحة في كل مادة</h3>${sdSubj(C.st)}</div>
+      <div class="card"><h3 class="mb8">${g?(sc?`${esc(g)} / فصل ${esc(sc)}`:'فصول '+esc(g)):'مقارنة الصفوف'}</h3>${sdCls(G,g)}</div>
+      <div class="card sdwide"><h3 class="mb8">أصعب الأسئلة على طلابك</h3>${C.st&&C.st.data&&(C.st.data.hard||[]).length?`<ul class="dbal">${C.st.data.hard.map(h=>`<li><span>${esc(sdSec(h.s))} · السؤال ${esc(h.r)}</span><b>${pct(h.ok,h.n)} صحيحة</b></li>`).join('')}</ul>`:`<p class="muted">${SD.g?'تظهر لكل المدرسة فقط.':'تظهر حين يجيب ٥ طلاب على الأقل عن السؤال نفسه.'}</p>`}</div>
+    </div>`;
+  sdTrend(D);
+  x.querySelectorAll('[data-sdd]').forEach(b=>b.onclick=()=>{SD.d=+b.dataset.sdd;schDash()});
+  x.querySelectorAll('[data-sdm]').forEach(b=>b.onclick=()=>{SD.m=b.dataset.sdm;x.querySelectorAll('[data-sdm]').forEach(z=>z.classList.toggle('o',z===b));sdTrend(D)});
+  const sg=$('#sdg');if(sg){sg.value=SD.g;sg.onchange=()=>{SD.g=sg.value;schDash()}}
+  $('#sdrep').onclick=()=>repSchool(null,TCH.sch.name);
+  x.querySelectorAll('[data-ovf],[data-sdf]').forEach(b=>b.onclick=()=>{OV.f=b.dataset.ovf||b.dataset.sdf;if(OV.f==='act')OV.f='all';schTab('stu');ovDraw();const h=$('#ovsth');if(h)h.scrollIntoView({block:'start',behavior:'smooth'})})}
+function sdStack(cnt,tot){return `<div class="sdstk" role="img" aria-label="${SD_ST.map(([k,t])=>t+' '+cnt[k]).join('، ')}">${SD_ST.filter(([k])=>cnt[k]).map(([k,t,c])=>`<i class="${c}" style="flex:${cnt[k]}" title="${t}: ${AD(cnt[k])}"></i>`).join('')}</div>
+  <ul class="sdlg">${SD_ST.map(([k,t,c])=>`<li><i class="${c}"></i><span>${t}</span><b>${AD(cnt[k])}</b><small class="muted">${pct(cnt[k],tot)}</small>${cnt[k]&&k!=='act'?`<button class="chip" data-sdf="${k}">اعرضهم</button>`:''}</li>`).join('')}</ul>`}
+function sdSubj(st){if(SD.g)return '<p class="muted">تظهر لكل المدرسة. اختر «كل المدرسة» لتراها.</p>';const B=((st&&st.data&&st.data.by_sec)||[]).filter(z=>z.u>=5&&z.n);
+  if(!B.length)return '<p class="muted">تظهر المادة حين يحل أسئلتها ٥ طلاب على الأقل.</p>';
+  return `<div class="sdhb">${B.map(z=>{const v=Math.round(100*z.ok/z.n);return `<div class="sdhr" title="${esc(sdSec(z.s))}: ${AD(v)}٪ من ${sdN(z.n)} سؤال"><span>${esc(sdSec(z.s))}</span><div class="sdtrk"><i style="width:${v}%"></i></div><b>${AD(v)}٪</b></div>`}).join('')}</div>`}
+function sdCls(G,g){const rows=[];
+  if(g){Object.keys(G[g]||{}).sort().forEach(s2=>rows.push([s2?'فصل '+s2:'بلا فصل',G[g][s2]]))}else Object.keys(G).sort().forEach(gk=>rows.push([gk,[].concat(...Object.values(G[gk]))]));
+  if(rows.length<2&&!g)return '<p class="muted">تظهر المقارنة حين يكون في القائمة أكثر من صف. اكتب الصف لكل طالب في تبويب «الطلاب».</p>';
+  return `<div class="sdhb">${rows.map(([l,R])=>{const a=R.filter(r=>r.n>0),n=a.reduce((x,r)=>x+r.n,0),k=a.reduce((x,r)=>x+r.ok,0),v=n?Math.round(100*k/n):0;
+    return `<div class="sdhr" title="${esc(l)}: ${n?AD(v)+'٪ صحيحة':'لا أسئلة'} · ${AD(a.length)} نشطون من ${AD(R.length)}"><span>${esc(l)}<small class="muted"> · ${AD(a.length)}/${AD(R.length)} نشطون</small></span><div class="sdtrk"><i style="width:${v}%"></i></div><b>${n?AD(v)+'٪':'—'}</b></div>`}).join('')}</div><p class="muted fbsm mt8">الشريط: نسبة الإجابات الصحيحة في المدة.</p>`}
+function sdTrend(D){const w=$('#sdtr');if(!w)return;if(!D){w.innerHTML='<p class="muted">الرسم اليومي يحتاج تشغيل ملف supabase-school-dash.sql في Supabase.</p>';return}
+  const val=r=>SD.m==='n'?r.answered:SD.m==='a'?r.active:(r.answered?Math.round(100*r.correct/r.answered):null);
+  const V=D.map(val),mx=SD.m==='p'?100:Math.max(1,...V.map(v=>v||0)),W=Math.max(280,Math.round(w.clientWidth||720)),H=W<500?190:230,pl=44,pb=26,pt=12,bw=(W-pl)/D.length;
+  if(!V.some(v=>v)){w.innerHTML='<p class="muted">لا نشاط في هذه المدة بعد.</p>';return}
+  const y=v=>pt+(H-pt-pb)*(1-v/mx),tk=[0,.5,1].map(f=>Math.round(mx*f));
+  const lab=d=>new Date(d+'T00:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'short'});
+  const xi=[0,Math.floor((D.length-1)/2),D.length-1];
+  w.innerHTML=`<div class="sdtw"><svg viewBox="0 0 ${W} ${H}" class="sdsvg" role="img" aria-label="النشاط اليومي">
+    ${tk.map(v=>`<line x1="0" x2="${W-pl}" y1="${y(v)}" y2="${y(v)}" class="sdgl"/><text x="${W-pl+6}" y="${y(v)+4}" class="sdax" text-anchor="start">${AD(v)}${SD.m==='p'?'٪':''}</text>`).join('')}
+    ${D.map((r,i)=>{const v=V[i];const bx=W-pl-(i+1)*bw;return `<g class="sdb" data-i="${i}"><rect x="${bx}" y="${pt}" width="${bw}" height="${H-pt-pb}" class="sdhit"/>${v?`<rect x="${bx+Math.min(2,bw*.15)}" y="${y(v)}" width="${Math.max(1,bw-Math.min(4,bw*.3))}" height="${Math.max(0,H-pb-y(v))}" rx="${Math.min(4,bw/3)}" class="sdbar1"/>`:''}</g>`}).join('')}
+    ${xi.map(i=>`<text x="${Math.min(W-pl-30,Math.max(30,W-pl-(i+.5)*bw))}" y="${H-6}" class="sdax" text-anchor="middle">${lab(D[i].day)}</text>`).join('')}</svg><div class="sdtip" hidden></div></div>`;
+  const tip=w.querySelector('.sdtip'),sv=w.querySelector('svg');
+  w.querySelectorAll('.sdb').forEach(g=>{const show=()=>{const r=D[+g.dataset.i];w.querySelectorAll('.sdb.on').forEach(z=>z.classList.remove('on'));g.classList.add('on');
+      tip.innerHTML=`<b>${lab(r.day)}</b><span>${sdN(r.answered)} سؤال</span><span>${AD(r.active)} طالب نشط</span><span>${r.answered?pct(r.correct,r.answered)+' صحيحة':'—'}</span>`;tip.hidden=false;
+      const bb=g.getBoundingClientRect(),wb=w.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(wb.width-150,bb.left-wb.left+bb.width/2-75))+'px'};
+    g.onmouseenter=show;g.onclick=show});
+  sv.onmouseleave=()=>{tip.hidden=true;w.querySelectorAll('.sdb.on').forEach(z=>z.classList.remove('on'))}}
 /* لوحة المالك: «أضف مدرسة» — تُنشأ موافقًا عليها لبريد مديرها، أو تنتظر حتى يدخل به */
 function schAddDlg(){const y=new Date();y.setFullYear(y.getFullYear()+1);const dd=y.toISOString().slice(0,10);
   fbDialog(`<h3 class="mb8">أضف مدرسة</h3><p class="muted fbsm mb8">تُنشأ المدرسة موافقًا عليها. يدخل مديرها بهذا البريد فيجد «مدرستي» جاهزة، وإن لم يكن له حساب ينشئه بالبريد نفسه.</p>
@@ -8134,21 +8214,22 @@ async function schLoad(){const x=$('#schx'),s=TCH.sch;if(!x||!s)return;const aga
   const [t,l,rl,mt,da]=await Promise.all([sb.rpc('school_teachers_list'),sb.rpc('activity_list',{p_school:null,p_limit:60}),sb.rpc('school_roster_list'),sb.rpc('school_meta'),sb.rpc('school_device_attempts')]);if(!$('#schx'))return;
   const RS=rl.error?null:(rl.data||[]),M=(!mt.error&&(mt.data||[])[0])||null;
   const T=t.data||[],exp=s.teacher_code_expires?new Date(s.teacher_code_expires):null,live=!!(s.teacher_code&&exp&&exp>new Date());
-  x.innerHTML=`<section class="card"><h3>${esc(s.name)}</h3><p class="muted mt8">المعلمون ${AD(s.teachers)} من ${AD(s.teacher_seats)}، الطلاب ${AD(s.students)} من ${AD(s.student_seats)}، الفصول ${AD(s.classes)}</p><p class="muted fbsm">الحدود حسب اتفاقك مع إدارة مُعين. يُعد الطالب مرة واحدة مهما كان عدد فصوله.</p>
+  x.innerHTML=`<div class="sdhead"><h2>${esc(s.name)}</h2></div><nav class="sdtabs" role="tablist" aria-label="أقسام مدرستي">${SD_TABS.map(([k,t,ic])=>`<button role="tab" class="sdtab" data-sdt="${k}">${IC[ic]||''}<span>${t}</span></button>`).join('')}</nav>
+   <section class="card" data-st="set"><h3>${esc(s.name)}</h3><p class="muted mt8">المعلمون ${AD(s.teachers)} من ${AD(s.teacher_seats)}، الطلاب ${AD(s.students)} من ${AD(s.student_seats)}، الفصول ${AD(s.classes)}</p><p class="muted fbsm">الحدود حسب اتفاقك مع إدارة مُعين. يُعد الطالب مرة واحدة مهما كان عدد فصوله.</p>
     <p class="mt8"><b>كتب طلابك:</b> ${(s.books||[]).length?(s.books||[]).map(id=>esc((BOOKS.find(b=>b.id===id)||{title:id}).title)).join('، ')+'. يقرؤها كاملة كل طالب يقبله معلم في فصل من فصول مدرستك.':'لم تُحدد بعد. تحددها إدارة مُعين حسب اتفاقكم.'}</p><button class="btn mt12" id="srep">تقرير تقدّم الطلاب</button></section>
-   <nav class="ovseg schnav mb8" aria-label="أقسام الصفحة">${[["schov","يحتاج انتباهك"],["schst","الأرقام"],["schmx","الإتقان"],["schnt","الإعلانات"],["schsup","المعلمون والمشرفون"],["schtch","المعلمون المنضمون"],["schr","الطلاب"],["schlog","السجل"]].map(([i,t])=>`<a class="chip" href="#${i}" data-jump="${i}">${t}</a>`).join("")}</nav>
-   <section class="card" id="schov"></section>
-   <section class="card" id="schst"></section>
-   <section class="card" id="schmx"></section>
-   <section class="card" id="schnt"></section>
-   <section class="card" id="schsup"></section>
-   <section class="card" id="schtch"><h3 class="mb8">معلمو المدرسة المنضمون</h3><p class="muted fbsm mb8">تعدّل مقرراتهم من «المعلمون والمشرفون».</p>${T.length?`<div class="otw"><table class="otb"><thead><tr><th>المعلم</th><th>الفصول</th><th>الطلاب</th><th></th></tr></thead><tbody>${T.map(r=>`<tr><td><b>${esc(r.name||'—')}</b>${r.subject?`<br><small class="muted">${esc(r.subject)}</small>`:''}${r.active?'':' <small class="tch-p">موقوف</small>'}${r.courses?`<div class="schc">${(r.courses||[]).length?(r.courses||[]).map(c=>`<span class="chip">${esc(crsN(c))}</span>`).join(''):'<small class="muted">لم تُسند له مقررات</small>'}</div>`:''}</td><td>${AD(r.classes)}</td><td>${AD(r.students)}</td><td>${r.active?`<button class="btn sec nbk-red" data-sst="${r.user_id}">أوقف</button>`:`<button class="btn sec" data-ssa="${r.user_id}">أعد تفعيله</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لم ينضم معلم بعد. أصدر رمزًا وأعطه لمعلميك.</p>'}
+   <section id="schdash" data-st="dash"></section>
+   <section class="card" id="schmx" data-st="dash"></section>
+   <section class="card" id="schov" data-st="stu"></section>
+   <section class="card" id="schnt" data-st="nt"></section>
+   <section class="card" id="schsup" data-st="tch"></section>
+   <section class="card" id="schtch" data-st="tch"><h3 class="mb8">معلمو المدرسة المنضمون</h3><p class="muted fbsm mb8">تعدّل مقرراتهم من «المعلمون والمشرفون».</p>${T.length?`<div class="otw"><table class="otb"><thead><tr><th>المعلم</th><th>الفصول</th><th>الطلاب</th><th></th></tr></thead><tbody>${T.map(r=>`<tr><td><b>${esc(r.name||'—')}</b>${r.subject?`<br><small class="muted">${esc(r.subject)}</small>`:''}${r.active?'':' <small class="tch-p">موقوف</small>'}${r.courses?`<div class="schc">${(r.courses||[]).length?(r.courses||[]).map(c=>`<span class="chip">${esc(crsN(c))}</span>`).join(''):'<small class="muted">لم تُسند له مقررات</small>'}</div>`:''}</td><td>${AD(r.classes)}</td><td>${AD(r.students)}</td><td>${r.active?`<button class="btn sec nbk-red" data-sst="${r.user_id}">أوقف</button>`:`<button class="btn sec" data-ssa="${r.user_id}">أعد تفعيله</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لم ينضم معلم بعد. أصدر رمزًا وأعطه لمعلميك.</p>'}
     <p class="muted fbsm">المعلم الموقوف لا ينشئ فصلًا، ولا يقبل طلابًا، ولا يرسل حلولًا أو ملفات، وتبقى فصوله كما هي.</p></section>
-   <section class="card"><h3 class="mb8">رمز المعلمين</h3><p class="muted fbsm">أعطِ هذا الرمز لمعلمي مدرستك فقط. يكتبه المعلم عند تسجيله فينضم إلى مدرستك. ينتهي بعد ٧ أيام، وإذا أصدرت رمزًا جديدًا توقف القديم.</p>
+   <section class="card" data-st="tch"><h3 class="mb8">رمز المعلمين</h3><p class="muted fbsm">أعطِ هذا الرمز لمعلمي مدرستك فقط. يكتبه المعلم عند تسجيله فينضم إلى مدرستك. ينتهي بعد ٧ أيام، وإذا أصدرت رمزًا جديدًا توقف القديم.</p>
     ${live?`<div class="tch-code"><b dir="ltr">${esc(s.teacher_code)}</b><button class="chip" data-copy="${esc(s.teacher_code)}">انسخ</button></div><p class="muted fbsm">ينتهي ${fmtD(exp)}</p>`:'<p class="muted fbsm">لا رمز صالح الآن.</p>'}<button class="btn sec" id="scode">${live?'أصدر رمزًا جديدًا':'أصدر رمزًا'}</button></section>
-   ${RS?schRosterHTML(RS,M):''}${!da.error&&(da.data||[]).length?`<section class="card"><h3 class="mb8">محاولات من جهاز ثالث</h3><p class="muted fbsm">طلاب حاولوا الدخول من جهاز ثالث في آخر ٣٠ يومًا. كثرتها قد تعني أن الحساب يتشاركه أكثر من طالب.</p><div class="otw"><table class="otb"><thead><tr><th>الطالب</th><th>المحاولات</th><th>آخرها</th></tr></thead><tbody>${da.data.map(r=>`<tr><td><b>${esc(r.name||'—')}</b><br><small class="muted" dir="ltr">${esc(r.email)}</small></td><td>${AD(r.n)}</td><td>${fdAr(r.last_at)}</td></tr>`).join('')}</tbody></table></div></section>`:''}
-   <section class="card" id="schlog"><h3 class="mb8">سجل النشاط</h3>${actList(l.data||[],false)}</section>`;
-  if(RS)schRosterBind(RS,M,again0);schOverview(M);mxSchoolCard();schStats();schNotices(T,RS);schStaff();
+   ${RS?`<div data-st="stu">${schRosterHTML(RS,M)}</div>`:''}${!da.error&&(da.data||[]).length?`<section class="card" data-st="set"><h3 class="mb8">محاولات من جهاز ثالث</h3><p class="muted fbsm">طلاب حاولوا الدخول من جهاز ثالث في آخر ٣٠ يومًا. كثرتها قد تعني أن الحساب يتشاركه أكثر من طالب.</p><div class="otw"><table class="otb"><thead><tr><th>الطالب</th><th>المحاولات</th><th>آخرها</th></tr></thead><tbody>${da.data.map(r=>`<tr><td><b>${esc(r.name||'—')}</b><br><small class="muted" dir="ltr">${esc(r.email)}</small></td><td>${AD(r.n)}</td><td>${fdAr(r.last_at)}</td></tr>`).join('')}</tbody></table></div></section>`:''}
+   <section class="card" id="schlog" data-st="set"><h3 class="mb8">سجل النشاط</h3>${actList(l.data||[],false)}</section>`;
+  if(RS)schRosterBind(RS,M,again0);SD.M=M;schOverview(M);mxSchoolCard();schNotices(T,RS);schStaff();
+  x.querySelectorAll('[data-sdt]').forEach(b=>b.onclick=()=>schTab(b.dataset.sdt));schTab(SD.tab);
   x.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
   x.querySelectorAll('[data-scr]').forEach(b=>b.onclick=()=>{const e=$('#scr-'+b.dataset.scr);e.hidden=!e.hidden});
   x.querySelectorAll('[data-scs]').forEach(b=>b.onclick=async()=>{const id=b.dataset.scs,v=[...$('#scr-'+id).querySelectorAll('input:checked')].map(i=>i.value);b.disabled=true;
