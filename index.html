@@ -1918,8 +1918,13 @@ function renderPrev(r){let b=$('#prevbar');if(!isPrev()||r==='admin'){if(b)b.rem
   if(!b){b=document.createElement('div');b.id='prevbar';$('.top').after(b)}
   b.innerHTML=`<div class="wrap">${IC.eye}<span><b>وضع المعاينة:</b> المنصة كما يراها الطالب، وكل المحتوى مفتوح لك. نشاطك هنا لا يُحسب في الإحصاءات.</span><button id="prevx">ارجع إلى لوحة المالك</button></div>`;
   $('#prevx').onclick=()=>{setPrev(false);admTab='st';go('admin')}}
+/* اسم الحساب أعلى الصفحة: الاسم المكتوب، وإلا الدور (لا «طالب» لحساب له دور) */
+function acctName(){const nm=(S.user&&S.user.name||'').trim(),gen=!nm||nm==='طالب';
+  const rl=IS_ADMIN?'المالك':(typeof STAFF!=='undefined'&&STAFF&&STAFF.role!=='owner')?({dev:'مبرمج',reviewer:'مراجع مادة',designer:'مصمم',marketer:'مسوّق',social:'دعم المنصات'}[STAFF.role]||'الفريق')
+    :(typeof supHas==='function'&&supHas())?'مشرف':(typeof TCH!=='undefined'&&TCH.sch)?'مدير المدرسة':(typeof TCH!=='undefined'&&TCH.prof)?'معلم':'';
+  return gen?(rl||'طالب'):nm}
 function renderAcct(){const a=$('#acct');if(!a)return;
-  if(S.user){const n=S.user.name||'طالب';
+  if(S.user){const n=acctName();
     const own=IS_ADMIN?(isPrev()?`<button class="ownb" id="ownb" title="اخرج من المعاينة إلى لوحة المالك">${IC.chart}<span>لوحة المالك</span></button>`:`<button class="ownb" id="ownb" title="معاينة: المنصة كما يراها الطالب، وكل المحتوى مفتوح لك">${IC.eye}<span>معاينة</span></button>`):'';
     a.innerHTML=own+`<button class="uchip" id="ub" aria-haspopup="true"><span class="av">${esc(n.trim()[0]||'م')}</span><span class="un">${esc(n)}</span></button>
     <div class="umenu" id="umenu"><div class="umh"><b>${esc(n)}</b><span>${IS_ADMIN?'المالك'+(isPrev()?' · وضع المعاينة':''):ready()?'القدرات · '+SN():'حسابك في مُعين'}</span></div><button data-go="profile">${IC.user}ملفي</button><button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button>${IS_ADMIN?`<button id="mAdm">${IC.gear}لوحة المالك</button>`:''}<hr><button id="mOut">${IC.out}تسجيل الخروج</button></div>`;
@@ -7148,7 +7153,7 @@ async function tkPanel(x,owner){if(!x)return;x.innerHTML='<p class="muted">جا�
 let STAFF=null;/* بعد الدخول: كل حساب يفتح على صفحة دوره، في كل دخول وعلى كل جهاز.
    الأولوية إن اجتمع دوران: الفريق ثم الإشراف ثم «فصولي» ثم وليّ الأمر. المالك يفتح لوحته من start().
    خلال ٦ ثوانٍ من التحميل يُحوَّل أي انتقال إلى صفحات الطالب العامة نحو صفحة الدور؛ بعدها يتنقل بحرية. */
-function landAs(r){if(IS_ADMIN)return;const P={staff:4,sup:3,teach:2,parent:1},on=window.LAND_T>Date.now();if(on&&(P[window.LAND_R]||0)>=(P[r]||0))return;
+function landAs(r){try{renderAcct()}catch(e){}if(IS_ADMIN)return;const P={staff:4,sup:3,teach:2,parent:1},on=window.LAND_T>Date.now();if(on&&(P[window.LAND_R]||0)>=(P[r]||0))return;
   const prev=on?window.LAND_R:null;window.LAND_R=r;window.LAND_T=Date.now()+6000;if(['today','tplan','dash','home','profile','login','land','start','quant','courses'].includes(route)||route===prev)go(r)}
 async function staffLoad(){STAFF=null;if(!sb||!UID||IS_ADMIN)return;try{const r=await sb.rpc('staff_me');if(!r.error)STAFF=(r.data||[])[0]||null}catch(e){}}
 function staffPg(){if(!STAFF)return go('profile');const rv=STAFF.role==='reviewer',ro=STAFF.role;
