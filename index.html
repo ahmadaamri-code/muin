@@ -6393,7 +6393,7 @@ async function admCoupons(){const x=$('#cpx');if(!x)return;
 
 /* ---------- لوحة المالك: مرتبة كما الموقع (البرنامج ثم القسم). الأرقام مجمّعة من دوال admin_* في الخادم، ولا تفتح بيانات طالب بعينه ---------- */
 let admTab='st',admSub='perf',admTSec='math',admOther='step';
-const ADM_TABS=[['st','نظرة عامة'],['rp','التقارير'],['ft','الميزات'],['cp','الشكاوى'],['mk','الزيارات والمنصات'],['pg','البرامج'],['stu','الطلاب'],['tch','المدارس والمعلمون'],['c','المبيعات والتسويق'],['tm','الفريق'],['ts','الحسابات التجريبية'],['n','الإعلانات'],['s','الإعدادات']];
+const ADM_TABS=[['st','نظرة عامة'],['rp','التقارير'],['ft','الميزات'],['cp','الشكاوى'],['mk','الزيارات والمنصات'],['pg','البرامج'],['stu','الطلاب'],['tch','المدارس والمعلمون'],['c','المبيعات والتسويق'],['ac','الحسابات'],['tm','الفريق'],['ts','الحسابات التجريبية'],['n','الإعلانات'],['s','الإعدادات']];
 const TSEC=['math','phys','chem','bio'];
 const admPc=(a,b)=>b?AD(Math.round(a/b*100))+'٪':'—';
 const admKpi=(k,v,sub,hi)=>`<div class="kpi"${hi?' style="border:2px solid var(--acc)"':''}><div class="k">${k}</div><div class="v">${v}</div><div class="k">${sub}</div></div>`;
@@ -6574,6 +6574,37 @@ async function admTeam(){const x=$('#tmx');if(!x)return;const [{data,error},rq]=
   x.querySelectorAll('[data-tme]').forEach(b=>b.onclick=()=>{const r=L.find(z=>z.email===b.dataset.tme);$('#tme').value=r.email;$('#tmr').value=r.role;$('#tmt').value=r.title||'';$('#tmk').value=(r.codes||[]).join(', ');$('#tmp').value=(RT[r.email]||{}).rate||0;$('#tmps').value=(RT[r.email]||{}).rate_school||0;$('#tms').querySelectorAll('input').forEach(i=>i.checked=(r.subjects||[]).includes(i.value));sync();$('#tmadd').textContent='احفظ التعديل';$('#tme').scrollIntoView({block:'center'})});
   x.querySelectorAll('[data-tmd]').forEach(b=>b.onclick=async()=>{if(!confirm(`تُزال صلاحية ${b.dataset.tmd}. نتابع؟`))return;b.disabled=true;const {error}=await sb.rpc('admin_staff_remove',{p_email:b.dataset.tmd});if(error){b.disabled=false;return toast(tchErr(error))}toast('أُزيل العضو');admTeam()})}
 /* حساب المسوّق عند المالك: المتبقي له، وتسجيل تحويل، والتحويلات */
+/* «الحسابات»: مبيعات الشهر، والمسوّقون، والمسجلون، وآخر ستة أشهر، وملف المحاسب */
+let ACM=null;const AC_MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const acMon=d=>{const x=new Date(d+'T12:00:00');return AC_MN[x.getMonth()]+' '+AD(x.getFullYear())};
+async function admAcc(){const x=$('#acx');if(!x)return;if(!ACM){const n=new Date();ACM=iso(new Date(n.getFullYear(),n.getMonth(),1))}
+  const {data:D,error}=await sb.rpc('admin_accounts',{p_month:ACM});if(!$('#acx'))return;
+  if(error){x.innerHTML=`<p class="muted">${/function|schema/i.test(error.message||'')?'شغّل ملف supabase-accounts.sql في Supabase لتظهر الحسابات.':esc(tchErr(error))}</p>`;return}
+  const S0=D.sales||{},RF=D.refunds||{},net=(+S0.net||0)-(+RF.amt||0)-(+D.mk_paid||0),I=D.items||[],T=D.trend||[],now=iso(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  const tile=(l,v,s)=>`<div><small class="muted">${l}</small><b>${v}</b>${s?`<small class="muted">${s}</small>`:''}</div>`;
+  x.innerHTML=`<div class="row mb12" style="align-items:center;gap:8px"><button class="chip" data-acm="-1" aria-label="الشهر السابق">‹ السابق</button><h3 style="flex:1;text-align:center;margin:0">${acMon(ACM)}</h3><button class="chip" data-acm="1"${ACM>=now?' disabled':''} aria-label="الشهر التالي">التالي ›</button></div>
+   <section class="card"><h3 class="mb8">الخلاصة</h3><ul class="mkst">
+    <li><span>المبيعات (بعد الخصم)</span><b>${money(S0.net||0)} ريال</b></li>
+    <li><span>المسترجع</span><b>− ${money(RF.amt||0)} ريال</b></li>
+    <li><span>عمولات حوّلتها للمسوّقين</span><b>− ${money(D.mk_paid||0)} ريال</b></li>
+    <li class="mkrd"><span>الصافي</span><b>${money(net)} ريال</b></li></ul>
+    <p class="muted fbsm mt8">قبل رسوم بوابة الدفع والضريبة والمصروفات الأخرى، فهذه تُضاف في البرنامج المحاسبي.</p></section>
+   <section class="card"><h3 class="mb8">المبيعات</h3><div class="gdk">${tile('عمليات',AD(S0.n||0))}${tile('قبل الخصم',money(S0.list||0)+' ريال')}${tile('الخصومات',money(S0.disc||0)+' ريال',AD(S0.coupon_n||0)+' بكود')}</div>
+    ${I.length?`<div class="otw mt12"><table class="otb"><thead><tr><th>المنتج</th><th>العدد</th><th>المبلغ</th></tr></thead><tbody>${I.map(r=>`<tr><td>${esc(r.t)} <small class="muted">${r.k==='book'?'كتاب':'باقة'}</small></td><td>${AD(r.n)}</td><td>${money(r.net)} ريال</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted mt8">لا مبيعات في هذا الشهر.</p>'}
+    ${+RF.n?`<p class="muted fbsm mt8">استُرجع ${AD(RF.n)} اشتراك بمبلغ ${money(RF.amt)} ريال.</p>`:''}</section>
+   <section class="card"><h3 class="mb8">المسوّقون</h3><ul class="mkst"><li><span>حوّلت لهم هذا الشهر</span><b>${money(D.mk_paid||0)} ريال</b></li><li><span>جاهز لهم الآن ولم يُحوَّل</span><b>${money(D.mk_owed||0)} ريال</b></li></ul>
+    <p class="muted fbsm mt8">تفاصيل كل مسوّق وتسجيل التحويل من «الفريق» ← «حسابه».</p></section>
+   <section class="card"><h3 class="mb8">المسجلون</h3><div class="gdk">${tile('سجّلوا هذا الشهر',AD(D.signups||0))}${tile('دفعوا أول مرة',AD(D.first_buyers||0))}${tile('مشتركون الآن',AD(D.active_subs||0))}</div>
+    <p class="muted fbsm mt8">كل الحسابات: ${AD(D.users||0)}. ${+D.signups?`من سجّل هذا الشهر ودفع: ${AD(D.signup_buyers||0)} (${AD(Math.round(100*(+D.signup_buyers||0)/D.signups))}٪).`:''}</p></section>
+   <section class="card"><h3 class="mb8">آخر ستة أشهر</h3><div class="otw"><table class="otb"><thead><tr><th>الشهر</th><th>مسجلون</th><th>عمليات</th><th>المبيعات</th><th>الصافي</th></tr></thead><tbody>${T.slice().reverse().map(r=>`<tr${r.m===ACM?' style="font-weight:700"':''}><td>${acMon(r.m)}</td><td>${AD(r.su)}</td><td>${AD(r.n)}</td><td>${money(r.net)}</td><td>${money((+r.net||0)-(+r.ref||0)-(+r.mk||0))}</td></tr>`).join('')}</tbody></table></div></section>
+   <section class="card"><h3 class="mb8">ملف المحاسب</h3><p class="muted fbsm mb8">كل عمليات ${acMon(ACM)} في ملف يفتحه Excel، سطر لكل عملية: التاريخ والمنتج والمبلغ والخصم والكود ورقم العملية في بوابة الدفع. بلا أسماء ولا بريد.</p><button class="btn" id="acx2" style="width:auto">نزّل ملف ${acMon(ACM)}</button></section>`;
+  x.querySelectorAll('[data-acm]').forEach(b=>b.onclick=()=>{const d=new Date(ACM+'T12:00:00');ACM=iso(new Date(d.getFullYear(),d.getMonth()+(+b.dataset.acm),1));x.innerHTML='<p class="muted">جارٍ التحميل...</p>';admAcc()});
+  $('#acx2').onclick=async()=>{const b=$('#acx2');b.disabled=true;const {data,error}=await sb.rpc('admin_accounts_rows',{p_month:ACM});b.disabled=false;if(error)return toast(tchErr(error));
+    const R=data||[],q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},rs=h=>(+h/100).toFixed(2),ST={paid:'مدفوع',refunded:'مسترجع'};
+    const L=[['التاريخ','رقم العملية','النوع','المنتج','السعر','الخصم','المدفوع','الحالة','كود الخصم','المسوّق','بوابة الدفع','مرجع البوابة'].join(',')]
+      .concat(R.map(r=>[new Date(r.at).toLocaleString('sv-SE',{timeZone:'Asia/Riyadh'}),r.ref,r.kind,r.item,rs(r.list_halalas),rs(r.discount_halalas),rs(r.amount_halalas),ST[r.status]||r.status,r.coupon,r.marketer,r.provider,r.provider_ref].map(q).join(',')));
+    if(!R.length)return toast('لا عمليات في هذا الشهر');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='muin-'+ACM.slice(0,7)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('نُزّل الملف')}}
 /* حساب المسوّق: جاهز للتحويل، وينتظر أسبوعين، واستلمه. me=true للمسوّق نفسه */
 function mkAcct(G,me){const L=me?'لك':'له',due=(+G.ind||0)+(+G.school||0),paid=+G.paid||0,ready=Math.max(0,due-paid),pend=+G.pending||0;
   return `<ul class="mkst"><li class="mkrd"><span>جاهز للتحويل ${L} الآن</span><b>${money(ready)} ريال</b></li>
@@ -6801,6 +6832,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   if(admTab==='mk')body=sb?`<div id="mkdx" class="muted">جارٍ التحميل...</div>`:'<p class="muted">تحتاج الاتصال بالخادم.</p>';
   if(admTab==='tm')body=sb?`<div id="tmx" class="muted">جارٍ التحميل...</div>`:'<p class="muted">تحتاج الاتصال بالخادم.</p>';
   if(admTab==='ts')body=sb?`<div id="tsx" class="muted">جارٍ التحميل...</div>`:'<p class="muted">تحتاج الاتصال بالخادم.</p>';
+  if(admTab==='ac')body=sb?`<div id="acx" class="muted">جارٍ التحميل...</div>`:'<p class="muted">تحتاج الاتصال بالخادم.</p>';
   if(admTab==='tch')body=sb?`<div id="tchx" class="muted">جارٍ التحميل...</div>`:`<p class="muted">تحتاج الاتصال بالخادم.</p>`;
   if(admTab==='c')body=sb?`<h3 class="mb8">طلبات العروض من المدارس</h3><div id="ldx" class="muted">جارٍ التحميل...</div><h3 class="mt16 mb8">الباقات والأسعار</h3><div id="plx" class="muted">جارٍ التحميل...</div>
     <h3 class="mt16 mb8">المتجر</h3><div id="stx" class="muted">جارٍ التحميل...</div>
@@ -6826,7 +6858,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
   $('#admPrev').onclick=()=>{setPrev(true);go('courses')};
   if(admTab==='ft'){const c=app.querySelector('[data-fl="ask"]');if(c)c.onchange=()=>$('#ftask').classList.toggle('off',!c.checked)}
   if(sb){admLive();if(admTab==='rp'){admRepBind();admReport()}
-  if(admTab==='st'){admOverview();admDash()}if(admTab==='cp'){tkPanel($('#tkx'),true);admAsked()}if(admTab==='mk')admMk();if(admTab==='tm')admTeam();if(admTab==='ts')admTest();if(admTab==='stu')admStudents();if(admTab==='tch')admTeachers();if(admTab==='c'){admPlans();admStore();admRefs();admCoupons().then(admMkReq);admLeads()}
+  if(admTab==='st'){admOverview();admDash()}if(admTab==='cp'){tkPanel($('#tkx'),true);admAsked()}if(admTab==='mk')admMk();if(admTab==='tm')admTeam();if(admTab==='ts')admTest();if(admTab==='ac')admAcc();if(admTab==='stu')admStudents();if(admTab==='tch')admTeachers();if(admTab==='c'){admPlans();admStore();admRefs();admCoupons().then(admMkReq);admLeads()}
     if(admTab==='pg'){const p=admProg();if(p==='qudurat'&&admSub==='perf')admPerfQ();else if(p==='tahsili')(admSub==='perf'?admPerfT:admContT)();else if(p!=='qudurat')admWait(COURSES.find(c=>c.id===p))}}
   const collect=()=>{app.querySelectorAll('[data-vu]').forEach(i=>{const k=i.dataset.vu,u=i.value.trim(),t=app.querySelector(`[data-vt="${k}"]`).value.trim();
       if(u){if(embed(u)===null&&!/^https?:\/\//.test(u))toast('رابط غير صالح: '+u);D.videos[k]={url:u,title:t}}else delete D.videos[k]});
