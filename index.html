@@ -1632,7 +1632,7 @@ const LET=['أ','ب','ج','د'];
 const CMPO=['الأولى أكبر','الثانية أكبر','متساويتان','المعطيات غير كافية'];
 const $=s=>document.querySelector(s);
 const app=$('#app');
-const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const AD=n=>{const s=String(n);return(/[<>"]/.test(s)?s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])):s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])};
 const strip=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -7148,7 +7148,18 @@ function nbGuess(){const ov=$('#pdfov');if(ov&&ov.style.display!=='none'&&ov.dat
 /* رسم العناصر */
 const FBW=800,FBH=480;
 function fbArrow(a,b,c){const g=Math.atan2(b[1]-a[1],b[0]-a[0]),L=14,p=s=>[b[0]-L*Math.cos(g+s),b[1]-L*Math.sin(g+s)],p1=p(-.4),p2=p(.4);return `<path d="M${b[0]} ${b[1]} L${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]} Z" fill="${c}"/>`}
-function fbItem(it,img){const a=it.pts[0],b=it.pts[it.pts.length-1],k=it.k||'path',st=`fill="none" stroke="${it.c}" stroke-width="${it.w||3}" stroke-linecap="round" stroke-linejoin="round"`;
+/* أمان (١٤ ديسمبر): عناصر حلول السبورة تصل من حسابات أخرى (حل الطالب إلى المعلم، وحل المعلم إلى طلابه)،
+   فتُنقّى قبل الرسم: الأرقام أرقام، واللون والمعرّف بلا علامات تخرج من السمة، وHTML بلا سكربت ولا سمات أحداث */
+const FB_HC=new Map(),FB_BAD=/^(script|iframe|object|embed|link|meta|base|form|input|button|textarea|select|style|foreignobject|animate|set|use)$/i;
+function fbSafeHTML(h){h=String(h==null?'':h);if(FB_HC.has(h))return FB_HC.get(h);const t=document.createElement('template');t.innerHTML=h;
+  t.content.querySelectorAll('*').forEach(e=>{if(FB_BAD.test(e.localName)){e.remove();return}
+    [...e.attributes].forEach(a=>{const n=a.name.toLowerCase(),v=a.value.replace(/[\s\u0000-\u001f]/g,'').toLowerCase();
+      if(n.startsWith('on')||n==='srcdoc'||n==='formaction'||((n==='href'||n==='src'||n==='xlink:href'||n==='action')&&/^(javascript|vbscript|data:text\/html)/.test(v))||(n==='style'&&/expression|javascript:|@import|url\(/.test(v)))e.removeAttribute(a.name)})});
+  const o=t.innerHTML;if(FB_HC.size>200)FB_HC.clear();FB_HC.set(h,o);return o}
+const fbNum=v=>Number.isFinite(+v)?+v:0,fbAttr=v=>String(v==null?'':v).replace(/[^#\w(),.% -]/g,'').slice(0,40);
+function fbSafe(it){const P=Array.isArray(it&&it.pts)&&it.pts.length?it.pts.map(p=>[fbNum(p&&p[0]),fbNum(p&&p[1])]):[[0,0]];
+  return{k:fbAttr(it.k||'path'),id:fbAttr(it.id),c:fbAttr(it.c)||'#1B3A32',w:fbNum(it.w),sc:fbNum(it.sc)||1,bw:fbNum(it.bw),bh:fbNum(it.bh),op:fbNum(it.op)||1,pts:P,html:it.k==='html'?fbSafeHTML(it.html):''}}
+function fbItem(it,img){it=fbSafe(it);const a=it.pts[0],b=it.pts[it.pts.length-1],k=it.k||'path',st=`fill="none" stroke="${it.c}" stroke-width="${it.w||3}" stroke-linecap="round" stroke-linejoin="round"`;
   if(k==='bk'||k==='html'||k==='img'){const sc=it.sc||1,w=it.bw*sc,h=it.bh*sc,frame=`<rect x="${a[0]-3}" y="${a[1]-3}" width="${w+6}" height="${h+6}" fill="#fff" stroke="#C4CFC9"/>`;
     if(k==='html')return `<g data-id="${it.id}">${frame}<foreignObject x="${a[0]}" y="${a[1]}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="fbhtml" style="width:${it.bw}px;transform:scale(${sc})">${it.html}</div></foreignObject></g>`;
     const u=img&&img[it.id];return `<g data-id="${it.id}">${frame}${u?`<image href="${u}" x="${a[0]}" y="${a[1]}" width="${w}" height="${h}" preserveAspectRatio="none"/>`:`<text x="${a[0]+w/2}" y="${a[1]+h/2}" text-anchor="middle" font-size="14" fill="#8A9690">${u===false?(k==='img'?'لم يعد هذا الملف متاحًا':'هذه الصورة من كتاب لا تملكه'):'جارٍ تحميل الصورة…'}</text>`}</g>`}
