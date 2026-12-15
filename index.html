@@ -1626,7 +1626,8 @@ async function useSec(sec){if(sec===SEC)return true;const pub=await pubBank(sec)
 function resetBanks(){BANKS.q.cur=BANKS.v.cur=null;SEC='q';fullP=null;setBank(PUBB,false);try{localStorage.removeItem('muin_sec')}catch(e){}}
 const OPEN_ROUTES=['tour','match','paper','teach','notebook','store','checkout','home','quant','courses','course','privacy','howto','login','newpass','diagIntro','diag','result','admin','profile','pricing','nick','tunit','tsubj','board','pickDiag','growth','retest','tplan','texam','tdrill','offer','today','start'];
 function needFull(r,arg){route=r;window.scrollTo(0,0);
-  if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>سجّل الدخول لتكمل</h2><p class="muted mt8">أنشئ حسابًا باسم مستعار وبريد فقط حتى نحفظ تقدّمك، وجرّب درسين كاملين قبل أن تشترك.</p><button class="btn mt12" id="nf">تسجيل الدخول</button></section>`;$('#nf').onclick=()=>{loginMode='in';go('login')};return}
+  if(sb&&!UID){app.innerHTML=`<section class="card center"><h2>أنشئ حسابك لتكمل</h2><p class="muted mt8">اسم مستعار وبريد فقط، حتى نحفظ تقدّمك. وتجرّب درسين كاملين قبل أن تشترك.</p><button class="btn mt12" id="nf">أنشئ حسابًا</button><button class="btn sec mt8" id="nf2">عندي حساب</button><p class="mt12"><button class="muted" id="nfb">‹ رجوع</button></p></section>`;
+    const lg=m=>()=>{intent={ret:[r,arg]};loginMode=m;go('login')};$('#nf').onclick=lg('up');$('#nf2').onclick=lg('in');$('#nfb').onclick=()=>history.length>1?history.back():go('home');return}
   app.innerHTML=`<section class="card center"><h2>تعذّر تحميل الدروس</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="nf">حاول مرة أخرى</button></section>`;$('#nf').onclick=()=>{fullP=null;go(r,arg)}}
 const LET=['أ','ب','ج','د'];
 const CMPO=['الأولى أكبر','الثانية أكبر','متساويتان','المعطيات غير كافية'];
@@ -5575,6 +5576,7 @@ function nick(){const via=(window.OAUTH_VIA||'google');
     $('#go').disabled=true;try{await sb.from('profiles').upsert({id:UID,nickname:n,guardian_ok:true})}catch(e){ERR('nick',e)}
     ROOT.user={name:n,via,since:today()};ROOT.uid=UID;save();visit();afterSignIn()}}
 function afterSignIn(){if(IS_ADMIN){intent=null;setPrev(false);return go('admin')}
+  if(intent&&intent.ret){const [r,a]=intent.ret;intent=null;if(UI_BOOK)pendJoin();return go(r,a)} // يعود إلى الصفحة التي طلبت منه الحساب
   if(intent&&intent.store){const intent0=intent,k=intent.store;intent=null;if(k==='print'){ROOT.wait=Object.assign({},ROOT.wait,{['print.'+(intent0.b||'tahsili')]:today()});save();toast('سنبلغك حين تتوفر النسخة المطبوعة')}return go('store')}
   if(intent&&intent.skip){const sec=intent.skip;intent=null;return skipSection(COURSES[0],COURSES[0].secs.find(x=>x.id===(sec==='v'?'verbal':'quant')))}
   if(intent&&intent.teach){intent=null;pendJoin();return go('teach')}
@@ -5617,7 +5619,7 @@ function login(){
     try{
       const r=up?await sb.auth.signUp({email:em,password:pw,options:{data:{nickname:nick}}}):await sb.auth.signInWithPassword({email:em,password:pw});
       if(r.error){$('#go').disabled=false;$('#go').textContent=up?'أنشئ الحساب':'دخول';
-        const m=r.error.message||'';return err(/already registered|already exists/i.test(m)?'هذا البريد مسجّل من قبل. اختر «لدي حساب».':/invalid login/i.test(m)?'البريد أو كلمة المرور غير صحيحة.':/confirm/i.test(m)?'يحتاج البريد إلى تأكيد. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.':'تعذّر الإكمال: '+esc(m))}
+        const m=r.error.message||'';return err(/already registered|already exists/i.test(m)?'هذا البريد مسجّل من قبل. اختر «تسجيل الدخول» في الأعلى.':/invalid login/i.test(m)?'البريد أو كلمة المرور غير صحيحة.':/confirm/i.test(m)?'يحتاج البريد إلى تأكيد. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.':'تعذّر الإكمال: '+esc(m))}
       if(!r.data.session)return err('أرسلنا رسالة تأكيد إلى بريدك. افتحها ثم ارجع وسجّل الدخول.');
       UID=r.data.session.user.id;
       if(up){if(ROOT.uid&&ROOT.uid!==UID)resetState();await sb.from('profiles').upsert({id:UID,nickname:nick,guardian_ok:true});S.user={name:nick,via:'email',since:today()};S.uid=UID;save();await pullRemote()}
@@ -5764,7 +5766,7 @@ function pickDiag(a){a=a||{};const C=a.c&&COURSES.find(x=>x.id===a.c);
 function diagIntro(){
   if(S.diag&&S.diag.done)return go(S.user?'result':'result');
   const at=S.diag?S.diag.ans.filter(a=>a!=null).length:0;
-  app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(1)} من ${AD(2)}: التشخيص</span>
+  app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(2)} من ${AD(3)}: التشخيص</span>
     <h2 class="mt8">${S.user?'أهلًا '+esc(S.user.name)+'، ':''}لنعرف من أين نبدأ.</h2>
     <p class="mt8"><b>لماذا التشخيص؟</b> لأن الخطة لا تكون واحدة لكل الطلاب. ${SEC==='v'?'من يتقن التناظر لا يحتاج أن يدرسه كاملًا، ومن يخطئ في القطعة الطويلة يحتاج وقتًا أطول فيها.':'من يتقن الكسور لا يحتاج أن يدرسها كاملة، ومن يخطئ في النسبة يحتاج وقتًا أطول فيها.'} التشخيص يحدد لكل وحدة مسارها.</p>
     <ul class="sum mt12"><li>${nn(DIAG_N,'سؤال')}: ثلاثة من كل وحدة من الوحدات ${AD(NU)}.</li><li>نحو ${AD(DIAG_MIN)} دقيقة، ولا مؤقت يضغط عليك.</li>
@@ -5891,7 +5893,7 @@ function result(){const D=S.diag;
     if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'بصمتي في القدرات '+SN()});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='muin-fingerprint.png';a.click();toast('حُفظت البطاقة صورةً')}}catch(e){toast('تعذّرت المشاركة من هذا المتصفح')}}}
 function setup(){
-  app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(2)} من ${AD(2)}: موعد اختبارك</span><h2 class="mt8">متى اختبارك؟</h2>${tpPast(S.exam)?'<div class="note mt8">مضى موعد اختبارك المسجَّل. اختر موعدًا جديدًا لنبني خطتك عليه.</div>':''}
+  app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(3)} من ${AD(3)}: موعد اختبارك</span><h2 class="mt8">متى اختبارك؟</h2>${tpPast(S.exam)?'<div class="note mt8">مضى موعد اختبارك المسجَّل. اختر موعدًا جديدًا لنبني خطتك عليه.</div>':''}
   <p class="muted mb8">نوزّع الدروس وأساليب الحل والاختبارات الشاملة على الأيام الباقية، مع يوم مراجعة كل أسبوع.</p>
   <div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
   <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div>${S.exam&&!tpPast(S.exam)?'<p class="muted mt8">موعدك الحالي باقٍ إن لم تغيّره.</p>':''}
