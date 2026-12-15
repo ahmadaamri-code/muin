@@ -2755,7 +2755,7 @@ function lpHome(){const ic=k=>IC[k]||IC.book;document.body.classList.add('lp-on'
       <p><span>رقم الآحاد</span><em class="lo">راجع الشرح</em><b class="lo" style="--w:45%"></b></p>
       <p><span>قابلية القسمة</span><em class="md">٣ أسئلة أصعب</em><b class="md" style="--w:67%"></b></p></div></div></div>
     <span class="lp-fl f1">✓ صحيح</span><span class="lp-fl f2">إتقانك ٨٣٪</span></div></div></section>
-  <section class="lp-nums lp-full"><div class="lp-in"><p><b>${AD(108)}</b>درسًا في القدرات</p><p><b>${AD(7000)}+</b>سؤال بحلول مشروحة</p><p><b>${AD(57)}</b>وحدة في التحصيلي</p><p><b>${AD(11)}</b>اختبارًا شاملًا</p></div></section>
+  <section class="lp-nums lp-full"><div class="lp-in"><p><b>${AD(108)}</b>درسًا في القدرات</p><p><b>${AD(7000)}+</b>سؤال بحلول مشروحة</p><p><b>${AD(57)}</b>وحدة في التحصيلي</p><p><b>${AD(15)}</b>اختبارًا شاملًا</p></div></section>
   <section class="lp-sec lp-in"><h2>اختر دورتك</h2><div class="lp-crs">
    <button class="lp-c c1" data-lp="q"><span class="lp-ci">${ic('book')}</span><b>القدرات العامة</b><small>الكمي واللفظي: شرح، وتدريب، واختبارات شاملة بحلول مشروحة</small><i>ابدأ ‹</i></button>
    <button class="lp-c c2" data-lp="t"><span class="lp-ci">${ic('learn')}</span><b>التحصيلي</b><small>الرياضيات والفيزياء والكيمياء والأحياء، وحدةً وحدة</small><i>ابدأ ‹</i></button>
@@ -4901,7 +4901,7 @@ function learnView(d,st){const L=d.learn,li=st.li;
 const LACT=new Set(['vid','predict','recall','q','vline','fade','machine','slide','wex','pair','sort','err','order','match','drag','_check']);
 const PRAISE=['أحسنت! أنجزت هذه الخطوة.','ممتاز، فهمت الفكرة. واصل.','رائع، تقدّمت خطوة جديدة.','عمل جميل! أنت على الطريق الصحيح.','أحسنت، كل خطوة تقرّبك من الإتقان.','ممتاز! هذا هو التفكير الصحيح.'];
 const praise=n=>PRAISE[Math.abs(n)%PRAISE.length];
-function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?'، '+AD(l.min)+' دقائق':''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>${l.tch&&canTeach()?lTch(l.tch):''}`}
+function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?'، '+nn(l.min,'دقيقة'):''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>${l.tch&&canTeach()?lTch(l.tch):''}`}
 function lFoot(i,N,old,_,ok){return ok?`<div class="row mt12">${i<N-1?`<button class="btn" data-lf="${i}" data-nx="1">أنهيت الدرس: التالي ‹</button>`:`<button class="btn" data-lf="${i}">أنهيت الدروس</button>`}</div>`:''}
 function learnWire(app,st,draw,d){
   const sv=()=>{save()};
@@ -5165,7 +5165,7 @@ function tsubj(a){const C=COURSES.find(x=>x.id===a.c)||COURSES[1];
       ${next>=0?`<button class="btn mt12" data-u="${next}">${sc[next]?'أكمل':'ابدأ'}: ${tx(us[next].t)}</button>`:`<p class="mt8">أنهيت تدريب كل الوحدات. راجع البطاقات قبل الاختبار.</p>`}</section>
      ${(()=>{const J=jrSum(jrBuild(d,a.id),a.id);if(!jrOnF())return'';return`<section class="card mt12 jrcard"><div class="jrart" aria-hidden="true"><i></i><i></i><i></i></div><div class="tmh"><b>رحلتك في ${tx(d.subj)}</b><span class="muted">الأرض ${AD(J.c)} من ${AD(J.n)}</span></div><p class="muted mt8">كل وحدة أرض، وكل درس شجرة: تنبت حين تبدأ الدرس، وتكبر كلما تقدّمت فيه، وتثمر حين تنهيه. وحارس كل أرض تدريب الوحدة.</p><div class="jrk mt8"><span><b>${AD(J.f)}</b> من ${AD(J.t)} شجرة مثمرة</span><span><b>${AD(J.g)}</b> من ${AD(J.n)} راية مرفوعة</span></div><button class="btn mt12" id="tjr">افتح رحلتي</button></section>`})()}
      ${tAllN(d)?`<section class="card mt12"><div class="tmh"><b>الاختبارات الشاملة</b><span class="muted">${AD(tAllN(d))} أوراق</span></div><p class="muted mt8">كل ورقة بمستوى يوم الاختبار، فيها أسئلة من وحدات المادة كلها، بمؤقت، والحل الموسّع بعد التسليم.</p><div class="hscr mt8">${Array.from({length:tAllN(d)},(_,k)=>{const h=((((ROOT.tunit||{})[d.units[0].id.split('-')[0]+'-all-'+k])||{}).xh||[]).slice(-1)[0];return`<button class="chip" data-all="${k}">الاختبار ${AD(k+1)}${h?`، ${AD(h.ok)}/${AD(h.n)}`:''}</button>`}).join('')}</div></section>`:''}
-     <section class="card mt12 ppcard"><div class="tmh"><b>المحاكي الورقي</b><span class="muted">على ورق كيوم الاختبار</span></div><p class="muted mt8">نموذج من الأسئلة الأكثر تكرارًا في التجميعات: اطبعه وحلّه بالقلم، ثم صوّر ورقة الإجابة بجوالك فتُصحَّح مع شرح كل خطأ.</p><button class="btn sec mt8" id="tpp">افتح المحاكي الورقي</button></section>
+     <section class="card mt12 ppcard"><div class="tmh"><b>المحاكي الورقي</b><span class="muted">على ورق كيوم الاختبار</span></div><p class="muted mt8">نموذج من أسئلة تجميعات السنوات الماضية: اطبعه وحلّه بالقلم، ثم صوّر ورقة الإجابة بجوالك فتُصحَّح مع شرح كل خطأ.</p><button class="btn sec mt8" id="tpp">افتح المحاكي الورقي</button></section>
      ${PO.length===us.length?`<details class="card mt12"${done<2?' open':''}><summary><b>مسار المبتدئ</b> <span class="muted">ترتيب يبني كل وحدة على ما قبلها</span></summary><p class="muted mt8">أرقام الوحدات أرقامها في الكتاب. إن كنت تبدأ المادة من أولها فادرسها بهذا الترتيب، وفي رأس كل وحدة سطر «قبل أن تبدأ» يذكر ما تحتاجه.</p><ol class="tpath">${PO.map(i=>{const s=sc[i];return`<li><button data-u="${i}" class="${s&&s.a===s.n?'dn':''} ${i===next?'nx':''}"><span>${tx(us[i].t.split(':')[0])}</span><small>الوحدة ${AD(i+1)}</small></button></li>`}).join('')}</ol></details>`:''}
      <div class="tunits mt12">${us.map((u,i)=>{const s=sc[i];return`<button class="tile tun" data-u="${i}"><span class="n">${AD(i+1)}</span><h3>${tx(u.t)}</h3><p>${tx(u.grade||'')}${s?` · تدريب ${AD(s.ok)} من ${AD(s.n)}`:''}</p><div class="pg"><i style="width:${s?s.a*100/s.n:0}%"></i></div>${tuLDots(u)}</button>`}).join('')}</div>`;
     $('#tpl').onclick=()=>go('tplan');$('#tpp').onclick=()=>go('paper',{id:a.id});if($('#tjr'))$('#tjr').onclick=()=>jrOpen(a.id);
@@ -6732,7 +6732,7 @@ const pct=(k,n)=>n?AD(Math.round(100*(k||0)/n))+'٪':'—';
 function scKpis(m){return `<div class="rpk">${[['طلاب دخلوا',`${AD(m.joined|0)} <small>من ${AD(m.seats|0)} مقعد</small>`,m.roster?`${AD(m.roster|0)} في القائمة`:''],['نشطون في الفترة',AD(m.active|0),m.joined?pct(m.active,m.joined)+' ممن دخلوا':''],['أسئلة محلولة',AD((m.answered|0).toLocaleString('en-US')).replace(/,/g,'٬'),''],['الإجابات الصحيحة',pct(m.correct,m.answered),''],['معلمون',AD(m.teachers|0),`${AD(m.classes|0)} فصل`],['محاولات جهاز ثالث',AD(m.dev_blocked|0),'']].map(([t,v,s])=>`<div class="rpt"><small>${t}</small><b>${v}</b>${s?`<em class="rpd">${s}</em>`:''}</div>`).join('')}</div>`}
 function scDetail(m){const BS=m.by_sec||[];
   return `${scKpis(m)}<div class="rp2 mt12"><div class="card"><h3 class="mb8">الإجابات الصحيحة في كل مادة</h3>${BS.length?BS.map(z=>`<div class="rpf"><div class="row"><span style="flex:1">${esc(SEC_N[z.s]||z.s)}</span>${z.u>=5?`<b>${pct(z.ok,z.n)}</b>`:'<small class="muted">أقل من ٥ طلاب</small>'}<small class="muted">${AD(z.n)} سؤال</small></div><div class="rpfb"><i style="width:${z.u>=5&&z.n?Math.round(100*z.ok/z.n):0}%"></i></div></div>`).join(''):'<p class="muted">لا إجابات في هذه الفترة.</p>'}</div>
-   <div class="card"><h3 class="mb8">أصعب الأسئلة عليهم</h3><p class="muted fbsm mb8">ما أجاب عنه ٥ طلاب على الأقل.</p>${(m.hard||[]).length?`<ul class="dbal">${m.hard.map(h=>`<li><span>${esc(SEC_N[h.s]||h.s)} · السؤال ${esc(h.r)}</span><b>${pct(h.ok,h.n)}</b></li>`).join('')}</ul>`:'<p class="muted">لا يكفي عدد الطلاب بعد.</p>'}</div></div>`}
+   <div class="card"><h3 class="mb8">أصعب الأسئلة عليهم</h3><p class="muted fbsm mb8">ما أجاب عنه ٥ طلاب على الأقل.</p>${(m.hard||[]).length?`<ul class="dbal">${m.hard.map(h=>`<li><span>${hqLbl(h.s,h.r)}</span><b>${pct(h.ok,h.n)}</b></li>`).join('')}</ul>`:'<p class="muted">لا يكفي عدد الطلاب بعد.</p>'}</div></div>`}
 async function admScope(f,t){const x=$('#rpx');const sc=RP.sc;
   const {data,error}=await sb.rpc('admin_school_stats',{p_scope:sc,p_from:iso(f),p_to:iso(t)});RP.busy=false;if(!$('#rpx'))return;x.classList.remove('rpload');
   if(error){x.innerHTML=`<p class="note">إحصاءات المدارس تحتاج تشغيل ملف supabase-school-stats.sql في Supabase.</p>`;return}
@@ -7028,6 +7028,13 @@ function schTab(k){SD.tab=k;const x=$('#schx');if(!x)return;
   x.querySelectorAll('[data-sdt]').forEach(b=>{const on=b.dataset.sdt===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   x.querySelectorAll('[data-st]').forEach(e=>e.hidden=e.dataset.st!==k);if(k==='dash')schDash();if(k==='hero')schHero()}
 const sdSec=k=>(typeof SUBJ_N!=='undefined'&&SUBJ_N[k])||SEC_N[k]||k;
+/* اسم مفهوم لسؤال في «أصعب الأسئلة»: عنوان الوحدة ورقم السؤال بدل المعرّف الداخلي */
+const HQL={};
+function hqTxt(s,r){r=String(r||'');if(!/^t_/.test(s))return 'السؤال '+AD(r);
+  const sj=s.slice(2),pt=r.split('.'),u=TU[sj]&&(TU[sj].units||[]).find(x=>x.id===pt[0]),k=pt[1],n=(k==='pr'||k==='ex')&&/^\d+$/.test(pt[2])?+pt[2]+1:0;
+  if(!TU[sj]&&!HQL[sj]&&typeof tuLoad==='function'){HQL[sj]=1;tuLoad(sj).then(()=>document.querySelectorAll('[data-hq]').forEach(e=>{const i=e.dataset.hq.indexOf('|');e.textContent=hqTxt(e.dataset.hq.slice(0,i),e.dataset.hq.slice(i+1))}),()=>{})}
+  return (u?'«'+u.t+'»':'وحدة في التحصيلي')+(n?(k==='ex'?' · المثال ':' · سؤال التدريب ')+AD(n):k==='bk'?' · سؤال من بنك الوحدة':' · سؤال في الشرح')}
+const hqLbl=(s,r)=>`${esc(sdSec(s))} · <span data-hq="${esc(s+'|'+r)}">${esc(hqTxt(s,r))}</span>`;
 const sdN=n=>AD((n|0).toLocaleString('en-US')).replace(/,/g,'٬');
 const sdSt=r=>!r.j?'never':ovLate(r)?'late':ovWeak(r)?'weak':'act';
 const SD_ST=[['act','نشطون','sd1'],['weak','يحتاجون دعمًا','sd2'],['late','متأخرون','sd3'],['never','لم يسجّلوا','sd4']];
@@ -7065,7 +7072,7 @@ async function schDash(){const x=$('#schdash');if(!x||!TCH.sch)return;const t=ne
       <div class="card"><h3 class="mb8">يحتاج انتباهك</h3>${ovAttention().replace(/<h3[^>]*>يحتاج انتباهك<\/h3>/,'')}</div>
       <div class="card"><h3 class="mb8">الإجابات الصحيحة في كل مادة</h3>${sdSubj(C.st)}</div>
       <div class="card"><h3 class="mb8">${g?(sc?`${esc(g)} / فصل ${esc(sc)}`:'فصول '+esc(g)):'مقارنة الصفوف'}</h3>${sdCls(G,g)}</div>
-      <div class="card sdwide"><h3 class="mb8">أصعب الأسئلة على طلابك</h3>${C.st&&C.st.data&&(C.st.data.hard||[]).length?`<ul class="dbal">${C.st.data.hard.map(h=>`<li><span>${esc(sdSec(h.s))} · السؤال ${esc(h.r)}</span><b>${pct(h.ok,h.n)} صحيحة</b></li>`).join('')}</ul>`:`<p class="muted">${SD.g?'تظهر لكل المدرسة فقط.':'تظهر حين يجيب ٥ طلاب على الأقل عن السؤال نفسه.'}</p>`}</div>
+      <div class="card sdwide"><h3 class="mb8">أصعب الأسئلة على طلابك</h3>${C.st&&C.st.data&&(C.st.data.hard||[]).length?`<ul class="dbal">${C.st.data.hard.map(h=>`<li><span>${hqLbl(h.s,h.r)}</span><b>${pct(h.ok,h.n)} صحيحة</b></li>`).join('')}</ul>`:`<p class="muted">${SD.g?'تظهر لكل المدرسة فقط.':'تظهر حين يجيب ٥ طلاب على الأقل عن السؤال نفسه.'}</p>`}</div>
       <div class="card sdwide" id="sdjr"><h3 class="mb8">أين وصل الطلاب في الرحلة</h3><p class="muted">جارٍ التحميل…</p></div>
     </div>`;
   sdTrend(D);if(jrOnF())sdJourney(g,sc);else{const z=$('#sdjr');if(z)z.remove()}
@@ -7829,7 +7836,7 @@ let MTCK=0;async function mtCheck(){if(!sb||!UID||IS_ADMIN||route==='match'||Dat
   d.querySelector('[data-g]').onclick=()=>{d.remove();go('match',{id:m.id})};d.querySelector('.mtbx').onclick=()=>d.remove();document.body.appendChild(d)}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')mtCheck()});
 /* ---------- المحاكي الورقي للتحصيلي (١١ ديسمبر ٢٠٢٦) ----------
-   نموذج من الأسئلة الأكثر تكرارًا في التجميعات: كراسة أسئلة، وورقة إجابة بهوية مُعين، وقارئ بكاميرا الجوال.
+   نموذج من أسئلة تجميعات السنوات الماضية: كراسة أسئلة، وورقة إجابة بهوية مُعين، وقارئ بكاميرا الجوال.
    هندسة الورقة بالمليمتر في PGEO، يستعملها الرسم والقارئ معًا. المفتاح في الخادم، والتصحيح فيه (paper_grade).
    القارئ: المربعات الأربعة ← تصحيح المنظور ← سواد كل دائرة مقارنةً ببياض الورقة حولها وسواد المربعات ← ثلاث حالات:
    واضح، وفارغ، ومشكوك يُعرض على الطالب ليؤكده. وشريط المربعات تحت الرأس يحمل رقم النموذج والمقعد وتحققًا. */
@@ -7869,7 +7876,7 @@ function pSheetSVG(P,seat,name){const G=PGEO,n=P.n,cols=Math.ceil(n/20);let s=`<
 function pBooklet(P){const mins=Math.round(P.n*1.5);
   return`<div class="pbk"><header class="pbh"><span class="pbl"><i></i>مُعين</span><span>محاكي التحصيلي الورقي · ${esc(pSecName(P.sec))}</span><span>النموذج ${AD(P.code)}</span></header>
    <section class="pbc"><h1>${esc(P.title)}</h1><p>${AD(P.n)} سؤالًا · الزمن المقترح ${AD(mins)} دقيقة</p>
-    <ul><li>أسئلة هذا النموذج من الأكثر تكرارًا في تجميعات السنوات الماضية، وموزعة على وحدات المادة.</li><li>أجب في ورقة الإجابة لا في الكراسة: ظلّل دائرة واحدة لكل سؤال تظليلًا كاملًا.</li><li>بعد الانتهاء صوّر ورقة الإجابة من صفحة النموذج في مُعين، فتُصحَّح وترى شرح كل خطأ.</li></ul></section>
+    <ul><li>أسئلة هذا النموذج من تجميعات السنوات الماضية، وموزعة على وحدات المادة.</li><li>أجب في ورقة الإجابة لا في الكراسة: ظلّل دائرة واحدة لكل سؤال تظليلًا كاملًا.</li><li>بعد الانتهاء صوّر ورقة الإجابة من صفحة النموذج في مُعين، فتُصحَّح وترى شرح كل خطأ.</li></ul></section>
    <ol class="pbq">${P.qs.map((q,i)=>`<li><div class="pbn">${AD(i+1)}${q.f>1?`<small>تكرّر ${AD(q.f)} مرات</small>`:''}</div><div class="pbt"><p>${tx(q.q)}</p>${q.fig&&/^\s*<svg/.test(q.fig)?`<div class="pbf">${q.fig}</div>`:''}<div class="pbo">${q.o.map((o,j)=>`<span><b>${PL[j]})</b> ${tx(o)}</span>`).join('')}</div></div></li>`).join('')}</ol>
    <footer class="pbft">مُعين · نموذج تدريبي وليس اختبارًا رسميًا</footer></div>`}
 
@@ -7934,7 +7941,7 @@ async function paper(arg){arg=arg||{};if(!S.user){toast('سجّل الدخول �
   const {data,error}=await sb.rpc('paper_list');if(route!=='paper')return;if(error){app.innerHTML=`<section class="card center"><p class="muted">${esc(pErr(error))}</p></section>`;return}
   const cls=arg.cls?(TCH.classes||[]).find(c=>c.id===arg.cls):null,subj=cls?cls.course.slice(2):(arg.id||'math'),L=(data||[]).filter(p=>cls?p.class_id===cls.id:!p.class_id&&p.sec==='t_'+subj);
   app.innerHTML=`<div class="pp">${cls?crumb([['فصولي',()=>go('teach')],[cls.name]]):crumb([['التحصيلي',()=>go('course',{id:'tahsili'})],[PSN[subj]||'المادة',()=>go('tsubj',{c:'tahsili',id:subj})],['المحاكي الورقي']])}
-   <section class="phero"><div><div class="kick">${cls?`فصل «${esc(cls.name)}»`:'التحصيلي · '+esc(PSN[subj]||'')}</div><h1>المحاكي الورقي</h1><p>اختبار على ورق كيوم الاختبار، من الأسئلة <b>الأكثر تكرارًا</b> في تجميعات السنوات الماضية. اطبع الكراسة وورقة الإجابة، وحلّ بالقلم، ثم صوّر الورقة بجوالك فتُصحَّح فورًا مع شرح كل خطأ شائع وقعت فيه.</p></div>
+   <section class="phero"><div><div class="kick">${cls?`فصل «${esc(cls.name)}»`:'التحصيلي · '+esc(PSN[subj]||'')}</div><h1>المحاكي الورقي</h1><p>اختبار على ورق كيوم الاختبار، من أسئلة <b>تجميعات السنوات الماضية</b>. اطبع الكراسة وورقة الإجابة، وحلّ بالقلم، ثم صوّر الورقة بجوالك فتُصحَّح فورًا مع شرح كل خطأ شائع وقعت فيه.</p></div>
     <svg class="phimg" viewBox="0 0 80 100" aria-hidden="true"><rect x="6" y="4" width="68" height="92" rx="4" fill="#fff" stroke="#E2DCCB"/><rect x="10" y="8" width="7" height="7" fill="#1B3A32"/><rect x="63" y="8" width="7" height="7" fill="#1B3A32"/><rect x="10" y="85" width="7" height="7" fill="#1B3A32"/><rect x="63" y="85" width="7" height="7" fill="#1B3A32"/>${[0,1,2,3,4,5].map(r=>[0,1,2,3].map(j=>`<circle cx="${58-j*9}" cy="${30+r*9}" r="3" fill="${(r*7+j*3)%4===1?'#1B3A32':'none'}" stroke="#8A958F" stroke-width=".8"/>`).join('')).join('')}</svg></section>
    <section class="card mt12"><b>نموذج جديد</b><p class="muted mt8">${cls?`يطبع مُعين ورقة إجابة باسم كل طالب مقبول في الفصل (${AD(cls.active||0)})، فتعرف كل ورقة صاحبها حين تصوّرها، وتدخل النتائج في تقارير الفصل.`:'كل نموذج مختلف: الأسئلة المتكررة أولًا، ثم الأحدث، موزعة على وحدات المادة.'}</p>
     <div class="pnew mt8"><span class="muted">عدد الأسئلة</span>${[20,30,40,50].map(k=>`<button class="chip${k===30?' on':''}" data-pn="${k}">${AD(k)}</button>`).join('')}<button class="btn" id="pmk">أنشئ النموذج</button></div></section>
