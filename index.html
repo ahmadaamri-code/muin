@@ -1840,13 +1840,16 @@ const WHYU=['الأساس الذي تقوم عليه بقية الوحدات: ت
  'الإحصاء والاحتمال يقرآن البيانات، ويحتاجان الكسور والنسبة.',
  'المقارنة والأنماط في الآخر لأنها تجمع كل المهارات في نوع خاص من الأسئلة.'];
 // items: {k:'l',u,i} lesson · {k:'s',n} strategy · {k:'t',n} comprehensive test · {k:'d'} diagnostic
+/* خطة القدرات بالدقائق (١٥ ديسمبر ٢٠٢٦): S.mins دقائق المذاكرة في اليوم. إن ضاق الوقت اختصرنا مسار الوحدات، بدءًا بما يتقنه الطالب (PLP في الذاكرة، يُحسب مع كل بناء) */
+const PL_MIN=[45,35,20],PLP={};
+const planPath=u=>Math.max(pathOf(u),PLP[SEC+u]||0);
 function planItems(){const it=[];let s=0,c=0;
   for(let u=0;u<NU;u++){
-    U[u].ls.forEach((L,i)=>{if(L.soon)return;it.push({k:'l',u,i,w:pathOf(u)===2?.5:1});if(c===0)while(s<2&&s<ST.length)it.push({k:'s',n:s++,w:.5});
-      if(++c%7===0&&s<ST.length)it.push({k:'s',n:s++,w:.5})});
-    if(U[u].ls.some(L=>!L.soon))it.push({k:'u',u,w:.5})}
-  while(s<ST.length)it.push({k:'s',n:s++,w:.5});
-  TESTS.forEach((_,n)=>it.push({k:'t',n,w:1}));
+    U[u].ls.forEach((L,i)=>{if(L.soon)return;it.push({k:'l',u,i,w:PL_MIN[planPath(u)]});if(c===0)while(s<2&&s<ST.length)it.push({k:'s',n:s++,w:15});
+      if(++c%7===0&&s<ST.length)it.push({k:'s',n:s++,w:15})});
+    if(U[u].ls.some(L=>!L.soon))it.push({k:'u',u,w:15})}
+  while(s<ST.length)it.push({k:'s',n:s++,w:15});
+  TESTS.forEach((_,n)=>it.push({k:'t',n,w:60}));
   return it}
 function itemDone(x){if(x.k==='u')return!!(S.ut&&S.ut[x.u]);return x.k==='l'?!!S.done[x.u+'.'+x.i]:x.k==='s'?!!S.sdone[x.n]:x.k==='t'?S['t'+x.n]!=null:true}
 function itemTitle(x){if(x.k==='u')return'اختبار نهاية الوحدة: '+U[x.u].n;return x.k==='l'?U[x.u].ls[x.i].t:x.k==='s'?ST[x.n].t:'الاختبار الشامل '+AD(x.n+1)}
@@ -1855,19 +1858,23 @@ function planDays(){ // study days from plan start to exam (Friday = rest/review
   const start=S.planStart?parseD(S.planStart):new Date();let end;
   if(S.exam)end=parseD(S.exam);else{end=new Date(start);end.setDate(end.getDate()+56)}
   const days=Math.max(7,Math.round((end-start)/864e5));return{start,days}}
-function buildPlan(){const items=planItems();const {start,days}=planDays();
-  const study=days-Math.floor(days/7); // one review day a week
-  const load=items.reduce((a,x)=>a+x.w,0);const perDay=Math.max(1,load/study);
+function buildPlan(){const {start,days}=planDays();
+  const study=days-Math.floor(days/7),mins=S.mins||90,cap=study*mins; // one review day a week
+  for(let u=0;u<NU;u++)delete PLP[SEC+u];
+  const sum=a=>a.reduce((t,x)=>t+x.w,0);let items=planItems(),load=sum(items),cut=0;
+  const ord=[...Array(NU).keys()].sort((a,b)=>mastery(b)-mastery(a)||b-a); // الأقوى أولًا
+  for(const lv of[1,2])for(const u of ord){if(load<=cap)break;if(planPath(u)<lv){if(!PLP[SEC+u])cut++;PLP[SEC+u]=lv;items=planItems();load=sum(items)}}
+  const perDay=Math.max(1,load/study),tight=load>cap*1.05,need=Math.ceil(load/study/5)*5;
   const weeks=[];let acc=0,day=0;
   items.forEach(x=>{acc+=x.w;const d=Math.min(study-1,Math.floor((acc-1e-9)/perDay));x.day=d;const wk=Math.floor(d/6);(weeks[wk]=weeks[wk]||[]).push(x)});
-  return{weeks,start,days,perDay,items}}
+  return{weeks,start,days,perDay,items,mins,tight,need,cut,ipd:items.length/study}}
 function weekWhy(w){const us=[...new Set(w.filter(x=>x.k==='l').map(x=>x.u))];
   if(!us.length)return'أسبوع الاختبارات الشاملة: تتدرب فيه على ظروف الاختبار الحقيقي، وتحلّل أخطاءك، وتعيد ما ضعفت فيه.';
   return us.map(u=>`<b>${U[u].n}:</b> ${whyU(u)}`).join('<br>')}
 function curWeek(P){const d=Math.floor((new Date()-P.start)/864e5);const studyIdx=d-Math.floor(d/7);return Math.max(0,Math.min(P.weeks.length-1,Math.floor(studyIdx/6)))}
 function todayTask(P){ // the next unfinished items, the size of one day's load
   const left=P.items.filter(x=>!itemDone(x));const out=[];let w=0;
-  for(const x of left){if(w>=Math.max(1,P.perDay)-.01&&out.length)break;out.push(x);w+=x.w}
+  for(const x of left){if(out.length&&w+x.w>P.perDay*1.15)break;out.push(x);w+=x.w}
   const doneToday=P.items.filter(x=>itemDone(x)&&S.when&&S.when[keyOf(x)]===today());
   return{next:out,doneToday}}
 function keyOf(x){return x.k+(x.k==='l'?x.u+'.'+x.i:x.k==='u'?x.u:x.n)}
@@ -2070,7 +2077,7 @@ function dash(){
      <button class="btn sd-b mt12" id="go1">${nx.k==='t'?'ابدأ الاختبار':'ابدأ الآن'}</button>`:`<h2>أنهيت خطتك كلها</h2><p class="muted">أعد الاختبارات الشاملة، وراجع «أخطائي».</p><button class="btn mt12" data-go="train">إلى التدريب</button>`}
      <div class="bar mt12"><i style="width:${dn/P.items.length*100}%"></i></div><p class="muted mt8">أنجزت ${AD(dn)} من ${AD(P.items.length)} مهمة في خطتك · <a href="#" data-go="plan">اعرض الخطة</a></p></section>
   ${S.diag&&S.diag.done?'':diagNudge()}
-  ${answered<15?`<div class="tip"><b>مهمتك هذا الأسبوع</b>أنجز ${AD(Math.max(3,Math.round(P.perDay*6)))} مهام من خطتك. درجتك المتوقعة تظهر بعد أن تحل ${AD(15)} سؤالًا في التدريب (حللت ${AD(answered)}).</div>`:`<div class="minis"><button class="mini" data-go="board"><span>درجتك المتوقعة الآن</span><b>${AD(est)}<small> من ١٠٠</small></b></button><button class="mini" data-go="plan"><span>إنجاز الخطة</span><b>${AD(Math.round(dn/P.items.length*100))}٪</b></button><button class="mini" data-go="train"><span>أخطاء مفتوحة</span><b>${AD(open.length)}</b></button></div>`}
+  ${answered<15?`<div class="tip"><b>مهمتك هذا الأسبوع</b>أنجز ${AD(Math.max(3,Math.round(P.ipd*6)))} مهام من خطتك. درجتك المتوقعة تظهر بعد أن تحل ${AD(15)} سؤالًا في التدريب (حللت ${AD(answered)}).</div>`:`<div class="minis"><button class="mini" data-go="board"><span>درجتك المتوقعة الآن</span><b>${AD(est)}<small> من ١٠٠</small></b></button><button class="mini" data-go="plan"><span>إنجاز الخطة</span><b>${AD(Math.round(dn/P.items.length*100))}٪</b></button><button class="mini" data-go="train"><span>أخطاء مفتوحة</span><b>${AD(open.length)}</b></button></div>`}
   <section class="card chal"><div class="chh"><span class="lbl">${IC.bolt} تحدي اليوم</span><span class="muted">${cDone?(S.chal.ok?'أجبت صحيحًا ✓':'حاول غدًا من جديد'):'سؤال واحد، دقيقة واحدة'}</span></div><div id="cq"></div><div id="cf"></div></section>
   ${hasVid('weekly')?`<section class="card">${videoHTML('weekly','فيديو الأسبوع')}</section>`:''}
   </div><aside>
@@ -4995,7 +5002,7 @@ async function tpPlace(o){const srv=tpSrv(o.x.id),res={},ans={};let k=0,Q;
   if(srv){const r=await sb.rpc('tahsili_level_questions',{p_subj:o.x.id});if(r.error||!Array.isArray(r.data)||!r.data.length){if(r.error)ERR('tpPlace',r.error);toast('تعذّر تحميل الأسئلة. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.');return}
     const by=Object.fromEntries(o.d.units.map(u=>[u.id,u]));Q=r.data.filter(x=>by[x.u]&&Array.isArray(x.o)).map(x=>({u:by[x.u],q:{q:x.q,o:x.o}}))}
   else Q=tpPlU(o.d).flatMap(u=>tpPick(u).map(i=>({u,q:u.pr[i]})));
-  const end=async()=>{if(srv){const full=Object.fromEntries(Object.entries(ans).filter(([,v])=>v.length>=3));
+  let fin=0;const end=async()=>{if(fin)return;fin=1;if(srv){const full=Object.fromEntries(Object.entries(ans).filter(([,v])=>v.length>=3));
       if(Object.keys(full).length){const r=await sb.rpc('tahsili_level_grade',{p_subj:o.x.id,p_ans:full});if(r.error){ERR('tpPlace',r.error);toast('تعذّر حفظ نتيجتك. تحقق من اتصالك ثم أعد المحاولة.')}else Object.assign(res,r.data||{})}}
     const lv=ROOT.tp.lv=ROOT.tp.lv||{};Object.keys(res).forEach(id=>{if(res[id].n>=3)lv[id]=res[id]});save();go('tplan')};
   const draw=()=>{if(k>=Q.length)return end();const {u,q}=Q[k];
@@ -5845,13 +5852,15 @@ function setup(){
   app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(2)} من ${AD(2)}: موعد اختبارك</span><h2 class="mt8">متى اختبارك؟</h2>
   <p class="muted mb8">نوزّع الدروس وأساليب الحل والاختبارات الشاملة على الأيام الباقية، مع يوم مراجعة كل أسبوع.</p>
   <div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
-  <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div>
+  <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div>${S.exam?'<p class="muted mt8">موعدك الحالي باقٍ إن لم تغيّره.</p>':''}
+  <label class="lbl mt16">كم تذاكر ${SEC==='v'?'اللفظي':'الكمي'} في اليوم؟</label><div class="tpsub">${[[45,'٤٥ دقيقة'],[90,'ساعة ونصف'],[180,'٣ ساعات']].map(([m,t])=>`<button class="chip ${(S.mins||90)===m?'on':''}" data-mn="${m}" aria-pressed="${(S.mins||90)===m}">${t}</button>`).join('')}</div>
 </section>
   <button class="btn" id="ok" disabled>اعرض خطتي</button>`;
-  edPick();let date=null;const set=d=>{date=d;$('#ok').disabled=false};
+  edPick();let date=null,mins=S.mins||90;const set=d=>{date=d;$('#ok').disabled=false};if(S.exam)set(S.exam);
+  app.querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>{mins=+b.dataset.mn;app.querySelectorAll('[data-mn]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
   app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);set(dkey(d));edClr()});
   $('#ed').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);set(y+'-'+m+'-'+d)}};
-  $('#ok').onclick=()=>{S.exam=date;S.planStart=today();save();go(UI_BOOK?'today':'dash')}}
+  $('#ok').onclick=()=>{S.exam=date;S.mins=mins;S.planStart=today();save();go(UI_BOOK?'today':'dash')}}
 
 /* ---------- خطتي ---------- */
 function plan(){
@@ -5864,21 +5873,21 @@ function plan(){
   app.innerHTML=`<div class="tgrid"><div>
   <p class="muted">أهلًا ${esc(S.user.name)} · ${exDays>=0?'باقي '+AD(exDays)+' يومًا على اختبارك':'مضى موعد اختبارك'}</p>
   <section class="card"><span class="lbl">مهمة اليوم</span>
-    ${T.next.length?`<div class="task">${T.next.map((x,n)=>`<button class="${x.k}" data-it="${n}"><b>${x.k==='l'?AD((x.u+1)+'.'+(x.i+1)):x.k==='s'?'أ'+AD(x.n+1):x.k==='u'?'و'+AD(x.u+1):'ش'+AD(x.n+1)}</b><div>${x.k==='l'?(U[x.u].ls[x.i].w||U[x.u].ls[x.i].t):itemTitle(x)}<small>${x.k==='l'?'درس من '+U[x.u].n+' · '+(pathOf(x.u)===2?'مراجعة سريعة ثم تدريب':'شرح ثم تدريب'):x.k==='s'?'أسلوب حل · مثال بطريقتين ثم تدريب':x.k==='u'?'اختبار قصير، '+nn(UT_N,'سؤال')+' بمستوى الاختبار':'اختبار شامل، '+AD(TESTS[x.n].length)+' سؤالًا بلا تلميحات'}${hasVid(x.k==='l'?vidKey('lesson',x.u,x.i):x.k==='s'?vidKey('strat',x.n):'-')?' · فيه فيديو':''}</small></div></button>`).join('')}</div>`:'<p class="mt8">أنهيت الخطة كلها. أعد الاختبارات الشاملة، وراجع «أخطائي».</p>'}
-    <details class="idea"><summary>لماذا هذه المهمة اليوم؟</summary><div class="ideabox">${T.next[0]&&T.next[0].k==='l'?`<p>${whyU(T.next[0].u)}</p><p>مسارك في هذه الوحدة: <b>${PATHN[pathOf(T.next[0].u)]}</b>. ${PATHD[pathOf(T.next[0].u)]}</p>`:T.next[0]&&T.next[0].k==='s'?'<p>أساليب الحل تختصر الوقت في كل الوحدات، فوزّعناها على أسابيع الخطة لتطبّقها في الدروس التالية مباشرة.</p>':'<p>الاختبارات الشاملة تدرّبك على ظروف الاختبار الحقيقي: أسئلة متنوعة، ووقت محدد، وتحليل للأخطاء بعدها.</p>'}</div></details>
+    ${T.next.length?`<div class="task">${T.next.map((x,n)=>`<button class="${x.k}" data-it="${n}"><b>${x.k==='l'?AD((x.u+1)+'.'+(x.i+1)):x.k==='s'?'أ'+AD(x.n+1):x.k==='u'?'و'+AD(x.u+1):'ش'+AD(x.n+1)}</b><div>${x.k==='l'?(U[x.u].ls[x.i].w||U[x.u].ls[x.i].t):itemTitle(x)}<small>${x.k==='l'?'درس من '+U[x.u].n+' · '+(planPath(x.u)===2?'مراجعة سريعة ثم تدريب':'شرح ثم تدريب'):x.k==='s'?'أسلوب حل · مثال بطريقتين ثم تدريب':x.k==='u'?'اختبار قصير، '+nn(UT_N,'سؤال')+' بمستوى الاختبار':'اختبار شامل، '+AD(TESTS[x.n].length)+' سؤالًا بلا تلميحات'}${hasVid(x.k==='l'?vidKey('lesson',x.u,x.i):x.k==='s'?vidKey('strat',x.n):'-')?' · فيه فيديو':''}</small></div></button>`).join('')}</div><p class="muted mt8">نحو ${AD(Math.max(5,Math.round(T.next.reduce((a,x)=>a+x.w,0)/5)*5))} دقيقة.</p>`:'<p class="mt8">أنهيت الخطة كلها. أعد الاختبارات الشاملة، وراجع «أخطائي».</p>'}
+    <details class="idea"><summary>لماذا هذه المهمة اليوم؟</summary><div class="ideabox">${T.next[0]&&T.next[0].k==='l'?`<p>${whyU(T.next[0].u)}</p><p>مسارك في هذه الوحدة: <b>${PATHN[planPath(T.next[0].u)]}</b>. ${PATHD[planPath(T.next[0].u)]}</p>`:T.next[0]&&T.next[0].k==='s'?'<p>أساليب الحل تختصر الوقت في كل الوحدات، فوزّعناها على أسابيع الخطة لتطبّقها في الدروس التالية مباشرة.</p>':'<p>الاختبارات الشاملة تدرّبك على ظروف الاختبار الحقيقي: أسئلة متنوعة، ووقت محدد، وتحليل للأخطاء بعدها.</p>'}</div></details>
   </section>
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>خطتك حتى الاختبار</h3><span class="muted">${AD(dn)} من ${AD(total)} مهمة</span></div>
-    <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}</p></section>
+    <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}${P.cut?` اختصرنا ${nn(P.cut,'وحدة')} ليكفي وقتك، بدءًا بما تتقنه، وأبقينا لما تحتاجه وقته.`:''}</p>${P.tight?`<div class="note mt8">وقتك الحالي لا يكفي لإتمام الخطة حتى بعد الاختصار. تحتاج نحو ${AD(P.need)} دقيقة في اليوم. <button class="linkb" id="cem">غيّر وقت المذاكرة</button></div>`:''}</section>
   ${P.weeks.map((w,n)=>{const d=w.filter(itemDone).length;return`<details class="week ${n===cw?'cur':''}" ${n===cw?'open':''}><summary><b>الأسبوع ${AD(n+1)}</b>${n===cw?'<span class="chip o">هذا الأسبوع</span>':''}<span class="wp">${AD(d)} من ${AD(w.length)}</span></summary>
     <div class="why">${weekWhy(w)}</div>${w.map(x=>`<button class="it ${itemDone(x)?'ok':''}" data-k="${keyOf(x)}"><span class="ck">${itemDone(x)?'✓':''}</span>${itemTag(x)}<span>${itemTitle(x)}</span></button>`).join('')}
     <div class="it" style="color:var(--soft)"><span class="ck"></span><span>يوم المراجعة: أعد حل «أخطائي» دون النظر في الحلول.</span></div></details>`}).join('')}
   </div><aside>${fpHTML('live')}${tfCard(S.tf||{},SEC==='v',SEC)}
   <section class="card mt12"><h3 class="mb8">أيام نشاطك هذا الأسبوع</h3>${streakHTML()}</section>
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>أخطائي</h3><span class="chip o">${AD(S.mist.filter(m=>!m.fixed).length)}</span></div><p class="muted mt8">كل سؤال تخطئ فيه يعود إليك في يوم المراجعة حتى تحله.</p><button class="btn sec mt8" data-go="train">إلى التدريب</button></section>
-  <p class="center"><button class="muted" id="ce" style="text-decoration:underline">تغيير موعد الاختبار</button> · <button class="muted" data-go="howto" style="text-decoration:underline">كيف يعمل مُعين؟</button></p></aside></div>`;
+  <p class="center"><button class="muted" id="ce" style="text-decoration:underline">تغيير الموعد أو وقت المذاكرة</button> · <button class="muted" data-go="howto" style="text-decoration:underline">كيف يعمل مُعين؟</button></p></aside></div>`;
   app.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>openItem(T.next[+b.dataset.it]));tfBind(app,tfDrillQ);
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openItem(P.items.find(x=>keyOf(x)===b.dataset.k)));
-  $('#ce').onclick=()=>go('setup')}
+  $('#ce').onclick=()=>go('setup');if($('#cem'))$('#cem').onclick=()=>go('setup')}
 function streakHTML(){const days=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];const d=new Date();let h='<div class="streak">';
   for(let k=6;k>=0;k--){const x=new Date(d);x.setDate(d.getDate()-k);h+=`<i class="${S.visits.includes(dkey(x))?'on':''}">${days[x.getDay()]}</i>`}return h+'</div>'}
 
