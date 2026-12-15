@@ -1840,16 +1840,16 @@ const WHYU=['الأساس الذي تقوم عليه بقية الوحدات: ت
  'الإحصاء والاحتمال يقرآن البيانات، ويحتاجان الكسور والنسبة.',
  'المقارنة والأنماط في الآخر لأنها تجمع كل المهارات في نوع خاص من الأسئلة.'];
 // items: {k:'l',u,i} lesson · {k:'s',n} strategy · {k:'t',n} comprehensive test · {k:'d'} diagnostic
-/* خطة القدرات بالدقائق (١٥ ديسمبر ٢٠٢٦): S.mins دقائق المذاكرة في اليوم. إن ضاق الوقت اختصرنا مسار الوحدات، بدءًا بما يتقنه الطالب (PLP في الذاكرة، يُحسب مع كل بناء) */
-const PL_MIN=[45,35,20],PLP={};
-const planPath=u=>Math.max(pathOf(u),PLP[SEC+u]||0);
+/* خطة القدرات بالدقائق (١٥ ديسمبر ٢٠٢٦): S.mins دقائق المذاكرة في اليوم. إن ضاق الوقت اختصرنا مسار الوحدات، بدءًا بما يتقنه الطالب (S.pp، يُحسب مع كل بناء ويقرؤه الدرس والوحدة). وS.pt عدد الاختبارات الشاملة المبقاة */
+const PL_MIN=[45,35,20];
+const planPath=u=>Math.max(pathOf(u),(S.pp&&S.pp[u])||0);
 function planItems(){const it=[];let s=0,c=0;
   for(let u=0;u<NU;u++){
     U[u].ls.forEach((L,i)=>{if(L.soon)return;it.push({k:'l',u,i,w:PL_MIN[planPath(u)]});if(c===0)while(s<2&&s<ST.length)it.push({k:'s',n:s++,w:15});
       if(++c%7===0&&s<ST.length)it.push({k:'s',n:s++,w:15})});
     if(U[u].ls.some(L=>!L.soon))it.push({k:'u',u,w:15})}
   while(s<ST.length)it.push({k:'s',n:s++,w:15});
-  TESTS.forEach((_,n)=>it.push({k:'t',n,w:60}));
+  TESTS.forEach((_,n)=>{if(S.pt==null||n<S.pt||S['t'+n]!=null)it.push({k:'t',n,w:60})});
   return it}
 function itemDone(x){if(x.k==='u')return!!(S.ut&&S.ut[x.u]);return x.k==='l'?!!S.done[x.u+'.'+x.i]:x.k==='s'?!!S.sdone[x.n]:x.k==='t'?S['t'+x.n]!=null:true}
 function itemTitle(x){if(x.k==='u')return'اختبار نهاية الوحدة: '+U[x.u].n;return x.k==='l'?U[x.u].ls[x.i].t:x.k==='s'?ST[x.n].t:'الاختبار الشامل '+AD(x.n+1)}
@@ -1857,24 +1857,28 @@ function itemTag(x){if(x.k==='u')return'<i class="tg t">نهاية الوحدة<
 function planDays(){ // study days from plan start to exam (Friday = rest/review)
   const start=S.planStart?parseD(S.planStart):new Date();let end;
   if(S.exam)end=parseD(S.exam);else{end=new Date(start);end.setDate(end.getDate()+56)}
-  const days=Math.max(7,Math.round((end-start)/864e5));return{start,days}}
-function buildPlan(){const {start,days}=planDays();
-  const study=days-Math.floor(days/7),mins=S.mins||90,cap=study*mins; // one review day a week
-  for(let u=0;u<NU;u++)delete PLP[SEC+u];
-  const sum=a=>a.reduce((t,x)=>t+x.w,0);let items=planItems(),load=sum(items),cut=0;
-  const ord=[...Array(NU).keys()].sort((a,b)=>mastery(b)-mastery(a)||b-a); // الأقوى أولًا
-  for(const lv of[1,2])for(const u of ord){if(load<=cap)break;if(planPath(u)<lv){if(!PLP[SEC+u])cut++;PLP[SEC+u]=lv;items=planItems();load=sum(items)}}
-  const perDay=Math.max(1,load/study),tight=load>cap*1.05,need=Math.ceil(load/study/5)*5;
-  const weeks=[];let acc=0,day=0;
-  items.forEach(x=>{acc+=x.w;const d=Math.min(study-1,Math.floor((acc-1e-9)/perDay));x.day=d;const wk=Math.floor(d/6);(weeks[wk]=weeks[wk]||[]).push(x)});
-  return{weeks,start,days,perDay,items,mins,tight,need,cut,ipd:items.length/study}}
+  const days=Math.max(1,Math.round((end-start)/864e5));return{start,days}}
+/* السعة على الأيام الباقية من اليوم، والحمل على غير المنجز. عند الضيق: نقلّل الاختبارات الشاملة إلى ٣، ثم نختصر الوحدات غير الضعيفة (الأقوى أولًا) إلى السريع،
+   ثم الضعيفة إلى المتوسط لا دونه، ثم نبقي اختبارًا شاملًا واحدًا */
+function buildPlan(){const {start,days}=planDays();const study=Math.max(1,days-Math.floor(days/7)),mins=S.mins||90; // one review day a week
+  const el=Math.max(0,Math.floor((new Date()-start)/864e5)),rem=Math.max(1,days-el),sr=Math.max(1,rem-Math.floor(rem/7)),cap=sr*mins,NT=TESTS.length;
+  S.pp={};S.pt=NT;let items,load,cut=0;const calc=()=>{items=planItems();load=items.reduce((t,x)=>t+(itemDone(x)?0:x.w),0)};calc();
+  const open=u=>U[u].ls.some((L,i)=>!L.soon&&!S.done[u+'.'+i]),ord=[...Array(NU).keys()].filter(open).sort((a,b)=>mastery(b)-mastery(a)||b-a); // الأقوى أولًا
+  while(load>cap&&S.pt>Math.min(3,NT)){S.pt--;calc()}
+  for(const u of ord){if(load<=cap)break;if(pathOf(u)>0&&planPath(u)<2){S.pp[u]=2;cut++;calc()}}
+  for(const u of ord){if(load<=cap)break;if(pathOf(u)===0){S.pp[u]=1;cut++;calc()}}
+  while(load>cap&&S.pt>Math.min(1,NT)){S.pt--;calc()}
+  const perDay=Math.max(1,load/sr),tight=load>cap*1.05,need=Math.ceil(load/sr/5)*5,lp=Math.max(1,items.reduce((t,x)=>t+x.w,0)/study);
+  const weeks=[];let acc=0;
+  items.forEach(x=>{acc+=x.w;const d=Math.min(study-1,Math.floor((acc-1e-9)/lp));x.day=d;const wk=Math.floor(d/6);(weeks[wk]=weeks[wk]||[]).push(x)});
+  return{weeks,start,days,perDay,items,mins,tight,need,cut,tk:Math.min(S.pt,NT),nt:NT,ipd:items.filter(x=>!itemDone(x)).length/sr}}
 function weekWhy(w){const us=[...new Set(w.filter(x=>x.k==='l').map(x=>x.u))];
   if(!us.length)return'أسبوع الاختبارات الشاملة: تتدرب فيه على ظروف الاختبار الحقيقي، وتحلّل أخطاءك، وتعيد ما ضعفت فيه.';
   return us.map(u=>`<b>${U[u].n}:</b> ${whyU(u)}`).join('<br>')}
 function curWeek(P){const d=Math.floor((new Date()-P.start)/864e5);const studyIdx=d-Math.floor(d/7);return Math.max(0,Math.min(P.weeks.length-1,Math.floor(studyIdx/6)))}
 function todayTask(P){ // the next unfinished items, the size of one day's load
   const left=P.items.filter(x=>!itemDone(x));const out=[];let w=0;
-  for(const x of left){if(out.length&&w+x.w>P.perDay*1.15)break;out.push(x);w+=x.w}
+  for(const x of left){if(out.length&&w+x.w>Math.min(P.perDay,P.mins)*1.15)break;out.push(x);w+=x.w}
   const doneToday=P.items.filter(x=>itemDone(x)&&S.when&&S.when[keyOf(x)]===today());
   return{next:out,doneToday}}
 function keyOf(x){return x.k+(x.k==='l'?x.u+'.'+x.i:x.k==='u'?x.u:x.n)}
@@ -4992,39 +4996,63 @@ const TP_DP={f:'كاملة',c:'الأساس',q:'مراجعة سريعة'};
 const tpDp=id=>(ROOT.tp&&ROOT.tp.dp&&ROOT.tp.dp[id])||'f';
 function tuCore(u){const pr=u.pr||[],seen=new Set(),out=[];pr.forEach((q,i)=>{const k=q.sk||q.pat||'i'+i;if(!seen.has(k)&&(q.lv||1)<=2){seen.add(k);out.push(i)}});
   for(let i=0;i<pr.length&&out.length<10;i++)if(!out.includes(i)&&(pr[i].lv||1)<=2)out.push(i);return out.slice(0,15).sort((a,b)=>a-b)}
-/* مستوى الطالب في الوحدة: +1 يتقنها، −1 تحتاج عناية. من تدريبه في الوحدة إن أجاب ٨ أسئلة فأكثر، وإلا من «حدّد مستواك» (ثلاثة أسئلة من كل وحدة، ROOT.tp.lv): الثلاثة صحيحة = يتقنها، وواحد أو أقل = تحتاج عناية */
-function tpSg(u){const sc=(u.pr||[]).length?tuScore(u):null;if(sc&&sc.a>=8)return sc.ok/sc.a>=.85?1:sc.ok/sc.a<.5?-1:0;const p=ROOT.tp&&ROOT.tp.lv&&ROOT.tp.lv[u.id];return p&&p.n>=3?(p.ok===p.n?1:p.ok*3<=p.n?-1:0):0}
-function tpPick(u){const pr=u.pr||[],ok=pr.map((q,i)=>i).filter(i=>(pr[i].lv||1)<=2&&!pr[i].fig),a=ok.find(i=>(pr[i].lv||1)===1),b=ok.find(i=>i!==a&&(pr[i].lv||1)===2&&(a==null||pr[i].sk!==pr[a].sk)),sk=i=>i==null?null:pr[i].sk,c=ok.find(i=>i!==a&&i!==b&&pr[i].sk!==sk(a)&&pr[i].sk!==sk(b))??ok.find(i=>i!==a&&i!==b);return[a,b,c].filter(i=>i!=null)}
+/* مستوى الطالب في الوحدة: +1 يتقنها، −1 تحتاج عناية. يُمزج «حدّد مستواك» (ثلاثة أسئلة، ROOT.tp.lv) بتدريبه في الوحدة: النسبة على مجموعهما.
+   «يتقنها» = ٨٥٪ فأكثر، بشرط ١٢ إجابة على الأقل أو ثلاثة الفحص كلها صحيحة ولم يخطئ في تدريبه بعد. «تحتاج عناية» = أقل من النصف */
+function tpSg(u){const s0=(u.pr||[]).length?tuScore(u):null,sc=s0||{a:0,ok:0},p=ROOT.tp&&ROOT.tp.lv&&ROOT.tp.lv[u.id],c=p&&p.n>=3?p:null;
+  if(!c&&sc.a<8)return 0;const N=sc.a+(c?3:0),r=(sc.ok+(c?c.ok:0))/N;
+  return r>=.85&&(N>=12||(c&&c.ok===3&&sc.a<8&&sc.ok===sc.a))?1:r<.5?-1:0}
+/* أسئلة الفحص الثلاثة: مستوى ١ قرب ربع الوحدة، ومستوى ٢ قرب نصفها من مهارة أخرى، ومستوى ٣ قرب ثلاثة أرباعها من مهارة ثالثة (وإلا فالأقرب إليه). بلا شكل.
+   المنطق نفسه في الخادم: tahsili_level_pick في supabase-level-check-2.sql. أي تغيير هنا يُنقل إلى هناك */
+function tpPick(u){const pr=u.pr||[],n=pr.length,E=pr.map((q,i)=>i).filter(i=>!pr[i].fig&&Array.isArray(pr[i].o)&&typeof pr[i].a==='number');if(E.length<3)return[];
+  const lv=i=>pr[i].lv||1,out=[],nw=i=>out.every(j=>pr[j].sk!==pr[i].sk),
+    slot=(k,tier)=>{const t=Math.floor(n*k/4);out.push(E.filter(i=>!out.includes(i)).sort((x,y)=>tier(x)-tier(y)||Math.abs(x-t)-Math.abs(y-t)||x-y)[0])};
+  slot(1,i=>lv(i)===1?0:1);slot(2,i=>lv(i)===2?(nw(i)?0:1):nw(i)?2:3);slot(3,i=>lv(i)===3?(nw(i)?0:1):lv(i)===2&&nw(i)?2:nw(i)?3:4);return out}
 const tpPlU=d=>d.units.filter(u=>tpPick(u).length===3);
-/* غير المشترك لا تصله أسئلة الوحدات المقفلة: تأتيه أسئلة «حدّد مستواك» من الخادم بلا إجاباتها، والتصحيح في الخادم (supabase-level-check.sql) */
+/* غير المشترك لا تصله أسئلة الوحدات المقفلة: تأتيه أسئلة «حدّد مستواك» من الخادم بلا إجاباتها، والتصحيح في الخادم ويرجع الحكم فقط */
 const tpSrv=id=>!!(sb&&UID&&TUM[id]!=='full');
-async function tpPlace(o){const srv=tpSrv(o.x.id),res={},ans={};let k=0,Q;
-  if(srv){const r=await sb.rpc('tahsili_level_questions',{p_subj:o.x.id});if(r.error||!Array.isArray(r.data)||!r.data.length){if(r.error)ERR('tpPlace',r.error);toast('تعذّر تحميل الأسئلة. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.');return}
+/* التقدّم يُحفظ بعد كل وحدة: محليًّا النتيجة في tp.lv، وفي وضع الخادم الإجابات الخام في tp.la[المادة] حتى تُصحَّح. والدخول ثانيةً يكمل من أول وحدة بلا نتيجة */
+async function tpPlace(o){const sid=o.x.id,srv=tpSrv(sid),tp=ROOT.tp,lv=tp.lv=tp.lv||{},la=tp.la=tp.la||{},mine=la[sid]=la[sid]||{};let Q;
+  if(srv){const r=await sb.rpc('tahsili_level_questions',{p_subj:sid});if(r.error||!Array.isArray(r.data)||!r.data.length){if(r.error)ERR('tpPlace',r.error);toast('تعذّر تحميل الأسئلة. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.');return}
     const by=Object.fromEntries(o.d.units.map(u=>[u.id,u]));Q=r.data.filter(x=>by[x.u]&&Array.isArray(x.o)).map(x=>({u:by[x.u],q:{q:x.q,o:x.o}}))}
   else Q=tpPlU(o.d).flatMap(u=>tpPick(u).map(i=>({u,q:u.pr[i]})));
-  let fin=0;const end=async()=>{if(fin)return;fin=1;if(srv){const full=Object.fromEntries(Object.entries(ans).filter(([,v])=>v.length>=3));
-      if(Object.keys(full).length){const r=await sb.rpc('tahsili_level_grade',{p_subj:o.x.id,p_ans:full});if(r.error){ERR('tpPlace',r.error);toast('تعذّر حفظ نتيجتك. تحقق من اتصالك ثم أعد المحاولة.')}else Object.assign(res,r.data||{})}}
-    const lv=ROOT.tp.lv=ROOT.tp.lv||{};Object.keys(res).forEach(id=>{if(res[id].n>=3)lv[id]=res[id]});save();go('tplan')};
-  const draw=()=>{if(k>=Q.length)return end();const {u,q}=Q[k];
+  const cnt={};Q.forEach(x=>cnt[x.u.id]=(cnt[x.u.id]||0)+1);Q=Q.filter(x=>cnt[x.u.id]===3);const ids=Object.keys(cnt).filter(id=>cnt[id]===3);
+  if(ids.length&&ids.every(id=>lv[id]))ids.forEach(id=>delete lv[id]); // أتمّ الفحص من قبل: يعيده كاملًا
+  Object.keys(mine).forEach(id=>{if(!ids.includes(id)||lv[id]||!srv)delete mine[id]});
+  Q=Q.filter(x=>!lv[x.u.id]&&!mine[x.u.id]);const cur={};let k=0,fin=0;
+  const end=async()=>{if(fin)return;fin=1;
+    if(srv&&Object.keys(mine).length){app.innerHTML='<section class="card center"><p class="muted">جارٍ تصحيح إجاباتك...</p></section>';const r=await sb.rpc('tahsili_level_grade',{p_subj:sid,p_ans:mine});
+      if(r.error){ERR('tpPlace',r.error);toast('تعذّر تصحيح إجاباتك الآن. هي محفوظة، وتُصحَّح حين تفتح «حدّد مستواك» مرة أخرى.')}
+      else if(!r.data||r.data.limit)toast('بلغت حد التصحيح اليوم. إجاباتك محفوظة، افتح «حدّد مستواك» غدًا لتُصحَّح.')
+      else Object.entries(r.data).forEach(([id,x])=>{if(mine[id]&&x){lv[id]={n:3,ok:x.ok!=null?x.ok:x.v>0?3:x.v<0?.5:2};delete mine[id]}})}
+    if(!Object.keys(mine).length)delete la[sid];save();go('tplan')};
+  const draw=()=>{if(k>=Q.length)return end();const cq=Q[k],{u,q}=cq,ord=q.o.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
     app.innerHTML=`<button class="muted mb8" id="pb">‹ خطتي</button><section class="card"><div class="tmh"><span class="chip">حدّد مستواك · ${o.x.t}</span><span class="muted">${AD(k+1)} من ${AD(Q.length)}</span></div><div class="bar mt8"><i style="width:${k*100/Q.length}%"></i></div>
-     <div class="tq mt16"><div class="qtext">${tx(q.q)}</div><div class="opts">${q.o.map((t,n)=>`<button class="opt" data-n="${n}"><i>${LET[n]}</i><span>${tx(t)}</span></button>`).join('')}</div></div>
-     <p class="center mt12"><button class="muted" data-n="-1" style="text-decoration:underline">لا أعرف</button></p><p class="muted center mt8">لا يظهر التصحيح هنا. نستعمل إجاباتك لنضبط خطتك فقط.</p></section>`;
+     ${k?'':'<p class="muted mt12">إن لم تعرف الجواب فاختر «لا أعرف» ولا تخمّن: التخمين يضلّل خطتك. وتستطيع أن تتوقف وتكمل لاحقًا.</p>'}
+     <div class="tq mt16"><div class="qtext">${tx(q.q)}</div><div class="opts">${ord.map((n,d)=>`<button class="opt" data-n="${n}"><i>${LET[d]}</i><span>${tx(q.o[n])}</span></button>`).join('')}</div></div>
+     <button class="btn sec mt12" data-n="-1">لا أعرف</button><p class="muted center mt8">لا يظهر التصحيح هنا. نستعمل إجاباتك لنضبط خطتك فقط.</p></section>`;
     $('#pb').onclick=end;scrollTo(0,0);
-    app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(srv)(ans[u.id]=ans[u.id]||[]).push(+b.dataset.n);else{const r=res[u.id]=res[u.id]||{n:0,ok:0};r.n++;if(+b.dataset.n===q.a)r.ok++}k++;draw()})};draw()}
+    app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(fin||Q[k]!==cq)return;const v=+b.dataset.n,c=cur[u.id]=cur[u.id]||{a:[],ok:0};if(c.a.length>=3)return;c.a.push(v);if(!srv&&v===q.a)c.ok++;
+      if(c.a.length===3){if(srv)mine[u.id]=c.a;else lv[u.id]={n:3,ok:c.ok};save()}k++;draw()})};draw()}
 function tpEff(u,dp){const lm=(u.learn||[]).reduce((a,l)=>a+(l.min||8),0)||40,n=(u.pr||[]).length||40;return dp==='q'?25:dp==='c'?lm+25:lm+Math.round(n*.9)+(u.ex||[]).length*2}
-function tpDone(x){const p=tuProg(x.u);if(p.fin||(p.L>0&&p.ld>=p.L))return true;
-  if(tpDp(x.u.id)!=='q')return false;const st=ROOT.tunit&&ROOT.tunit[x.u.id],c=tuCore(x.u);return!!(st&&c.length&&c.filter(i=>st.pr[i]!=null).length>=Math.min(10,c.length))}
+/* الوحدة منجزة: أتمّ مراحلها، أو أتمّ الشرح ثم حلّ من التدريب قدر عمقها (الكاملة ٦٠٪ من أسئلتها، والأساس أسئلة الأساس). والمراجعة السريعة بأسئلة الأساس وحدها */
+function tpDone(x){const p=tuProg(x.u);if(p.fin)return true;const dp=tpDp(x.u.id),st=ROOT.tunit&&ROOT.tunit[x.u.id],n=(x.u.pr||[]).length,c=n?tuCore(x.u):[],
+    ans=a=>st&&st.pr?a.filter(i=>st.pr[i]!=null).length:0,core=c.length>0&&ans(c)>=Math.min(10,c.length),ld=p.L>0&&p.ld>=p.L;
+  if(dp==='q')return ld||core;if(p.L>0?!ld:!n)return false;if(!n)return true;
+  return dp==='c'?core:ans(x.u.pr.map((q,i)=>i))>=Math.ceil(n*.6)}
 function tpItems(D){const it=[],mx=Math.max(0,...D.map(o=>o.d.units.length)); // تتناوب المواد كل أسبوع، وتسير وحدات كل مادة بترتيبها
   for(let j=0;j<mx;j++)D.forEach(o=>{const u=o.d.units[j];if(u)it.push({x:o.x,ui:j,u,w:1+(u.learn||[]).length*.25})});return it}
+/* السعة تُحسب على الأيام الباقية من اليوم، والحمل على غير المنجز: من تأخر يُعاد اختصار خطته ويُنبَّه، ومن تقدّم يستعيد العمق */
 function tpBuild(D){const tp=ROOT.tp,items=tpItems(D),start=parseD(tp.start);let end;
   if(tp.exam)end=parseD(tp.exam);else{end=new Date(start);end.setDate(end.getDate()+56)}
-  const days=Math.max(7,Math.round((end-start)/864e5)),study=days-Math.floor(days/7),mins=tp.mins||90,rv=study>=18?3:study>=10?2:1,sd=Math.max(1,study-rv),cap=sd*mins;
-  items.forEach(x=>{x.sg=tpSg(x.u);x.dp=x.sg>0?'c':'f'});const sum=()=>items.reduce((a,x)=>a+tpEff(x.u,x.dp),0),pk=x=>(x.u.stars||3)-x.sg*2.5,low=[...items].sort((a,b)=>pk(a)-pk(b)||b.ui-a.ui);
+  const days=Math.max(1,Math.round((end-start)/864e5)),study=Math.max(1,days-Math.floor(days/7)),mins=tp.mins||90,sd=Math.max(1,study-(study>=18?3:study>=10?2:1));
+  const el=Math.max(0,Math.floor((new Date()-start)/864e5)),rem=Math.max(1,days-el),sr=Math.max(1,rem-Math.floor(rem/7)),rv=sr>=18?3:sr>=10?2:sr>=4?1:0,sdr=Math.max(1,sr-rv),cap=sdr*mins;
+  items.forEach(x=>{x.sg=tpSg(x.u);x.done=tpDone(x);x.dp=x.done?tpDp(x.u.id):x.sg>0?'c':'f'});
+  const todo=items.filter(x=>!x.done),sum=()=>todo.reduce((a,x)=>a+tpEff(x.u,x.dp),0),pk=x=>(x.u.stars||3)-x.sg*2.5,low=[...todo].sort((a,b)=>pk(a)-pk(b)||b.ui-a.ui);
   for(const x of low){if(sum()<=cap)break;x.dp='c'}for(const x of low){if(sum()<=cap)break;x.dp='q'}
-  const load=sum(),perDay=Math.max(20,load/sd),dp={};items.forEach(x=>{x.w=tpEff(x.u,x.dp);if(x.dp!=='f')dp[x.u.id]=x.dp});
+  const load=sum(),perDay=Math.max(20,load/sdr),dp={};items.forEach(x=>{x.w=tpEff(x.u,x.dp);if(x.dp!=='f')dp[x.u.id]=x.dp});
   if(JSON.stringify(dp)!==JSON.stringify(tp.dp||{})){tp.dp=dp;save()}
-  const weeks=[];let acc=0;items.forEach(x=>{acc+=x.w;const d=Math.min(sd-1,Math.floor((acc-1e-9)/perDay));x.day=d;(weeks[Math.floor(d/6)]=weeks[Math.floor(d/6)]||[]).push(x)});
-  return{items,weeks,start,days,perDay,mins,rv,tight:load>cap*1.02,need:Math.ceil(load/sd/5)*5,n:{s:items.filter(x=>x.sg>0).length,w:items.filter(x=>x.sg<0).length,f:items.filter(x=>x.dp==='f').length,c:items.filter(x=>x.dp==='c').length,q:items.filter(x=>x.dp==='q').length}}}
+  const lp=Math.max(20,items.reduce((a,x)=>a+x.w,0)/sd),weeks=[];let acc=0;items.forEach(x=>{acc+=x.w;const d=Math.min(sd-1,Math.floor((acc-1e-9)/lp));x.day=d;(weeks[Math.floor(d/6)]=weeks[Math.floor(d/6)]||[]).push(x)});
+  return{items,weeks,start,days,perDay,mins,rv,tight:load>cap*1.05,need:Math.ceil(load/sdr/5)*5,n:{s:todo.filter(x=>x.sg>0).length,w:todo.filter(x=>x.sg<0).length,f:todo.filter(x=>x.dp==='f').length,c:todo.filter(x=>x.dp==='c').length,q:todo.filter(x=>x.dp==='q').length}}}
 function tpWrong(u){const st=ROOT.tunit&&ROOT.tunit[u.id];return st?u.pr.filter((q,i)=>st.pr[i]!=null&&st.pr[i]!==q.a).length:0}
 function tpOpen(x,stage){if(stage==null&&x.dp==='q')stage=tuSt(x.u.id).st||2;if(stage!=null){const t=tuSt(x.u.id);t.st=stage;save();return go('tunit',{c:'tahsili',id:x.x.tah.id,u:x.ui})}
   bookFirst('tahsili',x.x.tah.id,x.ui+1,()=>go('tunit',{c:'tahsili',id:x.x.tah.id,u:x.ui}))}
@@ -5037,8 +5065,9 @@ function edPick(){const ed=$('#ed');if(!ed||ed.dataset.up)return;ed.dataset.up=1
   ed.addEventListener('change',()=>{const v=ed.value;let t=ED0;if(v){const [y,m,d]=v.split('-').map(Number);t=new Date(y,m-1,d).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',year:'numeric'})}
     b.firstChild.textContent=t;b.classList.toggle('set',!!v)})}
 function edClr(){const ed=$('#ed');if(!ed||!ed.value)return;ed.value='';ed.dispatchEvent(new Event('change'))}
-function tpSetup(edit){const tp=ROOT.tp||{},sel=new Set(tp.subj&&tp.subj.length?tp.subj:TSUBJ().map(x=>x.id));let date=tp.exam||null,mins=tp.mins||90;
-  app.innerHTML=`<button class="muted mb8" id="bk">‹ التحصيلي</button><section class="card"><span class="chip">${edit?'تعديل خطتك':'خطتك في التحصيلي'}</span><h2 class="mt8">أي المواد تذاكرها، ومتى اختبارك؟</h2>
+const tpPast=d=>!!d&&parseD(d)<parseD(today());
+function tpSetup(edit){const tp=ROOT.tp||{},sel=new Set(tp.subj&&tp.subj.length?tp.subj:TSUBJ().map(x=>x.id)),late=tpPast(tp.exam);let date=late?null:tp.exam||null,mins=tp.mins||90;
+  app.innerHTML=`<button class="muted mb8" id="bk">‹ التحصيلي</button><section class="card"><span class="chip">${edit?'تعديل خطتك':'خطتك في التحصيلي'}</span><h2 class="mt8">أي المواد تذاكرها، ومتى اختبارك؟</h2>${late?'<div class="note mt8">مضى موعد اختبارك المسجَّل. اختر موعدًا جديدًا لنبني خطتك عليه.</div>':''}
   <p class="muted mb8">نبني الخطة على وقتك أنت: إن اتسع الوقت ذاكرت كل وحدة كاملة، وإن ضاق أخذت من بعض الوحدات أساسها أو مراجعة سريعة، حتى تمرّ على المواد كلها قبل اختبارك.</p>
   <label class="lbl">المواد <span class="muted" style="font-weight:400">· اضغط المادة لتضيفها أو تزيلها</span></label><div class="tpsub">${TSUBJ().map(x=>`<button class="chip ${sel.has(x.id)?'on':''}" data-sj="${x.id}" aria-pressed="${sel.has(x.id)}">${sel.has(x.id)?'✓ ':''}${x.t}</button>`).join('')}</div>
   <label class="lbl mt16">موعد اختبارك</label><div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
@@ -5051,17 +5080,17 @@ function tpSetup(edit){const tp=ROOT.tp||{},sel=new Set(tp.subj&&tp.subj.length?
   app.querySelectorAll('[data-sj]').forEach(b=>b.onclick=()=>{const k=b.dataset.sj;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on',sel.has(k));b.setAttribute('aria-pressed',sel.has(k));b.textContent=(sel.has(k)?'✓ ':'')+TSUBJ().find(x=>x.id===k).t;okB()});
   app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);date=dkey(d);edClr();okB()});
   $('#ed').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);date=y+'-'+m+'-'+d;app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor='transparent');okB()}};
-  $('#ok').onclick=()=>{const keep=ROOT.tp&&ROOT.tp.start;ROOT.tp={start:keep||today(),exam:date,mins,lv:(ROOT.tp&&ROOT.tp.lv)||{},subj:TSUBJ().map(x=>x.id).filter(k=>sel.has(k))};
+  $('#ok').onclick=()=>{const keep=ROOT.tp&&ROOT.tp.start;ROOT.tp={start:keep||today(),exam:date,mins,lv:(ROOT.tp&&ROOT.tp.lv)||{},la:(ROOT.tp&&ROOT.tp.la)||{},subj:TSUBJ().map(x=>x.id).filter(k=>sel.has(k))};
     ROOT.tp.subj.forEach(k=>enroll('tahsili.'+k));save();go('tplan')}}
 function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){loginMode='up';return go('login')}
-  if(!ROOT.tp||a.edit)return tpSetup(a.edit);visit();
+  if(!ROOT.tp||a.edit||tpPast(ROOT.tp.exam))return tpSetup(a.edit||!!ROOT.tp);visit();
   app.innerHTML='<section class="card center"><p class="muted">جارٍ بناء خطتك...</p></section>';
   const T=TSUBJ().filter(x=>ROOT.tp.subj.includes(x.id));
   Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{if(route!=='tplan')return;
     const D=T.map((x,i)=>({x,d:Ds[i]})).filter(o=>o.d);
     if(!D.length){app.innerHTML=`<section class="card center"><h2>تعذّر تحميل المواد</h2><p class="muted mt8">تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.</p><button class="btn mt12" id="tr">حاول مرة أخرى</button></section>`;$('#tr').onclick=()=>tplan(a);return}
     const P=tpBuild(D),total=P.items.length,dn=P.items.filter(tpDone).length;
-    const left=P.items.filter(x=>!tpDone(x)),next=[];let w=0;for(const x of left){if(next.length&&w+x.w>P.perDay*1.15)break;next.push(x);w+=x.w}
+    const left=P.items.filter(x=>!tpDone(x)),next=[];let w=0;for(const x of left){if(next.length&&w+x.w>Math.min(P.perDay,P.mins)*1.15)break;next.push(x);w+=x.w}
     const el=Math.floor((new Date()-P.start)/864e5),expected=P.items.filter(x=>x.day<el-Math.floor(el/7)).length;
     const cw=Math.max(0,Math.min(P.weeks.length-1,Math.floor((el-Math.floor(el/7))/6)));
     const exDays=ROOT.tp.exam?Math.ceil((parseD(ROOT.tp.exam)-new Date())/864e5):null;
@@ -5070,7 +5099,7 @@ function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){log
       return(!st?'ابدأ بالخريطة ثم الشرح':p.L&&p.ld<p.L?`أكمل الشرح: ${AD(p.ld)} من ${AD(p.L)} دروس`:'أكمل التدريب والمراجعة')+(x.dp==='c'?'، ثم أسئلة الأساس':'')};
     const tag=x=>`<i class="tg">${tpAbbr(x.x)}${AD(x.ui+1)}</i>`,dpc=x=>(x.sg<0?'<i class="tg dpw">ركّز هنا</i>':'')+(x.dp==='f'?'':`<i class="tg dp${x.dp}">${TP_DP[x.dp]}</i>`);
     const lvl=P.n.s+P.n.w?` ${P.n.s?'اختصرنا '+nn(P.n.s,'وحدة')+' تتقنها':''}${P.n.s&&P.n.w?'، و':''}${P.n.w?'أبقينا الوقت الأوفر لـ'+nn(P.n.w,'وحدة')+' تحتاجها':''}.`:'';
-    const PL=D.filter(o=>tpSrv(o.x.id)||tpPlU(o.d).length>=3),plDone=o=>(tpSrv(o.x.id)?o.d.units:tpPlU(o.d)).every(u=>ROOT.tp.lv&&ROOT.tp.lv[u.id]);
+    const PL=D.filter(o=>tpSrv(o.x.id)||tpPlU(o.d).length>=3),plU=o=>tpSrv(o.x.id)?o.d.units:tpPlU(o.d),plHas=u=>!!(ROOT.tp.lv&&ROOT.tp.lv[u.id]),plDone=o=>plU(o).every(plHas),plPart=o=>!plDone(o)&&(plU(o).some(plHas)||!!(ROOT.tp.la&&ROOT.tp.la[o.x.id]&&Object.keys(ROOT.tp.la[o.x.id]).length));
     const shape=P.n.c+P.n.q?`خطتك على ${AD(P.mins)} دقيقة في اليوم: ${[P.n.f&&nn(P.n.f,'وحدة')+' كاملة',P.n.c&&nn(P.n.c,'وحدة')+' بأساسها',P.n.q&&nn(P.n.q,'وحدة')+' مراجعة سريعة'].filter(Boolean).join('، و')}.`:`وقتك يتسع لكل الوحدات كاملة، على ${AD(P.mins)} دقيقة في اليوم.`;
     const mock=n=>(n%2===1||n===P.weeks.length-1)?D.filter(o=>tAllN(o.d)>0&&tuCan(o.x.tah.id,99)).map(o=>`<button class="it" data-mk="${o.x.tah.id}:${Math.floor(n/2)%tAllN(o.d)}"><span class="ck"></span><i class="tg dpm">اختبار</i><span>ورقة شاملة بظروف الاختبار: ${o.x.t}</span></button>`).join(''):'';
     const wrong=D.flatMap(o=>o.d.units.map((u,ui)=>({x:o.x,ui,u,n:tpWrong(u)}))).filter(o=>o.n).sort((p,q)=>q.n-p.n),wn=wrong.reduce((s,o)=>s+o.n,0);
@@ -5081,7 +5110,7 @@ function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){log
     <section class="card"><span class="lbl">مهمة اليوم</span>
      ${next.length?`<div class="task">${next.map((x,n)=>`<button class="l" data-it="${n}"><b>${tpAbbr(x.x)}${AD(x.ui+1)}</b><div>${tx(x.u.t)}<small>${x.x.t} · الوحدة ${AD(x.ui+1)}، ${stage(x)}</small></div></button>`).join('')}</div><p class="muted mt8">نحو ${AD(Math.round(w/5)*5)} دقيقة${w>P.mins*1.25?'، تقسمها على أكثر من يوم':''}.</p>`:'<p class="mt8">أنهيت الخطة كلها. راجع بطاقات المراجعة، وأعد أخطاءك.</p>'}
      <details class="idea"><summary>لماذا هذه المهمة اليوم؟</summary><div class="ideabox"><p>نتنقّل بين المواد حتى تبقى كلها حاضرة في ذهنك، ونسير في كل مادة بترتيب وحداتها. الوحدة الكاملة: الخريطة، ثم الشرح، ثم الملخص والأنماط، ثم التدريب، ثم بطاقات المراجعة. وإن ضاق وقتك أخذت من الوحدة أساسها: الشرح وأسئلة مختارة تغطي مهاراتها، أو مراجعة سريعة لملخصها وأخطائها الشائعة.</p></div></details></section>
-    ${PL.length?`<section class="card"><h3>حدّد مستواك</h3><p class="muted mt8">ثلاثة أسئلة من كل وحدة، نحو ثلث ساعة للمادة. ما تتقنه نختصره في خطتك، وما تحتاجه نبقي له وقته.</p><div class="tpsub mt8">${PL.map(o=>`<button class="chip ${plDone(o)?'on':''}" data-pl="${o.x.id}">${plDone(o)?'✓ ':''}${o.x.t}</button>`).join('')}</div></section>`:''}
+    ${PL.length?`<section class="card"><h3>حدّد مستواك</h3><p class="muted mt8">ثلاثة أسئلة من كل وحدة، نحو نصف ساعة للمادة، وتستطيع أن تتوقف وتكمل لاحقًا. ما تتقنه نختصره في خطتك، وما تحتاجه نبقي له وقته.</p><div class="tpsub mt8">${PL.map(o=>`<button class="chip ${plDone(o)?'on':''}" data-pl="${o.x.id}">${plDone(o)?'✓ ':plPart(o)?'أكمل: ':''}${o.x.t}</button>`).join('')}</div></section>`:''}
     <section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>خطتك حتى الاختبار</h3><span class="muted">${AD(dn)} من ${nn(total,'وحدة')}</span></div>
      <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}</p><p class="muted mt8">${shape}${lvl}</p>${P.tight?`<p class="note mt8">الوقت الباقي أضيق من المواد التي اخترتها حتى بالمراجعة السريعة. تحتاج نحو ${AD(P.need)} دقيقة في اليوم، أو قلّل المواد. <button class="muted" id="ce2" style="text-decoration:underline">عدّل خطتك</button></p>`:''}</section>
     ${P.weeks.map((wk,n)=>{const d=wk.filter(tpDone).length,ss=[...new Set(wk.map(x=>x.x.t))];return`<details class="week ${n===cw?'cur':''}" ${n===cw?'open':''}><summary><b>الأسبوع ${AD(n+1)}</b>${n===cw?'<span class="chip o">هذا الأسبوع</span>':''}<span class="wp">${AD(d)} من ${AD(wk.length)}</span></summary>
@@ -5849,22 +5878,22 @@ function result(){const D=S.diag;
     if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'بصمتي في القدرات '+SN()});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='muin-fingerprint.png';a.click();toast('حُفظت البطاقة صورةً')}}catch(e){toast('تعذّرت المشاركة من هذا المتصفح')}}}
 function setup(){
-  app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(2)} من ${AD(2)}: موعد اختبارك</span><h2 class="mt8">متى اختبارك؟</h2>
+  app.innerHTML=`<section class="card"><span class="chip">الخطوة ${AD(2)} من ${AD(2)}: موعد اختبارك</span><h2 class="mt8">متى اختبارك؟</h2>${tpPast(S.exam)?'<div class="note mt8">مضى موعد اختبارك المسجَّل. اختر موعدًا جديدًا لنبني خطتك عليه.</div>':''}
   <p class="muted mb8">نوزّع الدروس وأساليب الحل والاختبارات الشاملة على الأيام الباقية، مع يوم مراجعة كل أسبوع.</p>
   <div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
-  <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div>${S.exam?'<p class="muted mt8">موعدك الحالي باقٍ إن لم تغيّره.</p>':''}
+  <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div>${S.exam&&!tpPast(S.exam)?'<p class="muted mt8">موعدك الحالي باقٍ إن لم تغيّره.</p>':''}
   <label class="lbl mt16">كم تذاكر ${SEC==='v'?'اللفظي':'الكمي'} في اليوم؟</label><div class="tpsub">${[[45,'٤٥ دقيقة'],[90,'ساعة ونصف'],[180,'٣ ساعات']].map(([m,t])=>`<button class="chip ${(S.mins||90)===m?'on':''}" data-mn="${m}" aria-pressed="${(S.mins||90)===m}">${t}</button>`).join('')}</div>
 </section>
   <button class="btn" id="ok" disabled>اعرض خطتي</button>`;
-  edPick();let date=null,mins=S.mins||90;const set=d=>{date=d;$('#ok').disabled=false};if(S.exam)set(S.exam);
+  edPick();let date=null,mins=S.mins||90;const set=d=>{date=d;$('#ok').disabled=false};if(S.exam&&!tpPast(S.exam))set(S.exam);
   app.querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>{mins=+b.dataset.mn;app.querySelectorAll('[data-mn]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
   app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);set(dkey(d));edClr()});
   $('#ed').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);set(y+'-'+m+'-'+d)}};
-  $('#ok').onclick=()=>{S.exam=date;S.mins=mins;S.planStart=today();save();go(UI_BOOK?'today':'dash')}}
+  $('#ok').onclick=()=>{S.exam=date;S.mins=mins;S.planStart=S.planStart||today();save();go(UI_BOOK?'today':'dash')}}
 
 /* ---------- خطتي ---------- */
 function plan(){
-  if(!S.user)return go('home');if(!ready())return go('diagIntro');if(!S.planStart){return go('setup')}
+  if(!S.user)return go('home');if(!ready())return go('diagIntro');if(!S.planStart||tpPast(S.exam)){return go('setup')}
   visit();const P=buildPlan();const T=todayTask(P);const cw=curWeek(P);
   const total=P.items.length,dn=P.items.filter(itemDone).length;
   const exDays=Math.ceil((parseD(S.exam||dkey(new Date(P.start.getTime()+P.days*864e5)))-new Date())/864e5);
@@ -5877,7 +5906,7 @@ function plan(){
     <details class="idea"><summary>لماذا هذه المهمة اليوم؟</summary><div class="ideabox">${T.next[0]&&T.next[0].k==='l'?`<p>${whyU(T.next[0].u)}</p><p>مسارك في هذه الوحدة: <b>${PATHN[planPath(T.next[0].u)]}</b>. ${PATHD[planPath(T.next[0].u)]}</p>`:T.next[0]&&T.next[0].k==='s'?'<p>أساليب الحل تختصر الوقت في كل الوحدات، فوزّعناها على أسابيع الخطة لتطبّقها في الدروس التالية مباشرة.</p>':'<p>الاختبارات الشاملة تدرّبك على ظروف الاختبار الحقيقي: أسئلة متنوعة، ووقت محدد، وتحليل للأخطاء بعدها.</p>'}</div></details>
   </section>
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>خطتك حتى الاختبار</h3><span class="muted">${AD(dn)} من ${AD(total)} مهمة</span></div>
-    <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}${P.cut?` اختصرنا ${nn(P.cut,'وحدة')} ليكفي وقتك، بدءًا بما تتقنه، وأبقينا لما تحتاجه وقته.`:''}</p>${P.tight?`<div class="note mt8">وقتك الحالي لا يكفي لإتمام الخطة حتى بعد الاختصار. تحتاج نحو ${AD(P.need)} دقيقة في اليوم. <button class="linkb" id="cem">غيّر وقت المذاكرة</button></div>`:''}</section>
+    <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}${P.cut?` اختصرنا ${nn(P.cut,'وحدة')} ليكفي وقتك، بدءًا بما تتقنه.`:''}${P.tk<P.nt?` وأبقينا من الاختبارات الشاملة ${AD(P.tk)} من ${AD(P.nt)}.`:''}</p>${P.tight?`<div class="note mt8">وقتك الحالي لا يكفي لإتمام الخطة حتى بعد الاختصار. تحتاج نحو ${AD(P.need)} دقيقة في اليوم. <button class="linkb" id="cem">غيّر وقت المذاكرة</button></div>`:''}</section>
   ${P.weeks.map((w,n)=>{const d=w.filter(itemDone).length;return`<details class="week ${n===cw?'cur':''}" ${n===cw?'open':''}><summary><b>الأسبوع ${AD(n+1)}</b>${n===cw?'<span class="chip o">هذا الأسبوع</span>':''}<span class="wp">${AD(d)} من ${AD(w.length)}</span></summary>
     <div class="why">${weekWhy(w)}</div>${w.map(x=>`<button class="it ${itemDone(x)?'ok':''}" data-k="${keyOf(x)}"><span class="ck">${itemDone(x)?'✓':''}</span>${itemTag(x)}<span>${itemTitle(x)}</span></button>`).join('')}
     <div class="it" style="color:var(--soft)"><span class="ck"></span><span>يوم المراجعة: أعد حل «أخطائي» دون النظر في الحلول.</span></div></details>`}).join('')}
@@ -5898,7 +5927,7 @@ function learn(){
   ${ST.length?`<section class="card" style="background:var(--navy);color:#fff"><div class="lk" style="color:var(--acc)">قبل الوحدات</div><h2 style="color:#fff">أساليب الحل</h2>
     <p style="color:#D3DDD6;font-size:15px;margin:6px 0 12px">${AD(ST.length)} أسلوبًا تتكرر في مئات الأسئلة: متى تستخدم كل أسلوب، وكيف تفكر فيه، ولماذا يصح، ومثال محلول بطريقتين لترى الوقت الذي يوفّره.</p>
     <button class="btn" data-go="strats">افتح أساليب الحل</button></section>`:''}
-  <h3 class="mt16 mb8">الوحدات</h3><div class="grid3">${U.map((un,u)=>`<button class="tile" data-u="${u}"><div class="n">الوحدة ${AD(u+1)}، ${PATHN[pathOf(u)]}</div><h3>${un.n}</h3><p>${AD(un.ls.length)} دروس${un.ls.some((_,i)=>hasVid(vidKey('lesson',u,i)))||hasVid(vidKey('unit',u))?' · <span class="vb">فيها فيديو</span>':''}</p><div class="pg"><i style="width:${unitProg(u)*100}%"></i></div></button>`).join('')}</div>`;
+  <h3 class="mt16 mb8">الوحدات</h3><div class="grid3">${U.map((un,u)=>`<button class="tile" data-u="${u}"><div class="n">الوحدة ${AD(u+1)}، ${PATHN[planPath(u)]}</div><h3>${un.n}</h3><p>${AD(un.ls.length)} دروس${un.ls.some((_,i)=>hasVid(vidKey('lesson',u,i)))||hasVid(vidKey('unit',u))?' · <span class="vb">فيها فيديو</span>':''}</p><div class="pg"><i style="width:${unitProg(u)*100}%"></i></div></button>`).join('')}</div>`;
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('unit',{u:+b.dataset.u}))}
 function unit(a){const u=a.u,un=U[u];
   app.innerHTML=`<button class="muted mb8" data-go="learn">‹ كل الوحدات</button>
@@ -5908,7 +5937,7 @@ function unit(a){const u=a.u,un=U[u];
   <div class="mis mt12"><b>لماذا في هذا الموضع من الخطة؟</b>${whyU(u)}</div></section></div>
   <aside><section class="card"><h3 class="mb8">الدروس</h3>${un.ls.map((L,i)=>{const id=u+'.'+i;const m=L.soon?'<em class="lk2">قريبًا</em>':S.done[id]?'<em class="m">أتقنته</em>':S.studied[id]?'<em class="s">درسته</em>':isLocked(u,i)&&!TRIAL_LEFT?`<em class="lk2" title="للمشتركين">${IC.lock}</em>`:'';
     return`<button class="ll" style="padding:10px 0" data-l="${i}"><b>${AD((u+1)+'.'+(i+1))}</b><span>${L.w||L.t}${hasVid(vidKey('lesson',u,i))?' <span class="vb">▶</span>':''}</span>${m}</button>`}).join('')}</section>
-  <section class="card"><span class="pth p${pathOf(u)}">${PATHN[pathOf(u)]}</span><p class="muted mt8">${PATHD[pathOf(u)]}</p></section></aside></div>`;
+  <section class="card"><span class="pth p${planPath(u)}">${PATHN[planPath(u)]}</span><p class="muted mt8">${PATHD[planPath(u)]}</p></section></aside></div>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>go('lesson',{u,i:+b.dataset.l,from:'unit'}))}
 function strats(){if(!ST.length){app.innerHTML=`<button class="muted mb8" data-go="learn">‹ تعلّم</button><section class="card center"><h2>الاستراتيجيات</h2><p class="muted mt8">تُضاف استراتيجيات ${SN()} قريبًا.</p></section>`;return}
   app.innerHTML=`<button class="muted mb8" data-go="learn">‹ تعلّم</button><h2 class="mb8">أساليب الحل</h2><p class="mb8">${BANK.intro0}</p>
@@ -5963,7 +5992,7 @@ function lesson(a){const {u,i}=a;const L=U[u].ls[i];let k=a.k||0;
   const start=()=>{S.studied[u+'.'+i]=true;save();go('practice',{kind:'lesson',u,i,refs:pickQs(u,i)})};
   $('#nx').onclick=()=>{if(last)return start();a.k=k+1;window.scrollTo(0,0);lesson(a)};
   if($('#sk'))$('#sk').onclick=start}
-function pickQs(u,i){const L=U[u].ls[i];const p=pathOf(u);const want=p===2?[3,2,1]:p===1?[2,3,1]:[1,2,3];
+function pickQs(u,i){const L=U[u].ls[i];const p=planPath(u);const want=p===2?[3,2,1]:p===1?[2,3,1]:[1,2,3];
   let refs=[];for(const lv of want)L.q.forEach((q,j)=>{if(q.l===lv&&refs.length<SESSION_N-1)refs.push(u+'.'+i+'.'+j)});
   const old=S.mist.find(m=>!m.fixed&&m.last!==today()&&!m.ref.startsWith(u+'.'+i+'.')&&/^\d/.test(m.ref)&&getQ(m.ref));
   if(old)refs.push(old.ref+'|r');else if(u>0){const uu=(u*7+S.sessions)%u,ii=S.sessions%U[uu].ls.length,Q=U[uu].ls[ii].q;if(Q.length)refs.push(uu+'.'+ii+'.'+((S.sessions*3)%Q.length)+'|r')}
