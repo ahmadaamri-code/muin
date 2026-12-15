@@ -1529,6 +1529,7 @@ svg.fbs{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;u
 .jrcard{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--ok) 35%,var(--line))}
 .jrcard .jrk{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft)}.jrcard .jrk b{color:var(--ok);font-size:17px}
 .jrart{position:absolute;inset-inline-end:-6px;bottom:-8px;display:flex;gap:4px;opacity:.16;pointer-events:none}.jrart i{display:block;width:26px;height:44px;background:var(--ok);border-radius:50% 50% 6px 6px}.jrart i:nth-child(2){height:60px}
+.qtm{font-weight:700;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:999px;background:var(--bg);font-size:14px;margin-inline-start:8px;direction:ltr}.qtm.low{background:#fde8e6;color:var(--bad)}.tmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.tmg>div{background:var(--bg);border-radius:12px;padding:10px 4px}.tmg b{display:block;font-size:20px;direction:ltr}.tmg span{font-size:12.5px;color:var(--soft)}
 ul.trm{margin:8px 0 0;padding-inline-start:20px;line-height:1.9}ul.trm li{margin-bottom:4px}
 </style>
 </head>
@@ -1824,7 +1825,8 @@ function record(ref,ok,pick,it,kind){const u=unitOf(ref);if(u!=null){const s=sta
 const ready=()=>!!(S.diag&&S.diag.done||S.noDiag); // دخل المنصة: أنهى التشخيص أو اختار أن يؤجّله
 function diagScore(u){if(!S.diag||!S.diag.done)return null;return S.diag.ans.filter((a,k)=>DIAG[k].u===u&&a===1).length}
 function mastery(u){const d=diagScore(u);const s=S.stats[u]||{n:0,c:0};const prior=d==null?.5:d/3;return(prior*3+s.c)/(3+s.n)}
-function pathOf(u){const d=diagScore(u);return d==null?1:d>=3?2:d===2?1:0}
+/* النتيجة الحدّية (٢ من ٣) تُحسم بسؤالَي تأكيد من الوحدة نفسها: ٢ من ٢ مراجعة سريعة، ١ الأساس، ٠ الكامل */
+function pathOf(u){const d=diagScore(u);if(d===2&&S.diag.x&&S.diag.x[u]){const c=S.diag.x[u].ans.filter(a=>a===1).length;return c===2?2:c===1?1:0}return d==null?1:d>=3?2:d===2?1:0}
 const PATHN=['المسار الكامل','مسار الأساس','المراجعة السريعة'];
 const PATHD=['تدرس كل درس كاملًا: الأمثلة الثلاثة و«أكمل أنت» و«اكتشف الخطأ»، ثم التدريب.','تقرأ الفكرة والأمثلة بمستوى الاختبار و«اكتشف الخطأ»، ثم التدريب.','تراجع الخلاصة والطريق المختصر، وتنتقل إلى أسئلة «متقدم».'];
 function overall(){let t=0;for(let u=0;u<NU;u++)t+=mastery(u);return t/NU}
@@ -1894,7 +1896,7 @@ function markDone(x){S.when=S.when||{};S.when[keyOf(x)]=today();save()}
 async function bookFirst(bid,pt,code,fallback,page){try{const own=ownsBook(bid);let B=BOOKS.find(x=>x.id===bid);
   if(!B||!(B.parts||[]).some(q=>(q.ls||[]).length)){await loadBooks();B=BOOKS.find(x=>x.id===bid)}
   const P=B&&(B.parts||[]).find(x=>x.id===pt),l=P&&(P.ls||[]).find(x=>String(x[1])===String(code));if(!l)return fallback();if(!own){if(!P.sample)return fallback();if(l[0]>P.sample)return go('pricing',{why:'trial'})}let pg=page>l[0]?page:l[0];if(!own&&pg>P.sample)pg=l[0];openBook(bid,pt,pg)}catch(e){ERR('bookFirst',e);fallback()}}
-function openItem(x){if(x.k==='u'){const r=utRefs(x.u);return r.length<5?go('pricing',{why:'trial'}):go('practice',{kind:'utest',u:x.u,refs:r})}if(x.k==='l')return bookFirst('qudurat',SEC==='v'?'verbal':'quant',(x.u+1)+'.'+(x.i+1),()=>go('lesson',{u:x.u,i:x.i}));else if(x.k==='s')go('strat',{n:x.n});else go('practice',{kind:'test',tk:x.n,refs:testRefs(x.n)})}
+function openItem(x){if(x.k==='u'){const r=utRefs(x.u);return r.length<5?go('pricing',{why:'trial'}):go('practice',{kind:'utest',u:x.u,refs:r})}if(x.k==='l')return bookFirst('qudurat',SEC==='v'?'verbal':'quant',(x.u+1)+'.'+(x.i+1),()=>go('lesson',{u:x.u,i:x.i}));else if(x.k==='s')go('strat',{n:x.n});else go('practice',{kind:'test',tk:x.n,tm:TEST_TM,refs:testRefs(x.n)})}
 
 /* ---------- router ---------- */
 let route='home';
@@ -2157,8 +2159,15 @@ function liveUnits(){const o=[];for(let u=0;u<NU;u++)if(unitLessons(u).length)o.
 function unitW(){const w=Array(NU).fill(0);TESTS.forEach((t,k)=>t.forEach((q,j)=>{if(!q)return;try{const u=unitOf('t.'+k+'.'+j);if(u!=null&&u>=0&&u<NU)w[u]++}catch(e){}}));
   if(!w.some(x=>x))for(let u=0;u<NU;u++)w[u]=unitLessons(u).length;const s=w.reduce((a,x)=>a+x,0)||1;return w.map(x=>x/s)}
 function shuf(a){for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a}
-function utRefs(u){const by=unitLessons(u).map(i=>shuf(U[u].ls[i].q.map((q,j)=>({r:u+'.'+i+'.'+j,l:q.l||1}))).filter(x=>gq(x.r)).sort((a,b)=>b.l-a.l)).filter(a=>a.length);
+function utHard(u){const by=unitLessons(u).map(i=>shuf(U[u].ls[i].q.map((q,j)=>({r:u+'.'+i+'.'+j,l:q.l||1}))).filter(x=>gq(x.r)).sort((a,b)=>b.l-a.l)).filter(a=>a.length);
   const out=[];let k=0;while(out.length<UT_N&&by.some(a=>a.length)){const a=by[k%by.length];if(a.length)out.push(a.shift().r);k++}return out}
+/* اختبار الوحدة متدرّج: ٣ أساسية ثم ٤ متوسطة ثم ٣ متقدمة، موزعة على دروس الوحدة (كان يأخذ الأصعب أولًا) */
+function utRefs(u){const pool={1:[],2:[],3:[]},Ls=shuf(unitLessons(u).slice());
+  const byL=Ls.map(i=>shuf(U[u].ls[i].q.map((q,j)=>({r:u+'.'+i+'.'+j,l:Math.min(3,+q.l||1)})).filter(x=>gq(x.r))));
+  for(let k=0;byL.some(a=>a.length);k++){const a=byL[k%byL.length];if(a.length){const x=a.shift();pool[x.l].push(x.r)}}
+  const need={1:3,2:4,3:3},out={1:[],2:[],3:[]};[1,2,3].forEach(l=>{out[l]=pool[l].splice(0,need[l])});
+  let miss=UT_N-out[1].length-out[2].length-out[3].length;for(const l of [2,1,3]){while(miss>0&&pool[l].length){out[l].push(pool[l].shift());miss--}}
+  return [...out[1],...out[2],...out[3]]}
 function fixRefs(u){const out=[...new Set(S.mist.filter(m=>!m.fixed&&/^\d/.test(m.ref)&&unitOf(m.ref)===u&&gq(m.ref)).map(m=>m.ref))].slice(0,UT_N);
   for(const r of utRefs(u)){if(out.length>=UT_N)break;if(!out.includes(r))out.push(r)}return out}
 function revRefs(u){const all=[];unitLessons(u).forEach(i=>U[u].ls[i].q.forEach((q,j)=>{const r=u+'.'+i+'.'+j;if(gq(r))all.push(r)}));return shuf(all).slice(0,3)}
@@ -2175,7 +2184,7 @@ function unitM(u){const t=(S.ut||{})[u],L=unitLessons(u).map(i=>lsM(u,i)).filter
 function weakLs(u){let w=null;unitLessons(u).forEach(i=>{const m=lsM(u,i);if(m!=null&&(!w||m<w.m))w={u,i,m}});return w}
 function unitAct(u){const m=unitM(u);if(m==null)return null;const p=r2(m),t=(S.ut||{})[u];if(p>=.8)return['أتقنتها',null];
   if(p<.6){const w=weakLs(u);return w&&r2(w.m)<.8?['عالج الدرس '+AD((u+1)+'.'+(w.i+1))+' ('+pc(w.m)+')',()=>go('lesson',{u,i:w.i})]:['عالج الوحدة',()=>go('practice',{kind:'fix',u,refs:fixRefs(u)})]}
-  return t?['أعد اختبار الوحدة',()=>go('practice',{kind:'utest',u,refs:utRefs(u)})]:['حل ٥ أسئلة متقدمة',()=>go('practice',{kind:'fix',u,refs:utRefs(u).slice(0,5)})]}
+  return t?['أعد اختبار الوحدة',()=>go('practice',{kind:'utest',u,refs:utRefs(u)})]:['حل ٥ أسئلة متقدمة',()=>go('practice',{kind:'fix',u,refs:utHard(u).slice(0,5)})]}
 const mCls=m=>m==null?'':r2(m)>=.8?'ok':r2(m)>=.6?'mid':'low';
 const actB=a=>a?(a[1]?`<button class="hq-act" data-hq="${hk(a[1])}">${a[0]}</button>`:`<span class="hq-act done">${a[0]}</span>`):'';
 function unitScore(u){const t=(S.ut||{})[u],m=mastery(u);return t?.6*t.b+.4*m:m}
@@ -5127,7 +5136,7 @@ function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){log
      <details class="idea"><summary>لماذا هذه المهمة اليوم؟</summary><div class="ideabox"><p>نتنقّل بين المواد حتى تبقى كلها حاضرة في ذهنك، ونسير في كل مادة بترتيب وحداتها. الوحدة الكاملة: الخريطة، ثم الشرح، ثم الملخص والأنماط، ثم التدريب، ثم بطاقات المراجعة. وإن ضاق وقتك أخذت من الوحدة أساسها: الشرح وأسئلة مختارة تغطي مهاراتها، أو مراجعة سريعة لملخصها وأخطائها الشائعة.</p></div></details></section>
     ${PL.length?`<section class="card"><h3>حدّد مستواك</h3><p class="muted mt8">ثلاثة أسئلة من كل وحدة، نحو نصف ساعة للمادة، وتستطيع أن تتوقف وتكمل لاحقًا. ما تتقنه نختصره في خطتك، وما تحتاجه نبقي له وقته.</p><div class="tpsub mt8">${PL.map(o=>`<button class="chip ${plDone(o)?'on':''}" data-pl="${o.x.id}">${plDone(o)?'✓ ':plPart(o)?'أكمل: ':''}${o.x.t}</button>`).join('')}</div></section>`:''}
     <section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>خطتك حتى الاختبار</h3><span class="muted">${AD(dn)} من ${nn(total,'وحدة')}</span></div>
-     <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}</p><p class="muted mt8">${shape}${lvl}${mkS}</p>${spS}${P.tight?`<p class="note mt8">الوقت الباقي أضيق من المواد التي اخترتها حتى بالمراجعة السريعة. تحتاج نحو ${AD(P.need)} دقيقة في اليوم، أو قلّل المواد. <button class="muted" id="ce2" style="text-decoration:underline">عدّل خطتك</button></p>`:''}</section>
+     <div class="bar mt8"><i style="width:${dn/total*100}%"></i></div><p class="muted mt8">${status}</p><p class="muted mt8">${shape}${lvl}${mkS}</p>${spS}<div class="note mt8"><b>الاختبار المحاكي للمواد الأربع:</b> ورقة واحدة تمزج المواد بزمن محسوب، كما في يوم الاختبار. <button class="btn sec mt8" id="tmx">ابدأ الاختبار المحاكي</button></div>${P.tight?`<p class="note mt8">الوقت الباقي أضيق من المواد التي اخترتها حتى بالمراجعة السريعة. تحتاج نحو ${AD(P.need)} دقيقة في اليوم، أو قلّل المواد. <button class="muted" id="ce2" style="text-decoration:underline">عدّل خطتك</button></p>`:''}</section>
     ${P.weeks.map((wk,n)=>{const d=wk.filter(tpDone).length,ss=[...new Set(wk.map(x=>x.x.t))];return`<details class="week ${n===cw?'cur':''}" ${n===cw?'open':''}><summary><b>الأسبوع ${AD(n+1)}</b>${n===cw?'<span class="chip o">هذا الأسبوع</span>':''}<span class="wp">${AD(d)} من ${AD(wk.length)}</span></summary>
      <div class="why">${ss.join(' · ')}</div>${wk.map(x=>`<button class="it ${tpDone(x)?'ok':''}" data-k="${P.items.indexOf(x)}"><span class="ck">${tpDone(x)?'✓':''}</span>${tag(x)}<span>${tx(x.u.t)}</span>${dpc(x)}</button>`).join('')}${mock(n)}
      <button class="it" data-rv style="color:var(--soft)"><span class="ck"></span><i class="tg dpm">مراجعة</i><span>يوم المراجعة: بطاقات المراجعة، وأعد الأسئلة التي أخطأت فيها.</span></button></details>`}).join('')}
@@ -5140,7 +5149,7 @@ function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){log
     <p class="center"><button class="muted" id="ce" style="text-decoration:underline">تغيير المواد أو موعد الاختبار</button></p></aside></div>`;
     app.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>tpOpen(next[+b.dataset.it]));tfBind(app,c=>go('tdrill',{c}));
     app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>tpOpen(P.items[+b.dataset.k]));
-    if($('#wr'))$('#wr').onclick=()=>tpOpen(wrong[0],3);app.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>wn?tpOpen(wrong[0],3):toast('لا أخطاء عندك الآن. راجع بطاقات المراجعة في آخر وحدة أنهيتها.'));if($('#ce2'))$('#ce2').onclick=()=>go('tplan',{edit:true});
+    if($('#wr'))$('#wr').onclick=()=>tpOpen(wrong[0],3);app.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>wn?tpOpen(wrong[0],3):toast('لا أخطاء عندك الآن. راجع بطاقات المراجعة في آخر وحدة أنهيتها.'));if($('#ce2'))$('#ce2').onclick=()=>go('tplan',{edit:true});if($('#tmx'))$('#tmx').onclick=()=>go('texam',{c:'tahsili',mix:1});
     app.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>tpPlace(D.find(o=>o.x.id===b.dataset.pl)));
     app.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.mk.split(':');go('texam',{c:'tahsili',id,all:+k})});
     $('#ce').onclick=()=>go('tplan',{edit:true})})}
@@ -5396,26 +5405,37 @@ const TALL_N=42;
 function tAllQs(S){const out=[];S.units.forEach(u=>[...(u.ex||[]),...(u.pr||[])].forEach(q=>{if(/^m26e?_\d/.test(q.id||''))out.push(q)}));return out.sort((x,y)=>x.src_n-y.src_n)}
 function tAllN(S){const n=tAllQs(S).length;return n?Math.round(n/TALL_N)||1:0}
 function tAll(S,k){const Q=tAllQs(S),m=tAllN(S),per=Math.ceil(Q.length/m);return{id:S.units[0].id.split('-')[0]+'-all-'+k,t:'الاختبار الشامل '+AD(k+1),all:1,pr:Q.slice(k*per,(k+1)*per)}}
+/* الاختبار المحاكي للمواد الأربع (١٥ ديسمبر ٢٠٢٦): ١٠ أسئلة من كل مادة من تدريب الوحدات المفتوحة للطالب،
+   بأوزان الصفوف ٢ أول و٣ ثاني و٥ ثالث، مخلوطة، وبزمن دقيقة لكل سؤال. الأسئلة محفوظة في X.refs = [مادة، وحدة، سؤال]. */
+const TMIX_N=10;
+function tmixLoad(){const T=TSUBJ();return Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{const all={};T.forEach((x,i)=>{if(Ds[i])all[x.tah.id]=Ds[i]});
+  return Object.keys(all).length?{subj:'المواد الأربع',mixAll:all,units:[{id:'mix'}]}:null})}
+function tmixPick(all){const refs=[];Object.keys(all).forEach(sid=>{const G={1:[],2:[],3:[]};
+  all[sid].units.forEach((u,ui)=>{if(!tuCan(sid,ui))return;const g=/أول/.test(u.grade||'')?1:/ثاني/.test(u.grade||'')?2:3;(u.pr||[]).forEach((q,qi)=>{if(Array.isArray(q.o)&&q.o.length===4&&q.a!=null)G[g].push([sid,ui,qi])})});
+  [1,2,3].forEach(g=>shuf(G[g]));const need={1:2,2:3,3:5},out=[];[1,2,3].forEach(g=>out.push(...G[g].splice(0,need[g])));
+  for(const g of [3,2,1])while(out.length<TMIX_N&&G[g].length)out.push(G[g].shift());refs.push(...out)});return shuf(refs)}
 function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
   app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الاختبار...</p></section>';
-  tuLoad(a.id).then(S0=>{if(route!=='texam')return;const AL=a.all!=null,d=S0&&(AL?(a.all<tAllN(S0)?tAll(S0,a.all):null):S0.units[a.u|0]);if(d&&!tuCan(a.id,AL?99:a.u|0))return go('pricing');
+  (a.mix?tmixLoad():tuLoad(a.id)).then(S0=>{if(route!=='texam')return;const AL=a.all!=null,d=S0&&S0.mixAll?{id:'mix-all',t:'الاختبار المحاكي للمواد الأربع',all:1,mix:1,pr:[]}:S0&&(AL?(a.all<tAllN(S0)?tAll(S0,a.all):null):S0.units[a.u|0]);if(d&&!d.mix&&!tuCan(a.id,AL?99:a.u|0))return go('pricing');
     if(!d){app.innerHTML='<section class="card center"><h2>تعذّر تحميل الاختبار</h2><p class="muted mt8">تحقق من اتصالك ثم حاول مرة أخرى.</p></section>';return}
     const st=tuSt(d.id),n=(a.u|0)+1;
     /* ترتيب الكتاب: حسب المستوى، وداخل المستوى كما في المصدر، فتطابق الأرقام أرقام الكتاب */
     /* الورقة: تمارين الكتاب، أو أسئلة جديدة من المولّد (seed)، أو ورقة محفوظة في الدفتر (a.paper) */
     const PV=a.paper!=null&&st.xh&&st.xh[a.paper]||null;
     let X=PV||st.xm;if(!PV&&(!X||X.u!==n)){X=st.xm={u:n,p:{},t0:0,fin:0}}
-    const GQ=X.seed?tgPaper(d.id,X.seed):null,canNew=!!TGF[d.id];
+    if(d.mix){if(!X.refs||!X.refs.length){X.refs=tmixPick(S0.mixAll);save()}d.pr=X.refs.map(r=>{const D=S0.mixAll[r[0]],q=D&&D.units[r[1]]&&D.units[r[1]].pr[r[2]];return q?Object.assign({},q,{_s:r[0],_sn:D.subj}):null}).filter(Boolean)}
+    if(d.mix&&!d.pr.length){app.innerHTML='<section class="card center"><h2>لا أسئلة متاحة الآن</h2><p class="muted mt8">افتح وحدات المواد أولًا، ثم عد إلى الاختبار المحاكي.</p><button class="btn mt12" data-go="courses">إلى دوراتي</button></section>';return}
+    const GQ=X.seed?tgPaper(d.id,X.seed):null,canNew=!!TGF[d.id]||!!d.mix;
     const Q=(GQ||d.pr).map((q,i)=>({q,i})).sort((x,y)=>d.all?0:((x.q.lv||0)-(y.q.lv||0))||((x.q.hot?1:0)-(y.q.hot?1:0))||x.i-y.i);
     const dur=Math.max(10,Math.ceil(Q.length/5)*5)*60000;if(!X.dur)X.dur=dur;
     const LVN={1:'أسئلة مباشرة',2:'أسئلة فهم',3:'أسئلة تطبيقية',4:'أسئلة تحتاج إلى تفكير'};
-    const again=seed=>{st.xm={u:n,p:{},t0:0,fin:0,seed:seed||0};save();texam(Object.assign({},a,{paper:null}))};
+    const again=(seed,fresh)=>{st.xm={u:n,p:{},t0:0,fin:0,seed:d.mix?0:seed||0};if(d.mix&&!fresh)st.xm.refs=X.refs;save();texam(Object.assign({},a,{paper:null}))};
     let open=-1;
     const left=()=>X.t0?X.dur-(Date.now()-X.t0):X.dur;
     const finish=(auto)=>{if(X.fin)return;clearInterval(XM_T);X.fin=Date.now();X.used=Math.min(X.dur,X.fin-X.t0);
       if(!X.seed)st.pr=Object.assign({},st.pr,X.p);
       /* تُحفظ الورقة في دفتر الطالب: نتيجتها وإجاباته، والأسئلة الجديدة برقم بذرتها */
-      st.xh=st.xh||[];st.xh.push({part:a.id,ui:a.u|0,u:n,d:today(),at:X.fin,ok:Q.filter(o=>X.p[o.i]===o.q.a).length,n:Q.length,used:X.used,dur:X.dur,t0:X.t0,fin:X.fin,p:Object.assign({},X.p),seed:X.seed||0});
+      st.xh=st.xh||[];if(!d.mix)st.xh.push({part:a.id,ui:a.u|0,u:n,d:today(),at:X.fin,ok:Q.filter(o=>X.p[o.i]===o.q.a).length,n:Q.length,used:X.used,dur:X.dur,t0:X.t0,fin:X.fin,p:Object.assign({},X.p),seed:X.seed||0});
       if(st.xh.length>20)st.xh.splice(0,st.xh.length-20);save();if(auto)xmSay(0);draw();window.scrollTo({top:0,behavior:'smooth'})};
     const tick=()=>{if(route!=='texam'||X.fin){clearInterval(XM_T);return}const l=left(),el=$('#xmclk');
       if(el){el.textContent=xmClock(l);el.parentNode.classList.toggle('low',l<=300000)}
@@ -5429,24 +5449,24 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
         ${mxsBox(q)}${(q.steps||[]).length?`<h5>خطوات الحل</h5><ol>${q.steps.map(x=>`<li>${tx(x)}</li>`).join('')}</ol>`:''}
         ${Array.isArray(why)?`<h5>لماذا هذه الإجابة، ولماذا ليست غيرها</h5><ul class="xwhy">${q.o.map((o,j)=>`<li class="${j===q.a?'ok':j===p?'no':''}"><i>${LET[j]})</i> ${tx(why[j]||'')}${xwBtn(q,j)}</li>`).join('')}</ul>`
           :`<h5>الحل والمبرر</h5><p>${tx(why||'')}</p>`}
-        ${q.vid?`<div class="vid mt8"><video data-lv="${esc(q.vid)}" controls preload="none" playsinline controlslist="nodownload"></video></div>`:''}${repBtn('t-'+a.id,`${d.t||('الوحدة '+n)}، السؤال ${AD(k+1)}: ${repTxt(q.q)}`)}</div>`};
+        ${q.vid?`<div class="vid mt8"><video data-lv="${esc(q.vid)}" controls preload="none" playsinline controlslist="nodownload"></video></div>`:''}${repBtn('t-'+(q._s||a.id),`${d.t||('الوحدة '+n)}، السؤال ${AD(k+1)}: ${repTxt(q.q)}`)}</div>`};
     const draw=()=>{const fin=!!X.fin,ans=Object.keys(X.p).length,ok=Q.filter(o=>X.p[o.i]===o.q.a).length,pc=Math.round(100*ok/Q.length);
       let lv=0,body='';Q.forEach((o,k)=>{if(!d.all&&o.q.lv!==lv){lv=o.q.lv;body+=`<div class="xlv">${LVN[lv]||''}</div>`}
         const p=X.p[o.i],cls=fin?(p===o.q.a?'ok':p==null?'skip':'no'):'';
-        body+=`<div class="xq ${cls} ${open===k?'open':''}" id="xq${k}"><div class="xqt"><b>${AD(k+1)}</b><div>${o.q.fig?tuFig(o.q.fig):''}${tx(o.q.q)}</div></div>
+        body+=`<div class="xq ${cls} ${open===k?'open':''}" id="xq${k}"><div class="xqt"><b>${AD(k+1)}</b><div>${o.q._sn?`<span class="chip" style="margin-inline-end:6px">${esc(o.q._sn)}</span>`:''}${o.q.fig?tuFig(o.q.fig):''}${tx(o.q.q)}</div></div>
           <div class="xos ${o.q.o.every(x=>String(x).length<=16)?'four':o.q.o.some(x=>String(x).length>34)?'one':''}">${o.q.o.map((x,j)=>opt(k,x,j)).join('')}</div>
           ${fin?`<button class="xsb" data-s="${k}" aria-expanded="${open===k}">${open===k?'إخفاء الحل':'الحل الموسّع مع المبرر'}</button>${open===k?sol(k):''}`:''}</div>`});
-      app.innerHTML=`${a.win?wbar(d.all?d.t:'اختبار الوحدة '+AD(n)):''}${a.win?'':crumb(d.all?[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],[d.t]]:[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
-       <div class="xbar ${fin?'fin':''}">${fin?`<div class="xres"><b>${AD(ok)} من ${AD(Q.length)}</b><span>${AD(pc)}٪ · في ${xmClock(X.used||0)} دقيقة</span></div><span class="xmsg">${PV?'ورقة محفوظة من '+fdAr(X.fin)+'. ':''}${pc>=70?'أحسنت. راجع حلول ما أخطأت فيه.':'افتح الحل الموسّع تحت كل سؤال أخطأت فيه، ثم أعد الاختبار.'}</span><div class="xacts"><button class="btn sec" id="xre">أعد بالأسئلة نفسها</button>${canNew?'<button class="btn" id="xnew">اختبار بأسئلة جديدة</button>':''}</div>${PV?'':'<span class="xsaved">حُفظت ورقتك في دفترك: «اختباراتي» في فهرس الكتاب.</span>'}`
+      app.innerHTML=`${a.win?wbar(d.all?d.t:'اختبار الوحدة '+AD(n)):''}${a.win?'':crumb(d.mix?[['دوراتي',()=>go('courses')],[d.t]]:d.all?[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],[d.t]]:[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
+       <div class="xbar ${fin?'fin':''}">${fin?`<div class="xres"><b>${AD(ok)} من ${AD(Q.length)}</b><span>${AD(pc)}٪ · في ${xmClock(X.used||0)} دقيقة</span></div><span class="xmsg">${PV?'ورقة محفوظة من '+fdAr(X.fin)+'. ':''}${pc>=70?'أحسنت. راجع حلول ما أخطأت فيه.':'افتح الحل الموسّع تحت كل سؤال أخطأت فيه، ثم أعد الاختبار.'}</span><div class="xacts"><button class="btn sec" id="xre">أعد بالأسئلة نفسها</button>${canNew?'<button class="btn" id="xnew">اختبار بأسئلة جديدة</button>':''}</div>${PV||d.mix?'':'<span class="xsaved">حُفظت ورقتك في دفترك: «اختباراتي» في فهرس الكتاب.</span>'}${d.mix&&fin?`<div class="tmg mt8" style="grid-template-columns:repeat(${Object.keys(S0.mixAll).length},1fr)">${Object.keys(S0.mixAll).map(sid=>{const L=Q.filter(o=>o.q._s===sid);return`<div><b>${AD(L.filter(o=>X.p[o.i]===o.q.a).length)}/${AD(L.length)}</b><span>${esc(S0.mixAll[sid].subj)}</span></div>`}).join('')}</div>`:''}`
          :X.t0?`<div class="xclk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><b id="xmclk">${xmClock(left())}</b></div><span class="xcnt">أجبت عن ${AD(ans)} من ${AD(Q.length)}</span><button class="btn" id="xend">سلّم الإجابات</button>`
          :`<div class="xclk"><b>${xmClock(X.dur)}</b></div><span class="xcnt">${nn(Q.length,'سؤال')}، تظهر الإجابات والحلول بعد التسليم</span><button class="btn" id="xgo">ابدأ الاختبار</button>`}</div>
        <article class="xpage"><header class="xrh"><span>${d.all?'':`الوحدة ${AD(n)}: `}${tx(d.t)}</span><span>${tx(S0.subj)}</span></header>
-        <h3 class="xst"><span>اختبار</span>${d.all?'أسئلة من كل الوحدات':X.seed?'أسئلة جديدة على الوحدة':'تمارين الوحدة'}<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
-        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>${d.all?'ورقة بمستوى الاختبار، أسئلتها من وحدات المادة كلها، ولا تأتي مرتبة حسب الوحدة، كما في يوم الاختبار.':X.seed?'أسئلة جديدة على موضوعات الوحدة، بأعداد مختلفة عن الكتاب.':'هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.'}</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
+        <h3 class="xst"><span>اختبار</span>${d.mix?'المواد الأربع في ورقة واحدة':d.all?'أسئلة من كل الوحدات':X.seed?'أسئلة جديدة على الوحدة':'تمارين الوحدة'}<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
+        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>${d.mix?'ورقة تمزج الرياضيات والفيزياء والكيمياء والأحياء كما في يوم الاختبار: من كل مادة عشرة أسئلة، خُمسها من الصف الأول وثلاثة أعشارها من الثاني ونصفها من الثالث، من الوحدات المفتوحة لك. وبعد التسليم ترى نتيجتك في كل مادة.':d.all?'ورقة بمستوى الاختبار، أسئلتها من وحدات المادة كلها، ولا تأتي مرتبة حسب الوحدة، كما في يوم الاختبار.':X.seed?'أسئلة جديدة على موضوعات الوحدة، بأعداد مختلفة عن الكتاب.':'هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.'}</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
        </article>`;
       if($('#xgo'))$('#xgo').onclick=()=>{X.t0=Date.now();X.p={};X.said={};save();xmTTS0();draw();clearInterval(XM_T);XM_T=setInterval(tick,1000)};
       if($('#xend'))$('#xend').onclick=()=>{const m=Q.length-Object.keys(X.p).length;if(m&&!confirm(`لم تُجب عن ${AD(m)} ${m===1?'سؤال':'أسئلة'}. هل تسلّم الآن؟`))return;finish(false)};
-      if($('#xre'))$('#xre').onclick=()=>again(X.seed);if($('#xnew'))$('#xnew').onclick=()=>again(1+Math.floor(Math.random()*2e9));
+      if($('#xre'))$('#xre').onclick=()=>again(X.seed);if($('#xnew'))$('#xnew').onclick=()=>again(1+Math.floor(Math.random()*2e9),true);
       app.querySelectorAll('.xo').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=+b.dataset.j;X.p[Q[k].i]=j;save();
         b.parentNode.querySelectorAll('.xo').forEach(x=>x.classList.toggle('pk',x===b));const c=$('.xcnt');if(c)c.textContent=`أجبت عن ${AD(Object.keys(X.p).length)} من ${AD(Q.length)}`});
       app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;open=open===k?-1:k;const y=b.closest('.xq').getBoundingClientRect().top;draw();
@@ -5646,6 +5666,7 @@ function profile(){if(!S.user)return go('home');
   <section class="card"><h3 class="mb8">بياناتي</h3>
     <label class="lbl" for="pn">الاسم</label><div class="field"><input id="pn" maxlength="40" value="${esc(S.user.name)}"></div>${sb&&UID?`<label class="lbl" for="pph">رقم الجوال</label><div class="field"><input id="pph" type="tel" dir="ltr" inputmode="numeric" maxlength="13" placeholder="05XXXXXXXX"></div>`:''}<button class="btn sec" id="psn">احفظ بياناتي</button>
     ${dg!=null?`<p class="muted mt12">نتيجة التشخيص: ${AD(dg)} من ${AD(DIAG_N)}، موعد الاختبار: ${S.exam?AD(S.exam.split('-').reverse().join('/')):'—'} <button class="chip" data-go="setup">تغيير</button></p>`:''}</section>
+  <section class="card"><h3 class="mb8">التذكير والتقرير</h3><p class="muted fbsm mb8">ضع تذكيرًا يوميًّا بمهمتك في تقويم جوالك، وأرسل خلاصة تقدّمك إلى وليّ أمرك.</p><label class="lbl" for="rmt">وقت التذكير اليومي</label><div class="field"><input id="rmt" type="time" value="${esc(ROOT.rmt||'17:00')}"></div><div class="row"><button class="btn sec" id="rmb">أضف التذكير إلى تقويمي</button><button class="btn sec" id="wrp">أرسل تقريري</button></div></section>
   ${sb&&UID&&!TCH.prof?`<section class="card"><h3 class="mb8">انضم إلى فصل معلمك</h3><p class="muted mb8">إذا أعطاك معلمك رمز فصل أو رابطًا، انضم به هنا، فتصلك حلوله وواجباته في دفترك.</p><button class="btn sec" id="pjc">أدخل رمز الفصل</button></section>`:''}
   ${sb&&UID?`<section class="card"><h3 class="mb8">كلمة المرور</h3><label class="lbl" for="pp">كلمة مرور جديدة</label><div class="field"><input id="pp" type="password" dir="ltr" autocomplete="new-password" placeholder="٨ أحرف على الأقل"></div><button class="btn sec" id="psp">غيّر كلمة المرور</button></section>`:''}
   ${sb&&UID?`<section class="card"><h3 class="mb8">تواصل معنا</h3><p class="muted fbsm">مشكلة تقنية، أو في الدفع، أو اقتراح. نرد عليك هنا.</p><button class="btn sec" data-tkn>اكتب رسالة</button><div id="tkmine" class="mt12"></div></section>`:''}
@@ -5656,6 +5677,13 @@ function profile(){if(!S.user)return go('home');
   ${sb&&UID&&(TCH.prof||TCH.sch)?`<section class="card"><h3 class="mb8">${TCH.prof?'فصولي':'هل أنت معلم؟'}</h3><p class="muted mb8">${TCH.prof?'فصولك وطلابك والحلول التي أرسلوها إليك.':'أنشئ فصلًا برمز تعطيه لطلابك، وأرسل إليهم حلولك على السبورة، واستقبل حلولهم.'}</p><button class="btn sec" data-go="teach">${TCH.prof?'افتح فصولي':TCH.sch?'افتح مدرستي':'سجّلني معلمًا أو مدرستي'}</button></section>`:''}
   <section class="card"><h3 class="mb8">حسابي</h3><div class="sc"><button id="pout">${IC.out}تسجيل الخروج</button><button data-go="pricing">${IC.star}${PAID&&FULL?'اشتراكي':'الباقات'}</button><button data-go="privacy">${IC.shield}الخصوصية</button><button id="pdel" class="dang">${IC.trash}احذف حسابي</button></div></section></div>`;
   if(sb&&UID)sb.auth.getUser().then(({data})=>{const e=$('#pem');if(e&&data&&data.user)e.textContent=data.user.email}).catch(()=>{});
+  $('#rmb').onclick=()=>{const t=($('#rmt').value||'17:00').split(':'),d=new Date();d.setHours(+t[0]||17,+t[1]||0,0,0);ROOT.rmt=$('#rmt').value;save();
+    const z=n=>String(n).padStart(2,'0'),ds=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'T'+z(d.getHours())+z(d.getMinutes())+'00',url=location.origin+location.pathname;
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Muin//AR','BEGIN:VEVENT','UID:muin-daily@muin','DTSTART:'+ds,'DURATION:PT30M','RRULE:FREQ=DAILY','SUMMARY:مهمتك اليوم في مُعين','DESCRIPTION:افتح خطتك وأنجز مهمة اليوم: '+url,'URL:'+url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:مهمتك اليوم في مُعين','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='muin-reminder.ics';document.body.appendChild(a);a.click();a.remove();toast('افتح الملف لإضافة التذكير إلى تقويمك')};
+  $('#wrp').onclick=()=>{let L=[];try{const dn=Object.keys(S.done||{}).filter(k=>S.done[k]).length,st=streakNow(),op=(S.mist||[]).filter(m=>!m.fixed).length;
+      L=['تقرير '+S.user.name+' في مُعين ('+SN()+')','الدروس المتقنة: '+AD(dn),'الإتقان العام: '+AD(Math.round(overall()*100))+'٪',st>1?'أيام متتالية: '+AD(st):'',S.exam?'موعد الاختبار: '+AD(S.exam.split('-').reverse().join('/')):'',op?'أسئلة تحتاج مراجعة: '+AD(op):''].filter(Boolean)}catch(e){L=['تقرير '+S.user.name+' في مُعين']}
+    const text=L.join('\n');if(navigator.share)navigator.share({text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
   $('#psn').onclick=async()=>{const n=$('#pn').value.trim();if(n.length<3)return toast('اكتب اسمك');const pv=$('#pph')?$('#pph').value.trim():'',ph=phoneOf(pv);if(pv&&!ph)return toast('اكتب رقم جوال صحيحًا يبدأ بـ 05');S.user.name=n;save();
     if(sb&&UID)await profSave(ph?{id:UID,nickname:n,phone:ph}:{id:UID,nickname:n});toast('حُفظت بياناتك');profile()};
   if(sb&&UID&&$('#pph'))sb.from('profiles').select('phone').eq('id',UID).maybeSingle().then(r=>{const e=$('#pph');if(e&&r.data&&r.data.phone)e.value=r.data.phone}).catch(()=>{});
@@ -5800,7 +5828,22 @@ function diagIntro(){
   ${S.user?`<button class="skip" id="sk">${S.noDiag?'رجوع إلى دروسي':'لاحقًا: ادخل الدروس الآن بخطة عامة'}</button>`:''}`;
   if($('#sk'))$('#sk').onclick=()=>{enroll('qudurat.'+(SEC==='v'?'verbal':'quant'));S.noDiag=true;S.planStart=S.planStart||today();save();go('dash')};
   $('#st').onclick=()=>{if(!S.diag){S.diag={ans:Array(DIAG_N).fill(null),pick:Array(DIAG_N).fill(-1),seed:Date.now()%99991,refs:diagRefs(),done:false};save()}go('diag')}}
-function diag(){const D=S.diag;const k=D.ans.findIndex(a=>a==null);if(k<0){D.done=true;D.date=today();S.dseen=[...new Set([...(S.dseen||[]),...DIAG.map((_,i)=>dref(i))])];save();return go('result')}
+function diagXRefs(D,u){const used=new Set(DIAG.map((_,i)=>dref(i))),seen=new Set(S.dseen||[]),out=[];
+  const slots=shuf(DIAG.map((q,i)=>i).filter(i=>DIAG[i].u===u));
+  for(const pass of [1,0])for(const i of slots){if(out.length>=2)break;if(out.some(r=>r.split('.')[1]==i))continue;
+    const all=['d.'+i,...(DIAG[i].alt||[]).map((_,m)=>'d.'+i+'.'+m)].filter(r=>!used.has(r)&&(!pass||!seen.has(r)));if(all.length)out.push(all[Math.random()*all.length|0])}
+  return out}
+function diagX(D){const L=[];Object.keys(D.x).forEach(u=>D.x[u].refs.forEach((r,j)=>L.push({u:+u,j,r})));const n=L.findIndex(e=>D.x[e.u].ans[e.j]==null);if(n<0)return false;
+  const e=L[n],it=build(e.r,D.seed+100+n);let pick=-1;
+  app.innerHTML=`${qhd(DIAG_N+n,DIAG_N+n+1,DIAG_N+L.length)}
+  <section class="card"><span class="chip">${U[e.u].n}</span> <span class="chip o">سؤال تأكيد</span>${n===0?`<p class="muted mt8">نتيجتك في ${nn(Object.keys(D.x).length,'وحدة')} بين مسارين، فنسألك سؤالين في كل منها لنختار لك المسار الأدق.</p>`:''}<div class="mt12">${qHTML(it)}</div><button class="idk" id="idk">لا أعرف</button></section>
+  <div class="dock"><button class="btn" id="nx" disabled>التالي</button></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('#nx').disabled=false});
+  const next=p=>{D.x[e.u].ans[e.j]=p===it.ans?1:0;logAns(SEC,e.r,'diag',p===it.ans,opick(it,p));save();go('diag')};
+  $('#nx').onclick=()=>next(pick);$('#idk').onclick=()=>next(-1);$('#x').onclick=()=>{toast('حُفظ تقدّمك، تكمل متى شئت');go('home')};bindSeg(()=>go('diag'));return true}
+function diag(){const D=S.diag;const k=D.ans.findIndex(a=>a==null);
+  if(k<0&&!D.done){if(!D.x){D.x={};U.forEach((_,u)=>{if(D.ans.filter((a,i)=>DIAG[i].u===u&&a===1).length===2){const r=diagXRefs(D,u);if(r.length===2)D.x[u]={refs:r,ans:[null,null]}}});save()}if(diagX(D))return}
+  if(k<0){D.done=true;D.date=today();S.dseen=[...new Set([...(S.dseen||[]),...DIAG.map((_,i)=>dref(i)),...Object.values(D.x||{}).flatMap(x=>x.refs)])];save();return go('result')}
   if(qmode()==='page')return diagPage(D,k);
   const it=build(dref(k),D.seed+k);let pick=-1;
   app.innerHTML=`${qhd(k,k+1,DIAG_N)}
@@ -6044,17 +6087,23 @@ function pickQs(u,i){const L=U[u].ls[i];const p=planPath(u);const want=p===2?[3,
   return refs.slice(0,SESSION_N)}
 
 /* ---------- تدرّب ---------- */
+/* جلسة التحدي: أسئلة المستوى ٣ من الدروس المفتوحة، وما لم يُحل صحيحًا أولًا */
+function chalRefs(){const A=[],B=[],M=new Set(S.mist.filter(m=>!m.fixed).map(m=>m.ref));U.forEach((un,u)=>unitLessons(u).forEach(i=>un.ls[i].q.forEach((q,j)=>{if(+q.l!==3)return;const r=u+'.'+i+'.'+j;if(!gq(r))return;(M.has(r)?A:B).push(r)})));return[...shuf(A),...shuf(B)]}
 function train(){const open=S.mist.filter(m=>!m.fixed&&getQ(m.ref));const P=buildPlan();const T=todayTask(P);const nl=T.next.find(x=>x.k==='l');
   app.innerHTML=`<h2 class="mb8">تدرّب</h2><div class="grid2">
   <section class="card"><span class="lbl">تدريب اليوم</span><h3>${nl?(U[nl.u].ls[nl.i].w||U[nl.u].ls[nl.i].t):'درس من اختيارك'}</h3><p class="muted mb8">${AD(SESSION_N)} أسئلة بتلميحات متدرجة، وشرح عند الخطأ.</p><button class="btn" id="td">ابدأ</button></section>
   <section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">أخطائي</span><span class="chip o">${AD(open.length)}</span></div><h3>أعد حل ما أخطأت فيه</h3><p class="muted mb8">السؤال يخرج من القائمة حين تحله صحيحًا.</p><button class="btn dark" id="rm" ${open.length?'':'disabled'}>أعد حل ${AD(Math.min(open.length,SESSION_N))} أسئلة</button></section></div>
   ${open.length?`<section class="card mt12"><h3 class="mb8">قائمة أخطائي</h3><div class="mlist">${open.slice(0,8).map(m=>{const q=getQ(m.ref);const u=unitOf(m.ref);const lo=lessonOf(m.ref);return`<div class="mi"><div class="mt"><span class="chip">${u!=null?U[u].n:m.ref[0]==='s'?'أساليب الحل':'اختبار'}</span><span class="muted">${m.n>1?'تكرر '+AD(m.n)+' مرات':''}</span></div><div class="mq">${qStem(q)}</div>${q.f?`<div class="mf">${q.f}</div>`:''}${lo?`<button class="reveal" data-rl="${lo[0]}.${lo[1]}">راجع شرح الدرس ${AD((lo[0]+1)+'.'+(lo[1]+1))}</button>`:''}</div>`}).join('')}</div></section>`:''}
-  ${TESTS.length?`<section class="card mt12"><h3>الاختبارات الشاملة</h3><p class="muted mb8">${AD(TESTS.length)} اختبارات من ${AD(TESTS[0].length)} سؤالًا، بلا تلميحات، ويظهر التصحيح في النهاية مع رقم الدرس الذي تراجعه.</p>
-    <div class="route">${TESTS.map((t,k)=>`<div><span>الاختبار ${AD(k+1)}</span><button class="chip" data-t="${k}">${S['t'+k]!=null?'نتيجتك '+AD(S['t'+k])+' · أعده':'ابدأ'}</button></div>`).join('')}</div></section>`:''}`;
+  ${TESTS.length?`<section class="card mt12"><h3>الاختبارات الشاملة</h3><p class="muted mb8">${AD(TESTS.length)} اختبارات من ${AD(TESTS[0].length)} سؤالًا، بلا تلميحات، وبزمن القسم الحقيقي: ${AD(TEST_TM/60)} دقيقة. يظهر التصحيح في النهاية مع زمن كل سؤال ورقم الدرس الذي تراجعه.</p>
+    <div class="route">${TESTS.map((t,k)=>`<div><span>الاختبار ${AD(k+1)}</span><button class="chip" data-t="${k}">${S['t'+k]!=null?'نتيجتك '+AD(S['t'+k])+' · أعده':'ابدأ'}</button></div>`).join('')}</div>
+    ${TESTS.length>1?`<div class="note mt12"><b>محاكاة قسمين متتاليين:</b> ${AD(TESTS[0].length*2)} سؤالًا في ${AD(TEST_TM/30)} دقيقة بلا توقف، لتتدرّب على طول الجلسة.${S.sim?` آخر نتيجة: ${AD(S.sim.sc)} من ${AD(S.sim.n)}.`:''}<br><button class="btn sec mt8" id="sim">ابدأ المحاكاة</button></div>`:''}</section>`:''}
+  ${chalRefs().length>=5?`<section class="card mt12"><span class="lbl">للمتقدمين</span><h3>جلسة تحدٍّ</h3><p class="muted mb8">${AD(Math.min(10,chalRefs().length))} أسئلة من المستوى المتقدم فقط، من الدروس التي فتحتها، والأولوية لما لم تحله صحيحًا.</p><button class="btn sec" id="chl">ابدأ التحدي</button></section>`:''}`;
+  if($('#sim'))$('#sim').onclick=()=>{const ks=shuf(TESTS.map((_,k)=>k)).sort((a,b)=>(S['t'+a]!=null)-(S['t'+b]!=null)).slice(0,2);go('practice',{kind:'sim',tm:TEST_TM*2,refs:[...testRefs(ks[0]),...testRefs(ks[1])]})};
+  if($('#chl'))$('#chl').onclick=()=>go('practice',{kind:'chal',refs:chalRefs().slice(0,10)});
   $('#td').onclick=()=>{if(nl)go('practice',{kind:'lesson',u:nl.u,i:nl.i,refs:pickQs(nl.u,nl.i)});else go('learn')};
   $('#rm').onclick=()=>go('practice',{kind:'mist',refs:open.slice(0,SESSION_N).map(m=>m.ref)});
   app.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const [u,i]=b.dataset.rl.split('.').map(Number);go('lesson',{u,i,from:'unit'})});
-  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=+b.dataset.t;go('practice',{kind:'test',tk:k,refs:testRefs(k)})})}
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=+b.dataset.t;go('practice',{kind:'test',tk:k,tm:TEST_TM,refs:testRefs(k)})})}
 /* ---------- طريقة عرض الأسئلة: سؤال بسؤال، أو صفحة كاملة (يختارها الطالب، وتُحفظ له) ---------- */
 const qmode=()=>ROOT.qmode==='page'?'page':'one';
 const qSeg=()=>`<div class="qseg" role="group" aria-label="طريقة عرض الأسئلة"><button data-qm="one" class="${qmode()==='one'?'on':''}">سؤال بسؤال</button><button data-qm="page" class="${qmode()==='page'?'on':''}">صفحة كاملة</button></div>`;
@@ -6062,6 +6111,7 @@ function bindSeg(re){app.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>
 // وزن السؤال في الصفحة: القصير ١، والطويل أو ذو الشكل أكثر؛ الصفحة حتى ٨ وحدات و١٠ أسئلة
 const qW=q=>1+Math.min(4,strip(qStem(q)).length/220)+(q.fig?1.5:0)+(q.c?.5:0);
 function pageFrom(n0,N,w){const P=[];let b=0;for(let n=n0;n<N&&P.length<10;n++){const x=w(n);if(P.length&&b+x>8)break;P.push(n);b+=x}return P}
+const TEST_TM=25*60; // زمن القسم في الاختبار الحقيقي: ٢٥ دقيقة
 const qhd=(a,b,N,x)=>`<div class="qhead"><button class="xbtn" id="x" aria-label="خروج">×</button><div class="bar"><i style="width:${a/N*100}%"></i></div><span class="qcount">${b>a+1?`${AD(a+1)}–${AD(b)}`:AD(a+1)} من ${AD(N)}</span></div>${qSeg()}`;
 /* أسئلة التذكير (١٢ ديسمبر): في تدريب كل درس من وحدة بعد الأولى سؤالان من دروس أنهاها الطالب في وحدات سابقة،
    والأضعف أرجح. تُحسب في إتقان درسها ووحدتها (record)، ولا تُحسب في إتقان الدرس الحالي. */
@@ -6069,7 +6119,14 @@ const LINK_N=2;
 function linkRefs(u,have){const C=[];for(let v=0;v<u;v++)unitLessons(v).forEach(i=>{if(!S.done[v+'.'+i])return;const m=lsM(v,i);C.push({v,i,w:(m==null?.6:1.1-m)*(.5+Math.random())})});
   C.sort((a,b)=>b.w-a.w);const out=[];for(const c of C){if(out.length>=LINK_N)break;const Q=U[c.v].ls[c.i].q.map((q,j)=>c.v+'.'+c.i+'.'+j).filter(r=>gq(r)&&!have.includes(r));if(Q.length)out.push(Q[Math.floor(Math.random()*Q.length)]+'|k')}
   return out}
-function practice(cfg){const test=cfg.kind==='test'||cfg.kind==='utest';let k=0,score=0,curDone=false;const log=[],picks={};AKIND=cfg.kind||'practice';AT0=Date.now();TFD=cfg.tf||0;
+function practice(cfg){const test=cfg.kind==='test'||cfg.kind==='utest'||cfg.kind==='sim';let k=0,score=0,curDone=false;const log=[],picks={};AKIND=cfg.kind||'practice';AT0=Date.now();TFD=cfg.tf||0;
+  /* مؤقت الاختبار الشامل وزمن كل سؤال (١٥ ديسمبر ٢٠٢٦) */
+  const tlim=test&&cfg.tm?cfg.tm*1000:0,tm0=Date.now(),qt={};let qT0=Date.now(),tmI=null,tmOut=false,tmEnd=0;
+  const tmAdd=ns=>{const d=(Date.now()-qT0)/ns.length;ns.forEach(n=>qt[n]=(qt[n]||0)+d);qT0=Date.now()};
+  const tmFmt=ms=>{const t=Math.max(0,Math.round(ms/1000));return AD(Math.floor(t/60))+':'+AD(String(t%60).padStart(2,'0'))};
+  const tmDraw=()=>{qT0=Date.now();if(!tlim)return;const h=app.querySelector('.qhead');if(!h)return;h.insertAdjacentHTML('beforeend','<span class="qtm" id="qtm" aria-label="الوقت الباقي"></span>');
+    const up=()=>{const e=$('#qtm');if(!e){clearInterval(tmI);tmI=null;return}const left=tlim-(Date.now()-tm0);e.textContent=tmFmt(left);e.classList.toggle('low',left<180000);if(left<=0){clearInterval(tmI);tmI=null;timeUp()}};up();if(!tmI)tmI=setInterval(up,1000)};
+  function timeUp(){if(tmOut)return;tmOut=true;for(let n=k;n<items.length;n++){const it=items[n],pk=picks[n]!=null?picks[n]:-1,ok=pk===it.ans;if(ok)score++;log.push({it,pick:pk,ok,skip:pk<0});if(pk>=0)record(it.ref,ok,pk,it)}k=items.length;end()}
   if(cfg.kind==='lesson'&&cfg.u>0&&!cfg.linked){cfg.linked=1;const lk=linkRefs(cfg.u,cfg.refs);if(lk[0])cfg.refs.splice(Math.min(3,cfg.refs.length),0,lk[0]);if(lk[1])cfg.refs.push(lk[1])}
   cfg.refs=cfg.refs.filter(r=>getQ(r.split('|')[0])); // drop questions from lessons this account can't open
   if(!cfg.refs.length)return go('pricing',{why:'trial'});
@@ -6083,13 +6140,13 @@ function practice(cfg){const test=cfg.kind==='test'||cfg.kind==='utest';let k=0,
     app.innerHTML=`${qhd(k,k+1,items.length)}
     <section class="card">${tag}<div class="mt12">${qHTML(it)}</div>${hints.length?`<div class="hints">${hints.map((h,n)=>`<button data-h="${n}" ${n?'disabled':''}>تلميح ${AD(n+1)}</button>`).join('')}</div><div id="hb"></div>`:''}<div id="fb"></div></section>
     <div class="dock"><button class="btn" id="nx" ${pick<0?'disabled':''}>${test?'التالي':'تحقّق'}</button></div>`;
-    const opts=[...app.querySelectorAll('.opt')];bindSeg(swap);if(pick>=0)opts[pick].classList.add('sel');
+    tmDraw();const opts=[...app.querySelectorAll('.opt')];bindSeg(swap);if(pick>=0)opts[pick].classList.add('sel');
     opts.forEach(b=>b.onclick=()=>{if(answered)return;pick=+b.dataset.i;if(test)picks[k]=pick;opts.forEach(x=>x.classList.toggle('sel',x===b));$('#nx').disabled=false});
     app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const n=+b.dataset.h;hintN=Math.max(hintN,n+1);b.disabled=true;const nb=app.querySelector(`[data-h="${n+1}"]`);if(nb)nb.disabled=false;
       $('#hb').insertAdjacentHTML('beforeend',`<div class="hbox"><b>التلميح ${AD(n+1)}</b>${hints[n]}</div>`)});
     $('#x').onclick=()=>['utest','fix','rev'].includes(cfg.kind)?go('today'):go(test||cfg.kind==='mist'?'train':cfg.kind==='strat'?'strat':'plan',cfg.kind==='strat'?{n:cfg.n}:undefined);
     $('#nx').onclick=()=>{
-      if(test){const ok=pick===it.ans;if(ok)score++;log.push({it,pick,ok});record(it.ref,ok,pick,it);k++;return show()}
+      if(test){tmAdd([k]);const ok=pick===it.ans;if(ok)score++;log.push({it,pick,ok});record(it.ref,ok,pick,it);k++;return show()}
       if(!answered){answered=true;curDone=true;const ok=pick===it.ans;if(ok)score++;log.push({it,pick,ok,hintN});record(it.ref,ok,pick,it);
         opts.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(i===it.ans){b.classList.add('ok');if(ok)b.classList.add('pop')}else if(i===pick)b.classList.add('no','shk')});
         app.querySelectorAll('[data-h]').forEach(b=>b.disabled=true);
@@ -6113,7 +6170,7 @@ function practice(cfg){const test=cfg.kind==='test'||cfg.kind==='utest';let k=0,
     app.innerHTML=`${qhd(k,P[P.length-1]+1,items.length)}<div class="qpage">${P.map((n,j)=>{const it=items[n],c=qctx(it);
       return`<section class="card qc" data-j="${j}"><div class="qnum"><b>${AD(n+1)}</b>${c.tag}</div><div class="mt8">${qHTML(it)}</div>${c.hints.length?`<div class="hints">${c.hints.map((h,m)=>`<button data-h="${m}" ${m?'disabled':''}>تلميح ${AD(m+1)}</button>`).join('')}</div><div class="hb"></div>`:''}${test?'':'<button class="btn sec chk mt12" disabled>تحقّق</button>'}<div class="fb1"></div></section>`}).join('')}</div>
     <div class="dock pdock"><span class="pgc" id="pgc"></span><button class="btn" id="nx" disabled>${last?(test?'أنهِ الاختبار':'أنهِ الجلسة'):'الصفحة التالية'}</button></div>`;
-    bindSeg(()=>{if(!test){const D=P.filter((n,j)=>st[j].done),R=P.filter((n,j)=>!st[j].done);const seg=[...D,...R].map(n=>items[n]);items.splice(k,P.length,...seg);k+=D.length}show()});
+    tmDraw();bindSeg(()=>{if(!test){const D=P.filter((n,j)=>st[j].done),R=P.filter((n,j)=>!st[j].done);const seg=[...D,...R].map(n=>items[n]);items.splice(k,P.length,...seg);k+=D.length}show()});
     const upd=()=>{const a=st.filter(x=>test?x.pick>=0:x.done).length;$('#pgc').textContent=`${test?'أجبت':'أنهيت'} ${AD(a)} من ${AD(P.length)}`;$('#nx').disabled=a<P.length};
     app.querySelectorAll('.qc').forEach(card=>{const j=+card.dataset.j,n=P[j],it=items[n],c=qctx(it),S0=st[j],opts=[...card.querySelectorAll('.opt')],chk=card.querySelector('.chk');
       if(S0.pick>=0)opts[S0.pick].classList.add('sel');
@@ -6124,16 +6181,17 @@ function practice(cfg){const test=cfg.kind==='test'||cfg.kind==='utest';let k=0,
         opts.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(i===it.ans)b.classList.add('ok');else if(i===S0.pick)b.classList.add('no')});
         card.querySelectorAll('[data-h]').forEach(b=>b.disabled=true);chk.remove();card.querySelector('.fb1').innerHTML=fbHTML(it,S0.pick,ok,S0.hintN,c.L,c.lo);upd()}});
     $('#x').onclick=()=>['utest','fix','rev'].includes(cfg.kind)?go('today'):go(test||cfg.kind==='mist'?'train':cfg.kind==='strat'?'strat':'plan',cfg.kind==='strat'?{n:cfg.n}:undefined);
-    $('#nx').onclick=()=>{if(test)P.forEach((n,j)=>{const it=items[n],ok=st[j].pick===it.ans;if(ok)score++;log.push({it,pick:st[j].pick,ok});record(it.ref,ok,st[j].pick,it)});
+    $('#nx').onclick=()=>{if(test)tmAdd(P);if(test)P.forEach((n,j)=>{const it=items[n],ok=st[j].pick===it.ans;if(ok)score++;log.push({it,pick:st[j].pick,ok});record(it.ref,ok,st[j].pick,it)});
       k+=P.length;window.scrollTo(0,0);show()};
     upd()}
-  function end(){
+  function end(){if(tmI){clearInterval(tmI);tmI=null}tmEnd=tmEnd||Date.now();
     if(cfg.kind==='lesson'){const id=cfg.u+'.'+cfg.i;const was=S.done[id];const LL=log.filter(x=>!x.it.lk);S.done[id]=was||LL.filter(x=>x.ok).length>=Math.ceil(LL.length*.6);if(S.done[id]&&!was)markDone({k:'l',u:cfg.u,i:cfg.i})}
     if(cfg.kind==='strat'&&score>=Math.ceil(items.length*.6)&&!S.sdone[cfg.n]){S.sdone[cfg.n]=true;markDone({k:'s',n:cfg.n})}
     if(cfg.kind==='test'){if(S['t'+cfg.tk]==null)markDone({k:'t',n:cfg.tk});S['t'+cfg.tk]=score;S.tn=Object.assign({},S.tn,{[cfg.tk]:items.length});S.tlast=cfg.tk}
     let up=null;if(cfg.kind==='utest'){const p=score/items.length,o=(S.ut=S.ut||{})[cfg.u];S.ut[cfg.u]={b:Math.max(p,o?o.b:0),l:p,at:today(),n:(o?o.n:0)+1};if(!o)markDone({k:'u',u:cfg.u});up=p}
     if(cfg.kind==='rev')(S.rv=S.rv||{})[cfg.u]=today();
-    S.sessions++;save();const wrong=log.filter(x=>!x.ok);
+    if(cfg.kind==='sim')S.sim={sc:score,n:items.length,at:today()};
+    S.sessions++;save();const wrong=log.filter(x=>!x.ok&&!x.skip);
     const lkL=log.filter(x=>x.it.lk),lkU=[...new Set(lkL.map(x=>unitOf(x.it.ref)))];const lkMsg=lkU.map(v=>{const a=lkL.filter(x=>unitOf(x.it.ref)===v),c=a.filter(x=>x.ok).length,m=unitM(v);return'<br>تذكير من «'+esc(U[v].n)+'»: أصبت '+AD(c)+' من '+AD(a.length)+(m!=null?'، وإتقانك فيها الآن '+pc(m):'')+'.'}).join('');
     const msg=cfg.kind==='lesson'?(S.done[cfg.u+'.'+cfg.i]?'أتقنت هذا الدرس، وعلّمناه في خطتك.':'تحتاج ٦٠٪ لإتقان الدرس. راجع الشرح ثم أعد التدريب بأسئلة أخرى.'):cfg.kind==='strat'?(S.sdone[cfg.n]?'أتقنت هذا الأسلوب، وعلّمناه في خطتك.':'أعد قراءة الأسلوب ثم جرّب مرة أخرى.'):'';
     const uw=up!=null?utLv(up):null;
@@ -6141,11 +6199,17 @@ function practice(cfg){const test=cfg.kind==='test'||cfg.kind==='utest';let k=0,
     const stkT=stk===2?'يومان متتاليان':stk>2&&stk<11?AD(stk)+' أيام متتالية':stk>10?AD(stk)+' يومًا متتاليًا':'';
     app.innerHTML=`<section class="card center sin"><span class="chip${win?' o':''}">${uw?'نتيجة الوحدة: '+esc(U[cfg.u].n):test?'نتيجة الاختبار':win?'أحسنت!':'انتهت الجلسة'}</span><div class="sres${win?' win':''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="fl" cx="60" cy="60" r="52" pathLength="100" style="--p:${Math.round(pct*100)}"/></svg><div class="sresn"><b id="srn">${AD(score)}</b><span>من ${AD(items.length)}</span></div>${win?[0,60,120,180,240,300].map(a=>`<i class="sp" style="--a:${a}deg"></i>`).join(''):''}</div>${stkT?`<div><span class="sstk"><i></i>${stkT}</span></div>`:''}<p class="muted mt8">${uw?`<b class="ut-${uw[1]}">${uw[0]}</b>. ${up>=.8?'انتقل إلى الوحدة التالية، ونذكّرك بمراجعتها بعد أيام.':'عالج ما أخطأت فيه الآن، ثم أعد اختبار الوحدة متى شئت. تُحفظ لك أفضل نتيجة.'}`:msg+lkMsg}</p>${uw?(up<.8?'<button class="btn mt12" id="fx">عالجها الآن، ١٠ دقائق</button>':'<button class="btn mt12" data-go="today">إلى الوحدة التالية</button>'):''}
       ${wrong.length?`<p class="mt8">أضفنا ${AD(wrong.length)} ${wrong.length>2&&wrong.length<11?'أسئلة':'سؤالًا'} إلى «أخطائي»، وتعود إليك في يوم المراجعة.</p>`:''}</section>
-      ${test?`<section class="card"><h3 class="mb8">مراجعة الإجابات</h3><div class="mlist">${log.map((x,n)=>`<div class="mi"><div class="mt"><b>${AD(n+1)}</b><span class="pth ${x.ok?'p2':'p0'}">${x.ok?'صحيح':'خطأ'}</span></div>${x.ok?'':`<div class="mq">${qStem(x.it.q)}</div><div class="muted mt8">${x.it.q.s}</div>${x.it.q.r?`<div class="mf">راجع الدرس ${x.it.q.r}</div>`:''}`}</div>`).join('')}</div></section>`:''}
+      ${test&&tlim?tmRep():''}${test?`<section class="card"><h3 class="mb8">مراجعة الإجابات</h3><div class="mlist">${log.map((x,n)=>`<div class="mi"><div class="mt"><b>${AD(n+1)}</b><span class="pth ${x.ok?'p2':'p0'}">${x.ok?'صحيح':x.skip?'بلا إجابة':'خطأ'}</span></div>${x.ok?'':`<div class="mq">${qStem(x.it.q)}</div><div class="muted mt8">${x.it.q.s}</div>${x.it.q.r?`<div class="mf">راجع الدرس ${x.it.q.r}</div>`:''}`}</div>`).join('')}</div></section>`:''}
       <div class="row">${cfg.kind==='lesson'&&!S.done[cfg.u+'.'+cfg.i]?`<button class="btn sec" id="rl">راجع الشرح</button>`:'<button class="btn sec" data-go="board">لوحتي</button>'}<button class="btn" data-go="plan">إلى خطتي</button></div>`;
     {const el=$('#srn');if(el&&score&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=AD(0);const t0=performance.now()+200,f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/900));el.textContent=AD(Math.round(score*(1-Math.pow(1-p,3))));if(p<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}}
     if($('#rl'))$('#rl').onclick=()=>go('lesson',{u:cfg.u,i:cfg.i});
     if($('#fx'))$('#fx').onclick=()=>go('practice',{kind:'fix',u:cfg.u,refs:fixRefs(cfg.u)})}
+  function tmRep(){const used=Math.min(tlim,tmEnd-tm0),ans=log.filter(x=>!x.skip),sk=log.length-ans.length,T=log.map((x,n)=>({n,ms:qt[n]||0,x})).filter(a=>!a.x.skip),avg=T.length?T.reduce((a,b)=>a+b.ms,0)/T.length:0,
+      slow=T.slice().sort((a,b)=>b.ms-a.ms).slice(0,3).filter(a=>a.ms>avg*1.3),lost=T.filter(a=>!a.x.ok&&a.ms>avg*1.5).length;
+    return`<section class="card"><h3 class="mb8">زمنك في الاختبار</h3>${tmOut?`<div class="note mb8">انتهى الوقت${sk?` وبقي ${nn(sk,'سؤال')} بلا إجابة`:''}. في الاختبار الحقيقي لا يُمدَّد الوقت، فوزّع زمنك على الأسئلة كلها.</div>`:''}
+      <div class="tmg"><div><b>${tmFmt(used)}</b><span>من ${tmFmt(tlim)}</span></div><div><b>${tmFmt(avg)}</b><span>متوسط السؤال</span></div><div><b>${tmFmt(tlim/items.length)}</b><span>المتاح لكل سؤال</span></div></div>
+      ${slow.length?`<p class="muted mt12">أطول الأسئلة زمنًا:</p><div class="mlist">${slow.map(a=>`<div class="mi"><div class="mt"><b>${AD(a.n+1)}</b><span class="pth ${a.x.ok?'p2':'p0'}">${a.x.ok?'صحيح':'خطأ'}</span><span class="muted">${tmFmt(a.ms)}${a.x.it.q.r?' · الدرس '+a.x.it.q.r:''}</span></div></div>`).join('')}</div>`:''}
+      ${lost?`<p class="mt8">أطلت في ${nn(lost,'سؤال')} ثم أخطأت فيه. إذا تجاوز السؤال ضعف المتاح فخمّن وانتقل، وعد إليه إن بقي وقت.</p>`:''}</section>`}
   show()}
 
 /* ---------- لوحتي: كل الدورات، ثم القسم، ثم الوحدة، ثم الدرس ---------- */
@@ -6175,7 +6239,7 @@ const rdAvg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
 function rdQ(C,P){const tr=[],un=[];C.secs.forEach((x,i)=>{if(!x.live&&!P[i].on)return;const p=P[i],st=p.st||{},k=QSEC[x.id],nT=k==='q'?10:(BANKS.v&&BANKS.v.cur&&BANKS.v.cur.bank&&BANKS.v.cur.bank.tests||[0]).length||1;
     const done=Object.keys(st).filter(z=>/^t\d+$/.test(z)&&st[z]!=null).map(z=>+z.slice(1)),pc=done.map(t=>Math.min(1,st['t'+t]/((st.tn||{})[t]||24)));
     const T=Math.min(6,nT),nx=[...Array(nT).keys()].find(t=>!done.includes(t));
-    tr.push({t:x.t,done:done.length,T,pc,go:nx==null?null:()=>useSec(k).then(()=>go('practice',{kind:'test',tk:nx,refs:testRefs(nx)}))});
+    tr.push({t:x.t,done:done.length,T,pc,go:nx==null?null:()=>useSec(k).then(()=>go('practice',{kind:'test',tk:nx,tm:TEST_TM,refs:testRefs(nx)}))});
     (p.units||[]).forEach((u,ui)=>{const s=(st.stats||{})[ui];if(s&&s.n>=4)un.push({t:u.n,sec:x.t,acc:s.c/s.n,n:s.n,go:()=>go('board',{c:C.id,s:x.id,u:ui})})})});
   return{cid:C.id,name:'القدرات',tr,un,exam:ROOT.exam||null,setExam:d=>{ROOT.exam=d;save()}}}
 function rdT(C,T,Ds){const tp=ROOT.tp,tr=[],un=[];const pick=T.map((x,i)=>({x,d:Ds[i]})).filter(y=>y.d);const any=pick.filter(y=>tuSubjProg(y.d).on||(tp&&tp.subj||[]).includes(y.x.tah.id));
@@ -7115,6 +7179,14 @@ async function admTeachers(){const x=$('#tchx');if(!x)return;const [sc,tc,ac]=aw
     const {error}=await sb.rpc('admin_set_school_books',{p_school:id,p_books:bk,p_shared:sh});if(error){b.disabled=false;return toast(tchErr(error))}toast(bk.length?`طلاب «${r.name}» المقبولون يقرؤون ${bk.length===1?'كتابًا واحدًا':bk.length===2?'كتابين':AD(bk.length)+' كتب'} كاملة`:`أُزيلت كتب «${r.name}»`);admTeachers()});
   x.querySelectorAll('[data-tset]').forEach(b=>b.onclick=async()=>{const id=b.dataset.tset,v=b.dataset.v,t=T.find(z=>z.user_id===id)||{};if(v==='0'&&!confirm(`تُوقف ${t.name||'المعلم'}: لا ينشئ فصلًا، ولا يقبل طلابًا، ولا يرسل حلولًا أو ملفات، حتى تلغي الإيقاف. نتابع؟`))return;b.disabled=true;
     const {error}=await sb.rpc('admin_set_teacher',{p_user:id,p_ok:v===''?null:v==='1'});if(error){b.disabled=false;return toast(tchErr(error))}toast(v==='1'?`وافقت على ${t.name||'المعلم'}`:v==='0'?`أوقفت ${t.name||'المعلم'}`:`ألغيت إيقاف ${t.name||'المعلم'}`);admTeachers()})}
+/* معايرة الصعوبة: admin_item_stats (supabase-item-stats.sql) تعطي نسبة الصواب والمستوى المقترح لكل سؤال */
+async function admCal(){const box=$('#calx');if(!box||!sb)return;box.innerHTML='<p class="muted">جارٍ الحساب...</p>';
+  try{const r=await sb.rpc('admin_item_stats',{p_sec:SEC,p_min:20});if(r.error)throw r.error;
+    const rows=(r.data||[]).map(x=>{let q=null;try{q=/^\d+\.\d+\.\d+$/.test(x.ref)?getQ(x.ref):null}catch(e){}return q?Object.assign({cur:+q.l||1,q},x):null}).filter(Boolean),diff=rows.filter(x=>x.cur!==x.lv);
+    if(!rows.length){box.innerHTML='<p class="muted">لا يوجد بعد سؤال أجاب عنه ٢٠ طالبًا. تظهر المعايرة حين تتجمع الإجابات.</p>';return}
+    box.innerHTML=`<p class="muted mb8">${AD(rows.length)} سؤالًا له إجابات كافية، منها ${AD(diff.length)} يخالف مستواه المكتوب.</p>${diff.length?`<div class="otw"><table class="otb"><thead><tr><th>السؤال</th><th>الطلاب</th><th>الصواب</th><th>الزمن</th><th>المكتوب</th><th>المقترح</th></tr></thead><tbody>${diff.slice(0,150).map(x=>{const p=x.ref.split('.').map(Number);return`<tr><td>${AD((p[0]+1)+'.'+(p[1]+1))} س${AD(p[2]+1)}</td><td>${AD(x.n)}</td><td>${AD(x.pct)}٪</td><td>${x.avg_s==null?'—':AD(x.avg_s)+' ث'}</td><td>${AD(x.cur)}</td><td><b>${AD(x.lv)}</b></td></tr>`}).join('')}</tbody></table></div>`:''}`}
+  catch(e){box.innerHTML='<p class="note">تعذّر الحساب. شغّل الملف supabase-item-stats.sql في Supabase أولًا.</p>'}}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='cal')admCal()});
 function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin');
   if(sb&&!IS_ADMIN){app.innerHTML=`<section class="card"><h2>لوحة المالك</h2><p class="muted mt8">${UID?'هذا الحساب ليس حساب مشرف.':'سجّل الدخول بحساب المشرف أولًا.'}</p>${UID?'<button class="btn mt12" id="rc">تحقق مرة أخرى</button>':'<button class="btn mt12" id="al">تسجيل الدخول</button>'}</section>`;
     if($('#al'))$('#al').onclick=()=>{loginMode='in';go('login')};
@@ -7133,7 +7205,7 @@ function admin(){location.hash!=='#admin'&&history.replaceState(null,'','#admin'
     let inner='';
     if(!sb)inner='<p class="muted">تحتاج الاتصال بالخادم.</p>';
     else if(C.id==='qudurat'){const q=qCount(SEC);
-      if(admSub==='perf')inner='<div id="pgx" class="muted">جارٍ التحميل...</div>';
+      if(admSub==='perf')inner='<div id="pgx" class="muted">جارٍ التحميل...</div><h3 class="mt16">معايرة الصعوبة</h3><p class="muted mb8">نقارن المستوى المكتوب لكل سؤال بنسبة صواب الطلاب في أول إجابة لهم عنه، ونعرض ما يخالف.</p><button class="btn sec" id="cal">احسب من إجابات الطلاب</button><div id="calx" class="mt12"></div>';
       if(admSub==='content')inner=`<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${admKpi('الوحدات',AD(q.u),'')}${admKpi('الدروس',AD(q.l),'')}${admKpi('أسئلة التدريب',q.q==null?'—':AD(q.q),q.q==null?'يظهر بعد تحميل البنك الكامل':'')}${admKpi('التشخيص والاختبارات',AD(q.d)+' · '+AD(q.t),'سؤال تشخيص · اختبار شامل')}${admKpi('الأساليب',AD(ST.length),'')}</div>
         <div class="otw"><table class="otb"><thead><tr><th>الوحدة</th><th>الدروس</th><th>الأسئلة</th><th>فيديو</th><th>ملخص</th></tr></thead><tbody>${U.map((un,u)=>`<tr><td>${AD(u+1)}. ${un.n}</td><td>${AD(un.ls.length)}</td><td>${un.ls.some(l=>l.q)?AD(un.ls.reduce((a,l)=>a+(l.q||[]).length,0)):'—'}</td><td>${AD(un.ls.filter((_,i)=>D.videos[vidKey('lesson',u,i)]&&D.videos[vidKey('lesson',u,i)].url).length)}</td><td>${AD(un.ls.filter((_,i)=>D.pdfs[SECS[SEC].pre+(u+1)+'.'+(i+1)]).length)}</td></tr>`).join('')}</tbody></table></div>
         ${SEC==='q'?`<label class="lbl mt12">ارفع ملف bank.json لتحديث بنك الكمي</label><input type="file" id="bkf" accept="application/json,.json"><div id="bks" class="muted mt8"></div><p class="muted mt8">أو بالأمر: python publish.py bank</p>`:`<p class="muted mt12">بنك اللفظي يُبنى من «مصادر-الدروس» ويُرفع بالأمر: python publish.py bank</p>`}`;
