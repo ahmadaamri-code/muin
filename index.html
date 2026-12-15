@@ -1914,6 +1914,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#admin')go('admin'
 
 /* ---------- icons, header account menu, footer ---------- */
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const FBI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.2em;flex:none"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 12c1.5-3.5 3-3.5 4 0s2.5 1 5-2.5"/><path d="M9 20l3-4 3 4"/></svg>';
 const IC={bag:sv('<path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),eye:sv('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),home:sv('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),plan:sv('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/>'),
  learn:sv('<path d="M2 6l10-4 10 4-10 4z"/><path d="M6 8v6c0 2 3 4 6 4s6-2 6-4V8"/><path d="M22 6v6"/>'),train:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
  board:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),lock:sv('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'),
@@ -3510,7 +3511,7 @@ async function openBook(id,part,page){let b=BOOKS.find(x=>x.id===id);if(b&&!(b.p
     const bar=$('#rdbar');let MORE=false,PG=null;const PGA_NEW=()=>{try{return!localStorage.mu_pga1}catch(e){return false}};
     const THS=[['soft','ناعم'],['warm','دافئ'],['dark','ليلي'],['plain','أبيض']],DKS=[['top','أعلى'],['bottom','أسفل'],['r','يمين'],['l','يسار']];
     const moreClose=()=>{if(!MORE)return;MORE=false;const m=ov.querySelector('.rdm');if(m)m.remove();const x=bar.querySelector('[data-act=more]');if(x){x.classList.remove('on');x.setAttribute('aria-expanded','false')}};
-    const moreHTML=()=>`<div class="rdmr"><button data-tl="note" class="${RD.tool==='note'?'on':''}">${rsv('note')}<span>ورقة ملاحظة</span></button><button data-act="fbx">✂<span>سبورتي</span></button><button data-act="undo"${undo.length?'':' disabled'}>${rsv('undo')}<span>تراجع</span></button><button data-act="fs" aria-pressed="${fsOn()}">${rsv(fsOn()?'fsx':'fs')}<span>${fsOn()?'خروج من ملء الشاشة':'ملء الشاشة'}</span></button></div>
+    const moreHTML=()=>`<div class="rdmr"><button data-tl="note" class="${RD.tool==='note'?'on':''}">${rsv('note')}<span>ورقة ملاحظة</span></button><button data-act="fbx">${FBI}<span>سبورتي</span></button><button data-act="undo"${undo.length?'':' disabled'}>${rsv('undo')}<span>تراجع</span></button><button data-act="fs" aria-pressed="${fsOn()}">${rsv(fsOn()?'fsx':'fs')}<span>${fsOn()?'خروج من ملء الشاشة':'ملء الشاشة'}</span></button></div>
        <div class="rdmg"><b>التكبير</b><div class="rdzc"><button data-act="zout" aria-label="تصغير">${rsv('zout')}</button><button id="rdz" data-act="fit" title="اضغط لتعود إلى ١٠٠٪ (0)" aria-label="نسبة التكبير، اضغط لتعود إلى ١٠٠٪">${AD(Math.round(RD.zoom*100))}٪</button><button data-act="zin" aria-label="تكبير">${rsv('zin')}</button></div></div>
        <div class="rdmg"><b>لون الصفحة</b><div class="rdch">${THS.map(([k,l])=>`<button data-th="${k}" class="${rdTh()===k?'on':''}" aria-pressed="${rdTh()===k}"><i class="sw sw-${k}"></i>${l}</button>`).join('')}</div></div>
        <div class="rdmg"><b>مكان الأدوات</b><div class="rdch">${DKS.map(([k,l])=>`<button data-dk="${k}" class="${(RD.dock||'top')===k?'on':''}" aria-pressed="${(RD.dock||'top')===k}">${l}</button>`).join('')}</div></div>
@@ -4988,14 +4989,21 @@ function tuCore(u){const pr=u.pr||[],seen=new Set(),out=[];pr.forEach((q,i)=>{co
 function tpSg(u){const sc=(u.pr||[]).length?tuScore(u):null;if(sc&&sc.a>=8)return sc.ok/sc.a>=.85?1:sc.ok/sc.a<.5?-1:0;const p=ROOT.tp&&ROOT.tp.lv&&ROOT.tp.lv[u.id];return p&&p.n>=3?(p.ok===p.n?1:p.ok*3<=p.n?-1:0):0}
 function tpPick(u){const pr=u.pr||[],ok=pr.map((q,i)=>i).filter(i=>(pr[i].lv||1)<=2&&!pr[i].fig),a=ok.find(i=>(pr[i].lv||1)===1),b=ok.find(i=>i!==a&&(pr[i].lv||1)===2&&(a==null||pr[i].sk!==pr[a].sk)),sk=i=>i==null?null:pr[i].sk,c=ok.find(i=>i!==a&&i!==b&&pr[i].sk!==sk(a)&&pr[i].sk!==sk(b))??ok.find(i=>i!==a&&i!==b);return[a,b,c].filter(i=>i!=null)}
 const tpPlU=d=>d.units.filter(u=>tpPick(u).length===3);
-function tpPlace(o){const Q=tpPlU(o.d).flatMap(u=>tpPick(u).map(i=>({u,q:u.pr[i]}))),res={};let k=0;
-  const end=()=>{const lv=ROOT.tp.lv=ROOT.tp.lv||{};Object.keys(res).forEach(id=>{if(res[id].n>=3)lv[id]=res[id]});save();go('tplan')};
+/* غير المشترك لا تصله أسئلة الوحدات المقفلة: تأتيه أسئلة «حدّد مستواك» من الخادم بلا إجاباتها، والتصحيح في الخادم (supabase-level-check.sql) */
+const tpSrv=id=>!!(sb&&UID&&TUM[id]!=='full');
+async function tpPlace(o){const srv=tpSrv(o.x.id),res={},ans={};let k=0,Q;
+  if(srv){const r=await sb.rpc('tahsili_level_questions',{p_subj:o.x.id});if(r.error||!Array.isArray(r.data)||!r.data.length){if(r.error)ERR('tpPlace',r.error);toast('تعذّر تحميل الأسئلة. تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.');return}
+    const by=Object.fromEntries(o.d.units.map(u=>[u.id,u]));Q=r.data.filter(x=>by[x.u]&&Array.isArray(x.o)).map(x=>({u:by[x.u],q:{q:x.q,o:x.o}}))}
+  else Q=tpPlU(o.d).flatMap(u=>tpPick(u).map(i=>({u,q:u.pr[i]})));
+  const end=async()=>{if(srv){const full=Object.fromEntries(Object.entries(ans).filter(([,v])=>v.length>=3));
+      if(Object.keys(full).length){const r=await sb.rpc('tahsili_level_grade',{p_subj:o.x.id,p_ans:full});if(r.error){ERR('tpPlace',r.error);toast('تعذّر حفظ نتيجتك. تحقق من اتصالك ثم أعد المحاولة.')}else Object.assign(res,r.data||{})}}
+    const lv=ROOT.tp.lv=ROOT.tp.lv||{};Object.keys(res).forEach(id=>{if(res[id].n>=3)lv[id]=res[id]});save();go('tplan')};
   const draw=()=>{if(k>=Q.length)return end();const {u,q}=Q[k];
     app.innerHTML=`<button class="muted mb8" id="pb">‹ خطتي</button><section class="card"><div class="tmh"><span class="chip">حدّد مستواك · ${o.x.t}</span><span class="muted">${AD(k+1)} من ${AD(Q.length)}</span></div><div class="bar mt8"><i style="width:${k*100/Q.length}%"></i></div>
      <div class="tq mt16"><div class="qtext">${tx(q.q)}</div><div class="opts">${q.o.map((t,n)=>`<button class="opt" data-n="${n}"><i>${LET[n]}</i><span>${tx(t)}</span></button>`).join('')}</div></div>
      <p class="center mt12"><button class="muted" data-n="-1" style="text-decoration:underline">لا أعرف</button></p><p class="muted center mt8">لا يظهر التصحيح هنا. نستعمل إجاباتك لنضبط خطتك فقط.</p></section>`;
     $('#pb').onclick=end;scrollTo(0,0);
-    app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const r=res[u.id]=res[u.id]||{n:0,ok:0};r.n++;if(+b.dataset.n===q.a)r.ok++;k++;draw()})};draw()}
+    app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(srv)(ans[u.id]=ans[u.id]||[]).push(+b.dataset.n);else{const r=res[u.id]=res[u.id]||{n:0,ok:0};r.n++;if(+b.dataset.n===q.a)r.ok++}k++;draw()})};draw()}
 function tpEff(u,dp){const lm=(u.learn||[]).reduce((a,l)=>a+(l.min||8),0)||40,n=(u.pr||[]).length||40;return dp==='q'?25:dp==='c'?lm+25:lm+Math.round(n*.9)+(u.ex||[]).length*2}
 function tpDone(x){const p=tuProg(x.u);if(p.fin||(p.L>0&&p.ld>=p.L))return true;
   if(tpDp(x.u.id)!=='q')return false;const st=ROOT.tunit&&ROOT.tunit[x.u.id],c=tuCore(x.u);return!!(st&&c.length&&c.filter(i=>st.pr[i]!=null).length>=Math.min(10,c.length))}
@@ -5055,7 +5063,7 @@ function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){log
       return(!st?'ابدأ بالخريطة ثم الشرح':p.L&&p.ld<p.L?`أكمل الشرح: ${AD(p.ld)} من ${AD(p.L)} دروس`:'أكمل التدريب والمراجعة')+(x.dp==='c'?'، ثم أسئلة الأساس':'')};
     const tag=x=>`<i class="tg">${tpAbbr(x.x)}${AD(x.ui+1)}</i>`,dpc=x=>(x.sg<0?'<i class="tg dpw">ركّز هنا</i>':'')+(x.dp==='f'?'':`<i class="tg dp${x.dp}">${TP_DP[x.dp]}</i>`);
     const lvl=P.n.s+P.n.w?` ${P.n.s?'اختصرنا '+nn(P.n.s,'وحدة')+' تتقنها':''}${P.n.s&&P.n.w?'، و':''}${P.n.w?'أبقينا الوقت الأوفر لـ'+nn(P.n.w,'وحدة')+' تحتاجها':''}.`:'';
-    const PL=D.filter(o=>tpPlU(o.d).length>=3),plDone=o=>tpPlU(o.d).every(u=>ROOT.tp.lv&&ROOT.tp.lv[u.id]);
+    const PL=D.filter(o=>tpSrv(o.x.id)||tpPlU(o.d).length>=3),plDone=o=>(tpSrv(o.x.id)?o.d.units:tpPlU(o.d)).every(u=>ROOT.tp.lv&&ROOT.tp.lv[u.id]);
     const shape=P.n.c+P.n.q?`خطتك على ${AD(P.mins)} دقيقة في اليوم: ${[P.n.f&&nn(P.n.f,'وحدة')+' كاملة',P.n.c&&nn(P.n.c,'وحدة')+' بأساسها',P.n.q&&nn(P.n.q,'وحدة')+' مراجعة سريعة'].filter(Boolean).join('، و')}.`:`وقتك يتسع لكل الوحدات كاملة، على ${AD(P.mins)} دقيقة في اليوم.`;
     const mock=n=>(n%2===1||n===P.weeks.length-1)?D.filter(o=>tAllN(o.d)>0&&tuCan(o.x.tah.id,99)).map(o=>`<button class="it" data-mk="${o.x.tah.id}:${Math.floor(n/2)%tAllN(o.d)}"><span class="ck"></span><i class="tg dpm">اختبار</i><span>ورقة شاملة بظروف الاختبار: ${o.x.t}</span></button>`).join(''):'';
     const wrong=D.flatMap(o=>o.d.units.map((u,ui)=>({x:o.x,ui,u,n:tpWrong(u)}))).filter(o=>o.n).sort((p,q)=>q.n-p.n),wn=wrong.reduce((s,o)=>s+o.n,0);
@@ -7433,7 +7441,7 @@ async function fbSave(){if(!FBX.items.length)return toast('السبورة فار
 /* زر «سبورتي» في صفحات الدراسة */
 const FB_ROUTES=['lesson','practice','learn','unit','tunit','texam','tdrill','strat','tsubj'];
 function fbFab(r){let b=$('#fbfab');const on=!!S.user&&FB_ROUTES.includes(r);if(!on){if(b)b.remove();return}
-  if(!b){b=document.createElement('button');b.id='fbfab';b.className='fbfab';b.innerHTML='✂ <span>سبورتي</span>';b.title='افتح سبورتك العائمة: قص سؤالًا وحلّه واحفظه في دفترك';b.onclick=fbOpen;document.body.appendChild(b)}}
+  if(!b){b=document.createElement('button');b.id='fbfab';b.className='fbfab';b.innerHTML=FBI+' <span>سبورتي</span>';b.title='افتح سبورتك العائمة: قص سؤالًا وحلّه واحفظه في دفترك';b.onclick=fbOpen;document.body.appendChild(b)}}
 
 /* صفحة «دفاتري» */
 let NBV={nb:'t-math',f:'all'};
@@ -7450,7 +7458,7 @@ function nbRender(){const L=nbList(),C=L.find(x=>x.id===NBV.nb)||L[0];NBV.nb=C.i
     return `<article class="nbk-pg${e.ro?' tsol':''}" id="nbp-${e.id}">${h}${e.kind==='memo'?`<textarea class="nbk-memo" data-note="${e.id}" placeholder="اكتب هنا ما تريد أن تتذكره…">${esc(e.note||'')}</textarea>`:`<h4 class="nbk-t">${esc(e.title)}</h4><div class="nbk-row"><div class="nbk-sheet"><div data-pl="${e.id}"></div></div>${e.ro?'':sticky}</div>${e.ro?`<p class="nbk-from">أرسله ${esc(e.by)} إلى فصل «${esc(e.cls)}»</p>`:''}`}<div class="nbk-n">— ${AD(i+1)} —</div></article>`};
   app.innerHTML=`<div class="nbk" style="--cc:${C.col}"><div class="nbk-paper">
    <div class="nbk-head"><div><h1 class="nbk-name">${C.own?esc(C.name):'دفتر '+esc(S.user.name||'')}</h1><div class="nbk-sub" style="color:${C.col}">${C.own?'دفتر أنشأته · <button class="nbk-lnk" data-nbren>أعد التسمية</button>':esc(C.g+' · '+C.name)}</div></div>
-    <div class="nbk-act"><button class="btn sec" data-nbadd>+ صفحة ملاحظات</button><button class="btn" data-fbo>✂ افتح السبورة</button></div></div>
+    <div class="nbk-act"><button class="btn sec" data-nbadd>+ صفحة ملاحظات</button><button class="btn" data-fbo>${FBI} افتح السبورة</button></div></div>
    ${tchStrip()}
    ${NBD.remote?'':'<p class="nbk-local">دفاترك محفوظة الآن على هذا الجهاز فقط، وتنتقل إلى حسابك قريبًا.</p>'}
    <div class="nbk-f" role="group" aria-label="تصفية الدفتر">${[['all','الكل',all.length]].concat(all.some(e=>e.kind==='tsol')?[['tsol','حلول المعلم',all.filter(e=>e.kind==='tsol').length]]:[],all.some(e=>e.kind==='tfile')?[['tfile','ملفات المعلم',all.filter(e=>e.kind==='tfile').length]]:[],[['sol','حلولي',all.filter(e=>e.kind==='sol').length],['memo','ملاحظاتي',all.filter(e=>e.kind==='memo').length]]).map(([k,t,c])=>`<button data-nbf="${k}" class="${NBV.f===k?'on':''}">${t} <small>${AD(c)}</small></button>`).join('')}</div>
@@ -8488,7 +8496,7 @@ function tchRender(){const C=TCH.classes,unseen=TCH.inbox.filter(s=>!s.seen_at).
   if(TV.tab==='sols')body=TCH.sols.length?TCH.sols.map(s=>`<section class="card tch-sub"><div class="tch-subh"><b>${esc(s.title)}</b><span class="muted">${esc(nbCourse(s.course))} · ${dt(s.created_at)}</span></div>
       <p class="muted fbsm">${s.to.length?'أُرسل إلى: '+s.to.map(id=>{const c=C.find(x=>x.id===id);return c?esc(c.name):'فصل مغلق'}).join('، '):'لم يُرسل إلى أي فصل بعد'}</p>
       <div class="tch-act"><button class="btn sec" data-sp="${s.id}">اعرض الحل</button><button class="btn" data-ss="${s.id}">أرسله إلى فصل</button><button class="btn sec" data-se="${s.id}">أكمله على السبورة</button><button class="btn sec nbk-red" data-sx="${s.id}">احذف</button></div><div data-spp="${s.id}"></div></section>`).join(''):'<p class="muted center card">حلولك المحفوظة تظهر هنا. افتح سبورتك من أي درس أو من الكتاب، وحلّ سؤالًا، ثم احفظه.</p>';
-  app.innerHTML=`<div class="tch"><div class="tch-top"><div><h1>فصولي</h1><p class="muted">${esc(TCH.prof.name)}${TCH.prof.subject?' · '+esc(TCH.prof.subject):''}${TCH.sname?' · '+esc(TCH.sname):''}</p></div><button class="btn" id="tfb">✂ افتح السبورة</button></div>
+  app.innerHTML=`<div class="tch"><div class="tch-top"><div><h1>فصولي</h1><p class="muted">${esc(TCH.prof.name)}${TCH.prof.subject?' · '+esc(TCH.prof.subject):''}${TCH.sname?' · '+esc(TCH.sname):''}</p></div><button class="btn" id="tfb">${FBI} افتح السبورة</button></div>
    ${TCH.appr?'':`<section class="card tch-wait"><b>${TCH.blk?'حسابك كمعلم موقوف الآن':'حسابك كمعلم ينتظر الموافقة'}</b><p class="muted fbsm">${TCH.blk?TCH_BLK:TCH_WAIT}</p>${TCH.blk?'':'<button class="btn sec" id="tjs">انضم إلى مدرستك برمزها</button>'}</section>`}<div class="tch-tabs" role="tablist">${tabs.map(([k,t,n])=>`<button role="tab" data-tt="${k}" aria-selected="${TV.tab===k}" class="${TV.tab===k?'on':''}">${t} <small>${n}</small></button>`).join('')}</div>${body}</div>`;
   $('#tfb').onclick=fbOpen;if(TV.tab==='files')cfWireTab(C);if(TV.tab==='school')schLoad();const tj=$('#tjs');if(tj)tj.onclick=tchJoinSchool;app.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.tt;tchRender()});
   const mk=$('#cmk');if(mk)mk.onclick=async()=>{const n=$('#cn').value.trim();if(!n)return toast('اكتب اسم الفصل');mk.disabled=true;
