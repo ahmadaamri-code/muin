@@ -4194,12 +4194,16 @@ function mOpR(s,j){while(s[j]===' ')j++;const st=j;if(s[j]==='−'||s[j]==='-')j
   while(j<s.length&&MSUP.test(s[j]))j++;
   return j>st?[st,j]:null}
 const mStrip=t=>(t[0]==='('||t[0]==='[')&&mGrp(t,0)===t.length-1?t.slice(1,-1):t;
+const MQL=/(?:^|[\s(=×+−-])(\d[\d.,]*(?:\s?×\s?10[⁰-⁹¹²³⁻]+)?\s[A-Za-zΑ-ωμΩ°][A-Za-zΑ-ωμΩ°·\/⁰-⁹¹²³⁻]*)$/,MQR=/^(?:\s?×\s?10[⁰-⁹¹²³⁻]+)?\s[A-Za-zΑ-ωμΩ°][A-Za-zΑ-ωμΩ°·\/⁰-⁹¹²³⁻]*(?![A-Za-z(])/;
 const mUnit=t=>/^[A-Za-zΑ-ωΔμΩ]+[⁰-⁹¹²³⁻]*$/.test(t);
 function mMat(b,br){const R=b.split(';').filter(r=>r.trim()).map(r=>r.trim().split(/\s+/)),n=Math.max(...R.map(r=>r.length));return`<span class="mmat ${br?'mb':'md'}" style="grid-template-columns:repeat(${n},auto)">`+R.map(r=>r.map(x=>`<span>${mx(x)}</span>`).join('')+'<span></span>'.repeat(n-r.length)).join('')+'</span>'}
 function mx(s){s=mPre(s);const W=/\{([^{}]*;[^{}]*)\}/.exec(s);if(W)return mx(s.slice(0,W.index))+mPw(W[1])+mx(s.slice(W.index+W[0].length));const M=/\[([^\[\]|]*;[^\[\]|]*)\]|\|([^\[\]|]*;[^\[\]|]*)\|/.exec(s);if(M)return mx(s.slice(0,M.index))+mMat(M[1]!=null?M[1]:M[2],M[1]!=null)+mx(s.slice(M.index+M[0].length));
   const dp=[];for(let p=0,d=0;p<s.length;p++){const c=s[p];if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;else if((c==='÷'||c==='/'))dp.push([d,p])}
   for(const p of [...dp.filter(x=>!x[0]),...dp.filter(x=>x[0])].map(x=>x[1])){const c=s[p];
-    const L=mOpL(s,p),R=L&&mOpR(s,p+1);if(!R)continue;const a=s.slice(L[0],L[1]),b=s.slice(R[0],R[1]);
+    const L=mOpL(s,p),R=L&&mOpR(s,p+1);if(!R)continue;
+    /* قسمة كميتين بوحدتيهما: 20 m ÷ 4 s. البسط «العدد ووحدته» كله، والمقام كذلك، لا الوحدة وحدها */
+    if(c==='÷'){const ml=s.slice(0,L[1]).match(MQL);if(ml)L[0]=L[1]-ml[1].length;if(ml||/\d\s[A-Za-zμΩ°]/.test(s.slice(L[0],L[1]))){const mr=/^[−-]?\d[\d.,]*$/.test(s.slice(R[0],R[1]))&&s.slice(R[1]).match(MQR);if(mr)R[1]+=mr[0].length}}
+    const a=s.slice(L[0],L[1]),b=s.slice(R[0],R[1]);
     if(c==='/'&&(mUnit(a)&&mUnit(b)||mUnit(a)&&a.length>1||mUnit(b)&&b.replace(/[⁰-⁹¹²³⁻]/g,'').length>1||/[·°]/.test(a+b)))continue;
     return mx(s.slice(0,L[0]))+`<span class="mfr"><span>${mx(mStrip(a))}</span><span>${mx(mStrip(b))}</span></span>`+mx(s.slice(R[1]))}
   return mPost(mLeaf(s))}
