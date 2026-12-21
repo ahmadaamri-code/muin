@@ -5408,10 +5408,17 @@ function tAll(S,k){const Q=tAllQs(S),m=tAllN(S),per=Math.ceil(Q.length/m);return
 /* الاختبار المحاكي للمواد الأربع (١٥ ديسمبر ٢٠٢٦): ١٠ أسئلة من كل مادة من تدريب الوحدات المفتوحة للطالب،
    بأوزان الصفوف ٢ أول و٣ ثاني و٥ ثالث، مخلوطة، وبزمن دقيقة لكل سؤال. الأسئلة محفوظة في X.refs = [مادة، وحدة، سؤال]. */
 const TMIX_N=10;
-function tmixLoad(){const T=TSUBJ();return Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{const all={};T.forEach((x,i)=>{if(Ds[i])all[x.tah.id]=Ds[i]});
+/* أسئلة الاختبار المحاكي لكل مادة (الصف t_<المادة>_b99، للمشترك وحده): إن وُجدت سُحب منها بدل تمارين الوحدات */
+const TMK={};
+async function tmkLoad(id){if(TMK[id])return TMK[id];let b=null;
+  if(sb){try{const r=await sb.rpc('get_tahsili_bank',{p_subj:id,p_unit:99});if(!r.error&&Array.isArray(r.data))b=r.data}catch(e){ERR('tmkLoad',e)}}
+  if(!b&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){try{const r=await fetch('tahsili-'+id+'-b99.json');if(r.ok)b=(await r.json()).bank}catch(e){}}
+  return TMK[id]=(b||[]).filter(q=>Array.isArray(q.o)&&q.o.length===4&&q.a!=null)}
+function tmixLoad(){const T=TSUBJ();return Promise.all(T.map(x=>Promise.all([tuLoad(x.tah.id).catch(()=>null),tmkLoad(x.tah.id).catch(()=>[])]))).then(Ds=>{const all={};T.forEach((x,i)=>{const D=Ds[i][0];if(D){all[x.tah.id]=D;D.mk=Ds[i][1]}});
   return Object.keys(all).length?{subj:'المواد الأربع',mixAll:all,units:[{id:'mix'}]}:null})}
-function tmixPick(all){const refs=[];Object.keys(all).forEach(sid=>{const G={1:[],2:[],3:[]};
-  all[sid].units.forEach((u,ui)=>{if(!tuCan(sid,ui))return;const g=/أول/.test(u.grade||'')?1:/ثاني/.test(u.grade||'')?2:3;(u.pr||[]).forEach((q,qi)=>{if(Array.isArray(q.o)&&q.o.length===4&&q.a!=null)G[g].push([sid,ui,qi])})});
+function tmixPick(all){const refs=[];Object.keys(all).forEach(sid=>{const G={1:[],2:[],3:[]},MK=all[sid].mk||[];
+  if(MK.length>=TMIX_N)MK.forEach((q,qi)=>G[Math.min(3,Math.max(1,q.lv|0||2))].push([sid,'mk',qi]));
+  else all[sid].units.forEach((u,ui)=>{if(!tuCan(sid,ui))return;const g=/أول/.test(u.grade||'')?1:/ثاني/.test(u.grade||'')?2:3;(u.pr||[]).forEach((q,qi)=>{if(Array.isArray(q.o)&&q.o.length===4&&q.a!=null)G[g].push([sid,ui,qi])})});
   [1,2,3].forEach(g=>shuf(G[g]));const need={1:2,2:3,3:5},out=[];[1,2,3].forEach(g=>out.push(...G[g].splice(0,need[g])));
   for(const g of [3,2,1])while(out.length<TMIX_N&&G[g].length)out.push(G[g].shift());refs.push(...out)});return shuf(refs)}
 function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
@@ -5423,7 +5430,7 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
     /* الورقة: تمارين الكتاب، أو أسئلة جديدة من المولّد (seed)، أو ورقة محفوظة في الدفتر (a.paper) */
     const PV=a.paper!=null&&st.xh&&st.xh[a.paper]||null;
     let X=PV||st.xm;if(!PV&&(!X||X.u!==n)){X=st.xm={u:n,p:{},t0:0,fin:0}}
-    if(d.mix){if(!X.refs||!X.refs.length){X.refs=tmixPick(S0.mixAll);save()}d.pr=X.refs.map(r=>{const D=S0.mixAll[r[0]],q=D&&D.units[r[1]]&&D.units[r[1]].pr[r[2]];return q?Object.assign({},q,{_s:r[0],_sn:D.subj}):null}).filter(Boolean)}
+    if(d.mix){if(!X.refs||!X.refs.length){X.refs=tmixPick(S0.mixAll);save()}d.pr=X.refs.map(r=>{const D=S0.mixAll[r[0]],q=D&&(r[1]==='mk'?(D.mk||[])[r[2]]:D.units[r[1]]&&D.units[r[1]].pr[r[2]]);return q?Object.assign({},q,{_s:r[0],_sn:D.subj}):null}).filter(Boolean)}
     if(d.mix&&!d.pr.length){app.innerHTML='<section class="card center"><h2>لا أسئلة متاحة الآن</h2><p class="muted mt8">افتح وحدات المواد أولًا، ثم عد إلى الاختبار المحاكي.</p><button class="btn mt12" data-go="courses">إلى دوراتي</button></section>';return}
     const GQ=X.seed?tgPaper(d.id,X.seed):null,canNew=!!TGF[d.id]||!!d.mix;
     const Q=(GQ||d.pr).map((q,i)=>({q,i})).sort((x,y)=>d.all?0:((x.q.lv||0)-(y.q.lv||0))||((x.q.hot?1:0)-(y.q.hot?1:0))||x.i-y.i);
@@ -5462,7 +5469,7 @@ function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);
          :`<div class="xclk"><b>${xmClock(X.dur)}</b></div><span class="xcnt">${nn(Q.length,'سؤال')}، تظهر الإجابات والحلول بعد التسليم</span><button class="btn" id="xgo">ابدأ الاختبار</button>`}</div>
        <article class="xpage"><header class="xrh"><span>${d.all?'':`الوحدة ${AD(n)}: `}${tx(d.t)}</span><span>${tx(S0.subj)}</span></header>
         <h3 class="xst"><span>اختبار</span>${d.mix?'المواد الأربع في ورقة واحدة':d.all?'أسئلة من كل الوحدات':X.seed?'أسئلة جديدة على الوحدة':'تمارين الوحدة'}<small>${AD(Q.length)} سؤالًا، والوقت ${AD(Math.round(X.dur/60000))} دقيقة</small></h3>
-        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>${d.mix?'ورقة تمزج الرياضيات والفيزياء والكيمياء والأحياء كما في يوم الاختبار: من كل مادة عشرة أسئلة، خُمسها من الصف الأول وثلاثة أعشارها من الثاني ونصفها من الثالث، من الوحدات المفتوحة لك. وبعد التسليم ترى نتيجتك في كل مادة.':d.all?'ورقة بمستوى الاختبار، أسئلتها من وحدات المادة كلها، ولا تأتي مرتبة حسب الوحدة، كما في يوم الاختبار.':X.seed?'أسئلة جديدة على موضوعات الوحدة، بأعداد مختلفة عن الكتاب.':'هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.'}</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
+        ${X.t0||fin?`<div class="xqs">${body}</div>`:`<div class="xintro"><p>${d.mix?'ورقة تمزج الرياضيات والفيزياء والكيمياء والأحياء كما في يوم الاختبار: من كل مادة عشرة أسئلة متدرّجة الصعوبة، من الوحدات المفتوحة لك ومن أسئلة الاختبار المحاكي التي لا تظهر في التدريب. وبعد التسليم ترى نتيجتك في كل مادة.':d.all?'ورقة بمستوى الاختبار، أسئلتها من وحدات المادة كلها، ولا تأتي مرتبة حسب الوحدة، كما في يوم الاختبار.':X.seed?'أسئلة جديدة على موضوعات الوحدة، بأعداد مختلفة عن الكتاب.':'هذه تمارين الوحدة كما في الكتاب، بأرقامها نفسها.'}</p><ul><li>اضغط الخيار الذي تراه صحيحًا، ويمكنك تغييره قبل التسليم.</li><li>ينبّهك صوت حين تبقى خمس دقائق، وحين تبقى دقيقة، وحين ينتهي الوقت.</li><li>بعد التسليم تظهر نتيجتك، وتحت كل سؤال زر يفتح الحل الموسّع مع المبرر.</li></ul></div>`}
        </article>`;
       if($('#xgo'))$('#xgo').onclick=()=>{X.t0=Date.now();X.p={};X.said={};save();xmTTS0();draw();clearInterval(XM_T);XM_T=setInterval(tick,1000)};
       if($('#xend'))$('#xend').onclick=()=>{const m=Q.length-Object.keys(X.p).length;if(m&&!confirm(`لم تُجب عن ${AD(m)} ${m===1?'سؤال':'أسئلة'}. هل تسلّم الآن؟`))return;finish(false)};
