@@ -3,5 +3,6 @@
 *.pdf
 bank.json
 bank-verbal.json
+bank-x-*.json
 tahsili-*.json
 .publish-state.json
