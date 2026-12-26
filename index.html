@@ -7732,10 +7732,10 @@ const tot=units?units.reduce((a,u)=>a+u.ls.filter(l=>!l.soon).length,0):0,dn=Obj
 return{st,units,tot,dn,f:tot?dn/tot:0,on:!!(st.diag&&st.diag.done),m:SEC===k&&st.diag&&st.diag.done?Math.round(overall()*100):(mpOf(k)||0)}}
 async function bCourse(c){
 if(c.id==='qudurat'){const P=await Promise.all(c.secs.map(x=>bQSec(x.id)));const tot=P.reduce((a,p)=>a+p.tot,0),dn=P.reduce((a,p)=>a+p.dn,0);
-return{f:tot?dn/tot:0,sub:`أنهيت ${AD(dn)} من ${nn(tot,'درس')}، ${P.filter(p=>p.on).length?c.secs.filter((x,i)=>P[i].on).map(x=>x.t).join(' و'):'لم تبدأ بعد'}`}}
+return{f:tot?dn/tot:0,sub:!dn?`${nn(tot,'درس')} تنتظرك، وأولها يبدأ تقدّمك`:`أنهيت ${AD(dn)} من ${nn(tot,'درس')}، ${P.filter(p=>p.on).length?c.secs.filter((x,i)=>P[i].on).map(x=>x.t).join(' و'):'لم تبدأ بعد'}`}}
 if(c.secs.some(x=>x.tah)){const T=c.secs.filter(x=>x.tah),Ds=await Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null)));let n=0,F=0,fu=0,ld=0;
 Ds.forEach(d=>{if(!d)return;const p=tuSubjProg(d);n+=p.n;F+=p.f*p.n;fu+=p.fu;ld+=p.ld});
-return{f:n?F/n:0,sub:`أنهيت ${AD(fu)} من ${nn(n,'وحدة')}${ld?` · الدروس المنجزة: ${AD(ld)}`:''}`}}
+return{f:n?F/n:0,sub:!fu&&!ld?`${nn(n,'وحدة')} تنتظرك، وأولها يبدأ تقدّمك`:`أنهيت ${AD(fu)} من ${nn(n,'وحدة')}${ld?` · الدروس المنجزة: ${AD(ld)}`:''}`}}
 return{f:null,sub:'سنبلغك عند الإطلاق',soon:true}}
 function myCourseIds(){const s=new Set(myCourses().map(x=>x.C.id));if(ROOT.tunit&&Object.keys(ROOT.tunit).length)s.add('tahsili');return COURSES.filter(c=>s.has(c.id))}
 const RD_ST=['قبل المحطة الأولى','التقييم الأولي','التقييم التفصيلي','التقييم النهائي'],RD_SUB=['ابدأ بأول اختبار شامل','قراءة أولى لمستواك','أقوى ما لديك وأضعفه','مؤشر جاهزيتك للاختبار'];
@@ -7891,14 +7891,14 @@ return`<section class="card fz sd-in"><div class="fzh"><div><span class="lbl">ف
 function board(a){a=a||{};if(!S.user){loginMode='in';return go('login')}visit();
 const tok=board.tok=(board.tok||0)+1,live=()=>route==='board'&&board.tok===tok;
 const NX=[],K=f=>NX.push(f);
-const row=o=>`<button class="brow${o.cc?' sd-cc':''}"${o.cc?` style="--cc:${o.cc}"`:''} ${o.go?`data-bk="${K(o.go)}"`:'disabled'}><div class="bt"><b>${o.t}</b>${o.tag?`<span class="pth ${o.tc||'p1'}">${o.tag}</span>`:''}${o.f==null?'':`<span class="bp">${bpc(o.f)}</span>`}</div>${o.f==null?'':`<div class="bar"><i style="width:${Math.round(o.f*100)}%"></i></div>`}${o.sub?`<p class="muted">${o.sub}</p>`:''}${o.dots||''}</button>`;
+const row=o=>`<button class="brow${o.cc?' sd-cc':''}"${o.cc?` style="--cc:${o.cc}"`:''} ${o.go?`data-bk="${K(o.go)}"`:'disabled'}><div class="bt"><b>${o.t}</b>${o.tag?`<span class="pth ${o.tc||'p1'}">${o.tag}</span>`:''}${!o.f?'':`<span class="bp">${bpc(o.f)}</span>`}</div>${o.f==null?'':`<div class="bar"><i style="width:${Math.round(o.f*100)}%"></i></div>`}${o.sub?`<p class="muted">${o.sub}</p>`:''}${o.dots||''}</button>`;
 const C=a.c&&COURSES.find(x=>x.id===a.c),X=C&&a.s&&C.secs.find(x=>x.id===a.s);
 const cr=[['لوحتي',a.c?()=>go('board'):null]];
 if(C)cr.push([C.t,a.s?()=>go('board',{c:a.c}):null]);
 const paint=(head,body,aside)=>{if(!live())return;app.innerHTML=`${C?crumb(cr):''}${head}${aside?`<div class="tgrid"><div>${body}</div><aside>${aside}</aside></div>`:body}`;
 app.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>NX[b.dataset.bk-1]());return true};
 const wait=()=>{app.innerHTML=`${C?crumb(cr):''}<section class="card center"><p class="muted">جارٍ حساب تقدّمك...</p></section>`};
-const top=(t,p,f,sub)=>`<section class="card bhead"><div class="bt"><h2>${t}</h2>${f==null?'':`<span class="bp">${bpc(f)}</span>`}</div>${f==null?'':`<div class="bar mt8"><i style="width:${Math.round(f*100)}%"></i></div>`}${sub?`<p class="muted mt8">${sub}</p>`:''}${p?`<p class="muted mt8">${p}</p>`:''}</section>`;
+const top=(t,p,f,sub)=>`<section class="card bhead"><div class="bt"><h2>${t}</h2>${!f?'':`<span class="bp">${bpc(f)}</span>`}</div>${f==null?'':`<div class="bar mt8"><i style="width:${Math.round(f*100)}%"></i></div>`}${sub?`<p class="muted mt8">${sub}</p>`:''}${p?`<p class="muted mt8">${p}</p>`:''}</section>`;
 wait();
 if(!C){const cs=myCourseIds();
 Promise.all(cs.map(bCourse)).then(P=>{const st=streakNow(),wk=S.visits.filter(v=>(new Date()-parseD(v))<7*864e5).length;
@@ -7908,7 +7908,7 @@ paint(`<h2 class="mb8">${UI_BOOK?"تقدّمي":"لوحتي"}</h2><p class="mute
 +`<button class="btn sec mt8" data-go="${UI_BOOK?"today":"courses"}">${UI_BOOK?"ابدأ من هنا":"+ أضف دورة"}</button>`)});return}
 if(!X){if(C.id==='qudurat'){Promise.all(C.secs.map(x=>bQSec(x.id))).then(P=>{const tot=P.reduce((s,p)=>s+p.tot,0),dn=P.reduce((s,p)=>s+p.dn,0);
 paint(sdQNext(C,P,K)+rdHTML(rdQ(C,P),K)+fzHTML(fzQ(C,P),K)+`<h3 class="mt16 mb8">أقسام الدورة</h3>`,C.secs.map((x,i)=>{const p=P[i];
-return row({t:x.t,cc:sdC(x.id),f:p.f,tag:p.on?'':'لم تبدأ',tc:'p1',sub:p.on?`أنهيت ${AD(p.dn)} من ${nn(p.tot,'درس')}، إتقانك المتوقع ${AD(p.m)}٪`:'ابدأ بالتشخيص لنبني خطتك في هذا القسم',go:()=>go('board',{c:C.id,s:x.id})})}).join(''));sdAnim(app)});return}
+return row({t:x.t,cc:sdC(x.id),f:p.f,tag:p.on?'':'لم تبدأ',tc:'p1',sub:p.on?`أنهيت ${AD(p.dn)} من ${nn(p.tot,'درس')}، متوسط إتقانك ${AD(p.m)}٪`:'ابدأ بالتشخيص لنبني خطتك في هذا القسم',go:()=>go('board',{c:C.id,s:x.id})})}).join(''));sdAnim(app)});return}
 const T=C.secs.filter(x=>x.tah);
 if(!T.length){paint(top(C.t,'هذه الدورة قريبًا. سنبلغك عند إطلاقها، وتظهر هنا أقسامها وتقدّمك فيها.'),C.secs.map(x=>row({t:x.t,sub:x.d,tag:'قريبًا'})).join(''));return}
 Promise.all(T.map(x=>tuLoad(x.tah.id).catch(()=>null))).then(Ds=>{let n=0,F=0;const rows=T.map((x,i)=>{const d=Ds[i];if(!d)return row({t:x.t,sub:'تعذّر تحميل المادة. تحقق من اتصالك.'});
@@ -9565,7 +9565,7 @@ const weak=L.filter(l=>['lrn','near'].includes(mxLv(s.m[l.k]))).sort((a,b)=>s.m[
 const row=l=>{const z=s.m[l.k],lv=mxLv(z);return `<li><span class="mxsw lv-${lv}"></span><span class="mxln"><small class="muted">${l.no}</small> ${esc(l.t)}</span><span class="ovs mxlv lv-${lv}">${MXL[lv]}</span>${z&&z.t?`<small class="muted">${AD(z.c)} من آخر ${AD(z.n)} صحيحة</small>`:''}</li>`};
 let cu=null;const St=L.filter(l=>mxLv(s.m[l.k])!=='none'),Ns=L.filter(l=>mxLv(s.m[l.k])==='none');const list=St.map(l=>{let h='';if(l.ut&&l.u!==cu){cu=l.u;h=`<li class="mxu2">${esc(l.ut)}</li>`}return h+row(l)}).join('');
 el.innerHTML=`${back?`<button class="muted mxback" data-mxb>‹ ${esc(back)}</button>`:''}<h4 class="mb8">${me?(c.mas?(c.mas>=L.length?`أتقنت كل الدروس (${dsN(c.mas)})`:`أتقنت ${dsN(c.mas)}، وأمامك ${dsN(L.length-c.mas)}`):`أمامك ${dsN(L.length)}، ابدأ بأولها`):esc(s.nm)+(s.g?` <small class="muted">${esc(arD(s.g+(s.s?' / '+s.s:'')))}</small>`:'')}</h4>
-   <p class="muted fbsm">${MXO.map(k=>`${MXL[k]} ${AD(c[k])}`).join(' · ')}</p>
+   <p class="muted fbsm">${MXO.filter(k=>!me||c[k]).map(k=>`${MXL[k]} ${AD(c[k])}`).join(' · ')}</p>
    ${weak.length?`<div class="mxweak mt8"><b>${me?'ابدأ بهذه الدروس':'أضعف الدروس'}</b><ol>${weak.map(l=>`<li>${esc(l.t)} <small class="muted">${AD(s.m[l.k].c)} من آخر ${AD(s.m[l.k].n)}</small></li>`).join('')}</ol></div>`:''}
    <ul class="mxls mt8">${list}</ul>${Ns.length?`<details class="mt8"><summary class="muted">${me?'لم تبدأها بعد':'لم يبدأها بعد'}: ${AD(Ns.length)}</summary><ul class="mxls">${Ns.map(row).join('')}</ul></details>`:''}${me?'':mxLegend()}`;
 const b=el.querySelector('[data-mxb]');if(b)b.onclick=()=>{MX.view=MX.prev||null;MX.prev=null;mxDraw(el,MX)}}
