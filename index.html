@@ -2160,7 +2160,7 @@ load();
 function visit(){if(IS_ADMIN)return;const t=today();if(!S.visits.includes(t)){S.visits.push(t);save()}
 if(sb&&UID&&visit.last!==t){visit.last=t;sb.from('visits').upsert({user_id:UID,day:iso(new Date())},{onConflict:'user_id,day',ignoreDuplicates:true}).then(()=>{},()=>{})}}
 let CT={videos:{},notice:'',notices:[],store:{url:'',price:''},contact:'',phone:'',pdfs:{}};
-const ctData=()=>({videos:CT.videos,notice:CT.notice,notices:CT.notices||[],store:CT.store,contact:CT.contact,phone:CT.phone||'',pdfs:CT.pdfs});
+const ctData=()=>({videos:CT.videos,notice:CT.notice,notices:CT.notices||[],store:CT.store,contact:CT.contact,phone:CT.phone||'',pdfs:CT.pdfs,...(CT.flags?{flags:CT.flags}:{}),...(CT.social?{social:CT.social}:{}),...(CT.ga!=null?{ga:CT.ga}:{})});
 const isoDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function ntTargets(){const t=[['all','الجميع'],['qudurat','القدرات: الكمي واللفظي'],['q','القدرات: الكمي'],['v','القدرات: اللفظي'],['tahsili','التحصيلي: كل المواد']];
 (COURSES.find(c=>c.id==='tahsili')||{secs:[]}).secs.forEach(x=>{if(x.tah)t.push(['t_'+x.tah.id,'التحصيلي: '+x.t])});return t}
