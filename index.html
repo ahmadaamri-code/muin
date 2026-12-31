@@ -132,7 +132,7 @@ svg[dir="ltr"] text{direction:ltr}
 .lchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.lchip{border:1.5px solid var(--line);border-radius:20px;padding:6px 14px;background:#fff;font-weight:600;font-size:15px}.lchip.on{background:#EAF3FB;border-color:var(--teal2)}.lchip.sel{background:#FFF8E6;border-color:#C0571F}
 .lbins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}.lbin{border:1.5px dashed var(--line);border-radius:12px;padding:8px;min-height:60px}.lbin.act{border-color:#C0571F;cursor:pointer;background:#FFFFFF}.lbin>b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}.lin2{background:#E8F3EE;border-radius:8px;padding:4px 8px;margin-top:4px;font-size:14px}.lin2 small{display:block;color:var(--soft)}
 .lpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:380px){.lpair{grid-template-columns:1fr}}.lpc{border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:center}.lph{font-weight:700;color:var(--navy);margin-bottom:6px}.lhid{font-size:28px;color:var(--line);padding:24px 0}
-.tw.h{border-color:#E0B060;background:#FFF8E6}.tw.h b{color:#A0621A}.opt.tried{opacity:.6;text-decoration:line-through}.ltwin{margin-top:12px;border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;background:#FFFFFF}.lsteps{margin-top:10px}.lsteps summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}.lsteps ol{margin:6px 0 0;padding-inline-start:20px;line-height:1.9;font-size:14.5px}.lsteps li b{direction:ltr;unicode-bidi:isolate;display:inline-block}.lmine{background:#E8F3EE;border:1.5px solid #C3D6CD;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14.5px;line-height:1.8}.lmine b{color:#1E7A55;display:block;font-size:13px}.ltch{border:1.5px solid #EBD18F;background:#FFF8E6;border-radius:14px;padding:10px 14px;margin-top:10px}.ltch summary{cursor:pointer;font-weight:700;color:#6B4E07}.ltch small{color:var(--soft);font-weight:500;margin-inline-start:6px}.ltch dl{margin:6px 0 0}.ltch dt{font-weight:700;color:var(--navy);margin-top:8px;font-size:14px}.ltch dd{margin:2px 0 0;font-size:14.5px;line-height:1.8}.ltch dd span{display:block}.ltch dd span b{color:#6B4E07;margin-inline-end:6px}.bph{background:#FFF8E6;border-inline-start:4px solid #E0B060;border-radius:8px;padding:8px 12px;line-height:1.8}.bptw .twr{margin-top:8px;line-height:1.8}.bptw .twr .y{color:var(--ok)}.bptw .twr .n{color:var(--bad)}
+.tw.h{border-color:#E0B060;background:#FFF8E6}.tw.h b{color:#A0621A}.opt.tried{opacity:.6;text-decoration:line-through}.ltwin{margin-top:12px;border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;background:#FFFFFF}.lsteps{margin-top:10px}.lsteps summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}.lsteps ol{margin:6px 0 0;padding-inline-start:20px;line-height:1.9;font-size:14.5px}.lsteps li b{direction:ltr;unicode-bidi:isolate;display:inline-block}.lmine{background:#E8F3EE;border:1.5px solid #C3D6CD;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14.5px;line-height:1.8}.lmine b{color:#1E7A55;display:block;font-size:13px}.ltch{border:1.5px solid #EBD18F;background:#FFF8E6;border-radius:14px;padding:10px 14px;margin-top:10px}.ltch summary{cursor:pointer;font-weight:700;color:#6B4E07}.ltch small{color:var(--soft);font-weight:500;margin-inline-start:6px}.ltch dl{margin:6px 0 0}.ltch dt{font-weight:700;color:var(--navy);margin-top:8px;font-size:14px}.ltch dd{margin:2px 0 0;font-size:14.5px;line-height:1.8}.ltch dd>span{display:block}.ltch dd>span>b{color:#6B4E07;margin-inline-end:6px}.bph{background:#FFF8E6;border-inline-start:4px solid #E0B060;border-radius:8px;padding:8px 12px;line-height:1.8}.bptw .twr{margin-top:8px;line-height:1.8}.bptw .twr .y{color:var(--ok)}.bptw .twr .n{color:var(--bad)}
 .ltake{border-inline-start:4px solid var(--acc);background:#FFF8E6;border-radius:10px;padding:10px 14px;margin:12px 0}.ltake b{display:block;color:#A0621A;font-size:13px;margin-bottom:2px}
 .lst li.lq{color:#C0571F;font-weight:700;letter-spacing:4px}.lerr button{background:none;border:1px solid transparent;border-radius:8px;padding:2px 6px;text-align:start;width:100%;font:inherit;color:inherit}.lerr button:hover{border-color:var(--line)}.lerr button.bad{background:#FDECEA;border-color:#E3A69E}.lerr button.tried{color:var(--soft)}
 .lnl{text-align:center;margin:8px 0}.lcap{font-weight:700;color:#C0571F}.tt td.hl{background:#FFF8E6;font-weight:700}.lhook{font-size:17px;font-weight:600;color:var(--navy)}
@@ -5650,7 +5650,14 @@ const txt=`أنهيت ${AD(p.fu)} من ${nn(p.n,'وحدة')}${p.on?` · بدأت
 if(el)el.innerHTML=`<p class="muted mt8">${txt}</p>${p.dots}`;
 rows.push(`<div class="row2"><b>${esc(x.t)}</b><span>${AD(Math.round(p.f*100))}٪</span></div><div class="bar mt8"><i style="width:${p.f*100}%"></i></div><p class="muted mt8">${txt}</p>${p.dots}`)});
 const all=$('#tpAll');if(all&&rows.length)all.innerHTML=`<span class="lbl">تقدّمك العام في التحصيلي</span><div class="row2"><b>أنهيت ${AD(FU)} من ${nn(U,'وحدة')}${ld?`، ${nn(ld,'درس')}`:''}</b><span>${AD(U?Math.round(F*100/U):0)}٪</span></div><div class="bar mt8"><i style="width:${U?F*100/U:0}%"></i></div>${rows.join('')}<p class="muted mt12">كل نقطة وحدة: الخضراء أنهيتها، والصفراء بدأتها.</p>`})}
-const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~∼¬∠△⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√∛∜∫½⅓¼⅙⅔¾][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡᵢ-ᵪⱼʰ-ˣ½⅓¼⅙⅔¾°′!%|∞⟩⟧\])}…]|[A-Za-z0-9½⅓¼⅙⅔¾]/g)){o+=esc(s.slice(k,x.index));k=x.index+x[0].length;o+=txc(x[0])}return o+esc(s.slice(k))};
+const tx=s=>{s=String(s??'');let o='',k=0;for(const x of s.matchAll(/[A-Za-z0-9\[({|∞±~∼¬∠△⟨⟦Α-ω−+¹²³⁰-⁹₀-₉√∛∜∫½⅓¼⅙⅔¾][^؀-ۿ،؛؟←]*[A-Za-z0-9Α-ω¹²³⁰-⁹ⁿ⁺⁻₀-₉ₐ-ₜᴬ-ᵡᵢ-ᵪⱼʰ-ˣ½⅓¼⅙⅔¾°′!%|∞⟩⟧\])}…]|[A-Za-z0-9½⅓¼⅙⅔¾]/g)){let g=s.slice(k,x.index),y='';const m=g.match(/([<>≤≥])\s*$/);if(m&&txAlone(s,k+m.index,1)){y=m[1]+' ';g=g.slice(0,m.index)}o+=txLone(s,k,k+g.length);k=x.index+x[0].length;o+=txc(y+x[0])}return o+txLone(s,k,s.length)};
+const TXN=/(?:علامة|رمز|إشارة|القوس|قوس|نكتب|نشترط|تعني|يعني|لـ|لأن|فيه|لا)\s*$/,TXV=/^\s*(?:لا )?(?:تعني|يعني|تشمل|تضم|تمنع|تعطي|يعطي|يقابلها|يقابله|تستبعد|يُدخل|تُقرأ|تبقى|(?:أو|لا) [≤≥<>]|فقط|هو الذي|الجذر التربيعي)/;
+function txAlone(s,i,op){const p=s.slice(0,i),f=s.slice(i+1),st=/(?:^|[.،؛:«(])\s*(?:و\s*)?$|\sأو\s*$/.test(p);
+if(op)return st||/(?:^|\s)و\s*$/.test(p);
+if(/[()]/.test(s[i]))return /(?:قوس|القوس|القوسين:|قوسًا (?:مفتوحًا|مغلقًا))\s*$/.test(p)&&!/^[^()]*[)]/.test(s[i]==='('?f:'');
+if(/[\[\]]/.test(s[i]))return s[i]==='['?!/^[^\[]*\]/.test(f):!/\[[^\]]*$/.test(p);
+return /^\s*(?:$|[.،؛؟:)»])/.test(f)||TXV.test(f)||TXN.test(p)&&!/^\s*[؀-ۿ]/.test(f)||st&&/^\s*[؀-ۿ]/.test(f)}
+function txLone(s,a,b){const t=s.slice(a,b);if(!/[<>≤≥≅∼√()\[\]]/.test(t))return esc(t);let o='';for(let i=a;i<b;i++)o+=/[<>≤≥≅∼√()\[\]]/.test(s[i])&&txAlone(s,i)?`<bdi dir="ltr">${esc(s[i])}</bdi>`:esc(s[i]);return o}
 const txw=m=>{let t='',h='';const n=c=>m.split(c).length,op=()=>n('(')+n('['),cl=()=>n(')')+n(']');while(/^[(\[]/.test(m)&&op()>cl()){h+=m[0];m=m.slice(1)}while(/[)\]]$/.test(m)&&cl()>op()){t=m.slice(-1)+t;m=m.slice(0,-1)}MPH.length=0;const lw=m.length>24,bk=lw&&/[=<>≤≥≠≈]/.test(m),y=mx(m);return h+`<bdi class="lr${lw?' lw':''}" dir="ltr">${bk?('>'+y).replace(/>[^<]*/g,g=>g.replace(/ (?![=&≤≥≠≈≅])/g,' ')).slice(1):y}</bdi>`+t};
 const txc=m=>{const k=m.search(/\S:\s/);if(k<0)return txw(m);const a=m.slice(0,k+1),b=m.slice(k+2).trimStart();return b?txw(a)+':'+(/=/.test(b)?'<br>':' ')+txc(b):txw(m)};
 function rt(s){if(!/[√∛∜]/.test(s))return s;let o='',i=0;const grp=j=>{const op=s[j],cl=op==='('?')':']';let d=0;for(let k=j;k<s.length;k++){if(s[k]===op)d++;else if(s[k]===cl&&!--d)return k}return -1};
@@ -6364,7 +6371,7 @@ case'order':case'match':case'drag':return lk[key]!=null;
 default:return true}}
 function lBeatsOf(l){if(l._B)return l._B;const B=(l.vid?[{n:'شاهد',b:[{k:'vid',id:l.vid}]}]:[]).concat(l.beats),last=B[B.length-1],hasT=l.beats.some(x=>x.b.some(y=>y.k==='take'));if(last&&last.n==='تحقّق'){const i=last.b.findIndex(y=>y.k==='take');const bb=last.b.slice();bb.splice(i<0?bb.length:i,0,{k:'_check'});B[B.length-1]={n:last.n,b:bb}}else B.push({n:'تحقّق',b:[{k:'_check'},...(l.take&&!hasT?[{k:'take',x:l.take}]:[])]});return l._B=B}
 function learnView(d,st){const L=d.learn,li=st.li;
-if(li==null||!L[li])return`<p class="muted">${AD(L.length)} دروس قصيرة. كل درس بضع دقائق: تتوقّع، ثم تجرّب، ثم تفهم القاعدة وتطبقها.</p><div class="llist">${L.map((l,i)=>`<button class="tile lli ${st.ld[i]?'dn':''}" data-lo="${i}"><span class="n">${AD(i+1)}</span><div><h3>${tx(l.t)}</h3><p>${tx(l.goal||'')}</p></div><span class="lmin">${st.ld[i]?'✓':l.min?AD(l.min)+' د':''}</span></button>`).join('')}</div>`;
+if(li==null||!L[li])return`<p class="muted">${AD(L.length)} دروس قصيرة. كل درس بضع دقائق: تتوقّع، ثم تجرّب، ثم تفهم القاعدة وتطبقها.${L.some(l=>l.xo)?' والدروس المكتوب عليها «اختياري» لا تلزمك لإنهاء الوحدة، فادرسها إن بقي لك وقت.':''}</p><div class="llist">${L.map((l,i)=>`<button class="tile lli ${st.ld[i]?'dn':''}" data-lo="${i}"><span class="n">${AD(i+1)}</span><div><h3>${tx(l.t)}</h3><p>${tx(l.goal||'')}</p></div><span class="lmin">${st.ld[i]?'✓':(l.xo?'اختياري'+(l.min?' · ':''):'')+(l.min?AD(l.min)+' د':'')}</span></button>`).join('')}</div>`;
 const l=L[li],lk=st.lk;LMLK=lk;LMD=d;
 if(!l.beats){const k=Math.min(st.lr[li]||0,l.ex.steps.length),all=k===l.ex.steps.length;
 return lHead(l,li,L.length)+`<section class="card mt12 tu ln">${l.idea.map(tuBlock).join('')}<div class="lex"><b>مثال</b><div class="qtext">${tx(l.ex.q)}</div><ol class="lst">${l.ex.steps.slice(0,k).map(x=>`<li>${tx(x)}</li>`).join('')}</ol>${all?`<div class="tw y"><b>النتيجة:</b> ${tx(l.ex.ans)}</div>`:`<button class="btn sec" data-ls="${li}">${k?'الخطوة التالية':'ابدأ الحل'} (${AD(k+1)} من ${AD(l.ex.steps.length)})</button>`}</div></section>`+(all?`<h3 class="mt12">تحقّق من فهمك</h3>`+tuQ(l.check,'lc:'+li,st.lc[li]):'')+lFoot(li,L.length,true,true,st.lc[li]!=null)}
@@ -6381,8 +6388,8 @@ return lHead(l,li,L.length)+`<div class="ldots">${B.map((x,j)=>`<button class="$
 const LACT=new Set(['vid','predict','recall','q','vline','fade','machine','slide','wex','pair','sort','err','order','match','drag','_check']);
 const PRAISE=['أحسنت! أنجزت هذه الخطوة.','ممتاز، فهمت الفكرة. واصل.','رائع، تقدّمت خطوة جديدة.','عمل جميل! أنت على الطريق الصحيح.','أحسنت، كل خطوة تقرّبك من الإتقان.','ممتاز! هذا هو التفكير الصحيح.'];
 const praise=n=>PRAISE[Math.abs(n)%PRAISE.length];
-function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?'، '+nn(l.min,'دقيقة'):''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>${l.tch&&canTeach()?lTch(l.tch):''}`}
-function lFoot(i,N,old,_,ok){return ok?`<div class="row mt12">${i<N-1?`<button class="btn" data-lf="${i}" data-nx="1">أنهيت الدرس: التالي ‹</button>`:`<button class="btn" data-lf="${i}">أنهيت الدروس</button>`}</div>`:''}
+function lHead(l,i,N){return`<button class="muted mb8" data-lx="1">‹ كل دروس الوحدة</button><section class="chero lhero"><div><div class="kick">الدرس ${AD(i+1)} من ${AD(N)}${l.min?'، '+nn(l.min,'دقيقة'):''}${l.xo?' · اختياري':''}</div><h1>${tx(l.t)}</h1>${l.goal?`<p>${tx(l.goal)}</p>`:''}</div></section>${l.tch&&canTeach()?lTch(l.tch):''}`}
+function lFoot(i,N,old,_,ok){const q=LMD&&LMD.learn;if(q&&q[i]&&!q[i].xo&&q[i+1]&&q[i+1].xo)N=i+1;return ok?`<div class="row mt12">${i<N-1?`<button class="btn" data-lf="${i}" data-nx="1">أنهيت الدرس: التالي ‹</button>`:`<button class="btn" data-lf="${i}">${q&&q[i+1]&&q[i+1].xo&&!q[i].xo?'أنهيت الدرس':'أنهيت الدروس'}</button>`}</div>`:''}
 function learnWire(app,st,draw,d){
 const sv=()=>{save()};
 app.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lo;st.li=i;sv();if(NAVCUR){NAVCUR.pre=NAVCUR.pre||(()=>{st.st=5;st.li=null});navPush(NAVCUR.r,NAVCUR.arg,()=>{st.st=5;st.li=i})}draw()});
@@ -6395,7 +6402,7 @@ const nd=app.querySelector(`[data-bd="${(st.lb[st.li]||0)+1}"]`);if(nd){nd.disab
 const p=praise(st.li+(st.lb[st.li]||0));toast(p);(st.lp=st.lp||{})[st.li+':'+(st.lb[st.li]||0)]=1;w.insertAdjacentHTML('beforeend',`<div class="lyay">✓ ${p}</div>`)};
 w.addEventListener('lvfail',ok);const v=w.querySelector('video');
 if(v){v.addEventListener('ended',ok);v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>=.85)ok()})}});
-app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf;if(!st.ld[i])toast('ممتاز! أنهيت درس «'+d.learn[i].t+'». '+(i+1<d.learn.length?'الدرس التالي بانتظارك.':'أنهيت كل دروس الوحدة.'));st.ld[i]=1;st.li=b.dataset.nx&&i+1<d.learn.length?i+1:null;sv();draw()});
+app.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lf,nw=!st.ld[i],nx=d.learn[i+1];st.ld[i]=1;if(nw){const p=tuProg(d);toast('ممتاز! أنهيت درس «'+d.learn[i].t+'». '+(p.ld>=p.L?(nx&&nx.xo?'أنهيت دروس الوحدة المطلوبة، وما بعدها اختياري.':'أنهيت دروس الوحدة.'):nx&&!nx.xo?'الدرس التالي بانتظارك.':'بقي من دروس الوحدة '+nn(p.L-p.ld,'درس')+'.'))}st.li=b.dataset.nx&&i+1<d.learn.length?i+1:null;sv();draw()});
 app.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const k=b.dataset.mk,n=+b.dataset.n;if(b.dataset.ht)(st.lk[k+':t']=st.lk[k+':t']||[]).push(n);else st.lk[k]=n;sv();draw(true)});
 app.querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>{const k=b.dataset.vd;st.lk[k]=b.dataset.r?0:Math.min(2,(st.lk[k]||0)+1);sv();draw(true)});
 app.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{const k=b.dataset.mi,a=st.lk[k]=st.lk[k]||[],n=+b.dataset.n;const i=a.indexOf(n);if(i>=0)a.splice(i,1);a.push(n);sv();draw(true)});
@@ -6432,13 +6439,14 @@ const tuKeyHTML=q=>{const t=tuTacOf(q);return t?`<div class="tkey"><b>مفتاح
 const tuTacHTML=d=>(d.tac||[]).length?`<section class="card mt12 ttac"><span class="lbl">من أين تؤكل الكتف</span><p class="muted mb8">في الاختبار نحو دقيقة للسؤال. اعرف نوع السؤال من علامته، وابدأ من الخطوة الصحيحة.</p>${d.tac.map(t=>`<div class="tac"><b>${tx(t.p)}</b><p><span>علامته في السؤال:</span> ${tx(t.cue||'')}</p><p><span>ابدأ بـ:</span> ${tx(t.go||'')}</p>${t.err?`<p class="er"><span>خطأ شائع:</span> ${tx(t.err)}</p>`:''}${t.t?`<small>الزمن المناسب: نحو ${AD(t.t)} ثانية</small>`:''}</div>`).join('')}</section>`:'';
 function tuQ(q,key,pick,g){const done=pick!=null,why=Array.isArray(q.why)?q.why:null,ok=pick===q.a;
 return`<section class="card tq mt12" data-k="${key}"><div class="tqh">${q.pat?`<span class="chip o">${tx(q.pat)}</span>`:''}${q.tag?`<span class="chip">${tx(q.tag)}</span>`:''}${q.lv?`<span class="chip">${TLV[q.lv]||''}</span>`:''}</div>
-   ${q.fig?tuFig(q.fig):''}<div class="qtext">${tx(q.q)}</div>
+   ${q.xo?`<p class="muted fbsm">من الدرس الاختياري ${AD(q.xo)}، ولا يلزم لإنهاء الوحدة</p>`:''}${q.fig?tuFig(q.fig):''}<div class="qtext">${tx(q.q)}</div>
    <div class="opts ${q.o.every(o=>o.length<=14&&!/[^؀-ۿ]{11,}/.test(o))?'g2':''}">${q.o.map((o,n)=>`<button class="opt ${done?(n===q.a?'ok':n===pick?'no':''):''}" data-n="${n}" ${done?'disabled':''}><i>${LET[n]}</i><span>${tx(o)}</span></button>`).join('')}</div>
    ${done?(why?`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة':'ليست هذه، الصحيحة ('+LET[q.a]+')'}</b> تفكير واضع السؤال في كل خيار:</div><ul class="tws">${q.o.map((o,n)=>`<li class="${n===q.a?'y':n===pick?'n':''}"><b>${LET[n]}</b><span>${tfChip(q,n)}${tx(why[n])}</span></li>`).join('')}</ul>`
 :`<div class="tw ${ok?'y':'n'}"><b>${ok?'إجابة صحيحة.':'الصحيحة ('+LET[q.a]+').'}</b> ${tx(q.why)}</div>`):''}${done?(h=>h?`<details class="lsteps mt8"${ok?'':' open'}><summary>الحل خطوة خطوة</summary>${h}</details>`:'')(spHTML(q,{tah:1,key:'u'+(q.id||key)})):''}${done?tuKeyHTML(q):''}${g&&done&&!ok?jTuGate(q,key):''}</section>`}
-function tuProg(u){const st=ROOT.tunit&&ROOT.tunit[u.id],L=(u.learn||[]).length,ld=st?Object.keys(st.ld||{}).filter(k=>st.ld[k]).length:0,fin=!!(st&&st.fin),N=L?6:5;
+const tuRq=u=>(u.learn||[]).map((l,i)=>l&&l.xo?-1:i).filter(i=>i>=0);
+function tuProg(u){const st=ROOT.tunit&&ROOT.tunit[u.id],R=tuRq(u),L=R.length,ld=st?R.filter(i=>(st.ld||{})[i]).length:0,fin=!!(st&&st.fin),N=L?6:5;
 return{L,ld,fin,on:!!st,f:fin?1:st?Math.min(.95,((st.seen||[]).length-1+(L?ld/L:0))/N):0}}
-function tuLDots(u){const st=ROOT.tunit&&ROOT.tunit[u.id];return(u.learn||[]).length?`<div class="tdots" title="الدروس">${u.learn.map((l,i)=>`<i class="${st&&st.ld&&st.ld[i]?'d':st&&st.li===i||st&&st.lb&&st.lb[i]?'h':''}" title="${esc(l.t)}"></i>`).join('')}</div>`:''}
+function tuLDots(u){const st=ROOT.tunit&&ROOT.tunit[u.id];return(u.learn||[]).length?`<div class="tdots" title="الدروس">${u.learn.map((l,i)=>l&&l.xo&&!(st&&st.ld&&st.ld[i])?'':`<i class="${st&&st.ld&&st.ld[i]?'d':st&&st.li===i||st&&st.lb&&st.lb[i]?'h':''}" title="${esc(l.t)}"></i>`).join('')}</div>`:''}
 const jrOnF=()=>!!FL('journey').on;
 const JR_SUBJ={math:'الرياضيات',phys:'الفيزياء',chem:'الكيمياء',bio:'الأحياء'};
 const jrCell=j=>j&&j.c?`<b>الأرض ${AD(j.c)} من ${AD(j.n)}</b><small class="muted">${esc(j.ln||'')}<br>${AD(j.f||0)} من ${AD(j.t||0)} شجرة مثمرة · ${AD(j.g||0)} راية</small>`:'<span class="muted">لم يبدأ</span>';
@@ -6458,8 +6466,8 @@ if(m>=3)return 2;if(st.li===i||m!=null||(st.lb&&st.lb[i]!=null)||(st.lr&&st.lr[i
 function jrOrder(d,id){return tuFirst(id,jrOrd0(d))}
 function jrOrd0(d){const us=d.units,VI=us.map((u,i)=>i).filter(i=>!tuHid(us[i])),PO=(d.path||[]).map(n=>n-1).filter(i=>us[i]&&!tuHid(us[i]));return PO.length===VI.length?PO:VI}
 function jrBuild(d,id){const us=d.units,OR=jrOrder(d,id),J=(ROOT.jr=ROOT.jr||{})[id]||{};
-const lands=OR.map((ui,k)=>{const u=us[ui],st=ROOT.tunit&&ROOT.tunit[u.id],L=u.learn||[],sc=tuScore(u),n=u.pr.length,ok=sc?sc.ok:0;
-const ls=L.length?L.map((l,i)=>({t:jrCl(l.t),i,w:0,s:jrStage(st,l,i)})):[{t:'تدريب الوحدة',i:0,w:0,s:!sc?0:ok>=Math.ceil(.8*n)?3:ok>=n/2?2:1}];
+const lands=OR.map((ui,k)=>{const u=us[ui],st=ROOT.tunit&&ROOT.tunit[u.id],L=(u.learn||[]).map((l,i)=>[l,i]).filter(x=>!x[0].xo),sc=tuScore(u),n=u.pr.length,ok=sc?sc.ok:0;
+const ls=L.length?L.map(([l,i])=>({t:jrCl(l.t),i,w:0,s:jrStage(st,l,i)})):[{t:'تدريب الوحدة',i:0,w:0,s:!sc?0:ok>=Math.ceil(.8*n)?3:ok>=n/2?2:1}];
 return{u:ui,n:jrCl(String(u.t||'').split(/[:：]/)[0].trim()),t:jrCl(u.t),ls,gp:[ok,n],guard:n>0&&ok>=Math.ceil(.8*n),act:!!st,lm:k%5}});
 const chests=[];for(let k=0;k+1<lands.length&&chests.length<4;k+=2){const q=(us[lands[k].u].ex||[])[0];if(q&&q.o&&q.o[q.a]!=null)chests.push({q:jrCl(q.q),o:[q.o[q.a],...q.o.filter((x,j)=>j!==q.a)].map(jrCl),open:!!(J.ch&&J.ch[chests.length])})}
 return{title:'رحلتك في '+jrCl(d.subj),lands,chests}}
@@ -6485,8 +6493,8 @@ const TP_DP={f:'كاملة',c:'الأساس',q:'مراجعة سريعة'},TP_MK=
 const tpKn=u=>{try{if(tpSg(u)>0)return true;const s=(u.pr||[]).length?tuScore(u):null;return!!(s&&s.a>=8)}catch(e){return false}};
 const tpDpT=(dp,u)=>dp==='q'&&!tpKn(u)?'أساس الوحدة':TP_DP[dp];
 const tpDp=id=>(ROOT.tp&&ROOT.tp.dp&&ROOT.tp.dp[id])||'f';
-function tuCore(u){const pr=u.pr||[],seen=new Set(),out=[];pr.forEach((q,i)=>{const k=q.sk||q.pat||'i'+i;if(!seen.has(k)&&(q.lv||1)<=2){seen.add(k);out.push(i)}});
-for(let i=0;i<pr.length&&out.length<10;i++)if(!out.includes(i)&&(pr[i].lv||1)<=2)out.push(i);return out.slice(0,15).sort((a,b)=>a-b)}
+function tuCore(u){const pr=u.pr||[],seen=new Set(),out=[];pr.forEach((q,i)=>{const k=q.sk||q.pat||'i'+i;if(!q.xo&&!seen.has(k)&&(q.lv||1)<=2){seen.add(k);out.push(i)}});
+for(let i=0;i<pr.length&&out.length<10;i++)if(!pr[i].xo&&!out.includes(i)&&(pr[i].lv||1)<=2)out.push(i);return out.slice(0,15).sort((a,b)=>a-b)}
 function tpSg(u){const s0=(u.pr||[]).length?tuScore(u):null,sc=s0||{a:0,ok:0},p=ROOT.tp&&ROOT.tp.lv&&ROOT.tp.lv[u.id],c=p&&p.n>=3?p:null;
 if(!c&&sc.a<8)return 0;const N=sc.a+(c?3:0),r=(sc.ok+(c?c.ok:0))/N;
 return r>=.85&&(N>=12||(c&&c.ok===3&&sc.a<8&&sc.ok===sc.a))?1:r<.5?-1:0}
@@ -6518,14 +6526,14 @@ app.innerHTML=`<button class="muted mb8" id="pb">‹ خطتي</button><section c
 $('#pb').onclick=end;scrollTo(0,0);
 app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(fin||Q[k]!==cq)return;const v=+b.dataset.n,c=cur[u.id]=cur[u.id]||{a:[],ok:0};if(c.a.length>=3)return;c.a.push(v);if(!srv&&v===q.a)c.ok++;
 if(c.a.length===3){if(srv)mine[u.id]=c.a;else lv[u.id]={n:3,ok:c.ok};save()}k++;draw()})};draw()}
-function tpEff(u,dp){const lm=(u.learn||[]).reduce((a,l)=>a+(l.min||8),0)||40,n=(u.pr||[]).length||40;return dp==='q'?25:dp==='c'?lm+25:lm+Math.round(n*.9)+(u.ex||[]).length*2}
+function tpEff(u,dp){const lm=(u.learn||[]).reduce((a,l)=>a+(l.xo?0:l.min||8),0)||40,n=(u.pr||[]).length||40;return dp==='q'?25:dp==='c'?lm+25:lm+Math.round(n*.9)+(u.ex||[]).length*2}
 function tpDone(x){const p=tuProg(x.u);if(p.fin)return true;const dp=tpDp(x.u.id),st=ROOT.tunit&&ROOT.tunit[x.u.id],n=(x.u.pr||[]).length,c=n?tuCore(x.u):[],
 ans=a=>st&&st.pr?a.filter(i=>st.pr[i]!=null).length:0,core=c.length>0&&ans(c)>=Math.min(10,c.length),ld=p.L>0&&p.ld>=p.L;
 if(dp==='q')return ld||core;if(p.L>0?!ld:!n)return false;if(!n)return true;
 return dp==='c'?core:ans(x.u.pr.map((q,i)=>i))>=Math.ceil(n*.6)}
 function tpItems(D){const lv=ROOT.tp&&ROOT.tp.lv||{},it=[],
 OR=new Map(D.map(o=>{const P=o.d.path,n=o.d.units.length;return[o,tuFirst(o.x.tah.id,Array.isArray(P)&&P.length===n&&!o.d.units.some(u=>lv[u.id])?P.map(x=>x-1):[...Array(n).keys()])]})),mx=Math.max(0,...D.map(o=>o.d.units.length));
-for(let j=0;j<mx;j++)D.forEach(o=>{const ui=OR.get(o)[j],u=o.d.units[ui];if(u&&!tuHid(u))it.push({x:o.x,ui,u,w:1+(u.learn||[]).length*.25})});return it}
+for(let j=0;j<mx;j++)D.forEach(o=>{const ui=OR.get(o)[j],u=o.d.units[ui];if(u&&!tuHid(u))it.push({x:o.x,ui,u,w:1+tuRq(u).length*.25})});return it}
 function tpBuild(D){const tp=ROOT.tp,items=tpItems(D),start=parseD(tp.start);let end;
 if(tp.exam)end=parseD(tp.exam);else{end=new Date(start);end.setDate(end.getDate()+56)}
 const days=Math.max(1,Math.round((end-start)/864e5)),study=Math.max(1,planSd(start,days)),mins=tp.mins||90,sd=Math.max(1,study-(study>=18?3:study>=10?2:1));
@@ -6869,12 +6877,12 @@ const L=[...new Set((u&&u.learn||[]).map(l=>m(l&&l.g)).filter(Boolean))];if(L.le
 const tmixKey=(sid,q,r)=>'M:'+sid+':'+(q&&q.id||r[1]+'.'+r[2]);
 function tmixPick(all,lk){const refs=[];lk=lk||{};Object.keys(all).forEach(sid=>{const D=all[sid],MK=D.mk||[],Un=D.units||[],P=[];
 if(MK.length>=TMIX_N)MK.forEach((q,qi)=>{const ui=/^\d+$/.test(q.u||'')?+q.u-1:-1,u=Un[ui];P.push({r:[sid,'mk',qi],u:u?ui:null,g:u?tuGr(u):[],s:lk[tmixKey(sid,q)]?1:0})});
-else Un.forEach((u,ui)=>{if(!tuCan(sid,ui)||tuHid(u))return;const g=tuGr(u);(u.pr||[]).forEach((q,qi)=>{if(Array.isArray(q.o)&&q.o.length===4&&q.a!=null)P.push({r:[sid,ui,qi],u:ui,g,s:lk[tmixKey(sid,q,[sid,ui,qi])]?1:0})})});
+else Un.forEach((u,ui)=>{if(!tuCan(sid,ui)||tuHid(u))return;const g=tuGr(u);(u.pr||[]).forEach((q,qi)=>{if(Array.isArray(q.o)&&q.o.length===4&&q.a!=null&&(!q.xo||((ROOT.tunit&&ROOT.tunit[u.id]||{}).ld||{})[q.xo-1]))P.push({r:[sid,ui,qi],u:ui,g,s:lk[tmixKey(sid,q,[sid,ui,qi])]?1:0})})});
 shuf(P).sort((x,y)=>x.s-y.s);const n={},out=[],take=(f,m,cap)=>{for(const x of P){if(m<=0||out.length>=TMIX_N)break;if(x.t||!f(x)||cap&&x.u!=null&&(n[x.u]||0)>=2)continue;x.t=1;n[x.u]=(n[x.u]||0)+1;out.push(x.r);m--}};
 if(P.every(x=>x.g.length))[[1,2],[2,3],[3,5]].forEach(([g,m])=>take(x=>x.g.includes(g),m,true));
 take(x=>!x.s,TMIX_N,true);take(()=>true,TMIX_N,true);take(()=>true,TMIX_N,false);refs.push(...out)});return shuf(refs)}
 const TUX_N=20,TUX_MIN=15;
-function tuxPick(B,st){const G={};shuf(B.filter(q=>q&&Array.isArray(q.o))).sort((x,y)=>(st.lk['B:'+x.id]!=null)-(st.lk['B:'+y.id]!=null)).forEach(q=>(G[q.lv||1]=G[q.lv||1]||[]).push(q.id));const K=Object.keys(G).sort(),out=[];
+function tuxPick(B,st){const G={};shuf(B.filter(q=>q&&Array.isArray(q.o)&&(!q.xo||(st.ld||{})[q.xo-1]))).sort((x,y)=>(st.lk['B:'+x.id]!=null)-(st.lk['B:'+y.id]!=null)).forEach(q=>(G[q.lv||1]=G[q.lv||1]||[]).push(q.id));const K=Object.keys(G).sort(),out=[];
 while(out.length<TUX_N&&K.some(l=>G[l].length))K.forEach(l=>{if(out.length<TUX_N&&G[l].length)out.push(G[l].shift())});return out}
 function texam(a){if(sb&&!UID)return needFull('texam',a);clearInterval(XM_T);XG=null;document.body.classList.remove('xtest');const gt=GOT;
 app.innerHTML='<section class="card center"><p class="muted">جارٍ تحميل الاختبار...</p></section>';
@@ -6917,7 +6925,7 @@ return`<div class="xsol"><div class="xans">الإجابة الصحيحة: <b>(${
 const draw=()=>{guard();const fin=!!X.fin,ans=Object.keys(X.p).length,ok=Q.filter(o=>X.p[o.i]===o.q.a).length,pc=Math.round(100*ok/Q.length);
 let lv=0,body='';Q.forEach((o,k)=>{if(!d.all&&o.q.lv!==lv){lv=o.q.lv;body+=`<div class="xlv">${LVN[lv]||''}</div>`}
 const p=X.p[o.i],cls=fin?(p===o.q.a?'ok':p==null?'skip':'no'):'';
-body+=`<div class="xq ${cls} ${open===k?'open':''}" id="xq${k}"><div class="xqt"><b>${AD(k+1)}</b><div>${o.q._sn?`<span class="chip" style="margin-inline-end:6px">${esc(o.q._sn)}</span>`:''}${o.q.fig?tuFig(o.q.fig):''}${tx(o.q.q)}</div></div>
+body+=`<div class="xq ${cls} ${open===k?'open':''}" id="xq${k}"><div class="xqt"><b>${AD(k+1)}</b><div>${o.q._sn?`<span class="chip" style="margin-inline-end:6px">${esc(o.q._sn)}</span>`:''}${o.q.xo?`<p class="muted fbsm">من الدرس الاختياري ${AD(o.q.xo)}، ولا يلزم لإنهاء الوحدة</p>`:''}${o.q.fig?tuFig(o.q.fig):''}${tx(o.q.q)}</div></div>
           <div class="xos ${o.q.o.every(x=>String(x).length<=16)?'four':o.q.o.some(x=>String(x).length>34)?'one':''}">${o.q.o.map((x,j)=>opt(k,x,j)).join('')}</div>
           ${fin?`<button class="xsb" data-s="${k}" aria-expanded="${open===k}">${open===k?'إخفاء الحل':'الحل الموسّع مع المبرر'}</button>${open===k?sol(k):''}`:''}</div>`});
 app.innerHTML=`${a.win?wbar(d.all?d.t:'اختبار الوحدة '+AD(n)):''}${a.win?'':crumb(d.mix?[['دوراتي',()=>go('courses')],[d.t]]:d.all?[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],[d.t]]:[['دوراتي',()=>go('courses')],[S0.subj,()=>go('tsubj',{c:'tahsili',id:a.id})],['الوحدة '+AD(n),()=>go('tunit',{c:'tahsili',id:a.id,u:a.u|0})],['اختبار الوحدة']])}
@@ -7004,7 +7012,7 @@ const bkre=$('#bkre');if(bkre)bkre.onclick=()=>{d.bkErr=0;draw(true)};
 const bre=$('#bre');if(bre)bre.onclick=()=>{d.bank.forEach(q=>{const k='B:'+q.id;if(st.lk[k]!=null&&st.lk[k]!==q.a)delete st.lk[k]});save();draw(true)};
 const re=$('#tre');if(re)re.onclick=()=>{d.pr.forEach((q,i)=>{if(st.pr[i]!==q.a)delete st.pr[i]});save();draw(true)};
 const dn=$('#tdone');if(dn)dn.onclick=()=>{st.fin=today();save();toast('أحسنت! عُد لبطاقات المراجعة بعد يوم');go('tsubj',{c:C.id,id:a.id})};
-window.scrollTo(0,keep?y:0)};
+optFit();window.scrollTo(0,keep?y:0)};
 draw()})}
 function quant(){
 app.innerHTML=`<button class="muted mb8" id="bkq">‹ القدرات العامة</button><div class="home2"><div>
@@ -7956,7 +7964,7 @@ const seen=new Set(st&&st.seen||[]),L=u.learn||[];
 const lf=i=>{if(st&&st.ld&&st.ld[i])return 1;const l=L[i];if(!st||!l||!l.beats)return 0;const n=lBeatsOf(l).length;return n?Math.min(1,((st.lm||{})[i]||0)/n):0};
 if(a.i==null)return paint(top(tx(u.t),'',q.f,`${q.L?`أنهيت ${AD(q.ld)} من ${nn(q.L,'درس')}`:''}${sc&&sc.a?`${q.L?' · ':''}التدريب: ${AD(sc.ok)} صحيحة من ${AD(sc.n)}`:''}`),
 `<section class="card"><h3 class="mb8">مراحل الوحدة</h3><div class="bsteps">${[5,0,1,2,3,4].filter(n=>n!==5||L.length).map(n=>{const k=seen.has(n)||n===5&&q.ld>0;return`<span class="${k?'ok':''}">${k?'✓ ':''}${TSTEPS[n]}</span>`}).join('')}</div></section>`
-+(L.length?`<h3 class="mt16 mb8">الدروس</h3>`+L.map((l,i)=>{const f=lf(i);return row({t:`${AD(i+1)}، ${tx(l.t)}`,f,tag:f>=1?'أنهيته':f>0?'بدأته':'',tc:f>=1?'p2':'p1',go:()=>go('board',{c:a.c,s:a.s,u:a.u,i})})}).join(''):'')
++(L.length?`<h3 class="mt16 mb8">الدروس</h3>`+L.map((l,i)=>{const f=lf(i);return row({t:`${AD(i+1)}، ${tx(l.t)}`,f,tag:f>=1?'أنهيته':f>0?'بدأته':l.xo?'اختياري':'',tc:f>=1?'p2':'p1',go:()=>go('board',{c:a.c,s:a.s,u:a.u,i})})}).join(''):'')
 +`<button class="btn mt8" data-bk="${K(()=>open(null))}">افتح الوحدة</button>`);
 const l=L[a.i];if(!l)return go('board',{c:a.c,s:a.s,u:a.u});cr.push([l.t,null]);
 const B=l.beats?lBeatsOf(l):[],m=st&&st.ld&&st.ld[a.i]?B.length:((st&&st.lm||{})[a.i]||0);
@@ -8470,12 +8478,12 @@ return`<div class="mi"><div class="mt"><b>${lo?'الدرس '+AD((lo[0]+1)+'.'+(l
 $('#pgx').outerHTML=`<div id="pgx"><h3 class="mb8">أين يتوقف الطلاب</h3><p class="muted mb8"><i class="olg o1"></i> فتح الدرس <i class="olg o2"></i> أتقنه. الدرس الذي يهبط عنده العدد فجأة يستحق المراجعة.</p>${lessons}
     <h3 class="mt16 mb8">أصعب الأسئلة (آخر ٩٠ يومًا)</h3><p class="muted mb8">أعلى نسبة خطأ، وأكثر خيار خاطئ اختاره الطلاب. يصلح لتحسين الشرح، أو لاكتشاف سؤال ملتبس.</p><div class="mlist">${hard}</div></div>`}
 async function admPerfT(){const id=admTSec;const d=await tuLoad(id).catch(()=>null);
-const sizes=d?Object.fromEntries(d.units.map(u=>[u.id,[(u.learn||[]).length,(u.pr||[]).length]])):{};
+const sizes=d?Object.fromEntries(d.units.map(u=>[u.id,[tuRq(u).length,(u.pr||[]).length]])):{};
 const [tu,hq]=await Promise.all([sb.rpc('admin_tunits',{p_subj:id,p_sizes:sizes}),sb.rpc('admin_hard_questions',{p_sec:'t_'+id,p_days:90,p_min:5})]);
 if(!$('#pgx')||admTab!=='pg')return;
 if(!d){$('#pgx').outerHTML='<div id="pgx">'+admErr('تعذّر تحميل وحدات المادة.')+'</div>';return}
 const TM=Object.fromEntries((tu.data||[]).map(r=>[r.unit,r]));const mx=Math.max(1,...(tu.data||[]).map(r=>+r.started||0));
-const units=tu.error?admErr('تعذّر جلب الوحدات.'):d.units.map((u,i)=>{const r=TM[u.id]||{started:0,seen:[0,0,0,0,0,0]},L=(u.learn||[]).length,ord=L?[0,5,1,2,3,4]:[0,1,2,3,4];
+const units=tu.error?admErr('تعذّر جلب الوحدات.'):d.units.map((u,i)=>{const r=TM[u.id]||{started:0,seen:[0,0,0,0,0,0]},L=tuRq(u).length,ord=L?[0,5,1,2,3,4]:[0,1,2,3,4];
 const steps=ord.map(k=>({t:TSTEPS[k],n:+(r.seen||[])[k]||0}));let drop=null;
 steps.forEach((x,k)=>{if(k&&steps[k-1].n>=3){const f=(steps[k-1].n-x.n)/steps[k-1].n;if(f>=.3&&(!drop||f>drop.f))drop={f,t:x.t}}});
 return`<details${i?'':' open'}><summary>الوحدة ${AD(i+1)}: ${tx(u.t.split(':')[0])} <span class="muted">· بدأها ${AD(r.started)}${r.fin?' · أنهاها '+AD(r.fin):''}</span></summary>
@@ -9802,7 +9810,11 @@ b.onclick=()=>{const sh=i.type==='password';i.type=sh?'text':'password';b.innerH
 i.insertAdjacentElement('afterend',b)})}
 function zrFix(){document.querySelectorAll('sup:not([data-z])').forEach(s=>{s.dataset.z='1';if(!s.textContent.includes('٠'))return;const w=document.createTreeWalker(s,4),T=[];while(w.nextNode())if(w.currentNode.data.includes('٠'))T.push(w.currentNode);
 T.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/(٠)/).forEach(p=>{if(p==='٠'){const i=document.createElement('z-r');i.textContent=p;f.append(i)}else if(p)f.append(p)});n.replaceWith(f)})})}
-new MutationObserver(()=>{pwEyes();zrFix();spInit()}).observe(document.documentElement,{childList:true,subtree:true});
+function optFit(){const L=[...document.querySelectorAll('.opts.g2:not([data-fit])')].filter(x=>x.offsetWidth);if(!L.length)return;
+const bad=L.filter(x=>{x.dataset.fit=1;return x.scrollWidth>x.clientWidth+1||[...x.children].some(b=>b.scrollWidth>b.clientWidth+1)||(r=>[...x.children].some(b=>{const q=b.getBoundingClientRect();return q.left<r.left-1||q.right>r.right+1}))(x.getBoundingClientRect())});
+bad.forEach(x=>{x.classList.remove('g2');x.dataset.fit=2})}
+{let W=innerWidth,T=0;addEventListener('resize',()=>{if(innerWidth===W)return;W=innerWidth;clearTimeout(T);T=setTimeout(()=>{document.querySelectorAll('.opts[data-fit]').forEach(x=>{if(x.dataset.fit==='2')x.classList.add('g2');delete x.dataset.fit});optFit()},150)})}
+new MutationObserver(()=>{pwEyes();zrFix();spInit();optFit()}).observe(document.documentElement,{childList:true,subtree:true});
 const MK={d:30},SO={d:30,wk:0,sec:'v',qi:0};
 const mkRange=d=>{const t=new Date();return [iso(rpAdd(t,-(d-1))),iso(t)]};
 const mkSeg=(o,k)=>`<div class="ovseg" role="group" aria-label="المدة">${[7,30,90].map(d=>`<button class="chip${o.d===d?' o':''}" data-${k}="${d}">آخر ${dN(d)}</button>`).join('')}</div>`;
