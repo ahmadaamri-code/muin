@@ -1571,6 +1571,7 @@ html,body{background:#fff}main .wrap,.rep,.tch,.adm{max-width:none;padding:0}.ca
 .jrart{position:absolute;inset-inline-end:-6px;bottom:-8px;display:flex;gap:4px;opacity:.16;pointer-events:none}.jrart i{display:block;width:26px;height:44px;background:var(--ok);border-radius:50% 50% 6px 6px}.jrart i:nth-child(2){height:60px}
 .qtm{font-weight:700;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:999px;background:var(--bg);font-size:14px;margin-inline-start:8px;direction:ltr}.qtm.low{background:#FDECEA;color:var(--bad)}.tmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.tmg>div{background:var(--bg);border-radius:12px;padding:10px 4px}.tmg b{display:block;font-size:20px;direction:ltr}.tmg span{font-size:12.5px;color:var(--soft)}
 ul.trm{margin:8px 0 0;padding-inline-start:20px;line-height:1.9}ul.trm li{margin-bottom:4px}
+.jbar.tqbar{margin:12px 0;border-color:var(--acc);text-align:start}.tqbar b{font-size:18px}.fbdlg .tqa{color:var(--teal2)}.tqres:not(:empty){margin:12px 0;padding:12px;border-radius:12px;background:var(--bg)}.tqres b,.tqres span{display:block}
 .jbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-size:13.5px;font-weight:600;color:var(--navy);text-align:start;cursor:pointer}
 .jbar span:first-child{flex:1;min-width:0}
 .jdots{display:inline-flex;gap:4px;flex:none}.jdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.jdots i.dn{background:var(--ok)}.jdots i.on{background:var(--acc);outline:2px solid #FFF1CC}
@@ -3235,7 +3236,7 @@ const side=`<section class="card hq-crs"><h3>دوراتي</h3><div class="hq-cg"
     ${['q','v'].filter(jChosen).map(k=>`<button class="hq-c" data-hq="${hk(()=>jGoSec(k,()=>go(jSt(k).diag&&jSt(k).diag.done?'today':'diagIntro')))}"><b>القدرات، ${J_TN[k]}</b><small>${jStarted(k)?esc(jShort(jStage(k))):'ابدأ بالتشخيص'}</small></button>`).join('')}
     ${['q','v'].some(jChosen)?'':`<button class="hq-c" data-hq="${hk(()=>{jTrkAdd('q','v');save();go('pickDiag',{c:'qudurat'})})}"><b>القدرات العامة</b><small>ابدأ بالتشخيص</small></button>`}</div>
     <button class="hq-alt" data-hq="${hk(()=>go('myplan'))}">خطتي: رحلتك وأسبوعك ‹</button><button class="hq-alt" data-hq="${hk(()=>go('board'))}">لوحة تقدّمي الكاملة ‹</button></section>`;
-app.innerHTML=`<div class="hq">${hd}<div class="hq-grid"><div class="hq-main">${main}</div><aside class="hq-side">${side}</aside></div></div>`;
+app.innerHTML=`<div class="hq">${hd}${tqBar()}<div class="hq-grid"><div class="hq-main">${main}</div><aside class="hq-side">${side}</aside></div></div>`;
 app.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>HQ[+b.dataset.hq]());
 jLoadT().then(ch=>{if(ch)JNS.t=0;if(ch&&route==='today')jTodayT()})}
 function jMgCard(){if(ROOT.mg!==1)return'';const mn=(ROOT.day&&ROOT.day.mins)||60;
@@ -3670,7 +3671,7 @@ const courses=`<section class="card hq-crs" id="hqc"><h3>دوراتي</h3><div c
     <h3 class="mt12">${tp||tw?'التحصيلي':'دورات أخرى في مُعين'}</h3><button class="hq-c hq-row" data-hq="${hk(()=>{if(!ROOT.tp)jTrkAdd('t');go('tplan')})}"><span><b>التحصيلي</b><small>${tp?esc(jShort(jStage('t')))+' · خطتي':tw?'ابنِ خطتك: موادك وموعدك':'جرّب أول وحدتين من كل مادة'}</small></span><span class="hq-go">${tp?'افتح':'ابدأ'}</span></button>
     <button class="hq-alt" data-hq="${hk(()=>go('myplan'))}">خطتي: رحلتك وأسبوعك ‹</button><button class="hq-alt" data-hq="${hk(()=>go('board'))}">لوحة تقدّمي الكاملة ‹</button></section>`;
 const main=calm?jCalm(ms):attCard()+[()=>topH,()=>fb,()=>p2a].reduce((h,f)=>h||f(),'')+jNowCard(N)+none+taskH+p2b+how+path;
-app.innerHTML=`<div class="hq">${hd}<div class="hq-grid"><div class="hq-main">${main}</div><aside class="hq-side">${courses}</aside></div></div>`;
+app.innerHTML=`<div class="hq">${hd}${tqBar()}<div class="hq-grid"><div class="hq-main">${main}</div><aside class="hq-side">${courses}</aside></div></div>`;
 app.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>HQ[+b.dataset.hq]());
 if(nx&&nx.k==='l'&&!ph&&!lessonPos(nx.u,nx.i)&&sb&&!homeQ.bk){homeQ.bk=1;loadBooks().then(()=>{if(route==='today'&&lessonPos(nx.u,nx.i))homeQ()}).catch(()=>{})}
 jLoadT().then(ch=>{if(ch)JNS.t=0;if(ch&&route==='today')homeQ()})}
@@ -6561,11 +6562,43 @@ ed.addEventListener('change',()=>{const v=ed.value;let t=ED0;if(v){const [y,m,d]
 b.firstChild.textContent=t;b.classList.toggle('set',!!v)})}
 function edClr(){const ed=$('#ed');if(!ed||!ed.value)return;ed.value='';ed.dispatchEvent(new Event('change'))}
 const tpPast=d=>!!d&&parseD(d)<parseD(today());
+const TQ={src:'https://etec.gov.sa/ar/centers/qiyas/p/p-506bbdad-97c6-4331-99e6-a333b54f7c9a',read:'2027-1-2',show:21,max:'2027-6-30',
+open:{b:'2027-2-7',g:'2027-2-14'},late:{b:'2027-4-18',g:'2027-5-2'},per:[['الفترة الأولى','2027-5-26','2027-5-30'],['الفترة الثانية','2027-6-5','2027-6-9']],
+z:[['الرياض',0],['مكة المكرمة',1],['المدينة المنورة',2],['القصيم',2],['عسير',2],['الشرقية',3],['جازان',3],['تبوك',4],['حائل',4],['الجوف',4],['نجران',4],['الحدود الشمالية',4],['الباحة',4]]};
+const tqK=()=>'muin_tqreg_'+(UID||'x'),tqDiff=(a,b)=>Math.round((a-b)/864e5),tqNow=()=>parseD(today());
+function tqGet(){try{return JSON.parse(localStorage.getItem(tqK()))||{}}catch(e){return{}}}
+function tqSet(o){try{localStorage.setItem(tqK(),JSON.stringify(o))}catch(e){}}
+function tqOpen(r){const z=TQ.z.find(x=>x[0]===r.z);if(!z||!TQ.open[r.g])return null;const d=parseD(TQ.open[r.g]);d.setDate(d.getDate()+z[1]);return d}
+const tqD=d=>fdAr(d).replace(/ /g,'\u00a0');
+const tqRng=p=>{const a=parseD(p[1]),b=parseD(p[2]);return'من '+AD(a.getDate())+' إلى '+tqD(b)};
+const tqPer=()=>TQ.per.filter(p=>parseD(p[2])>=tqNow());
+function tqOn(){if(!tqPer().length||!jOn('t'))return false;const e=ROOT.tp&&ROOT.tp.exam;return!e||parseD(e)<=parseD(TQ.max)}
+function tqLine(r){const n=tqNow(),d=tqOpen(r);
+if(!d)return tqDiff(parseD(TQ.open.b),n)>TQ.show?'':n<parseD(TQ.late.b)?(tqDiff(n,parseD(TQ.open.g))>4?'التسجيل في الاختبار التحصيلي مفتوح. هل سجّلت؟':'التسجيل في الاختبار التحصيلي يفتح في يوم لكل منطقة. اعرف يومك'):'بدأ التسجيل المتأخر للاختبار التحصيلي. اعرف موعدك';
+const k=tqDiff(d,n);if(k>TQ.show)return'';
+return k>1?`تسجيلك في الاختبار التحصيلي يفتح بعد ${nn(k,'يوم')}: ${tqD(d)}`:k===1?'تسجيلك في الاختبار التحصيلي يفتح غدًا':k===0?'اليوم يفتح تسجيلك في الاختبار التحصيلي':n>=parseD(TQ.late[r.g])?'بدأ التسجيل المتأخر. هل سجّلت في الاختبار التحصيلي؟':'فُتح تسجيلك في الاختبار التحصيلي. هل سجّلت؟'}
+function tqBar(){if(!tqOn())return'';const r=tqGet();if(r.ok)return'';const t=tqLine(r);return t?`<button class="jbar tqbar" data-tq><span>${t}</span><b aria-hidden="true">‹</b></button>`:''}
+function tqDlg(){const r=tqGet();
+fbDialog(`<h3>التسجيل في الاختبار التحصيلي</h3><p class="muted fbsm">اختر لتعرف يوم فتح التسجيل لك. اختيارك يبقى في جهازك فقط.</p>
+   <div class="tpsub mt8">${[['b','بنين'],['g','بنات']].map(([v,t])=>`<button class="chip" data-g="${v}">${t}</button>`).join('')}</div>
+   <label class="fbl">منطقتك<select data-z><option value="">اختر منطقتك</option>${TQ.z.map(z=>`<option${z[0]===r.z?' selected':''}>${z[0]}</option>`).join('')}</select></label>
+   <div class="tqres" role="status" data-r></div>
+   <p class="muted fbsm">الاختبار: ${tqPer().map(p=>p[0]+' '+tqRng(p)).join('، و')}.</p>
+   <p class="muted fbsm">المواعيد من صفحة قياس كما قرأناها في ${fdAr(parseD(TQ.read))}. تأكد منها قبل أن تسجّل: <a class="tqa" href="${TQ.src}" target="_blank" rel="noopener">الصفحة الرسمية</a>.</p>
+   <div class="fbda"><button class="btn" data-ok>سجّلت، أخفِ التذكير</button><button class="btn sec" data-x>إغلاق</button></div>`,(d,close)=>{
+const q=s=>d.querySelector(s),dr=()=>{const o=tqOpen(r),n=tqNow();d.querySelectorAll('[data-g]').forEach(b=>{b.classList.toggle('on',b.dataset.g===r.g);b.setAttribute('aria-pressed',b.dataset.g===r.g)});
+q('[data-r]').innerHTML=o?`<b>${o>n?'يفتح تسجيلك':'فُتح تسجيلك'} ${fdAr(o)}</b><span>والتسجيل المتأخر يبدأ ${fdAr(parseD(TQ.late[r.g]))}.</span>`:'';q('[data-ok]').style.display=!o||o>n?'none':''};
+const end=()=>{close();if(['today','tplan'].includes(route))go(route)};d.addEventListener('cancel',()=>{if(['today','tplan'].includes(route))go(route)});
+d.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{r.g=b.dataset.g;tqSet(r);dr()});q('[data-z]').onchange=e=>{r.z=e.target.value;tqSet(r);dr()};
+q('[data-ok]').onclick=()=>{r.ok=1;tqSet(r);toast('وفقك الله. أخفينا التذكير');end()};q('[data-x]').onclick=end;dr()})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tq]'))tqDlg()});
+function tqPick(){const P=TQ.per.filter(p=>parseD(p[1])>tqNow());return P.length?`<label class="lbl mt16">الفترتان الرسميتان هذا العام</label><div class="tpsub">${P.map(p=>`<button class="chip" data-pd="${p[1]}">${p[0]}: ${tqRng(p)}</button>`).join('')}</div><p class="muted mt8">نبني خطتك على أول يوم في الفترة. وبعد أن تحجز، عدّل الموعد إلى يومك.</p>`:''}
 function tpSetup(edit){const tp=ROOT.tp||{},sel=new Set(tp.subj&&tp.subj.length?tp.subj:TSUBJ().map(x=>x.id)),late=tpPast(tp.exam);jMig();const hasT=!!ROOT.day.ts;let date=late?null:tp.exam||null,mins=hasT?(tp.mins||ROOT.day.mins):(ROOT.day.mins||60);
 app.innerHTML=`<button class="muted mb8" id="bk">‹ التحصيلي</button><section class="card"><span class="chip">${edit?'تعديل خطتك':'خطتك في التحصيلي'}</span><h2 class="mt8">أي المواد تذاكرها، ومتى اختبارك؟</h2>${late?'<div class="note mt8">مضى موعد اختبارك المسجَّل. اختر موعدًا جديدًا لنبني خطتك عليه.</div>':''}
   <p class="muted mb8">نبني الخطة على وقتك أنت: إن اتسع الوقت ذاكرت كل وحدة كاملة، وإن ضاق أخذت من بعض الوحدات أساسها، حتى تمرّ على المواد كلها قبل اختبارك.</p>
   <label class="lbl">المواد <span class="muted" style="font-weight:400">· اضغط المادة لتضيفها أو تزيلها</span></label><div class="tpsub">${TSUBJ().map(x=>`<button class="chip ${sel.has(x.id)?'on':''}" data-sj="${x.id}" aria-pressed="${sel.has(x.id)}">${sel.has(x.id)?'✓ ':''}${x.t}</button>`).join('')}</div>
-  <label class="lbl mt16">موعد اختبارك</label><div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
+  ${tqPick()}
+  <label class="lbl mt16">${tqPick()?'أو مدة تقريبية':'موعد اختبارك'}</label><div class="route" id="opts">${[[4,'بعد ٤ أسابيع تقريبًا'],[6,'بعد ٦ أسابيع تقريبًا'],[8,'بعد شهرين أو أكثر']].map(([w,t])=>`<button class="tile" data-w="${w}"><h3>${t}</h3></button>`).join('')}</div>
   <label class="lbl mt16" for="ed">أو اختر التاريخ بالضبط</label><div class="field"><input type="date" id="ed"></div>
   ${hasT?`<p class="muted mt16">وقتك في اليوم: ${J_MN[ROOT.day.mins]||nn(ROOT.day.mins,'دقيقة')} لكل ما تذاكره، ونوزّعه على اختباراتك. <button class="linkb" id="jtm">غيّره</button></p>`:`<label class="lbl mt16">كم تذاكر في اليوم؟ <span class="muted" style="font-weight:400">· لكل ما تذاكره</span></label>${jMnH(mins)}`}</section>
   <button class="btn" id="ok" ${date?'':'disabled'}>اعرض خطتي</button><p class="muted center mt8" id="okh"></p>`;
@@ -6575,7 +6608,9 @@ const okB=()=>{$('#ok').disabled=!(date&&sel.size);$('#okh').textContent=!sel.si
 app.querySelectorAll('[data-sj]').forEach(b=>b.onclick=()=>{const k=b.dataset.sj;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on',sel.has(k));b.setAttribute('aria-pressed',sel.has(k));b.textContent=(sel.has(k)?'✓ ':'')+TSUBJ().find(x=>x.id===k).t;okB()});
 app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor=x===b?'var(--acc)':'transparent');const d=new Date();d.setDate(d.getDate()+(+b.dataset.w)*7);date=dkey(d);edClr();okB()});
 $('#ed').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);date=y+'-'+m+'-'+d;app.querySelectorAll('[data-w]').forEach(x=>x.style.borderColor='transparent');okB()}};
-if(date){$('#ed').value=iso(parseD(date));$('#ed').dispatchEvent(new Event('change'))}
+const pdM=()=>app.querySelectorAll('[data-pd]').forEach(b=>{b.classList.toggle('on',b.dataset.pd===date);b.setAttribute('aria-pressed',b.dataset.pd===date)});
+app.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{$('#ed').value=iso(parseD(b.dataset.pd));$('#ed').dispatchEvent(new Event('change'))});
+if(date){$('#ed').value=iso(parseD(date));$('#ed').dispatchEvent(new Event('change'))}$('#ed').addEventListener('change',pdM);app.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',pdM));pdM();
 $('#ok').onclick=()=>{const keep=ROOT.tp&&ROOT.tp.start;ROOT.tp={start:keep||today(),exam:date,mins,lv:(ROOT.tp&&ROOT.tp.lv)||{},la:(ROOT.tp&&ROOT.tp.la)||{},subj:TSUBJ().map(x=>x.id).filter(k=>sel.has(k))};
 ROOT.tp.subj.forEach(k=>enroll('tahsili.'+k));if(!hasT)ROOT.day={mins,rest:ROOT.day.rest!=null?ROOT.day.rest:5,ts:Date.now()};jExSet('t',date);jTrkAdd('t');jApplyMix();save();go('tplan')}}
 function tplan(a){a=a||{};if(sb&&!UID)return needFull('tplan',a);if(!S.user){loginMode='up';return go('login')}
@@ -6599,7 +6634,7 @@ const wrong=D.flatMap(o=>o.d.units.map((u,ui)=>({x:o.x,ui,u,n:tuHid(u)?0:tpWrong
 const rows=D.map(o=>{const p=tuSubjProg(o.d),m=Math.round(p.f*100);return`<div class="fprow"><span class="nm">${o.x.t}</span><span class="dots ${m<50?'w':''}">${[0,1,2,3,4].map(i=>`<i class="${m>i*20+10?'on':''}"></i>`).join('')}</span><span class="pc">${AD(m)}٪</span></div>`}).join('');
 const avg=Math.round(D.reduce((s,o)=>s+tuSubjProg(o.d).f,0)/D.length*100);
 app.innerHTML=`${crumb([['الرئيسية',()=>go('home')],['التحصيلي',()=>go('course',{id:'tahsili'})],['خطتي']])}<div class="tgrid"><div>
-    ${jBar(jStage('t'))}<p class="muted mt8">أهلًا ${esc(S.user.name)} · ${exDays==null?'لم تحدد موعد اختبارك':exDays>=0?'باقي '+AD(exDays)+' يومًا على اختبارك':'مضى موعد اختبارك'}</p>
+    ${jBar(jStage('t'))}${tqBar()}<p class="muted mt8">أهلًا ${esc(S.user.name)} · ${exDays==null?'لم تحدد موعد اختبارك':exDays>=0?'باقي '+AD(exDays)+' يومًا على اختبارك':'مضى موعد اختبارك'}</p>
     <section class="card nxd"><div><b>مهامك كل يوم في «خطتي»</b><p class="muted">نجمع التحصيلي مع بقية اختباراتك في قائمة واحدة، ووقت واحد.</p></div><button class="btn" data-go="myplan">افتح خطتي</button></section>
     ${PL.length?`<section class="card"><h3>تشخيص الوحدات</h3><p class="muted mt8">ثلاثة أسئلة من كل وحدة، نحو نصف ساعة للمادة، وتستطيع أن تتوقف وتكمل لاحقًا. ما تتقنه نختصره في خطتك، وما تحتاجه نبقي له وقته.</p><div class="tpsub mt8">${PL.map(o=>`<button class="chip ${plDone(o)?'on':''}" data-pl="${o.x.id}">${plDone(o)?'✓ ':plPart(o)?'أكمل: ':''}${o.x.t}</button>`).join('')}</div></section>`:''}
     <section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>خطتك حتى الاختبار</h3><span class="muted">${AD(dn)} من ${nn(total,'وحدة')}</span></div>
